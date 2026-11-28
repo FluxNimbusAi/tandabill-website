@@ -22,3 +22,8 @@ jobs:
         run: |
           grep -q '0xd0cc3595679a36b64c860568217b623605980e6a' index.html
           grep -qi 'testnet' index.html
+          # LANE-2 #93: marketing surface must always carry the app handoff
+          grep -q 'data-testid="launch-app"' index.html
+          grep -q 'data-testid="feature-overview"' index.html
+          grep -q 'data-testid="nav-app"' index.html
+          grep -q 'href="https://app.tandabill.world"' index.html
