@@ -1,0 +1,28 @@
+{
+ "card": "t_6e3087ff",
+ "issue": "FluxNimbusAi/tanda-miniapp#93",
+ "lane": "LANE-2 web build-out",
+ "changed": [
+  "index.html (hero dual-CTA w/ launch-app testid, nav Live App, #features 4-card honest overview, truth mini-app paragraph live-on-testnet)",
+  ".github/workflows/static.yml (permanent testid + app-domain assertions)"
+ ],
+ "testids": [
+  "launch-app",
+  "nav-app",
+  "feature-overview",
+  "feature-wallet",
+  "feature-truth",
+  "feature-proof",
+  "feature-launch",
+  "feature-launch-link",
+  "truth-app-link"
+ ],
+ "copy_claims_verified": {
+  "wallet-connect": "PR #91 merged 46d2e32; goldens 11/11; panel+0xaa36a7 present in prod chunks (receipt 2ab7df75)",
+  "direct-truth-explorer": "src/lib/chainBill.ts UGLY-1 read path (repo evidence)",
+  "41-assertion-loop": "V3 loop proof already pinned in #truth since KAIZEN-3 (dual-source)",
+  "no-real-money": "mainnet 480 undeployed/0 tx (GATE_STATUS.json) - copy says testnet only"
+ },
+ "zero_framework": "no script tags added; index.html remains static (CI-enforced)",
+ "ts_utc": "2026-11-28T23:07:49Z"
+}

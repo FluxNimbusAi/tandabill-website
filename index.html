@@ -52,8 +52,10 @@
   <a class="wordmark" href="/" aria-label="TandaBill home">Tanda<b>Bill</b></a>
   <nav class="top" aria-label="Primary">
     <a href="#how">How it settles</a>
+    <a href="#features">In the app</a>
     <a href="#mechanics">Mechanics</a>
     <a href="#truth">What's true</a>
+    <a href="https://app.tandabill.world" data-testid="nav-app">Live App</a>
     <a href="https://github.com/FluxNimbusAi/tanda">GitHub</a>
   </nav>
 </header>
@@ -62,7 +64,8 @@
   <span class="tag">World Chain · Sepolia testnet</span>
   <h1>Trade settlement that holds both sides to the proof.</h1>
   <p class="lead">TandaBill turns a bilateral deal — an invoice, a service, an escrowed promise — into a contract both parties settle with receipts, not trust. <b>Splitwise can't prove your counterparty is a human, and a chat IOU can't move money. TandaBill escrows the money first and releases it only on receipts.</b></p>
-  <a class="cta" href="https://github.com/FluxNimbusAi/tanda">Read the contracts →</a>
+  <a class="cta" href="https://app.tandabill.world" data-testid="launch-app">Launch the app →</a>
+  <a class="cta" href="https://github.com/FluxNimbusAi/tanda" data-testid="read-contracts" style="background:transparent;color:var(--ink);border:1px solid var(--muted)">Read the contracts →</a>
 </section>
 
 <section>
@@ -80,6 +83,29 @@
     <li><b>Confirm &amp; execute</b> Every seat confirms the settlement state; only then does the contract release funds.</li>
     <li><b>Claim with proof</b> Each payee <em>pulls</em> their payout; the on-chain event is the receipt nobody can argue with.</li>
   </ol>
+</section>
+
+<section id="features" data-testid="feature-overview">
+  <h2>What the live app does today</h2>
+  <div class="grid">
+    <div class="mech" data-testid="feature-wallet">
+      <h3>Connect your wallet</h3>
+      <p>The app page speaks to MetaMask and any EIP-6963 wallet — and to wallets inside World App itself. It reads your address and balance on Sepolia, and if your wallet sits on the wrong network it says so and offers the switch. It never asks you to sign a transaction: the read path ships first, the write path earns its way in on testnet.</p>
+    </div>
+    <div class="mech" data-testid="feature-truth">
+      <h3>Direct-truth explorer</h3>
+      <p>Bill states are decoded straight from chain — <code>eth_call</code> and event logs against public RPC, not a database that can drift. The contract <em>is</em> the database; the UI shows what it says, and degrades honestly when a read can't be served.</p>
+    </div>
+    <div class="mech" data-testid="feature-proof">
+      <h3>Proven settlement loop</h3>
+      <p>Create → seat → escrow → settle → confirm → execute → claim, replayed as a 41-assertion on-chain loop proof against the live World Chain Sepolia contracts — with conservation and re-entrancy invariants checked by test, not by promise.</p>
+    </div>
+    <div class="mech" data-testid="feature-launch">
+      <h3>Open it now</h3>
+      <p>The app runs on the same contracts as everything described on this page. Testnet software: real code, real chain, no real money.</p>
+      <p style="margin-top:.6rem"><a class="cta" href="https://app.tandabill.world" data-testid="feature-launch-link">app.tandabill.world →</a></p>
+    </div>
+  </div>
 </section>
 
 <section id="mechanics">
@@ -110,7 +136,7 @@
     <p><b>Testnet, verified, audited-by-adversary.</b> TandaBillV2 + factory run on World Chain Sepolia (chain id 4801), source-verified on the block explorer.</p>
     <p><b>Proven end-to-end.</b> Full lifecycle — create → seat → expense → fund → settle → confirm → execute → claim — replayed as a 41-assertion on-chain loop proof against the live contracts and indexer.</p>
     <p><b>Runtime byte-exact.</b> The deployed implementation’s on-chain runtime bytecode hashes to keccak-256 <code>0x3683cfe0de28d6e06e53f74b6879789a81a6286a0ea1d69b1997880999eba0d8</code> — recomputable by anyone against the repository witness <code>proofs/_v3_impl_runtime.hex</code> in <code>FluxNimbusAi/tanda</code>.</p>
-    <p><b>Mini-app in construction.</b> A World App mini-app (seat invites, verify-proof grants, settlement views) is being built on the same contract set; its hosted launch will be linked here the day it deploys green.</p>
+    <p><b>Mini-app live on testnet.</b> The World App mini-app — settlement views, seat flows, wallet connect — is deployed at <a href="https://app.tandabill.world" data-testid="truth-app-link">app.tandabill.world</a> on the same contract set; in-World-App launch follows portal verification, and the day it clears, that sentence updates here and nowhere else needs to.</p>
     <p>Impl <code>0xd0cc3595679a36b64c860568217b623605980e6a</code> · Factory <code>0x010872d47bd7bb001037577a15d090556bfd24c3</code> · <a href="https://sepolia.worldscan.org">worldscan</a></p>
   </div>
 </section>
