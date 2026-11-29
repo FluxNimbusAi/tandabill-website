@@ -86,7 +86,7 @@
 <section>
   <span class="tag">World Chain · Sepolia testnet</span>
   <h1>Trade settlement that holds both sides to the proof.</h1>
-  <p class="lead">TandaBill turns a bilateral deal — an invoice, a service, an escrowed promise — into a contract both parties settle with receipts, not trust. <b>Splitwise can't prove your counterparty is a human, and a chat IOU can't move money. TandaBill escrows the money first and releases it only on receipts.</b></p>
+  <p class="lead"><b>TandaBill is escrow for everyday deals: the money locks into a contract first, and releases only when both sides confirm.</b> A bilateral deal — an invoice, a service, an escrowed promise — becomes a bill both parties settle with receipts, not trust. Splitwise can't prove your counterparty is a human, and a chat IOU can't move money.</p>
   <p class="lead-cta"><a class="cta" href="https://app.tandabill.world" data-testid="launch-app-secondary">Open the app →</a><a class="cta cta--ghost" href="https://github.com/FluxNimbusAi/tanda" data-testid="read-contracts">Read the contracts →</a></p>
   <div class="stats" role="list" aria-label="Live facts" data-testid="hero-stats">
     <span class="stat" role="listitem"><b>4801</b> World Chain Sepolia</span>
@@ -111,6 +111,27 @@
     <li><b>Confirm &amp; execute</b> Every seat confirms the settlement state; only then does the contract release funds.</li>
     <li><b>Claim with proof</b> Each payee <em>pulls</em> their payout; the on-chain event is the receipt nobody can argue with.</li>
   </ol>
+</section>
+
+<section id="screens" data-testid="app-screens">
+  <style>
+    .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+    .phone{border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:14px 12px 12px;background:linear-gradient(180deg,rgba(212,175,55,.06),transparent 40%)}
+    .phone i{display:block;width:38px;height:4px;border-radius:2px;background:rgba(212,175,55,.4);margin:0 auto 12px}
+    .phone h4{margin:0 0 8px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:#d4af37}
+    .phone p{margin:0 0 6px;font-size:.86rem;line-height:1.45;opacity:.9}
+    .phone .chip{display:inline-block;border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:2px 9px;font-size:.74rem;margin:2px 4px 2px 0}
+    .phone .ok{color:#7fd1a4}
+  </style>
+  <h2>Four screens, start to settled</h2>
+  <p>What the live app actually looks like as you move money with a stranger — no screenshots of a demo, this is the shipped flow on World Chain Sepolia.</p>
+  <div class="phones">
+    <div class="phone" data-testid="screen-create"><i></i><h4>1 · Create</h4><p>Name the deal, set the amount, invite seats.</p><span class="chip">$40.00 USDC</span><span class="chip">3 seats</span></div>
+    <div class="phone" data-testid="screen-fund"><i></i><h4>2 · Fund</h4><p>Payer signs once in World App; money locks into escrow — it can't vanish either way.</p><span class="chip ok">escrow locked</span></div>
+    <div class="phone" data-testid="screen-settle"><i></i><h4>3 · Settle</h4><p>Work recorded, every seat confirms inside the window. Nobody ghosts the payout.</p><span class="chip">2/3 confirmed</span><span class="chip">1h window</span></div>
+    <div class="phone" data-testid="screen-proof"><i></i><h4>4 · Proof</h4><p>Payout is pulled, and the on-chain receipt lands in the public proof explorer.</p><span class="chip ok">settled · tx verified</span></div>
+  </div>
+  <p class="lead">All four run inside World App — verified humans, one wallet, nothing new to install. <a class="cta cta--pill" href="https://worldcoin.org/world-app" data-testid="world-app-link">What is World App? →</a></p>
 </section>
 
 <section id="features" data-testid="feature-overview">
