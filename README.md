@@ -2,10 +2,14 @@
 
 Static, zero-framework landing page for [TandaBill](https://github.com/FluxNimbusAi/tanda): escrowed settlement between verified humans on World Chain.
 
-## Rules of this repo (pre-ruled 2026-11-22)
-- Plain HTML/CSS, no JS, no fonts/assets loaded remotely. Single file: `index.html`.
-- Copy carries only what is true today (currently: World Chain Sepolia testnet, verified contracts, 41-assertion loop proofs). No filler, no mainnet or token claims.
-- Template inspirations and layout law: `references/templates.md` (ideas captured, zero code copied).
+## Rules of this repo
+
+- The page itself is plain HTML/CSS — no client JS, no remotely loaded fonts or assets. Single file: `index.html`.
+- Copy carries only what is true **today** (currently: World Chain Sepolia testnet, verified contracts, reproducible loop proofs). No mainnet or token claims.
+- `api/` holds one server-side edge function (inbound webhook receiver, key from env — nothing committed).
+- Layout law and template inspirations: `references/templates.md` (ideas captured, zero code copied).
+- Public copy and security posture: [`SECURITY.md`](SECURITY.md), [`audits/`](audits/).
 
 ## Deploy
-Vercel project (org `fluxnimbusai`) imports this repo; domain `tandabill.world` attached owner-side. Nothing in this repo contains credentials; CI enforces that.
+
+A Vercel project imports this repo; the domain `tandabill.world` is attached owner-side. Nothing in this repo contains credentials, and CI enforces that.

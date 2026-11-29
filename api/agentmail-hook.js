@@ -1,4 +1,4 @@
-// AgentMail inbound-event receiver (t_b4f64076, design per Nimbus 2026-11-23;
+// AgentMail inbound-event receiver (design per Nimbus 2026-11-23;
 // signature law corrected 2026-11-24 to the live docs.agentmail.to contract).
 // Vercel serverless function on the website lane — zero new infra, zero deps.
 //
@@ -21,7 +21,7 @@
 //   AGENTMAIL_TRACKER_REF  - "FluxNimbusAi/tanda:<issue#>" for the event ledger
 //   AGENTMAIL_GH_TOKEN     - fine-grained PAT, issues:write on that repo only
 //
-// Registration once key lands (one curl, key read from ~/.hermes-secrets, never chat):
+// Registration once key lands (one curl, key read from the operator vault, never chat):
 //   POST https://api.agentmail.to/v0/webhooks
 //     {"url":"https://tandabill.world/api/agentmail-hook","event_types":["message.received","message.security.completed"]}
 //   (the response returns the whsec_ secret; place it in Vercel env as AGENTMAIL_HOOK_SECRET)
