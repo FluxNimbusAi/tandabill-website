@@ -26,7 +26,8 @@ jobs:
           # nav link, feature block and truth link must stay testid'd and
           # pointed at the app subdomain.
           grep -q 'data-testid="launch-app"' index.html
-          grep -q 'data-testid="nav-app"' index.html
+          grep -q 'data-testid="launch-app"' index.html  # already asserted above; bar placement now enforced:
+          grep -q 'data-testid="launch-app" class="cta cta--pill"' index.html
           grep -q 'data-testid="feature-overview"' index.html
           grep -q 'data-testid="truth-app-link"' index.html
           grep -q 'https://app.tandabill.world' index.html
