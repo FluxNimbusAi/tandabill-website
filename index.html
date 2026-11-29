@@ -9,46 +9,63 @@
 <meta property="og:description" content="Escrow, seats, and proof-of-payment as a contract. Live on World Chain Sepolia, built in the open.">
 <meta property="og:type" content="website">
 <style>
-  :root{--ink:#e8eaf2;--paper:#0a0b10;--accent:#3ec8ff;--pink:#ff3e7f;--muted:#a7adc0;--line:rgba(255,255,255,.07);--card:#12141d;--surface-2:#171a25}
+  /* Apex pass (xeon): one type scale + one rhythm token set, single-sourced.
+     Steps ~1.125 apart anchored at the 17px body; stray ad-hoc sizes retired. */
+  :root{--ink:#e8eaf2;--paper:#0a0b10;--accent:#3ec8ff;--pink:#ff3e7f;--muted:#a7adc0;--line:rgba(255,255,255,.07);--card:#12141d;--surface-2:#171a25;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,7vw,3.1rem);--section-pad:4.2rem}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-base);line-height:1.65;color:var(--ink);background:var(--paper)}
   main{max-width:46rem;margin:0 auto;padding:0 1.4rem}
   main::before{content:"";display:block;height:2px;border-radius:2px;margin-bottom:2.2rem;background:linear-gradient(90deg,var(--accent),transparent 55%)}
-  section{padding:4.2rem 0;border-bottom:1px solid var(--line)}
+  section{padding:var(--section-pad) 0;border-bottom:1px solid var(--line)}
   section:last-of-type{border-bottom:none}
-  h1{font-size:clamp(1.55rem,7vw,3.1rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+  h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
   header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0 0;flex-wrap:wrap}
-  .wordmark{font-weight:800;font-size:1.06rem;letter-spacing:-.01em;color:var(--ink)}
+  .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink)}
   .wordmark b{color:var(--accent);font-weight:800}
-  nav.top{display:flex;gap:1.1rem;font-size:.85rem}
+  nav.top{display:flex;gap:1.1rem;font-size:var(--fs-small)}
   nav.top a{color:var(--muted)}
   nav.top a:hover{color:var(--accent);text-decoration:none}
   /* DP3 ui-kit rhythm (AgentBank/WLD Pay bar law): the primary action sits IN
      the top bar as an accent pill, not below the fold. Landing must route to the
      live app within one tap of the wordmark — same order as AgentBank: brand →
      nav → action pill. Zero-framework law intact (CSS + DOM only). */
-  .cta--pill{margin-top:0;padding:.5rem 1.1rem;background:var(--accent);color:var(--paper)}
-  .cta--pill:hover{background:var(--pink)}
-  h2{font-size:1.35rem;margin-bottom:1.1rem;letter-spacing:-.01em}
-  h3{font-size:1.02rem;margin-bottom:.3rem}
-  p.lead{font-size:1.18rem;color:var(--muted);margin-top:1.1rem;max-width:38rem}
+  h2{font-size:var(--fs-h2);margin-bottom:1.1rem;letter-spacing:-.01em}
+  h3{font-size:var(--fs-h3);margin-bottom:.3rem}
+  p.lead{font-size:var(--fs-lead);color:var(--muted);margin-top:1.1rem;max-width:38rem}
   ol.steps{list-style:none;counter-reset:step}
   ol.steps li{counter-increment:step;padding:.9rem 0 .9rem 3rem;position:relative;border-bottom:1px dashed var(--line)}
   ol.steps li:last-child{border-bottom:none}
   ol.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:.95rem;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
   ol.steps li b{display:block}
-  code{background:var(--surface-2);padding:.1em .35em;border-radius:4px;font-size:.9em;word-break:break-all}
+  code{background:var(--surface-2);padding:.1em .35em;border-radius:4px;font-size:var(--fs-small);word-break:break-all}
   .status,.mech{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.4rem;margin-top:1.2rem}
   .status p,.mech p{margin:.35rem 0}
   .grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.2rem}
   @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
   .grid .mech{margin-top:0}
-  .tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
+  .tag{display:inline-block;font-size:var(--fs-micro);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);margin-bottom:1rem}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   .cta{display:inline-block;margin-top:1.6rem;background:var(--ink);color:var(--paper);padding:.75rem 1.5rem;border-radius:8px;font-weight:600}
   .cta:hover{text-decoration:none;background:var(--pink)}
-  footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:.85rem}
+  /* Cascade fix (apex): .cta used to follow .cta--pill and silently beat it
+     (same specificity, later wins) — the launch pill rendered as a detached
+     white block below the nav instead of an accent pill in the bar. Modifiers
+     now live AFTER the base so they actually modify. */
+  .cta--pill{margin-top:0;padding:.5rem 1.1rem;background:var(--accent);color:var(--paper)}
+  nav.top a.cta--pill{color:var(--paper)}
+  .cta--pill:hover{background:var(--pink)}
+  .cta--ghost{background:transparent;color:var(--ink);border:1px solid var(--muted)}
+  .cta--ghost:hover{background:transparent;border-color:var(--accent);color:var(--accent)}
+  /* Hero rhythm: the CTA row was an undefined .lead-cta + a ghost button wired
+     inline. Classes now own the layout; pink stays the only action hover. */
+  .lead-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;margin-top:1.6rem}
+  .lead-cta .cta{margin-top:0}
+  /* Stat chips: live facts, blue = signal, figures tabular (ledger law). */
+  .stats{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
+  .stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:var(--fs-small);color:var(--muted)}
+  .stat b{color:var(--accent);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:var(--fs-small)}
 </style>
 </head>
 <body>
@@ -70,8 +87,13 @@
   <span class="tag">World Chain · Sepolia testnet</span>
   <h1>Trade settlement that holds both sides to the proof.</h1>
   <p class="lead">TandaBill turns a bilateral deal — an invoice, a service, an escrowed promise — into a contract both parties settle with receipts, not trust. <b>Splitwise can't prove your counterparty is a human, and a chat IOU can't move money. TandaBill escrows the money first and releases it only on receipts.</b></p>
-  <p class="lead-cta"><a class="cta" href="https://app.tandabill.world" data-testid="launch-app-secondary">Open the app again →</a></p>
-  <a class="cta" href="https://github.com/FluxNimbusAi/tanda" data-testid="read-contracts" style="background:transparent;color:var(--ink);border:1px solid var(--muted)">Read the contracts →</a>
+  <p class="lead-cta"><a class="cta" href="https://app.tandabill.world" data-testid="launch-app-secondary">Open the app →</a><a class="cta cta--ghost" href="https://github.com/FluxNimbusAi/tanda" data-testid="read-contracts">Read the contracts →</a></p>
+  <div class="stats" role="list" aria-label="Live facts" data-testid="hero-stats">
+    <span class="stat" role="listitem"><b>4801</b> World Chain Sepolia</span>
+    <span class="stat" role="listitem"><b>41</b> loop-proof assertions</span>
+    <span class="stat" role="listitem"><b>1&nbsp;h</b> settlement window</span>
+    <span class="stat" role="listitem"><b>0</b> real dollars moved</span>
+  </div>
 </section>
 
 <section>

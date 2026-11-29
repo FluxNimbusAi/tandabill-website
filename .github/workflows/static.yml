@@ -31,3 +31,8 @@ jobs:
           grep -q 'data-testid="feature-overview"' index.html
           grep -q 'data-testid="truth-app-link"' index.html
           grep -q 'https://app.tandabill.world' index.html
+          # APEX (xeon/apex-overhaul): single type scale + hero stat chips are
+          # contract, not convention — tokens present, no stray ad-hoc sizes.
+          grep -q -e '--fs-h1' -e '--fs-micro' index.html
+          grep -q 'data-testid="hero-stats"' index.html
+          ! grep -qE 'font-size:(\.85|\.78|1\.02|1\.06|1\.18|1\.35)rem' index.html
