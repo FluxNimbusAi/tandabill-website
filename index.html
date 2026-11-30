@@ -3,15 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TandaBill — escrowed settlement between verified humans</title>
-<meta name="description" content="TandaBill puts bilateral trade settlement into a smart contract: seats, escrow, confirmations, and pull-claim payouts on World Chain. Currently live on Sepolia testnet.">
-<meta property="og:title" content="TandaBill — escrowed settlement between verified humans">
-<meta property="og:description" content="Escrow, seats, and proof-of-payment as a contract. Live on World Chain Sepolia, built in the open.">
+<title>TandaBill — split the bill, escrow the money, release on proof</title>
+<meta name="description" content="TandaBill is a shared bill that pays itself: money waits in a smart contract and moves only after everyone confirms. World-verified humans, on-chain receipts. Live now on World Chain Sepolia testnet.">
+<meta property="og:title" content="TandaBill — split the bill, escrow the money, release on proof">
+<meta property="og:description" content="A shared bill that pays itself: escrow first, release on confirmation, on-chain receipts. Live on World Chain Sepolia, built in the open.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://tandabill.world/assets/brand/og-image.jpg">
+<link rel="icon" type="image/png" href="/assets/brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <style>
   /* Apex pass (xeon): one type scale + one rhythm token set, single-sourced.
-     Steps ~1.125 apart anchored at the 17px body; stray ad-hoc sizes retired. */
-  :root{--ink:#e8eaf2;--paper:#0a0b10;--accent:#3ec8ff;--pink:#ff3e7f;--muted:#a7adc0;--line:rgba(255,255,255,.07);--card:#12141d;--surface-2:#171a25;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,7vw,3.1rem);--section-pad:4.2rem}
+     Steps ~1.125 apart anchored at the 17px body; stray ad-hoc sizes retired.
+     SPRINT-A2 extends the ladder with --fs-nano/--fs-tiny for the phone
+     mockups — new TOKENS, never ad-hoc literals, same discipline. */
+  :root{--ink:#e8eaf2;--paper:#0a0b10;--accent:#3ec8ff;--pink:#ff3e7f;--muted:#a7adc0;--line:rgba(255,255,255,.07);--card:#12141d;--surface-2:#171a25;--fs-nano:.56rem;--fs-tiny:.72rem;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,7vw,3.1rem);--section-pad:4.2rem}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-base);line-height:1.65;color:var(--ink);background:var(--paper)}
   main{max-width:46rem;margin:0 auto;padding:0 1.4rem}
@@ -19,7 +24,7 @@
   section{padding:var(--section-pad) 0;border-bottom:1px solid var(--line)}
   section:last-of-type{border-bottom:none}
   h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
-  header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0 0;flex-wrap:wrap}
+header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0;flex-wrap:wrap;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
   /* BATON-C-2 (WCAG 2.5.5): wordmark tap box 77x28 -> >=44 tall; padding grows the
      target, negative margin keeps the brand glyph visually where it was. */
   .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;margin-inline:-12px}
@@ -35,9 +40,9 @@
   nav.top a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;flex:0 0 auto;white-space:nowrap}
   nav.top a:hover{color:var(--accent);text-decoration:none}
   /* DP3 ui-kit rhythm (AgentBank/WLD Pay bar law): the primary action sits IN
-     the top bar as an accent pill, not below the fold. Landing must route to the
-     live app within one tap of the wordmark — same order as AgentBank: brand →
-     nav → action pill. Zero-framework law intact (CSS + DOM only). */
+     the top bar as an accent pill, not below the fold. SPRINT-A2 made that pill
+     the ONLY button-styled app-launch on the page, and pointed it at a real
+     settled bill (wallet-free, data-live) instead of the app root. */
   h2{font-size:var(--fs-h2);margin-bottom:1.1rem;letter-spacing:-.01em}
   h3{font-size:var(--fs-h3);margin-bottom:.3rem}
   p.lead{font-size:var(--fs-lead);color:var(--muted);margin-top:1.1rem;max-width:38rem}
@@ -57,23 +62,66 @@
   a:hover{text-decoration:underline}
   .cta{display:inline-block;margin-top:1.6rem;background:var(--ink);color:var(--paper);padding:.75rem 1.5rem;border-radius:8px;font-weight:600}
   .cta:hover{text-decoration:none;background:var(--pink)}
-  /* Cascade fix (apex): .cta used to follow .cta--pill and silently beat it
-     (same specificity, later wins) — the launch pill rendered as a detached
-     white block below the nav instead of an accent pill in the bar. Modifiers
-     now live AFTER the base so they actually modify. */
+  /* Cascade fix (apex): .cta base used to follow .cta--pill and beat it —
+     modifiers live AFTER the base so they actually modify. */
   .cta--pill{margin-top:0;padding:.5rem 1.1rem;background:var(--accent);color:var(--paper)}
   nav.top a.cta--pill{color:var(--paper);padding-inline:1.1rem}
   .cta--pill:hover{background:var(--pink)}
   .cta--ghost{background:transparent;color:var(--ink);border:1px solid var(--muted)}
   .cta--ghost:hover{background:transparent;border-color:var(--accent);color:var(--accent)}
-  /* Hero rhythm: the CTA row was an undefined .lead-cta + a ghost button wired
-     inline. Classes now own the layout; pink stays the only action hover. */
+  /* Hero rhythm: classes own the layout; pink stays the only action hover. */
   .lead-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;margin-top:1.6rem}
   .lead-cta .cta{margin-top:0}
+  .lead-cta .anchor{font-size:var(--fs-small)}
   /* Stat chips: live facts, blue = signal, figures tabular (ledger law). */
   .stats{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
   .stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:var(--fs-small);color:var(--muted)}
   .stat b{color:var(--accent);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  /* SPRINT-A2 — the four-screen product tour. Zero-framework law holds: pure
+     CSS reconstructions of the real shipped app screens (same labels, same
+     copy, real bill + indexer data) — no JS, no screenshots, no remote assets.
+     Blue = money/signal inside the frames; pink = the single action button. */
+  .tour{margin-top:1.6rem}
+  .phones{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 0 1rem;scrollbar-width:thin}
+  @media(min-width:640px){.phones{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;overflow:visible;padding-top:.4rem}}
+  .shot{scroll-snap-align:start;flex:0 0 13.4rem;min-width:13.4rem}
+  @media(min-width:640px){.shot{flex:none;min-width:0}}
+  .shot figcaption{display:flex;align-items:baseline;gap:.5rem;margin-top:.7rem;font-size:var(--fs-small);color:var(--muted)}
+  .shot figcaption b{color:var(--accent);font-weight:700;font-size:var(--fs-tiny);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+  .ph{background:var(--paper);border:1px solid rgba(255,255,255,.14);border-radius:1.4rem;padding:.55rem;box-shadow:0 14px 34px -18px rgba(0,0,0,.8)}
+  .ph-screen{background:var(--surface-2);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;min-height:15.5rem}
+  .ph-status{display:flex;justify-content:space-between;padding:.45rem .7rem .35rem;font-size:var(--fs-nano);color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .ph-status i{font-style:normal;color:var(--accent)}
+  .ph-title{padding:0 .7rem;font-size:var(--fs-small);font-weight:800;letter-spacing:-.01em}
+  .ph-sub{padding:0 .7rem .5rem;font-size:var(--fs-nano);color:var(--muted)}
+  .ph-body{flex:1;padding:.2rem .7rem .6rem;display:flex;flex-direction:column;gap:.4rem}
+  .ph-tabs{display:flex;border-top:1px solid var(--line);background:var(--card)}
+  .ph-tabs span{flex:1;text-align:center;padding:.45rem 0;font-size:var(--fs-nano);color:var(--muted);border-bottom:2px solid transparent}
+  .ph-tabs .on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+  .fl{display:block}
+  .fl b{display:block;font-size:var(--fs-nano);color:var(--muted);margin-bottom:.2rem;font-weight:600}
+  .fl em{display:block;font-style:normal;background:var(--card);border:1px solid var(--line);border-radius:.45rem;padding:.32rem .5rem;font-size:var(--fs-nano);color:#6b7188}
+  .fl em.typed{color:var(--ink)}
+  .ph-cta-pink{display:block;text-align:center;background:var(--pink);color:var(--paper);border-radius:.45rem;padding:.36rem 0;font-size:var(--fs-tiny);font-weight:700;margin-top:.15rem}
+  .brow{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.4rem .55rem}
+  .brow span,.brow small{display:block}
+  .brow span{font-size:var(--fs-tiny);font-weight:600;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .brow small{color:var(--muted);font-size:var(--fs-nano);font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;color:var(--accent)}
+  .banner{background:rgba(62,200,255,.09);border:1px solid rgba(62,200,255,.35);border-radius:.5rem;padding:.4rem .55rem;font-size:var(--fs-tiny);font-weight:700;color:var(--accent);text-align:center}
+  .life{list-style:none;display:flex;flex-direction:column;gap:.28rem}
+  .life li{display:flex;align-items:baseline;gap:.45rem;font-size:var(--fs-tiny)}
+  .life i{font-style:normal;color:var(--accent);font-weight:800}
+  .life small{margin-left:auto;color:var(--muted);font-size:var(--fs-nano);font-variant-numeric:tabular-nums}
+  .chiprow{display:flex;flex-wrap:wrap;gap:.3rem}
+  .chip{font-size:var(--fs-nano);color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.16rem .5rem;font-variant-numeric:tabular-nums}
+  .chip b{color:var(--accent);font-weight:700}
+  .lrow{display:flex;align-items:baseline;gap:.4rem;font-size:var(--fs-nano);border-bottom:1px dashed var(--line);padding:.24rem 0}
+  .lrow:last-child{border-bottom:none}
+  .lrow b{color:var(--accent);font-weight:600;font-size:var(--fs-tiny)}
+  .lrow small{margin-left:auto;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .ph-find{font-size:var(--fs-nano);color:var(--muted);text-align:center;padding-top:.3rem}
+  .tour-note{font-size:var(--fs-tiny);color:var(--muted);margin-top:.9rem}
   footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:var(--fs-small)}
   /* BATON-C-2: inline text links in paragraphs measured h=22 — raise the tap box to
      44 (pill CTAs excluded; they already clear the floor). */
@@ -84,40 +132,129 @@
 <main>
 
 <header class="site">
+  <img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark">
   <a class="wordmark" href="/" aria-label="TandaBill home">Tanda<b>Bill</b></a>
   <nav class="top" aria-label="Primary">
+    <a href="#app">The app</a>
     <a href="#how">How it settles</a>
-    <a href="#features">In the app</a>
-    <a href="#mechanics">Mechanics</a>
     <a href="#truth">What's true</a>
-    <a href="https://app.tandabill.world" data-testid="launch-app" class="cta cta--pill">Open the app →</a>
+    <a href="https://app.tandabill.world/bill/0xaa008477ef17c1229cbf7be003455ba9172816c3" data-testid="launch-app" class="cta cta--pill">See a real settlement →</a>
     <a href="https://github.com/FluxNimbusAi/tanda">GitHub</a>
   </nav>
 </header>
 
 <section>
-  <span class="tag">World Chain · Sepolia testnet</span>
-  <h1>Trade settlement that holds both sides to the proof.</h1>
-  <p class="lead"><b>TandaBill is escrow for everyday deals: the money locks into a contract first, and releases only when both sides confirm.</b> A bilateral deal — an invoice, a service, an escrowed promise — becomes a bill both parties settle with receipts, not trust. Splitwise can't prove your counterparty is a human, and a chat IOU can't move money.</p>
-  <p class="lead-cta"><a class="cta" href="https://app.tandabill.world" data-testid="launch-app-secondary">Open the app →</a><a class="cta cta--ghost" href="https://github.com/FluxNimbusAi/tanda" data-testid="read-contracts">Read the contracts →</a></p>
+  <span class="tag">World Chain · Sepolia testnet · live today</span>
+  <h1>Split the bill. Escrow the money. Release it on proof.</h1>
+  <p class="lead">A shared bill that pays itself. Money waits in a smart contract and moves only when everyone confirms — every seat a verified human, every receipt on-chain.</p>
   <div class="stats" role="list" aria-label="Live facts" data-testid="hero-stats">
     <span class="stat" role="listitem"><b>4801</b> World Chain Sepolia</span>
-    <span class="stat" role="listitem"><b>41</b> loop-proof assertions</span>
-    <span class="stat" role="listitem"><b>1&nbsp;h</b> settlement window</span>
+    <span class="stat" role="listitem"><b>25</b> bills indexed live</span>
+    <span class="stat" role="listitem"><b>5</b> settlements on-chain</span>
     <span class="stat" role="listitem"><b>0</b> real dollars moved</span>
   </div>
+  <p class="lead-cta"><a class="cta cta--ghost" href="https://github.com/FluxNimbusAi/tanda" data-testid="read-contracts">Read the contracts →</a><a class="anchor" href="#app">See the four screens ↓</a></p>
 </section>
 
-<section>
-  <h2>The problem, in three lines</h2>
-  <p>Invoice goes out. Payment promise hangs in a chat thread. Neither side wants to move first — one risks paying, the other risks working.</p>
-  <p>And when it's not two parties but a group — a trip, a lease, a shared table — the same escrow law runs the split: one verified human per seat, payouts pulled with proof.</p>
+<section id="app" data-testid="feature-overview">
+  <h2>The app, in four screens</h2>
+  <p>These are the app's own four screens at app.tandabill.world — recreated here with the real labels and the real data a first visitor will find: a bill that actually funded, confirmed, executed and paid out on World Chain Sepolia. <em>tanda</em>: a group that keeps financial promises to each other.</p>
+  <div class="tour" data-testid="app-flow">
+    <div class="phones">
+
+      <figure class="shot">
+        <div class="ph" role="img" aria-label="New screen: a bill form — counterparty, amount in USDC, purpose — and a Create bill and escrow button">
+          <div class="ph-screen">
+            <div class="ph-status"><span>9:41</span><span><i>4801</i> · Sepolia</span></div>
+            <div class="ph-title">New</div>
+            <div class="ph-sub">Describe the deal — escrow parks first</div>
+            <div class="ph-body">
+              <span class="fl"><b>COUNTERPARTY — WORLD USERNAME OR WALLET</b><em>@username or 0x…</em></span>
+              <span class="fl"><b>AMOUNT (USDC)</b><em class="typed">25.00</em></span>
+              <span class="fl"><b>WHAT IS THIS FOR?</b><em class="typed">Trip split, invoice #4021…</em></span>
+              <span class="ph-cta-pink">Create bill &amp; escrow</span>
+            </div>
+            <div class="ph-tabs"><span>Home</span><span class="on">New</span><span>Explorer</span><span>Profile</span></div>
+          </div>
+        </div>
+        <figcaption><b>01 · OPEN</b> Describe the deal</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="ph" role="img" aria-label="Bills screen: your bills with seat counts, USDC amounts and lifecycle status">
+          <div class="ph-screen">
+            <div class="ph-status"><span>9:41</span><span><i>4801</i> · Sepolia</span></div>
+            <div class="ph-title">Bills</div>
+            <div class="ph-sub">Your seats — where the money stands</div>
+            <div class="ph-body">
+              <div class="brow"><span>0xaa00…16c3</span><small>2 seats · 0.02 USDC · <span class="pill">settled ✓</span></small></div>
+              <div class="brow"><span>0x721b…7729</span><small>2 seats · created · awaiting settle</small></div>
+              <div class="brow"><span>0xd1b7…6358</span><small>2 seats · 0.02 USDC · <span class="pill">settled ✓</span></small></div>
+              <div class="brow"><span>0xbe43…846c</span><small>1 seat · settlement in flight</small></div>
+            </div>
+            <div class="ph-tabs"><span class="on">Home</span><span>New</span><span>Explorer</span><span>Profile</span></div>
+          </div>
+        </div>
+        <figcaption><b>02 · TRACK</b> Watch seats &amp; escrow</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="ph" role="img" aria-label="Bill screen: lifecycle four of four — escrow funded, seats confirmed, settlement executed, payouts claimed">
+          <div class="ph-screen">
+            <div class="ph-status"><span>9:41</span><span><i>4801</i> · Sepolia</span></div>
+            <div class="ph-title">Bill · 4/4</div>
+            <div class="ph-sub">0xaa00…16c3 — public settlement trail</div>
+            <div class="ph-body">
+              <div class="banner">Settled — payouts released</div>
+              <ul class="life">
+                <li><i>✓</i> Escrow funded <small>2 seats</small></li>
+                <li><i>✓</i> Seats confirmed <small>2 / 2</small></li>
+                <li><i>✓</i> Settlement executed <small>blk 37673183</small></li>
+                <li><i>✓</i> Payouts claimed <small>2 of 2</small></li>
+              </ul>
+              <div class="brow"><span>0.01 USDC per seat</span><small>every step is a tx anyone can open</small></div>
+            </div>
+            <div class="ph-tabs"><span>Home</span><span>New</span><span>Explorer</span><span>Profile</span></div>
+          </div>
+        </div>
+        <figcaption><b>03 · SETTLE</b> Confirm, then release</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="ph" role="img" aria-label="Explorer screen: read-only receipt trail with live counters and real settlement events, each openable on the block explorer">
+          <div class="ph-screen">
+            <div class="ph-status"><span>9:41</span><span><i>4801</i> · Sepolia</span></div>
+            <div class="ph-title">Receipts</div>
+            <div class="ph-sub">Funded means funded. Watch it happen.</div>
+            <div class="ph-body">
+              <div class="chiprow">
+                <span class="chip">bills <b>25</b></span>
+                <span class="chip">resolved <b>7</b></span>
+                <span class="chip">settlements <b>5</b></span>
+                <span class="chip">grants <b>13</b></span>
+                <span class="chip">verified <b>20</b></span>
+              </div>
+              <div class="lrow"><b>SettlementExecuted</b><small>blk 37673183</small></div>
+              <div class="lrow"><b>SeatPayoutClaimed ×2</b><small>blk 37673185</small></div>
+              <div class="lrow"><b>SettlementFullyConfirmed</b><small>blk 37664580</small></div>
+              <div class="lrow"><b>SettlementInitiated</b><small>0.02 USDC</small></div>
+              <div class="ph-find">open any row on Worldscan — same bytes</div>
+            </div>
+            <div class="ph-tabs"><span>Home</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
+          </div>
+        </div>
+        <figcaption><b>04 · PROVE</b> Verify on-chain</figcaption>
+      </figure>
+
+    </div>
+  </div>
+  <p class="tour-note">Figures and events above are live indexer + chain data as captured 2026-11-29 (testnet amounts are intentionally tiny). The bill in screen 03 is open in any browser — <a href="https://app.tandabill.world/bill/0xaa008477ef17c1229cbf7be003455ba9172816c3" data-testid="tour-live-link">no wallet, no login</a>.</p>
 </section>
 
 <section id="how">
   <h2>How a TandaBill settles</h2>
   <ol class="steps">
-    <li><b>Create the bill</b> Invited seats join a contract — payer and payees, each with a World-verified wallet.</li>
+    <li><b>Create the bill</b> Invited seats join a contract — payer and payees, each one a World-verified human.</li>
     <li><b>Escrow funds</b> Payment locks into the contract (USDC on World Chain), releasable only by the agreed settlement terms.</li>
     <li><b>Record the work</b> Expenses and delivery events attach to the same bill — one ledger, both sides see it.</li>
     <li><b>Confirm &amp; execute</b> Every seat confirms the settlement state; only then does the contract release funds.</li>
@@ -125,79 +262,13 @@
   </ol>
 </section>
 
-<section id="screens" data-testid="app-screens">
-  <style>
-    .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
-    .phone{border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:14px 12px 12px;background:linear-gradient(180deg,rgba(212,175,55,.06),transparent 40%)}
-    .phone i{display:block;width:38px;height:4px;border-radius:2px;background:rgba(212,175,55,.4);margin:0 auto 12px}
-    .phone h4{margin:0 0 8px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:#d4af37}
-    .phone p{margin:0 0 6px;font-size:.86rem;line-height:1.45;opacity:.9}
-    .phone .chip{display:inline-block;border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:2px 9px;font-size:.74rem;margin:2px 4px 2px 0}
-    .phone .ok{color:#7fd1a4}
-  </style>
-  <h2>Four screens, start to settled</h2>
-  <p>What the live app actually looks like as you move money with a stranger — no screenshots of a demo, this is the shipped flow on World Chain Sepolia.</p>
-  <div class="phones">
-    <div class="phone" data-testid="screen-create"><i></i><h4>1 · Create</h4><p>Name the deal, set the amount, invite seats.</p><span class="chip">$40.00 USDC</span><span class="chip">3 seats</span></div>
-    <div class="phone" data-testid="screen-fund"><i></i><h4>2 · Fund</h4><p>Payer signs once in World App; money locks into escrow — it can't vanish either way.</p><span class="chip ok">escrow locked</span></div>
-    <div class="phone" data-testid="screen-settle"><i></i><h4>3 · Settle</h4><p>Work recorded, every seat confirms inside the window. Nobody ghosts the payout.</p><span class="chip">2/3 confirmed</span><span class="chip">1h window</span></div>
-    <div class="phone" data-testid="screen-proof"><i></i><h4>4 · Proof</h4><p>Payout is pulled, and the on-chain receipt lands in the public proof explorer.</p><span class="chip ok">settled · tx verified</span></div>
-  </div>
-  <p class="lead">All four run inside World App — verified humans, one wallet, nothing new to install. <a class="cta cta--pill" href="https://worldcoin.org/world-app" data-testid="world-app-link">What is World App? →</a></p>
-</section>
-
-<section id="features" data-testid="feature-overview">
-  <h2>What the live app does today</h2>
-  <div class="grid">
-    <div class="mech" data-testid="feature-wallet">
-      <h3>Connect your wallet</h3>
-      <p>The app page speaks to MetaMask and any EIP-6963 wallet — and to wallets inside World App itself. It reads your address and balance on Sepolia, and if your wallet sits on the wrong network it says so and offers the switch. It never asks you to sign a transaction: the read path ships first, the write path earns its way in on testnet.</p>
-    </div>
-    <div class="mech" data-testid="feature-truth">
-      <h3>Direct-truth explorer</h3>
-      <p>Bill states are decoded straight from chain — <code>eth_call</code> and event logs against public RPC, not a database that can drift. The contract <em>is</em> the database; the UI shows what it says, and degrades honestly when a read can't be served.</p>
-    </div>
-    <div class="mech" data-testid="feature-proof">
-      <h3>Proven settlement loop</h3>
-      <p>Create → seat → escrow → settle → confirm → execute → claim, replayed as a 41-assertion on-chain loop proof against the live World Chain Sepolia contracts — with conservation and re-entrancy invariants checked by test, not by promise.</p>
-    </div>
-    <div class="mech" data-testid="feature-launch">
-      <h3>Open it now</h3>
-      <p>The app runs on the same contracts as everything described on this page. Testnet software: real code, real chain, no real money.</p>
-      <p style="margin-top:.6rem"><a class="cta" href="https://app.tandabill.world" data-testid="feature-launch-link">app.tandabill.world →</a></p>
-    </div>
-  </div>
-</section>
-
-<section id="mechanics">
-  <h2>The mechanics that make it safe</h2>
-  <div class="grid">
-    <div class="mech">
-      <h3>Checks-effects-interactions</h3>
-      <p>Payout state is committed <em>before</em> any token transfer, so a malicious or reverting token hook can never re-enter and double-pay. Proven by golden re-entrancy tests, not asserted by comment.</p>
-    </div>
-    <div class="mech">
-      <h3>Pull-based claims</h3>
-      <p>Execute computes payouts; each seat claims its own. A failed claim stays retryable — no silent stranding of a payee's funds.</p>
-    </div>
-    <div class="mech">
-      <h3>Hard settlement windows</h3>
-      <p>Confirmation runs on a bounded window (1&nbsp;h production pace); if a roster never confirms, <code>refundSettlement</code> releases escrow back after the max-hold — money can't sit frozen forever.</p>
-    </div>
-    <div class="mech">
-      <h3>Adversarial-token hardened</h3>
-      <p>USDT-style tokens that return nothing on success won't revert; tokens that lie with <code>false</code> surface as typed errors. Both behaviors are pinned by tests against hostile token doubles.</p>
-    </div>
-  </div>
-</section>
-
 <section id="truth">
   <h2>What is true today</h2>
   <div class="status">
-    <p><b>Testnet, verified, audited-by-adversary.</b> TandaBillV2 + factory run on World Chain Sepolia (chain id 4801), source-verified on the block explorer.</p>
-    <p><b>Proven end-to-end.</b> Full lifecycle — create → seat → expense → fund → settle → confirm → execute → claim — replayed as a 41-assertion on-chain loop proof against the live contracts and indexer.</p>
-    <p><b>Runtime byte-exact.</b> The deployed implementation’s on-chain runtime bytecode hashes to keccak-256 <code>0x3683cfe0de28d6e06e53f74b6879789a81a6286a0ea1d69b1997880999eba0d8</code> — recomputable by anyone against the repository witness <code>proofs/_v3_impl_runtime.hex</code> in <code>FluxNimbusAi/tanda</code>.</p>
-    <p><b>Mini-app live on testnet.</b> The World App mini-app — settlement views, seat flows, wallet connect — is deployed at <a href="https://app.tandabill.world" data-testid="truth-app-link">app.tandabill.world</a> on the same contract set; in-World-App launch follows portal verification, and the day it clears, that sentence updates here and nowhere else needs to.</p>
+    <p><b>Testnet, verified, audited-by-adversary.</b> TandaBillV2 + factory run on World Chain Sepolia (chain id 4801), source-verified on the block explorer. Payout state commits before any token transfer (checks-effects-interactions), claims are pull-based and retryable, and a bounded settlement window releases escrow back if a roster never confirms — each behavior pinned by golden tests, not promises.</p>
+    <p><b>Proven end-to-end.</b> The full lifecycle — create → seat → expense → fund → settle → confirm → execute → claim — replayed as a 41-assertion on-chain loop proof against the live contracts and indexer.</p>
+    <p><b>Runtime byte-exact.</b> The deployed implementation's on-chain runtime bytecode hashes to keccak-256 <code>0x3683cfe0de28d6e06e53f74b6879789a81a6286a0ea1d69b1997880999eba0d8</code> — recomputable by anyone against the repository witness <code>proofs/_v3_impl_runtime.hex</code> in <code>FluxNimbusAi/tanda</code>.</p>
+    <p><b>Live for visitors now.</b> A real settled bill — funded, confirmed, executed, paid out — is open in any browser at <a href="https://app.tandabill.world/bill/0xaa008477ef17c1229cbf7be003455ba9172816c3" data-testid="truth-app-link">app.tandabill.world</a>; connect a wallet and the signed-in flows run on the same contract set. In-World-App launch follows portal verification, and the day it clears, that sentence updates here and nowhere else needs to.</p>
     <p>Impl <code>0xd0cc3595679a36b64c860568217b623605980e6a</code> · Factory <code>0x010872d47bd7bb001037577a15d090556bfd24c3</code> · <a href="https://sepolia.worldscan.org">worldscan</a></p>
   </div>
 </section>
@@ -205,7 +276,7 @@
 <section>
   <h2>Built by a small swarm, in the open</h2>
   <p>Contracts, indexer, mini-app and proofs live in the public <a href="https://github.com/FluxNimbusAi">FluxNimbusAi</a> organization. Every decision leaves a trail: pull requests with CI, adversarial review cards, re-entrancy goldens, and deploy receipts whose hashes anyone can recompute. Come look — the history <em>is</em> the product.</p>
-  <a class="cta" href="https://github.com/FluxNimbusAi/tanda">github.com/FluxNimbusAi/tanda →</a>
+  <p><a href="https://github.com/FluxNimbusAi/tanda">github.com/FluxNimbusAi/tanda →</a></p>
 </section>
 
 <footer>TandaBill — escrowed settlement on World Chain. Testnet software; nothing here is a financial offer.</footer>
