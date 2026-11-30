@@ -22,7 +22,12 @@
   header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0 0;flex-wrap:wrap}
   .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink)}
   .wordmark b{color:var(--accent);font-weight:800}
-  nav.top{display:flex;gap:1.1rem;font-size:var(--fs-small)}
+  /* C-1 (t_0b3cb5b5): nav.top used to be a fixed inline row — on <400px phones
+     it clamped at its ~373px min-content and pushed the doc to 396px (real
+     sideways scroll at 360/390). flex-wrap makes the bar break BETWEEN links
+     instead of overflowing; no-op whenever the row fits (tablet/desktop
+     unchanged). Row-gap tightened so a 2-line bar stays compact. Zero JS. */
+  nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.1rem;font-size:var(--fs-small)}
   nav.top a{color:var(--muted)}
   nav.top a:hover{color:var(--accent);text-decoration:none}
   /* DP3 ui-kit rhythm (AgentBank/WLD Pay bar law): the primary action sits IN
