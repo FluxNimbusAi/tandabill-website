@@ -36,3 +36,16 @@ jobs:
           grep -q -e '--fs-h1' -e '--fs-micro' index.html
           grep -q 'data-testid="hero-stats"' index.html
           ! grep -qE 'font-size:(\.85|\.78|1\.02|1\.06|1\.18|1\.35)rem' index.html
+          # SPRINT-A2 (t_a1cf42a6): one-CTA funnel + four-screen product tour are
+          # contract, not convention.
+          grep -q 'data-testid="app-flow"' index.html
+          # The duplicate launch CTAs killed by the mobile UX audit (t_0adaff46
+          # finding 6) must STAY dead — no hero re-launch, no feature-card button:
+          ! grep -q 'launch-app-secondary' index.html
+          ! grep -q 'feature-launch-link' index.html
+          test "$(grep -c 'data-testid="launch-app"' index.html)" -eq 1
+          # The single pill deep-links the wallet-free settled bill (live
+          # data, no wallet wall), not the app root:
+          grep -q 'https://app.tandabill.world/bill/0xaa008477ef17c1229cbf7be003455ba9172816c3' index.html
+          # Phone mockups draw on ladder TOKENS only (--fs-nano/--fs-tiny):
+          grep -q -e '--fs-nano' -e '--fs-tiny' index.html
