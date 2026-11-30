@@ -20,7 +20,9 @@
   section:last-of-type{border-bottom:none}
   h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
   header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0 0;flex-wrap:wrap}
-  .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink)}
+  /* BATON-C-2 (WCAG 2.5.5): wordmark tap box 77x28 -> >=44 tall; padding grows the
+     target, negative margin keeps the brand glyph visually where it was. */
+  .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;margin-inline:-12px}
   .wordmark b{color:var(--accent);font-weight:800}
   /* C-1 (t_0b3cb5b5): nav.top used to be a fixed inline row — on <400px phones
      it clamped at its ~373px min-content and pushed the doc to 396px (real
@@ -28,7 +30,9 @@
      instead of overflowing; no-op whenever the row fits (tablet/desktop
      unchanged). Row-gap tightened so a 2-line bar stays compact. Zero JS. */
   nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.1rem;font-size:var(--fs-small)}
-  nav.top a{color:var(--muted)}
+  /* BATON-C-2 (WCAG 2.5.5): nav links were squeezed to w=24-42 (h=109) by flex-shrink —
+     pin each to a 44-tall tap box at intrinsic width (nowrap + padding-inline:12). */
+  nav.top a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;flex:0 0 auto;white-space:nowrap}
   nav.top a:hover{color:var(--accent);text-decoration:none}
   /* DP3 ui-kit rhythm (AgentBank/WLD Pay bar law): the primary action sits IN
      the top bar as an accent pill, not below the fold. Landing must route to the
@@ -58,7 +62,7 @@
      white block below the nav instead of an accent pill in the bar. Modifiers
      now live AFTER the base so they actually modify. */
   .cta--pill{margin-top:0;padding:.5rem 1.1rem;background:var(--accent);color:var(--paper)}
-  nav.top a.cta--pill{color:var(--paper)}
+  nav.top a.cta--pill{color:var(--paper);padding-inline:1.1rem}
   .cta--pill:hover{background:var(--pink)}
   .cta--ghost{background:transparent;color:var(--ink);border:1px solid var(--muted)}
   .cta--ghost:hover{background:transparent;border-color:var(--accent);color:var(--accent)}
@@ -71,6 +75,9 @@
   .stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:var(--fs-small);color:var(--muted)}
   .stat b{color:var(--accent);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
   footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:var(--fs-small)}
+  /* BATON-C-2: inline text links in paragraphs measured h=22 — raise the tap box to
+     44 (pill CTAs excluded; they already clear the floor). */
+  p>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
 </style>
 </head>
 <body>
