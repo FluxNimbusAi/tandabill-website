@@ -414,9 +414,11 @@
 
 
 <details class="rc-verify" data-testid="contract-verify">
-  <summary>Read the contract that holds the money</summary>
-  <p class="rc-note">TandaBill's money hand is public, verified source anyone can read line by line, no permission needed:</p>
-  <a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">Factory contract, verified source, on Worldscan<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
+  <summary>Read the contracts — every address, named for what it is</summary>
+<p class="rc-note">Your money only ever sits in one place: your escrow clone, deployed from a public, verified blueprint. No contract can move funds on its own. Read every line, no permission needed:</p>
+<a href="https://worldscan.org/address/0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691" rel="noopener">TandaBillFactory — deploys your escrow clone (never holds funds)<br><code>0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691</code></a>
+<a href="https://worldscan.org/address/0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a" rel="noopener">TandaBillV2 escrow blueprint — the settled logic your clone runs (source verified)<br><code>0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a</code></a>
+<a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">TandaRouter — stateless entry point, forwards payments to escrow, holds nothing<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
 </details>
 <footer>
   Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a>
