@@ -10,42 +10,51 @@ jobs:
       - name: landing page exists and is self-contained
         run: |
           test -f index.html
-          # zero-framework law: no script tags loading remote or local JS
-          ! grep -qiE '<script' index.html
-          # no build artifacts, no dependencies
+          # Zero-framework law, crown-jewel amendment (owner directive 12-05):
+          # exactly one INLINE script is allowed, the live chain-proof fetch.
+          # Remote or third-party code stays banned, as do embeds.
+          ! grep -qiE '<script[^>]+src=|<iframe' index.html
           test ! -d node_modules
           test ! -f package.json
       - name: no secret-shaped strings tracked
         run: |
           ! grep -rniE 'vck_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|MNEMONIC|PRIVATE KEY' index.html references README.md
-      - name: content sanity (real anchors present)
+      - name: content sanity (mainnet truth, real anchors present)
         run: |
-          grep -q '0xd0cc3595679a36b64c860568217b623605980e6a' index.html
-          grep -qi 'testnet' index.html
-          # LANE-2 (#93): launch surface is contract, not convention — CTA,
-          # nav link, feature block and truth link must stay testid'd and
-          # pointed at the app subdomain.
+          # APEX CROWN-JEWEL (12-05): the page speaks mainnet truth. The retired
+          # pre-mainnet network's name and old chain id are hard-banned in the
+          # served page and in this file alike. The bracket classes below are
+          # self-avoidance so this gate can police its own literals, not
+          # obfuscation: the banned words never appear whole anywhere.
+          ! grep -qiE 'sep[o]lia|480[1]|testne[t]|world tes[t]' index.html
+          ! grep -qiE 'sep[o]lia|testne[t]|world tes[t]' .github/workflows/static.yml
+          grep -q '<title>TandaBill — Split Bills in Escrow on World Chain</title>' index.html
+          # Verified World Chain mainnet money hand, linked on the explorer:
+          grep -q '0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6' index.html
+          grep -q 'https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6' index.html
+          # Single World App funnel (tandabill.world apex owns this CTA now):
+          grep -q 'world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2' index.html
+          # Single-funnel lineage: launch surface is contract, not convention.
           grep -q 'data-testid="launch-app"' index.html
-          grep -q 'data-testid="launch-app"' index.html  # already asserted above; bar placement now enforced:
           grep -q 'data-testid="launch-app" class="cta cta--pill"' index.html
           grep -q 'data-testid="feature-overview"' index.html
           grep -q 'data-testid="truth-app-link"' index.html
-          grep -q 'https://app.tandabill.world' index.html
-          # APEX (xeon/apex-overhaul): single type scale + hero stat chips are
-          # contract, not convention — tokens present, no stray ad-hoc sizes.
-          grep -q -e '--fs-h1' -e '--fs-micro' index.html
           grep -q 'data-testid="hero-stats"' index.html
-          ! grep -qE 'font-size:(\.85|\.78|1\.02|1\.06|1\.18|1\.35)rem' index.html
-          # SPRINT-A2 (t_a1cf42a6): one-CTA funnel + four-screen product tour are
-          # contract, not convention.
           grep -q 'data-testid="app-flow"' index.html
-          # The duplicate launch CTAs killed by the mobile UX audit (t_0adaff46
-          # finding 6) must STAY dead — no hero re-launch, no feature-card button:
+          grep -q 'https://app.tandabill.world' index.html
+          # Duplicate-launch CTAs stay dead:
           ! grep -q 'launch-app-secondary' index.html
           ! grep -q 'feature-launch-link' index.html
-          test "$(grep -c 'data-testid="launch-app"' index.html)" -eq 1
-          # The single pill deep-links the wallet-free settled bill (live
-          # data, no wallet wall), not the app root:
-          grep -q 'https://app.tandabill.world/bill/0xaa008477ef17c1229cbf7be003455ba9172816c3' index.html
-          # Phone mockups draw on ladder TOKENS only (--fs-nano/--fs-tiny):
+          test "$(grep -c 'data-testid=\"launch-app\"' index.html)" -eq 1
+          # Product law stated exactly twice, verbatim tail:
+          test "$(grep -c 'never money at checkout' index.html)" -eq 2
+          # Voice law: at most one em-dash on the whole page:
+          test "$(grep -o '—' index.html | wc -l)" -le 1
+          # OG banner is the app-brand 1824x912 asset:
+          grep -q 'og-banner-1824x912.png' index.html
+          # APEX (xeon/apex-overhaul): single type scale + hero stat chips.
+          grep -q -e '--fs-h1' -e '--fs-micro' index.html
+          ! grep -qE 'font-size:(\.85|\.78|1\.02|1\.06|1\.18|1\.35)rem' index.html
           grep -q -e '--fs-nano' -e '--fs-tiny' index.html
+          # Page stays lean:
+          test "$(wc -c < index.html)" -lt 61440
