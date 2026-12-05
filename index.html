@@ -68,7 +68,7 @@
   /* Phone tour: pure-CSS reconstructions of real app surfaces. Zero
      screenshots, zero binaries, real chain copy and numbers. */
   .tour{margin-top:1.6rem}
-  .phones{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 0 1rem;scrollbar-width:thin}
+  .phones{display:flex;gap:1rem;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 0 1rem;scrollbar-width:thin}
   @media(min-width:640px){.phones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;overflow:visible;padding-top:.4rem}}
   .shot{scroll-snap-align:start;flex:0 0 13.4rem;min-width:13.4rem}
   @media(min-width:640px){.shot{flex:none;min-width:0}}
@@ -233,7 +233,7 @@
 
   <div class="pg-rescue">
     <b><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.4V8l2.5 1.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg> Nobody has to beg for their money back.</b>
-    Once the safety hold passes, every seat gets its full share back in one tap. No permission from anyone, no support ticket. And no bill can hold a person's money past 72 hours. Worst case, that is the ceiling, and everyone takes their own exit.
+    If nobody pulls within 72 hours, every seat gets its full share back in one tap — automatically, no permission from anyone, no support ticket. (That is separate from the 1-hour safety hold on the final pull: a short lock that protects the payer, never a lock on your refund.) No bill can hold a person's money past 72 hours. Worst case, that is the ceiling, and everyone takes their own exit.
   </div>
 
   <div class="pg-bar" aria-hidden="true"><i></i></div>
@@ -378,9 +378,9 @@
           <div class="ph-screen">
             <div class="ph-status"><span>9:41</span><span><i>480</i> · mainnet</span></div>
             <div class="ph-title">Your receipt</div>
-            <div class="ph-sub">Pull-mode: you claim, it lands</div>
+            <div class="ph-sub">The host pulls — your share is already settled
             <div class="ph-body">
-              <div class="brow"><span>0.10 USDC</span><small><span class="pill">Paid out in full</span> · claimed by you, not sent by us</small></div>
+              <div class="brow"><span>0.10 USDC</span><small><span class="pill">Paid out in full</span> · the host pulled it — not sent by you</small></div>
               <div class="brow"><span>receipt = on-chain event</span><small>same bytes on the explorer</small></div>
             </div>
             <div class="ph-tabs"><span>Home</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
@@ -428,7 +428,7 @@
    public chain feed. No remote code, no storage, no tracking. If the read fails,
    the printed snapshot below stays standing as the honest fallback. */
 (function(){
-  var FEED="https://app.tandabill.world/api/live-status";
+  var FEED="/api/live-status";
   var TOP="0x2cfc85d8e48f8eab294be644d9e25c3030863003";
   var USDC="0x79a02482a880bce3f13e09da970dc34db4cd24d1";
   function set(id,v){var e=document.getElementById(id);if(e&&v!=null)e.textContent=v}
@@ -442,7 +442,7 @@
     if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","settled:",d.bills_resolved)}
     if(d.source==="chain"&&num(d.bills_resolved)){txt("live-foot","Live on World Chain · "+d.bills_resolved+" settled so far, read from the public chain a moment ago · 0 custody held by us. The app shows the same numbers, no login.")}
   }).catch(function(){});
-  fetch("https://app.tandabill.world/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  fetch("/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var t=d&&d.top;if(!t||!num(t.amount_units))return;
     var tok=String(t.token||"").toLowerCase();
     if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" $WLD · Paid out in full")}
