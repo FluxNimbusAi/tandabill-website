@@ -15,9 +15,10 @@
 <style>
   /* Crown-jewel apex pass (owner directive 12-05): same one type scale and
      rhythm token set as the Nov showroom line, single-sourced. Blue = money
-     and signal, pink = the one action. Live proof strip is the one inline
-     script this page ships, per directive; still zero frameworks, zero
-     remote code, zero binary page weight. */
+     and signal, pink = the one action. Every script tag on this page sits in
+     the single inline block at the end: live proof strip reads plus the
+     playground state toggles (Wave-4). Still zero frameworks, zero remote
+     code, zero binary page weight. */
   :root{--ink:#e8eaf2;--paper:#0a0b10;--accent:#3ec8ff;--pink:#ff3e7f;--muted:#a7adc0;--line:rgba(255,255,255,.07);--card:#12141d;--surface-2:#171a25;--fs-nano:.56rem;--fs-tiny:.72rem;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,7vw,3.1rem);--section-pad:4.2rem}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-base);line-height:1.65;color:var(--ink);background:var(--paper)}
@@ -100,6 +101,83 @@
   footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:var(--fs-small)}
   p>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
   li>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
+  /* Mobile containment: the verified-contract address is one unbreakable
+     42-char token; without this it forces the grid track past 390px.
+     Must be 'anywhere': break-word leaves min-content sizing untouched. */
+  .grid .mech{overflow-wrap:anywhere}
+  .receipt,figure{overflow-wrap:break-word}
+  /* Playground (Wave-4 zero-wallet demo): all state lives in three
+     attributes on #playground (sc, path, step); the rules below read them.
+     No emoji glyphs on this page: every icon is inline stroke SVG. */
+  #playground .pg-kicker{font-size:var(--fs-nano);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.1rem 0 .45rem}
+  #playground .pg-row{display:flex;flex-wrap:wrap;gap:.55rem}
+  #playground button{font:inherit;font-size:var(--fs-small);min-height:44px;padding:.5rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  #playground button[aria-pressed="true"]{border-color:var(--accent);background:rgba(62,200,255,.10);color:var(--accent);font-weight:700}
+  #playground .pg-opt--warn[aria-pressed="true"]{border-color:var(--pink);background:rgba(255,62,127,.10);color:var(--pink)}
+  #playground .pg-btn--go{background:var(--pink);border-color:var(--pink);color:#1a0410;font-weight:700}
+  #playground button:disabled{opacity:.35;cursor:default}
+  #playground .pg-setup{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:var(--fs-small);color:var(--muted);margin-top:1.2rem;font-variant-numeric:tabular-nums}
+  #playground .pg-rescue{display:none;margin-top:1.2rem;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:.95rem 1.1rem;font-size:var(--fs-small);color:var(--muted)}
+  #playground[data-path="ghost"] .pg-rescue{display:block}
+  #playground .pg-rescue b{color:var(--ink);display:block;margin-bottom:.2rem}
+  #playground .pg-bar{height:3px;background:var(--line);border-radius:3px;margin:1.5rem 0 .3rem;overflow:hidden}
+  #playground .pg-bar i{display:block;height:100%;width:20%;border-radius:3px;background:var(--accent);transition:width .3s ease}
+  #playground[data-step="2"] .pg-bar i{width:40%}
+  #playground[data-step="3"] .pg-bar i{width:60%}
+  #playground[data-step="4"] .pg-bar i{width:80%}
+  #playground[data-step="5"] .pg-bar i{width:100%}
+  #playground .pg-steps{margin-top:.6rem}
+  #playground .pg-steps li{opacity:.4;transition:opacity .25s ease}
+  #playground .pg-steps li p{color:var(--muted);font-size:var(--fs-small);margin-top:.25rem}
+  #playground .pg-steps li b{display:flex;align-items:center;gap:.45rem}
+  #playground .pg-steps li .done{color:var(--accent);visibility:hidden;flex:0 0 auto}
+  #playground .pg-steps .v-h,#playground .pg-steps .v-g{display:none}
+  #playground[data-path="happy"] .pg-steps .v-h{display:block}
+  #playground[data-path="ghost"] .pg-steps .v-g{display:block}
+  #playground .only-dinner,#playground .only-ticket,#playground .only-trip,#playground .only-2,#playground .only-4{display:none}
+  #playground[data-sc="dinner"] .only-dinner,#playground[data-sc="trip"] .only-trip,#playground[data-sc="ticket"] .only-ticket{display:inline}
+  #playground[data-sc="ticket"] .only-2{display:inline}
+  #playground[data-sc="dinner"] .only-4,#playground[data-sc="trip"] .only-4{display:inline}
+  #playground[data-step="1"] .pg-steps li:nth-child(-n+1),#playground[data-step="1"] .pg-steps li:nth-child(-n+1) .done,
+  #playground[data-step="2"] .pg-steps li:nth-child(-n+2),#playground[data-step="2"] .pg-steps li:nth-child(-n+2) .done,
+  #playground[data-step="3"] .pg-steps li:nth-child(-n+3),#playground[data-step="3"] .pg-steps li:nth-child(-n+3) .done,
+  #playground[data-step="4"] .pg-steps li:nth-child(-n+4),#playground[data-step="4"] .pg-steps li:nth-child(-n+4) .done,
+  #playground[data-step="5"] .pg-steps li:nth-child(-n+5),#playground[data-step="5"] .pg-steps li:nth-child(-n+5) .done{opacity:1;visibility:visible}
+  #playground .pg-seats{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+  #playground .seat{display:inline-flex;align-items:center;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.4rem .75rem;font-size:var(--fs-tiny);color:var(--muted);transition:opacity .25s ease}
+  #playground .seat b{color:var(--ink);font-weight:600}
+  #playground .seat .cs,#playground .seat .gs{display:none;font-style:normal;font-weight:700}
+  #playground .seat .cs{color:var(--accent)}
+  #playground[data-step="1"] .seat .c1,
+  #playground[data-step="2"] .seat .c2,#playground[data-step="3"] .seat .c2,#playground[data-step="4"] .seat .c2,
+  #playground[data-step="5"][data-path="happy"] .seat .c3,
+  #playground[data-step="5"][data-path="ghost"] .seat .c4{display:inline}
+  #playground[data-step="5"][data-path="ghost"] .seat.off .c4{display:none}
+  #playground .seat.off{border-style:dashed;color:var(--muted)}
+  #playground .seat.off .cs{display:none}
+  #playground .seat.off .gs{color:var(--pink)}
+  #playground .seat.off .gs1{display:inline}
+  #playground[data-step="5"] .seat.off .gs1{display:none}
+  #playground[data-step="5"] .seat.off .gs2{display:inline}
+  #playground[data-sc="ticket"] .s4a,#playground[data-sc="ticket"] .s4b{display:none}
+  #playground .pg-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.3rem}
+  #playground .pg-count{font-size:var(--fs-tiny);color:var(--muted);font-variant-numeric:tabular-nums}
+  #playground .receipt{display:none;margin-top:1.5rem;background:linear-gradient(180deg,var(--surface-2),var(--card));border:1px solid rgba(62,200,255,.4);border-radius:14px;padding:1.3rem 1.2rem 1.1rem;box-shadow:0 18px 44px -24px rgba(0,0,0,.9)}
+  #playground[data-step="5"][data-path="happy"] .r-h{display:block}
+  #playground[data-step="5"][data-path="ghost"] .r-g{display:block}
+  #playground .rc-mark{display:flex;align-items:center;gap:.55rem;color:var(--accent);margin-bottom:.55rem}
+  #playground .rc-kicker{font-size:var(--fs-nano);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  #playground .rc-line{margin-top:.35rem;font-size:var(--fs-h2);letter-spacing:-.01em;line-height:1.35;text-wrap:balance}
+  #playground .rc-amt{margin-top:.5rem;font-size:var(--fs-lead);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  #playground .rc-bill{margin-top:.3rem;font-size:var(--fs-small);color:var(--muted)}
+  #playground .rc-verify{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:.3rem;font-size:var(--fs-small)}
+  #playground .rc-verify summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;cursor:pointer}
+  #playground .rc-verify summary:hover{color:var(--accent)}
+  #playground .rc-verify a{display:block;min-height:44px;margin:.55rem 0;padding:.55rem .75rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;word-break:break-word}
+  #playground .rc-verify a:hover{border-color:var(--accent);text-decoration:none}
+  #playground .rc-verify code{display:block;font-size:var(--fs-nano);color:var(--muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  #playground .rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
+  @media (prefers-reduced-motion: reduce){#playground *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -109,6 +187,7 @@
   <img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark">
   <a class="wordmark" href="/" aria-label="TandaBill home">Tanda<b>Bill</b></a>
   <nav class="top" aria-label="Primary">
+    <a href="#playground">Try it</a>
     <a href="#how">How it settles</a>
     <a href="#trust">Why trust it</a>
     <a href="https://fluxnimbusai.com/tandabill/faq">Security FAQ</a>
@@ -126,6 +205,96 @@
     <span class="stat" role="listitem"><b>0</b> custody held by us</span>
   </div>
   <p class="live-note" id="live-foot">Live on World Chain · 5 bills, 2 settled, 0 custody · read from the public chain when you opened this page, last verified snapshot 2026-12-05. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
+</section>
+
+<section id="playground" data-sc="dinner" data-path="happy" data-step="1" aria-label="Try TandaBill with pretend money">
+  <span class="tag">Try it now · no wallet, no money, nothing real moves</span>
+  <h2>See what happens before anyone pays a cent</h2>
+  <p class="lead">Pick a plan, pick how it goes, then tap through the five steps. It is the same flow the real app runs, with pretend money. Nothing here can charge anyone anything.</p>
+
+  <p class="pg-kicker">The plan</p>
+  <div class="pg-row" role="group" aria-label="Choose a plan">
+    <button type="button" data-set="sc=dinner" aria-pressed="true">Split dinner</button>
+    <button type="button" data-set="sc=ticket" aria-pressed="false">Buy a ticket</button>
+    <button type="button" data-set="sc=trip" aria-pressed="false">Group trip</button>
+  </div>
+  <p class="pg-kicker">How it goes</p>
+  <div class="pg-row" role="group" aria-label="Choose a path">
+    <button type="button" data-set="path=happy" aria-pressed="true">Happy path</button>
+    <button type="button" class="pg-opt--warn" data-set="path=ghost" aria-pressed="false">Someone ghosts</button>
+  </div>
+
+  <p class="pg-setup"><span class="only-dinner">Dinner at the corner place. $96.00 between four seats, that is $24.00 each.</span><span class="only-ticket">One concert ticket, $60.00 between two seats, that is $30.00 each.</span><span class="only-trip">Weekend cabin, $240.00 between four seats, that is $60.00 each.</span></p>
+
+  <div class="pg-rescue">
+    <b><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.4V8l2.5 1.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg> Nobody has to beg for their money back.</b>
+    Once the safety hold passes, every seat gets its full share back in one tap. No permission from anyone, no support ticket. And no bill can hold a person's money past 72 hours. Worst case, that is the ceiling, and everyone takes their own exit.
+  </div>
+
+  <div class="pg-bar" aria-hidden="true"><i></i></div>
+  <ol class="steps pg-steps">
+    <li>
+      <b>You set the bill up <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+      <p>You name the bill and the seats: Alice, Ben<span class="only-4">, Chloe and Dana</span>. Nothing moves yet. The money in this demo is pretend. The steps are the real ones.</p>
+    </li>
+    <li>
+      <b>Every seat pays its share in <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+      <p class="v-h">All seats put in <span class="only-dinner">$24.00</span><span class="only-ticket">$30.00</span><span class="only-trip">$60.00</span> each. The money waits inside this bill, not in anyone's account.</p>
+      <p class="v-g">The seats that show up put in <span class="only-dinner">$24.00</span><span class="only-ticket">$30.00</span><span class="only-trip">$60.00</span> each. The empty seat never pays anything, so it never has anything to lose.</p>
+    </li>
+    <li>
+      <b>Everyone confirms their own share <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+      <p class="v-h">Each person approves exactly their share, from their own side. Nobody can be charged more than the number on the bill.</p>
+      <p class="v-g">Confirmation needs every seat. One never arrived, so the money is not released to anybody, and nobody gets stuck.</p>
+    </li>
+    <li>
+      <b>The 1-hour safety hold <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+      <p class="v-h">After the last confirm, a 1-hour hold runs. It is the window where money can still come back if something looks wrong.</p>
+      <p class="v-g">The hold window passes with the bill one seat short. Nothing is released, so nothing has to be undone.</p>
+    </li>
+    <li>
+      <b>The end, either way <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+      <p class="v-h">Every seat claims its share in one tap, person by person. The receipt lands below.</p>
+      <p class="v-g">Every deposit is now fully refundable, one tap per seat, no permission needed from anyone. The money walks itself home.</p>
+    </li>
+  </ol>
+
+  <p class="pg-seats" aria-hidden="true">
+    <span class="seat"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="4.8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 13.4c.4-2.6 2.6-3.9 5.2-3.9s4.8 1.3 5.2 3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>Alice</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
+    <span class="seat gh2"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="4.8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 13.4c.4-2.6 2.6-3.9 5.2-3.9s4.8 1.3 5.2 3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>Ben</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
+    <span class="seat s4a"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="4.8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 13.4c.4-2.6 2.6-3.9 5.2-3.9s4.8 1.3 5.2 3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>Chloe</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
+    <span class="seat s4b gh4"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="4.8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 13.4c.4-2.6 2.6-3.9 5.2-3.9s4.8 1.3 5.2 3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>Dana</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
+  </p>
+
+  <p class="pg-nav">
+    <button type="button" data-nav="back">Back</button>
+    <button type="button" class="pg-btn--go" data-nav="next">Next step</button>
+    <button type="button" data-nav="again" hidden>Run it again</button>
+    <span class="pg-count" id="pg-count" aria-live="polite">Step 1 of 5</span>
+  </p>
+
+  <figure class="receipt r-h">
+    <p class="rc-mark"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.4 12.4l3.1 3.1 6.1-6.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+    <figcaption class="rc-kicker">Your receipt</figcaption>
+    <h3 class="rc-line"><span class="only-dinner">Dinner split 4 ways</span><span class="only-ticket">Ticket split 2 ways</span><span class="only-trip">Cabin split 4 ways</span> · everyone paid their share · money released</h3>
+    <p class="rc-amt"><span class="only-dinner">$24.00 per person</span><span class="only-ticket">$30.00 per person</span><span class="only-trip">$60.00 per person</span></p>
+    <p class="rc-bill"><span class="only-dinner">Dinner at the corner place</span><span class="only-ticket">One ticket, two friends</span><span class="only-trip">Weekend cabin</span> · settled in the demo just now</p>
+    <details class="rc-verify">
+      <summary>Verify on World Chain</summary>
+      <p class="rc-note">This playground used pretend numbers. Real bills settle on a public chain that anyone can read. These are real bills, settled by real people:</p>
+      <a href="https://worldscan.org/address/0xabe5154c7dab3ef075abf656f4becabbd554208e" rel="noopener">Settled USDC bill, opened on the explorer<br><code>0xabe5154c7dab3ef075abf656f4becabbd554208e</code></a>
+      <a href="https://worldscan.org/address/0xb9004d09317f5cfc47de6f3f2e2c6dd4256283f" rel="noopener">Settled $WLD bill, opened on the explorer<br><code>0xb9004d09317f5cfc47de6f3f2e2c6dd4256283f</code></a>
+    </details>
+  </figure>
+
+  <figure class="receipt r-g">
+    <p class="rc-mark"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6.8 10.6a7.6 7.6 0 1 1-.8 2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.4 5.8v4.9h4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+    <figcaption class="rc-kicker">Refund receipt</figcaption>
+    <h3 class="rc-line">Nobody lost money · every deposit returned in full</h3>
+    <p class="rc-amt"><span class="only-dinner">$72.00 back · $24.00 to each seat that paid</span><span class="only-ticket">$30.00 back to the one seat that paid</span><span class="only-trip">$180.00 back · $60.00 to each seat that paid</span></p>
+    <p class="rc-bill"><span class="only-dinner">Dinner at the corner place</span><span class="only-ticket">One ticket, two friends</span><span class="only-trip">Weekend cabin</span> · the empty seat never paid a cent, so it never needed a refund</p>
+    <p class="rc-bill">Every refund was one tap per person, no permission needed, no one to ask. That exit exists on every real bill too, up to 72 hours.</p>
+  </figure>
 </section>
 
 <section id="how">
@@ -173,7 +342,7 @@
             <div class="ph-title">Settlements</div>
             <div class="ph-sub">Money that already moved</div>
             <div class="ph-body">
-              <div class="mpill" id="pill-latest">Latest settled · 0.20 $WLD · Paid out ✓</div>
+              <div class="mpill" id="pill-latest">Latest settled · 0.20 $WLD · Paid out in full</div>
               <div class="brow"><span>paid from the bill's own contract</span><small>every step is a tx anyone can open</small></div>
             </div>
             <div class="ph-tabs"><span class="on">Home</span><span>New</span><span>Explorer</span><span>Profile</span></div>
@@ -210,7 +379,7 @@
             <div class="ph-title">Your receipt</div>
             <div class="ph-sub">Pull-mode: you claim, it lands</div>
             <div class="ph-body">
-              <div class="brow"><span>0.10 USDC</span><small><span class="pill">Paid out ✓</span> · claimed by you, not sent by us</small></div>
+              <div class="brow"><span>0.10 USDC</span><small><span class="pill">Paid out in full</span> · claimed by you, not sent by us</small></div>
               <div class="brow"><span>receipt = on-chain event</span><small>same bytes on the explorer</small></div>
             </div>
             <div class="ph-tabs"><span>Home</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
@@ -244,7 +413,7 @@
       <p>Rewards for being someone others can count on. Coming after V1, computed from public receipts, auditable by anyone. No leaderboards. No streaks. Details once real: <a href="https://fluxnimbusai.com/tandabill/rewards">$TANDA rewards guide</a>.</p>
     </div>
   </div>
-  <p class="lawline">And the reward rule, again so nobody misreads it: bill settlement stays strictly USDC &amp; $WLD; $TANDA is appreciation, never money at checkout.</p>
+  <p class="lawline">And the reward rule, again so nobody misreads it: $TANDA is appreciation only, never money at checkout, and it arrives after V1, not before.</p>
 </section>
 
 <section>
@@ -283,9 +452,49 @@
   fetch("https://app.tandabill.world/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var t=d&&d.top;if(!t||!num(t.amount_units))return;
     var tok=String(t.token||"").toLowerCase();
-    if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" $WLD · Paid out ✓")}
-    else if(tok===USDC){var u=t.amount_units/1e6;if(num(u))set("pill-latest","Latest settled · "+u.toFixed(2)+" USDC · Paid out ✓")}
+    if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" $WLD · Paid out in full")}
+    else if(tok===USDC){var u=t.amount_units/1e6;if(num(u))set("pill-latest","Latest settled · "+u.toFixed(2)+" USDC · Paid out in full")}
   }).catch(function(){});
+  /* Playground (Wave-4): flips attributes and a class, nothing else. The
+     fetches above are the only network use on this page. */
+  (function(){
+    var pg=document.getElementById("playground");if(!pg)return;
+    var btns=pg.getElementsByTagName("button");
+    var seats=pg.getElementsByClassName("seat");
+    function byNav(v){for(var i=0;i<btns.length;i++){if(btns[i].getAttribute("data-nav")===v)return btns[i]}}
+    var bBack=byNav("back"),bNext=byNav("next"),bAgain=byNav("again");
+    var cnt=document.getElementById("pg-count");
+    function isOff(el,n){return (" "+el.className+" ").indexOf(" "+n+" ")>-1}
+    function paint(){
+      var sc=pg.getAttribute("data-sc"),gh=pg.getAttribute("data-path")==="ghost";
+      for(var i=0;i<seats.length;i++){
+        var off=(sc==="ticket"?isOff(seats[i],"gh2"):isOff(seats[i],"gh4"))&&gh;
+        seats[i].className=seats[i].className.replace(/ ?\boff\b/g,"")+(off?" off":"");
+      }
+      var st=pg.getAttribute("data-step");
+      if(cnt)cnt.textContent="Step "+st+" of 5";
+      if(bBack)bBack.disabled=(st==="1");
+      if(bNext)bNext.disabled=(st==="5");
+      if(bAgain)bAgain.hidden=(st!=="5");
+    }
+    function press(kind,val){
+      for(var i=0;i<btns.length;i++){
+        var s=btns[i].getAttribute("data-set");
+        if(s&&s.indexOf(kind+"=")===0)btns[i].setAttribute("aria-pressed",s===kind+"="+val?"true":"false");
+      }
+    }
+    pg.addEventListener("click",function(e){
+      var el=e.target;
+      while(el&&el!==pg){
+        var s=el.getAttribute&&el.getAttribute("data-set");
+        if(s){var kv=s.split("=");pg.setAttribute("data-"+kv[0],kv[1]);pg.setAttribute("data-step","1");press(kv[0],kv[1]);paint();return}
+        var n=el.getAttribute&&el.getAttribute("data-nav");
+        if(n){var st=parseInt(pg.getAttribute("data-step"),10)+(n==="next"?1:n==="back"?-1:0);if(n==="again")st=1;st=st<1?1:st>5?5:st;pg.setAttribute("data-step",String(st));paint();return}
+        el=el.parentNode;
+      }
+    });
+    paint();
+  })();
 })();
 </script>
 </body>
