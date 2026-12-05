@@ -288,9 +288,9 @@
       <summary>Verify on World Chain</summary>
       <p class="rc-note">This playground used demo numbers. Real bills settle on a public chain that anyone can read. These are real bills, settled by real people:</p>
       <a href="https://worldscan.org/address/0xabe5154c7dab3ef075abf656f4becabbd554208e" rel="noopener">Settled USDC bill, opened on the explorer<br><code>0xabe5154c7dab3ef075abf656f4becabbd554208e</code></a>
-      <a href="https://worldscan.org/address/0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f" rel="noopener">Settled $WLD bill, opened on the explorer<br><code>0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f</code></a>
+      <a href="https://worldscan.org/address/0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f" rel="noopener">Settled WLD bill, opened on the explorer<br><code>0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f</code></a>
       <a href="https://worldscan.org/tx/0x42a066a1162d3e5cfe4327dbac36ef8e709f1e86909e8dd10273288cdb83adbb" rel="noopener">USDC bill settlement transaction<br><code>0x42a066a1162d3e5cfe4327db...</code></a>
-      <a href="https://worldscan.org/tx/0xdd72a082a364fe2ddf7081fa765021dcb166e01ad23697572e8d0316cee8a603" rel="noopener">$WLD bill settlement transaction<br><code>0xdd72a082a364fe2ddf7081fa...</code></a>
+      <a href="https://worldscan.org/tx/0xdd72a082a364fe2ddf7081fa765021dcb166e01ad23697572e8d0316cee8a603" rel="noopener">WLD bill settlement transaction<br><code>0xdd72a082a364fe2ddf7081fa...</code></a>
     </details>
   </figure>
 
@@ -327,7 +327,7 @@
       <p>No bill can hold anyone's money longer than 72 hours. Past that, each person gets their full share back, directly on the explorer, even if this website ever went dark.</p>
     </div>
   </div>
-  <p class="lawline"><b>The rule, stated plainly:</b> bill settlement stays strictly USDC &amp; $WLD; $TANDA is appreciation, never money at checkout.</p>
+  <p class="lawline"><b>The rule, stated plainly:</b> bill settlement stays strictly USDC &amp; WLD; $TANDA is appreciation, never money at checkout.</p>
 </section>
 
 <section data-testid="feature-overview">
@@ -337,13 +337,13 @@
     <div class="phones">
 
       <figure class="shot">
-        <div class="ph" role="img" aria-label="Settlement screen: latest settled bill, 0.20 $WLD, paid out">
+        <div class="ph" role="img" aria-label="Settlement screen: latest settled bill, 0.20 WLD, paid out">
           <div class="ph-screen">
             <div class="ph-status"><span>9:41</span><span><i>480</i> · mainnet</span></div>
             <div class="ph-title">Settlements</div>
             <div class="ph-sub">Money that already moved</div>
             <div class="ph-body">
-              <div class="mpill" id="pill-latest">Latest settled · 0.20 $WLD · Paid out in full</div>
+              <div class="mpill" id="pill-latest">Latest settled · 0.20 WLD · Paid out in full</div>
               <div class="brow"><span>paid from the bill's own contract</span><small>every step is a tx anyone can open</small></div>
             </div>
             <div class="ph-tabs"><span class="on">Home</span><span>New</span><span>Explorer</span><span>Profile</span></div>
@@ -447,7 +447,7 @@
   fetch("/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var t=d&&d.top;if(!t||!num(t.amount_units))return;
     var tok=String(t.token||"").toLowerCase();
-    if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" $WLD · Paid out in full")}
+    if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" WLD · Paid out in full")}
     else if(tok===USDC){var u=t.amount_units/1e6;if(num(u))set("pill-latest","Latest settled · "+u.toFixed(2)+" USDC · Paid out in full")}
   }).catch(function(){});
   /* Playground (Wave-4): flips attributes and a class, nothing else. The
