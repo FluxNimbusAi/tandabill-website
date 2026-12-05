@@ -178,6 +178,10 @@
   #playground .rc-verify code{display:block;font-size:var(--fs-nano);color:var(--muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
   #playground .rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
   @media (prefers-reduced-motion: reduce){#playground *{transition:none!important;animation:none!important}}
+.hero-ctas{display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.hc{padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
+.hc1{background:#e8c86a;color:#12140f}
+.hc2{border:1px solid #2a2f38;color:inherit}
 </style>
 </head>
 <body>
@@ -198,7 +202,8 @@
   <span class="tag">World Chain · Mainnet · live right now</span>
   <h1>Split bills with anyone. <span>Settle on World Chain.</span></h1>
   <p class="lead">A shared bill that pays itself. The money waits in a contract built just for your bill, and it moves only after everyone confirms. If it never gets confirmed, it comes right back.</p>
-  <div class="stats" role="list" aria-label="Live chain numbers" data-testid="hero-stats">
+  <div class="hero-ctas"><a class="hc hc1" href="https://app.tandabill.world" rel="noopener">Open in World App</a><a class="hc hc2" href="#playground">Try the 30-second demo</a></div>
+        <div class="stats" role="list" aria-label="Live chain numbers" data-testid="hero-stats">
     <span class="stat" role="listitem"><b id="stat-chain">480</b> World Chain</span>
     <span class="stat" role="listitem"><b id="stat-bills">5</b> bills on chain</span>
     <span class="stat" role="listitem"><b id="stat-settled">2</b> settled on-chain</span>
@@ -207,10 +212,10 @@
   <p class="live-note" id="live-foot">Live on World Chain · 5 bills, 2 settled, 0 custody · read from the public chain when you opened this page, last verified snapshot 2026-12-05. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
 </section>
 
-<section id="playground" data-sc="dinner" data-path="happy" data-step="1" aria-label="Try TandaBill with pretend money">
+<section id="playground" data-sc="dinner" data-path="happy" data-step="1" aria-label="Try TandaBill in practice mode">
   <span class="tag">Try it now · no wallet, no money, nothing real moves</span>
   <h2>See what happens before anyone pays a cent</h2>
-  <p class="lead">Pick a plan, pick how it goes, then tap through the five steps. It is the same flow the real app runs, with pretend money. Nothing here can charge anyone anything.</p>
+  <p class="lead">Pick a plan, pick how it goes, then tap through the five steps. It runs Practice mode: no wallet needed, no money moves. Nothing here can charge anyone anything.</p>
 
   <p class="pg-kicker">The plan</p>
   <div class="pg-row" role="group" aria-label="Choose a plan">
@@ -235,15 +240,15 @@
   <ol class="steps pg-steps">
     <li>
       <b>You set the bill up <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      <p>You name the bill and the seats: Alice, Ben<span class="only-4">, Chloe and Dana</span>. Nothing moves yet. The money in this demo is pretend. The steps are the real ones.</p>
+      <p>You name the bill and the seats: Alice, Ben<span class="only-4"> + Chloe and Dana</span>. Nothing moves yet. This is Practice mode, no wallet needed. The steps are the real ones.</p>
     </li>
     <li>
-      <b>Every seat pays its share in <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      <p class="v-h">All seats put in <span class="only-dinner">$24.00</span><span class="only-ticket">$30.00</span><span class="only-trip">$60.00</span> each. The money waits inside this bill, not in anyone's account.</p>
-      <p class="v-g">The seats that show up put in <span class="only-dinner">$24.00</span><span class="only-ticket">$30.00</span><span class="only-trip">$60.00</span> each. The empty seat never pays anything, so it never has anything to lose.</p>
+      <b>Fund the exact share <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+      <p class="v-h">Each seat approves one number and nothing else: <span class="only-dinner">$24.00</span><span class="only-ticket">$30.00</span><span class="only-trip">$60.00</span>. No open permissions, nothing recurring. The money waits inside this bill, not in anyone's account.</p>
+      <p class="v-g">The seats that show up approve exactly their share: <span class="only-dinner">$24.00</span><span class="only-ticket">$30.00</span><span class="only-trip">$60.00</span>. The empty seat approves nothing, so it has nothing to lose.</p>
     </li>
     <li>
-      <b>Everyone confirms their own share <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+      <b>Everyone confirms the deal <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
       <p class="v-h">Each person approves exactly their share, from their own side. Nobody can be charged more than the number on the bill.</p>
       <p class="v-g">Confirmation needs every seat. One never arrived, so the money is not released to anybody, and nobody gets stuck.</p>
     </li>
@@ -253,9 +258,9 @@
       <p class="v-g">The hold window passes with the bill one seat short. Nothing is released, so nothing has to be undone.</p>
     </li>
     <li>
-      <b>The end, either way <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      <p class="v-h">Every seat claims its share in one tap, person by person. The receipt lands below.</p>
-      <p class="v-g">Every deposit is now fully refundable, one tap per seat, no permission needed from anyone. The money walks itself home.</p>
+      <b>Paid out in one tap <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+      <p class="v-h">The organizer or seller who fronted the money claims the settled pool in one tap. The receipt lands below.</p>
+      <p class="v-g">Someone ghosts? Full refund, zero begging: the funders self-refund 100% once the 72-hour window passes. The money walks itself home.</p>
     </li>
   </ol>
 
@@ -300,13 +305,7 @@
 </section>
 
 <section id="how">
-  <h2>How a TandaBill settles</h2>
-  <ol class="steps">
-    <li><b>Money in, your bill's own contract holds it</b> When you fund your share it goes into a contract that exists only for this one bill. Not our account. Not a shared pool.</li>
-    <li><b>Everyone confirms</b> Each person approves only their exact share, from their own wallet. If a number does not match, nothing moves.</li>
-    <li><b>Short safety hold, then you claim</b> Once every seat confirms, a 1-hour safety hold runs. Then each person claims their share themselves. A bill that never gets fully confirmed refunds in full after the hold window. No begging, no support tickets.</li>
-  </ol>
-</section>
+  </section>
 
 <section id="trust">
   <h2>Why people trust it</h2>
@@ -397,7 +396,12 @@
 
 
 
-<section>
+<section data-testid="rewards-preview">
+  <h2>Rewards, later and calmer</h2>
+  <p>Rewards for being someone others can count on. Coming after V1, computed from public receipts, auditable by anyone. No leaderboards. Details once real: <a href="https://fluxnimbusai.com/tandabill/rewards" rel="noopener">the $TANDA rewards guide</a>.</p>
+  <p class="lawline">And the reward rule, again so nobody misreads it: $TANDA is appreciation only, never money at checkout, and it arrives after V1, not before.</p>
+</section>
+        <section>
   <h2>Ready when you are</h2>
   <p class="lead">One button, one minute. Bring your group, split the check, and watch the receipts land on a public chain.</p>
   <p class="lead-cta">
@@ -407,16 +411,12 @@
 </section>
 
 
-<section data-testid="rewards-preview">
-  <h2>Rewards, later and calmer</h2>
-  <p>Rewards for being someone others can count on. Coming after V1, computed from public receipts, auditable by anyone. No leaderboards. Details once real: <a href="https://fluxnimbusai.com/tandabill/rewards" rel="noopener">the $TANDA rewards guide</a>.</p>
-  <p class="lawline">And the reward rule, again so nobody misreads it: $TANDA is appreciation only, never money at checkout, and it arrives after V1, not before.</p>
-</section>
+
 
 <details class="rc-verify" data-testid="contract-verify">
   <summary>Read the contract that holds the money</summary>
   <p class="rc-note">TandaBill's money hand is public, verified source anyone can read line by line, no permission needed:</p>
-  <a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">Factory contract 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6 on Worldscan<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
+  <a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">Factory contract, verified source, on Worldscan<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
 </details>
 <footer>
   Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a>
