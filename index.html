@@ -6,7 +6,7 @@
 <title>TandaBill — Split Bills in Escrow on World Chain</title>
 <meta name="description" content="TandaBill splits bills between verified humans and settles them on World Chain. Money waits in each bill's own contract: zero custody, exact-amount approvals, live numbers straight from the chain.">
 <meta property="og:title" content="TandaBill: split bills in escrow on World Chain">
-<meta property="og:description" content="A shared bill that pays itself: money moves only after everyone confirms, or it comes right back. Live on-chain numbers, zero custody, built in the open.">
+<meta property="og:description" content="A shared bill that settles when everyone pays: money moves only after everyone confirms, or it comes right back. Live on-chain numbers, zero custody, built in the open.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tandabill.world/">
 <meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">
@@ -201,7 +201,7 @@
 <section>
   <span class="tag">World Chain · Mainnet · live right now</span>
   <h1>Split bills with anyone. <span>Settle on World Chain.</span></h1>
-  <p class="lead">A shared bill that pays itself. The money waits in a contract built just for your bill, and it moves only after everyone confirms. If it never gets confirmed, it comes right back.</p>
+  <p class="lead">A shared bill that settles when everyone pays. The money waits in a contract built just for your bill, and it moves only after everyone confirms. If it never gets confirmed, it comes right back.</p>
   <div class="hero-ctas"><a class="hc hc1" href="https://app.tandabill.world" rel="noopener">Open in World App</a><a class="hc hc2" href="#playground">Try the 30-second demo</a></div>
         <div class="stats" role="list" aria-label="Live chain numbers" data-testid="hero-stats">
     <span class="stat" role="listitem"><b id="stat-chain">480</b> World Chain</span>
@@ -414,9 +414,11 @@
 
 
 <details class="rc-verify" data-testid="contract-verify">
-  <summary>Read the contract that holds the money</summary>
-  <p class="rc-note">TandaBill's money hand is public, verified source anyone can read line by line, no permission needed:</p>
-  <a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">Factory contract, verified source, on Worldscan<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
+  <summary>Read the contracts: every address, named for what it is</summary>
+<p class="rc-note">Your money only ever sits in one place: your escrow clone, deployed from a public, verified blueprint. No contract can move funds on its own. Read every line, no permission needed:</p>
+<a href="https://worldscan.org/address/0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691" rel="noopener">TandaBillFactory · deploys your escrow clone (never holds funds)<br><code>0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691</code></a>
+<a href="https://worldscan.org/address/0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a" rel="noopener">TandaBillV2 escrow blueprint · the settled logic your clone runs (source verified)<br><code>0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a</code></a>
+<a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">TandaRouter · stateless entry point, forwards payments to escrow, holds nothing<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
 </details>
 <footer>
   Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a>
