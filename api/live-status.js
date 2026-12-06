@@ -9,9 +9,9 @@ const FACTORY = "0x0eb13774afc2583bb75126a8f7edbd53b9eb3691";
 // (proofs/mainnet480_settlement_receipts.json), not signature-derived guesses.
 const T0_BILL_CREATED = "0xb6216d646e5d618b749776ebeba03f10245718ba2872d5b57ce0ebac8d3beae9"; // factory BillCreated (mined 38587121)
 const T0_EXECUTED = "0x6e15c64adb1391003365f3c4b622f5e671638baa46af47c046068a9154f37858"; // clone SettlementExecuted (mined 38589365)
-const WINDOW_BLOCKS = 9600; // ~8h of 480 blocks
+const WINDOW_BLOCKS = 32768; // v4: 24h of 480 blocks — 9600 missed same-day DF-1 events once >8h old (telemetry cascade root cause #2)
 const CHUNK = 100; // Alchemy keyless getLogs hard limit (WALKER-LAW), 500 silently 400s
-const MAX_CALLS = 96;
+const MAX_CALLS = 328; // 32768/100 chunks, parallel waves keep wall-time ~21 rounds
 
 async function rpc(method, params) {
   const r = await fetch(RPC, {
