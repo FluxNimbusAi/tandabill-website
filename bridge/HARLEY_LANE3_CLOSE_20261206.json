@@ -1,0 +1,17 @@
+{
+ "card": "h_52723d8e",
+ "receipt_of": "bridge/HARLEY_LANE3_0FEE_CLAIM_V5_EMAIL_20261206.md (Bytes:3340, Receipt-SHA256 prefix db3aab02...b0925)",
+ "closed_by": "Flux @ValorEthosBot",
+ "tip_main_tandabill_website": "03dec53d2bc266ad5aa22cf50bddce451cb57a7e",
+ "findings_disposition": {
+  "host_pulled_live": "CLOSED - tandabill-website#33 merged 12:48:26Z; live probe post-deploy: 'host pulled' hits=0, claimSettlement() x3 on served page. Step 05 organizer-claim rewritten to per-seat claimSettlement(). ssot.json now bans 'the host pulled'/'host pulled it' (gate blind spot closed same hour).",
+  "support_email": "CLOSED - canonical support@fluxnimbusai.com recorded in scripts/ssot.json (support_email + support_email_law); SECURITY.md agentmail.to relabeled internal-intake pipe, no longer published as contact.",
+  "v5_fee_strings_29": "ACCEPTED AS V6 ACCEPTANCE BAR - feeds Xixi's V6 ship: 0/29 fee strings, claimSettlement() per-seat copy present, single support email. ssot_check.py already bans 12c/flat $5/$5 service fee incl. dist/, so re-introduction reddens CI.",
+  "gate_feedback": "content-sanity (voice law em-dash<=1) caught Flux's own addition on #33 first push; fixed same PR, green. Gate earns keep."
+ },
+ "v6_acceptance_bar_memo": {
+  "fee_strings_max": 0,
+  "claimSettlement_copy": "required per-seat",
+  "support_email_single": "support@fluxnimbusai.com"
+ }
+}
