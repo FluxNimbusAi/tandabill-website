@@ -68,9 +68,12 @@ async function scan(topic0, address, billInTopic, deadline) {
     const results = await Promise.all(wave);
     calls += wave.length;
     for (const logs of results)
-      for (const l of logs) seen.add((billInTopic ? (l.topics[1] || "").slice(-40) : l.address).toLowerCase());
+      for (const l of logs) {
+        const hex = billInTopic ? (l.topics[1] || "").slice(-40) : (l.address || "").replace(/^0x/i, "");
+        if (hex.length === 40) seen.add(("0x" + hex).toLowerCase());
+      }
   }
-  return { count: seen.size, head, from, calls, failed, truncated };
+  return { count: seen.size, addrs: Array.from(seen), head, from, calls, failed, truncated };
 }
 
 // Same-origin feed for the public landing page (AG-VIS-2-r1 P0 cors_live_stats).
@@ -86,13 +89,13 @@ export default async function handler(req) {
     headers: { accept: "application/json", "user-agent": "tandabill-website-feed-proxy/2" },
     cache: "no-store",
     signal: AbortSignal.timeout(UP_MS),
-  }).then((r) => r.json()).catch(() => null);
+  }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const createdP = scan(T0_BILL_CREATED, FACTORY, true, deadline);
   const executedP = scan(T0_EXECUTED, null, false, deadline);
 
   const base = await upP;
-  // v4 fallback (v5.1: inlined import, no fetch): if the frozen miniapp is unreachable,
-  // floor from the deploy-time bill_snapshot set-union instead of 0/null.
+  // v4 fallback (v5.1: inlined import, no fetch): if the frozen miniapp is unreachable
+  // or omits V2 bills, set-union from the deploy-time bill_snapshot instead of 0/null.
   let snap = null;
   try {
     if (BILL_SNAPSHOT && Array.isArray(BILL_SNAPSHOT.bills_created) && Array.isArray(BILL_SNAPSHOT.bills_settled)) snap = BILL_SNAPSHOT;
@@ -100,17 +103,33 @@ export default async function handler(req) {
   const created = await createdP;
   const executed = await executedP;
 
-  const body = Object.assign({}, base || (snap ? { source: "snapshot-union", bills_indexed: snap.bills_created.length, bills_resolved: snap.bills_settled.length } : { source: "chain-direct" }));
-  const snapCreated = new Set(snap ? snap.bills_created : []);
-  if (created) body.bills_indexed = Math.max((base && base.bills_indexed) || 0, created.count + snapCreated.size - Math.min(created.count, snapCreated.size));
-  // v3 arithmetic fix: upstream bills_resolved counts ONLY V1-era claimM-settled bills - it is
-  // structurally incapable of counting a V2 clone settlement (the very bug this function exists to fix).
-  // Therefore the two sets are DISJOINT by marker capability and the truth is a SUM, not a max:
-  // (V1-era upstream count) + (V2 SettlementExecuted events in window). Window caveat (bills settled
-  // outside the bounded scan window) is disclosed via scan_truncated, not silently floored.
-  if (executed) body.bills_resolved = (base && base.bills_resolved ? base.bills_resolved : 0) + executed.count;
+  const snapCreated = new Set((snap ? snap.bills_created : []).map((a) => String(a).toLowerCase()));
+  const snapSettled = new Set((snap ? snap.bills_settled : []).map((a) => String(a).toLowerCase()));
+  const createdUnion = new Set([...snapCreated, ...(created ? created.addrs : [])]);
+  const settledUnion = new Set([...snapSettled, ...(executed ? executed.addrs : [])]);
+
+  const fallbackBlock = (created && created.head) || (executed && executed.head) || (snap && snap.snapshot_block) || 38621673;
+  const nowSec = Math.floor(Date.now() / 1000);
+  const body = Object.assign(
+    {},
+    base || {
+      indexed: true,
+      source: created || executed ? "chain-direct" : "snapshot-union",
+      chainId: 480,
+      blockNumber: fallbackBlock,
+      indexedAt: new Date(nowSec * 1000).toISOString(),
+      chain_id: 480,
+      as_of: nowSec,
+      bills_indexed: createdUnion.size,
+      bills_resolved: settledUnion.size,
+    },
+  );
+  body.bills_indexed = Math.max((base && base.bills_indexed) || 0, createdUnion.size);
+  body.bills_resolved = Math.max((base && base.bills_resolved) || 0, settledUnion.size);
+  if (!body.chain_id) body.chain_id = 480;
+  if (!body.blockNumber) body.blockNumber = fallbackBlock;
   body.feed_truth = {
-    method: "chain-480 event scan (topics from mined DF-1 receipts); floored by frozen miniapp passthrough",
+    method: "chain-480 event scan (topics from mined DF-1 receipts) + inlined snapshot set-union",
     created_window: created ? created.count : null,
     settled_window: executed ? executed.count : null,
     window_blocks: created ? created.head - created.from : 0,
