@@ -1,4 +1,10 @@
 export const config = { runtime: "edge" };
+// v5.1: the snapshot floor is INLINED at build time (a JSON import the edge bundler
+// embeds) — the v4 runtime fetch of ./bill_snapshot.json was a guaranteed 404: Vercel
+// serves api/*.js as functions and nothing else under /api (verified 12-06: both
+// /api/bill_snapshot.json and /bill_snapshot.json return 404 while the repo file holds
+// 3 created / 1 settled). Deploy-time freshness matches the snapshot-updater's own cadence.
+import BILL_SNAPSHOT from "./bill_snapshot.json";
 
 const UP = "https://app.tandabill.world/api/live-status";
 const RPC = "https://worldchain-mainnet.g.alchemy.com/public";
@@ -19,7 +25,6 @@ const CONCURRENCY = 8; // keyless rate budget: 8-wide with one 250ms backoff sur
 const BUDGET_MS = 2000; // wall-clock cap for the whole chain-direct phase
 const RPC_MS = 700; // per-call abort - a hung chunk can never hold the response
 const UP_MS = 1500; // frozen miniapp passthrough gets its own cap
-const SNAP_MS = 700; // same-origin snapshot fetch
 
 async function rpc(method, params, deadline) {
   const left = deadline - Date.now();
@@ -86,15 +91,12 @@ export default async function handler(req) {
   const executedP = scan(T0_EXECUTED, null, false, deadline);
 
   const base = await upP;
-  // v4 fallback: if the frozen miniapp is unreachable, floor from the deploy-time
-  // bill_snapshot.json set-union instead of 0/null.
+  // v4 fallback (v5.1: inlined import, no fetch): if the frozen miniapp is unreachable,
+  // floor from the deploy-time bill_snapshot set-union instead of 0/null.
   let snap = null;
-  if (!base) {
-    try {
-      const sres = await fetch(new URL("./bill_snapshot.json", req.url), { cache: "no-store", signal: AbortSignal.timeout(SNAP_MS) });
-      if (sres.ok) snap = await sres.json();
-    } catch { /* snapshot optional */ }
-  }
+  try {
+    if (BILL_SNAPSHOT && Array.isArray(BILL_SNAPSHOT.bills_created) && Array.isArray(BILL_SNAPSHOT.bills_settled)) snap = BILL_SNAPSHOT;
+  } catch { /* snapshot optional */ }
   const created = await createdP;
   const executed = await executedP;
 
