@@ -7,7 +7,11 @@ export const config = { runtime: "edge" };
 import BILL_SNAPSHOT from "./bill_snapshot.json";
 
 const UP = "https://app.tandabill.world/api/live-status";
-const RPC = "https://worldchain-mainnet.g.alchemy.com/public";
+const RPCS = [
+  "https://worldchain-mainnet.g.alchemy.com/public", // primary (keyed-tier throughput)
+  "https://worldchain.drpc.org",                      // V3Guru wave-8 salvage: independent failover
+  "https://480.rpc.thirdweb.com",
+];
 const FACTORY = "0x0eb13774afc2583bb75126a8f7edbd53b9eb3691";
 // v2 (DF-1 dogfood): frozen miniapp classifies "resolved" via the V1-era claimM() marker
 // that V2 clones no longer expose (eth_call reverts), so genuine mainnet settlements never
@@ -29,15 +33,25 @@ const UP_MS = 1000; // frozen miniapp passthrough cap - its burst path fails fas
 async function rpc(method, params, deadline) {
   const left = deadline - Date.now();
   if (left <= 0) throw new Error("budget-exhausted");
-  const r = await fetch(RPC, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-    signal: AbortSignal.timeout(Math.min(RPC_MS, left)),
-  });
-  const d = await r.json();
-  if (d.error) throw new Error(String(d.error.code) + ":" + String(d.error.message).slice(0, 80));
-  return d.result;
+  const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
+  let lastErr = new Error("rpc-failed");
+  for (const url of RPCS) {
+    const spare = deadline - Date.now();
+    if (spare <= 0) throw new Error("budget-exhausted");
+    try {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body,
+        signal: AbortSignal.timeout(Math.min(RPC_MS, spare)),
+      });
+      if (r.status === 429 || r.status >= 500) { lastErr = new Error(String(r.status) + ":upstream"); continue; }
+      const d = await r.json();
+      if (d.error) { lastErr = new Error(String(d.error.code) + ":" + String(d.error.message).slice(0, 80)); continue; }
+      if (d.result !== undefined) return d.result;
+    } catch (e) { lastErr = e instanceof Error ? e : new Error(String(e)); }
+  }
+  throw lastErr;
 }
 
 async function scan(topic0, address, billInTopic, deadline) {
