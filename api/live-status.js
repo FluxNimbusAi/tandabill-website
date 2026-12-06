@@ -32,18 +32,23 @@ async function scan(topic0, address, billInTopic) {
   // v4 (telemetry cascade fix): chunks run in PARALLEL waves of CONCURRENCY instead of
   // sequential await — 96 chunks x ~2s each blew the edge CPU-time budget (~5s wall) and
   // killed the whole response; parallelism keeps total wall ~= ceiling(96/16) waves.
-  const CONCURRENCY = 16;
+  const CONCURRENCY = 4; // v4.1: live acceptance caught 154/656 chunks 429-rejected at 16-wide (keyless Alchemy rate limit); 4-wide + back-retry passes clean
   const starts = [];
   for (let b = from; b <= head && starts.length < MAX_CALLS; b += CHUNK) starts.push(b);
   let calls = 0, failed = 0;
   for (let i = 0; i < starts.length; i += CONCURRENCY) {
     const wave = starts.slice(i, i + CONCURRENCY).map(async (b) => {
       const hi = Math.min(b + CHUNK - 1, head);
-      try {
-        return await rpc("eth_getLogs", address
-          ? [{ fromBlock: "0x" + b.toString(16), toBlock: "0x" + hi.toString(16), address, topics: [topic0] }]
-          : [{ fromBlock: "0x" + b.toString(16), toBlock: "0x" + hi.toString(16), topics: [topic0] }]);
-      } catch { failed++; return []; }
+      for (let att = 0; ; att++) {
+        try {
+          return await rpc("eth_getLogs", address
+            ? [{ fromBlock: "0x" + b.toString(16), toBlock: "0x" + hi.toString(16), address, topics: [topic0] }]
+            : [{ fromBlock: "0x" + b.toString(16), toBlock: "0x" + hi.toString(16), topics: [topic0] }]);
+        } catch (e) {
+          if (att < 2 && String(e && e.message || e).startsWith("429")) { await new Promise((r) => setTimeout(r, 350 * (att + 1))); continue; }
+          failed++; return [];
+        }
+      }
     });
     const results = await Promise.all(wave);
     calls += wave.length;
