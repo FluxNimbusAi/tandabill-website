@@ -60,7 +60,12 @@ export default async function handler(req) {
   const executed = await scan(T0_EXECUTED, null, false);
   const body = Object.assign({}, base || { source: "chain-direct" });
   if (created) body.bills_indexed = Math.max(body.bills_indexed || 0, created.count);
-  if (executed) body.bills_resolved = Math.max(body.bills_resolved || 0, executed.count);
+  // v3 arithmetic fix: upstream bills_resolved counts ONLY V1-era claimM-settled bills — it is
+  // structurally incapable of counting a V2 clone settlement (the very bug this function exists to fix).
+  // Therefore the two sets are DISJOINT by marker capability and the truth is a SUM, not a max:
+  // (V1-era upstream count) + (V2 SettlementExecuted events in window). Window caveat (bills settled
+  // >8h ago on V2 before this function existed) is disclosed, not silently floored.
+  if (executed) body.bills_resolved = (base && base.bills_resolved ? base.bills_resolved : 0) + executed.count;
   body.feed_truth = {
     method: "chain-480 event scan (topics from mined DF-1 receipts); floored by frozen miniapp passthrough",
     created_window: created ? created.count : null,
