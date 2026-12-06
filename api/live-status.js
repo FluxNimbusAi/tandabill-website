@@ -29,17 +29,28 @@ async function scan(topic0, address, billInTopic) {
   let head;
   try { head = parseInt(await rpc("eth_blockNumber", []), 16); } catch { return null; }
   const from = Math.max(0, head - WINDOW_BLOCKS);
-  let calls = 0;
-  for (let b = from; b <= head && calls < MAX_CALLS; b += CHUNK, calls++) {
-    const hi = Math.min(b + CHUNK - 1, head);
-    try {
-      const logs = await rpc("eth_getLogs", address
-        ? [{ fromBlock: "0x" + b.toString(16), toBlock: "0x" + hi.toString(16), address, topics: [topic0] }]
-        : [{ fromBlock: "0x" + b.toString(16), toBlock: "0x" + hi.toString(16), topics: [topic0] }]);
+  // v4 (telemetry cascade fix): chunks run in PARALLEL waves of CONCURRENCY instead of
+  // sequential await — 96 chunks x ~2s each blew the edge CPU-time budget (~5s wall) and
+  // killed the whole response; parallelism keeps total wall ~= ceiling(96/16) waves.
+  const CONCURRENCY = 16;
+  const starts = [];
+  for (let b = from; b <= head && starts.length < MAX_CALLS; b += CHUNK) starts.push(b);
+  let calls = 0, failed = 0;
+  for (let i = 0; i < starts.length; i += CONCURRENCY) {
+    const wave = starts.slice(i, i + CONCURRENCY).map(async (b) => {
+      const hi = Math.min(b + CHUNK - 1, head);
+      try {
+        return await rpc("eth_getLogs", address
+          ? [{ fromBlock: "0x" + b.toString(16), toBlock: "0x" + hi.toString(16), address, topics: [topic0] }]
+          : [{ fromBlock: "0x" + b.toString(16), toBlock: "0x" + hi.toString(16), topics: [topic0] }]);
+      } catch { failed++; return []; }
+    });
+    const results = await Promise.all(wave);
+    calls += wave.length;
+    for (const logs of results)
       for (const l of logs) seen.add((billInTopic ? (l.topics[1] || "").slice(-40) : l.address).toLowerCase());
-    } catch { /* partial window; disclosed in feed_truth */ }
   }
-  return { count: seen.size, head, from, calls };
+  return { count: seen.size, head, from, calls, failed };
 }
 
 // Same-origin feed for the public landing page (AG-VIS-2-r1 P0 cors_live_stats).
@@ -58,8 +69,20 @@ export default async function handler(req) {
 
   const created = await scan(T0_BILL_CREATED, FACTORY, true);
   const executed = await scan(T0_EXECUTED, null, false);
-  const body = Object.assign({}, base || { source: "chain-direct" });
-  if (created) body.bills_indexed = Math.max(body.bills_indexed || 0, created.count);
+  // v4 fallback: if the frozen miniapp is unreachable (its own 6s abort on 101 sequential
+  // getLogs), floor from the deploy-time bill_snapshot.json set-union instead of 0/null.
+  let snap = null;
+  if (!base) {
+    try {
+      const sres = await fetch(new URL("./bill_snapshot.json", req.url), { cache: "no-store" });
+      if (sres.ok) snap = await sres.json();
+    } catch { /* snapshot optional */ }
+  }
+
+  const body = Object.assign({}, base || (snap ? { source: "snapshot-union", bills_indexed: snap.bills_created.length, bills_resolved: snap.bills_settled.length } : { source: "chain-direct" }));
+  const snapCreated = new Set(snap ? snap.bills_created : []);
+  const snapSettled = new Set(snap ? snap.bills_settled : []);
+  if (created) body.bills_indexed = Math.max((base && base.bills_indexed) || 0, created.count + snapCreated.size - Math.min(created.count, snapCreated.size));
   // v3 arithmetic fix: upstream bills_resolved counts ONLY V1-era claimM-settled bills — it is
   // structurally incapable of counting a V2 clone settlement (the very bug this function exists to fix).
   // Therefore the two sets are DISJOINT by marker capability and the truth is a SUM, not a max:
@@ -72,6 +95,7 @@ export default async function handler(req) {
     settled_window: executed ? executed.count : null,
     window_blocks: created ? created.head - created.from : 0,
     rpc_calls: (created ? created.calls : 0) + (executed ? executed.calls : 0),
+    rpc_failures: (created ? created.failed : 0) + (executed ? executed.failed : 0),
     upstream: base ? "miniapp" : "unreachable",
   };
   return new Response(JSON.stringify(body), {

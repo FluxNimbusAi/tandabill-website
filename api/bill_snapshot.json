@@ -1,0 +1,13 @@
+{
+ "schema": "tanda-bill-snapshot/v1",
+ "generated_utc": "2026-12-06T12:30:00Z",
+ "source": "proofs/mainnet480_settlement_receipts.json + DF-2 cold-test probes (RPC-reconciled 12-06)",
+ "bills_created": [
+  "0xc0901cfd785c31dcb7c4f93620f46ead11910222",
+  "0x5e041ca9da3eda63ef65b68aec037e0eaee7a07f",
+  "0x5dbda2c3270377fa6b2552c8d09a51dcc67112ca"
+ ],
+ "bills_settled": [
+  "0xc0901cfd785c31dcb7c4f93620f46ead11910222"
+ ]
+}
