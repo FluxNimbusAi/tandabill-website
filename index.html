@@ -117,6 +117,7 @@
   #playground .pg-btn--go{background:var(--pink);border-color:var(--pink);color:#1a0410;font-weight:700}
   #playground button:disabled{opacity:.35;cursor:default}
   #playground .pg-setup{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:var(--fs-small);color:var(--muted);margin-top:1.2rem;font-variant-numeric:tabular-nums}
+  section[id]{scroll-margin-top:5.5rem}
   #playground .pg-rescue{display:none;margin-top:1.2rem;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:.95rem 1.1rem;font-size:var(--fs-small);color:var(--muted)}
   #playground[data-path="ghost"] .pg-rescue{display:block}
   #playground .pg-rescue b{color:var(--ink);display:block;margin-bottom:.2rem}
@@ -202,7 +203,7 @@
   <span class="tag">World Chain · Mainnet · live right now</span>
   <h1>Split bills with anyone. <span>Settle on World Chain.</span></h1>
   <p class="lead">A shared bill that settles when everyone pays. The money waits in a contract built just for your bill, and it moves only after everyone confirms. If it never gets confirmed, it comes right back.</p>
-  <div class="hero-ctas"><a class="hc hc1" href="https://app.tandabill.world" rel="noopener">Open in World App</a><a class="hc hc2" href="#playground">Try the 30-second demo</a></div>
+  <div class="hero-ctas"><a class="hc hc1" href="https://app.tandabill.world" rel="noopener">Open live app</a><a class="hc hc2" href="#playground">Try the 30-second demo</a></div>
         <div class="stats" role="list" aria-label="Live chain numbers" data-testid="hero-stats">
     <span class="stat" role="listitem"><b id="stat-chain">480</b> World Chain</span>
     <span class="stat" role="listitem"><b id="stat-bills">8</b> bills on chain</span>
@@ -233,7 +234,7 @@
 
   <div class="pg-rescue">
     <b><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.4V8l2.5 1.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg> Nobody has to beg for their money back.</b>
-    If nobody pulls within 72 hours, every seat gets its full share back in one tap: automatically, no permission from anyone, no support ticket. (That is separate from the 1-hour safety hold on the final pull: a short lock that protects the payer, never a lock on your refund.) No bill can hold a person's money past 72 hours. Worst case, that is the ceiling, and everyone takes their own exit.
+    If nobody settles within 72 hours, every seat gets its full share back in one tap: automatically, no permission from anyone, no support ticket. (That is separate from the 1-hour safety hold on the final settlement: a short lock that protects the payer, never a lock on your refund.) No bill can hold a person's money past 72 hours. Worst case, that is the ceiling, and everyone takes their own exit.
   </div>
 
   <div class="pg-bar" aria-hidden="true"><i></i></div>
@@ -305,7 +306,22 @@
 </section>
 
 <section id="how">
-  </section>
+  <h2>How a bill works</h2>
+  <div class="grid">
+    <div class="mech">
+      <h3>1. Split it, $0.00</h3>
+      <p>Add the people at the table and the exact amounts. Protocol fee in MVP: $0.00, 0 bps. TandaBill takes nothing from your dinner, ever.</p>
+    </div>
+    <div class="mech">
+      <h3>2. Fund it, about 5 minutes</h3>
+      <p>Every seat signs its exact amount with a one-time Permit2 witness. A stateless TandaRouter moves only what was signed, at most once, and never holds money between steps.</p>
+    </div>
+    <div class="mech">
+      <h3>3. Settle, or self-rescue</h3>
+      <p>After the 1-hour safety hold, every seat claims 100% of its share directly via claimSettlement(). If nobody settles within 72 hours, refundExpired() returns each seat its own money in one tap, no permission needed.</p>
+    </div>
+  </div>
+</section>
 
 <section id="trust">
   <h2>Why people trust it</h2>
@@ -452,7 +468,7 @@
     if(num(d.chain_id)){set("stat-chain",d.chain_id);chip("chip-chain","World Chain:",d.chain_id)}
     if(num(d.bills_indexed)){set("stat-bills",d.bills_indexed);chip("chip-bills","bills:",d.bills_indexed)}
     if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","settled:",d.bills_resolved)}
-    if(d.source==="chain"&&num(d.bills_resolved)){txt("live-foot","Live on World Chain · "+d.bills_resolved+" settled so far, read from the public chain a moment ago · 0 custody held by us. The app shows the same numbers, no login.")}
+    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" settled, 0 custody · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}}
   }).catch(function(){});
   fetch("/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var t=d&&d.top;if(!t||!num(t.amount_units))return;
