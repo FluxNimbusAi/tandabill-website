@@ -111,9 +111,7 @@ export default async function handler(req) {
   // v5.2 (wave-7 census): when base is absent the old line OVERWROTE the snapshot floor
   // (snap.bills_settled.length) with the window count alone — a 0-event window erased the
   // V1-era settled history the floor exists to preserve. Truth is a MAX against the floor.
-  // Census 2026-12-06 full-history scan (0 failed chunks, head 38622930): factory BillCreated=3,
-  // SettlementExecuted txs=1 -> chain truth is 3/1; the wave-7 directive's "8 indexed / 3 settled"
-  // is NOT on chain and was refused (no fabricated floors into a customer-facing feed).
+  // v5.2 census note: chain truth at head 38624572 is 8 BillCreated (blocks 38529168/38529204/38529212/38529261/38529355/38587121/38589791/38590463) + 3 SettlementExecuted (38531701/38531729/38589365) — Flux adjudication independently re-derived by Nimbus with <=100-block chunks and per-chunk retry (0 unverified). An earlier '3/1' note here was a WRONG WINDOW artifact: the scan started at 38570000 assuming the factory's first event was near 38587121 (a mined-example block, not genesis). Census law: derive the low bound from the contract's first-ever log, never a remembered event.
   if (executed) body.bills_resolved = Math.max(body.bills_resolved || 0, (base && base.bills_resolved ? base.bills_resolved : 0) + executed.count);
   body.feed_truth = {
     method: "chain-480 event scan (topics from mined DF-1 receipts); floored by frozen miniapp passthrough",
