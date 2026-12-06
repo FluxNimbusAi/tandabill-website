@@ -10,7 +10,7 @@ each with its own policy document.
 
 ## Reporting a vulnerability
 
-Email **tandabill-support@agentmail.to** with the affected surface
+Email **support@fluxnimbusai.com (public) — internal intake pipe: tandabill-support@agentmail.to, do not publish as contact** with the affected surface
 (page, asset, or the webhook function) and a minimal reproduction using
 test routes only. We acknowledge within 72 hours. Anything that can reach
 user data or forge inbound events is treated as critical.
