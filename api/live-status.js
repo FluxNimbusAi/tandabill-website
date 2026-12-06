@@ -22,9 +22,9 @@ const T0_EXECUTED = "0x6e15c64adb1391003365f3c4b622f5e671638baa46af47c046068a915
 const SCAN_WINDOW = 4096; // ~3h of ~2.6s 480 blocks, disclosed in feed_truth
 const CHUNK = 100; // Alchemy keyless getLogs hard limit (WALKER-LAW), 500 silently 400s
 const CONCURRENCY = 8; // keyless rate budget: 8-wide with one 250ms backoff survives 429s
-const BUDGET_MS = 2000; // wall-clock cap for the whole chain-direct phase
-const RPC_MS = 700; // per-call abort - a hung chunk can never hold the response
-const UP_MS = 1500; // frozen miniapp passthrough gets its own cap
+const BUDGET_MS = 1400; // card t_a480f6c1: cold edge runs must finish <2.5s end-to-end
+const RPC_MS = 450; // per-call abort - a hung chunk can never hold the response
+const UP_MS = 1000; // frozen miniapp passthrough cap - its burst path fails fast anyway
 
 async function rpc(method, params, deadline) {
   const left = deadline - Date.now();
@@ -59,7 +59,8 @@ async function scan(topic0, address, billInTopic, deadline) {
         try {
           return await rpc("eth_getLogs", [spec], deadline);
         } catch (e) {
-          if (att === 0 && String((e && e.message) || e).startsWith("429")) { await new Promise((r) => setTimeout(r, 250)); continue; }
+          const spare = deadline - Date.now();
+          if (att === 0 && String((e && e.message) || e).startsWith("429") && spare > 110) { await new Promise((r) => setTimeout(r, Math.min(250, spare - 60))); continue; }
           failed++; return [];
         }
       }
@@ -93,7 +94,14 @@ export default async function handler(req) {
   const createdP = scan(T0_BILL_CREATED, FACTORY, true, deadline);
   const executedP = scan(T0_EXECUTED, null, false, deadline);
 
-  const base = await upP;
+  const rawBase = await upP;
+  // card t_a480f6c1: the frozen miniapp intermittently answers HTTP 200 with
+  // {indexed:false, note:"both planes unavailable: fetch failed"} - REACHED but DEGRADED.
+  // Passing it through injects nulls as "truth" and its indexed:false would mask ours.
+  // Validity = explicit indexed===true + numeric counter; otherwise fall to chain/snapshot.
+  const baseValid = Boolean(rawBase && rawBase.indexed === true && typeof rawBase.bills_indexed === "number");
+  const base = baseValid ? rawBase : null;
+  const upstreamState = rawBase ? (baseValid ? "miniapp" : "miniapp-degraded") : "unreachable";
   // v4 fallback (v5.1: inlined import, no fetch): if the frozen miniapp is unreachable
   // or omits V2 bills, set-union from the deploy-time bill_snapshot instead of 0/null.
   let snap = null;
@@ -138,8 +146,12 @@ export default async function handler(req) {
     scan_truncated: Boolean((created && created.truncated) || (executed && executed.truncated)),
     budget_ms: BUDGET_MS,
     elapsed_ms: Date.now() - t0,
-    upstream: base ? "miniapp" : "unreachable",
+    upstream: upstreamState,
   };
+  // Output contract (card t_a480f6c1): indexed:true is OUR claim - valid only when a finite
+  // number ships. Under a degraded miniapp the chain-direct/snapshot-union legs still carry
+  // 8/3-or-better counters, so the public feed keeps its truth flag honestly.
+  if (Number.isFinite(Number(body.bills_indexed))) body.indexed = true;
   return new Response(JSON.stringify(body), {
     status: 200,
     headers: {
