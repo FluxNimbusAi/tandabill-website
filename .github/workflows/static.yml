@@ -16,6 +16,18 @@ jobs:
           ! grep -qiE '<script[^>]+src=|<iframe' index.html
           test ! -d node_modules
           test ! -f package.json
+      - name: inline script parses (P0 class guard, t_v3guru10)
+        run: |
+          # The live-foot SyntaxError (}}} vs }}) froze every DOM update on prod
+          # while all CI stayed green. Extract the single allowed inline <script>
+          # and make node parse it; zero-inline is fine (extraction yields empty).
+          python3 - <<'EOF'
+          import re, pathlib
+          html = pathlib.Path('index.html').read_text(encoding='utf-8')
+          m = re.search(r'<script>(.*?)</script>', html, re.S)
+          pathlib.Path('/tmp/inline.js').write_text(m.group(1) if m else '', encoding='utf-8')
+          EOF
+          node --check /tmp/inline.js
       - name: no secret-shaped strings tracked
         run: |
           ! grep -rniE 'vck_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|MNEMONIC|PRIVATE KEY' index.html references README.md
