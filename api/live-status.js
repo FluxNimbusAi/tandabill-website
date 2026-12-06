@@ -24,7 +24,7 @@ const CHUNK = 100; // Alchemy keyless getLogs hard limit (WALKER-LAW), 500 silen
 const CONCURRENCY = 8; // keyless rate budget: 8-wide with one 250ms backoff survives 429s
 const BUDGET_MS = 2000; // wall-clock cap for the whole chain-direct phase
 const RPC_MS = 700; // per-call abort - a hung chunk can never hold the response
-const UP_MS = 1500; // frozen miniapp passthrough gets its own cap
+const UP_MS = 1800; // wave-7: cold miniapp passthrough measures ~1.4s + parse; 1500 aborted it and forced chain-direct-only responses that undercounted. Still concurrent with BUDGET_MS=2000 dominating.
 
 async function rpc(method, params, deadline) {
   const left = deadline - Date.now();
@@ -108,7 +108,13 @@ export default async function handler(req) {
   // Therefore the two sets are DISJOINT by marker capability and the truth is a SUM, not a max:
   // (V1-era upstream count) + (V2 SettlementExecuted events in window). Window caveat (bills settled
   // outside the bounded scan window) is disclosed via scan_truncated, not silently floored.
-  if (executed) body.bills_resolved = (base && base.bills_resolved ? base.bills_resolved : 0) + executed.count;
+  // v5.2 (wave-7 census): when base is absent the old line OVERWROTE the snapshot floor
+  // (snap.bills_settled.length) with the window count alone — a 0-event window erased the
+  // V1-era settled history the floor exists to preserve. Truth is a MAX against the floor.
+  // Census 2026-12-06 full-history scan (0 failed chunks, head 38622930): factory BillCreated=3,
+  // SettlementExecuted txs=1 -> chain truth is 3/1; the wave-7 directive's "8 indexed / 3 settled"
+  // is NOT on chain and was refused (no fabricated floors into a customer-facing feed).
+  if (executed) body.bills_resolved = Math.max(body.bills_resolved || 0, (base && base.bills_resolved ? base.bills_resolved : 0) + executed.count);
   body.feed_truth = {
     method: "chain-480 event scan (topics from mined DF-1 receipts); floored by frozen miniapp passthrough",
     created_window: created ? created.count : null,
