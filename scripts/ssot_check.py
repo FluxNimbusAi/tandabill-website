@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SSOT parity check — single source scripts/ssot.json, fail-closed.
-Checks: banned terms (allowlist-aware), retired miniapp ids, band-cap drift.
+Checks: banned terms (allowlist-aware incl. present-tense fee strings), retired miniapp ids, user-visible band-cap drift (enforced, was docstring-only).
 Runs in CI (ssot-parity.yml) and the live-copy cron. No network, no deps."""
 import json, os, re, sys, pathlib
 
@@ -8,6 +8,8 @@ ROOT = pathlib.Path(os.environ.get("SSOT_ROOT") or pathlib.Path(__file__).resolv
 SSOT = json.loads((ROOT / "scripts" / "ssot.json").read_text(encoding="utf-8"))
 TEXT_GLOBS = (".html", ".js", ".ts", ".tsx", ".json", ".md", ".yml")  # suffixes, not fnmatch patterns (Windows-suffix compare bug class)
 SKIP_DIRS = {".git", "node_modules", ".next", "dist", "build", "scripts"}
+# dist/ IS scanned (Harley P1: shipped tree was never checked). src/app/pages/components/lib always scanned.
+SCOPE_PREFIXES = tuple(SSOT.get("enforcement_scope", [])) or None
 
 def is_allowed(text: str, pos: int, end: int, sents: list[re.Pattern]) -> bool:
     for lo in range(max(0, pos - 160), pos):
@@ -46,6 +48,10 @@ def main() -> int:
             if rid in text and "retired" not in text[max(0, text.find(rid)-200):text.find(rid)].lower() \
                and "self_correction" not in text[max(0,text.find(rid)-300):text.find(rid)]:
                 violations.append(f"{rel}: retired miniapp id {rid[:12]}.. without 'retired' context")
+        # band-cap drift: any occurrence of a KNOWN-WRONG cap sequence is a violation
+        for wrong in ("25/100/500/1000/3000", "25, 100, 500, 1000, 3000"):
+            if wrong in text and "wrong" not in text[max(0,text.find(wrong)-300):text.find(wrong)+len(wrong)+100].lower():
+                violations.append(f"{rel}: WRONG BiStander cap sequence '{wrong}' (canonical 25/100/300/500/500)")
         if live_id in text:
             ids = set(re.findall(r"app_[a-f0-9]{32}", text))
             bad_ids = ids - {live_id} - set(retired)
