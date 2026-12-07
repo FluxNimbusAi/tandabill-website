@@ -166,6 +166,16 @@ export async function getLiveStatusPayload(search) {
   // Output contract (card t_a480f6c1): indexed:true is OUR claim - valid only when a finite
   // number ships. Under a degraded miniapp the chain-direct/snapshot-union legs still carry
   // 8/3-or-better counters, so the public feed keeps its truth flag honestly.
+  // P2 degraded-truth disclosure (Flux ruling 2026-12-07, fold-in at next feed-touch):
+  // Theoretical all-legs-fail state (chain scan + miniapp + snapshot all empty) would
+  // report 0/0 WITH indexed:true. Structurally improbable - BILL_SNAPSHOT is a build-time
+  // inlined import that cannot fetch-fail; only an empty-snapshot DEPLOY could produce it,
+  // which is a build defect, not a runtime state. If counters ever read 0/0 while
+  // feed_truth.upstream says the snapshot floor is live, treat the DEPLOY as suspect, not
+  // the chain. Disclosure ships in feed_truth so consumers can grade it.
+  if (body.bills_indexed === 0 && body.bills_resolved === 0 && body.feed_truth) {
+    body.feed_truth.degraded_note = "zero counters across all legs - verify deploy artifact snapshot, not the chain";
+  }
   if (Number.isFinite(Number(body.bills_indexed))) body.indexed = true;
   return body;
 }
