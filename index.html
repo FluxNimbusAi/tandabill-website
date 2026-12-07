@@ -32,17 +32,18 @@
   section:last-of-type{border-bottom:none}
   h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
   h1 span{color:var(--accent)}
-  header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0;flex-wrap:nowrap;min-height:56px;max-height:64px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
+  header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0;flex-wrap:nowrap;min-height:56px;max-height:60px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
   .menu-btn{display:none;background:none;border:1px solid var(--line);color:inherit;border-radius:10px;padding:.45rem .7rem;font:inherit;min-height:44px;cursor:pointer}
   .skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:9;border-radius:0 0 10px 0}
   .skip-link:focus{left:8px}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  @media (max-width:639px){.menu-btn{display:inline-flex;align-items:center}nav.top{display:none}nav.top:popover-open{display:flex;flex-direction:column;gap:.2rem;inset:auto auto auto 0;top:64px;left:12px;position:fixed;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.6rem;margin:0;min-width:220px;max-height:70vh;overflow:auto}}
+  @media (max-width:639px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:popover-open{display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}}
   @supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
   @media (forced-colors:active){header.site,nav.top:popover-open{border:1px solid ButtonText}.hc1,.hc2{border:1px solid ButtonText}:focus-visible{outline:2px solid Highlight}}
   .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;margin-inline:-12px}
   .wordmark b{color:var(--accent);font-weight:800}
-  nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.1rem;font-size:var(--fs-small)}
+  nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent;color:var(--ink)}
+  @media (min-width:640px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.2rem;font-size:var(--fs-tiny)}}
   nav.top a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;flex:0 0 auto;white-space:nowrap}
   nav.top a:hover{color:var(--accent);text-decoration:none}
   h2{font-size:var(--fs-h2);margin-bottom:1.1rem;letter-spacing:-.01em}
@@ -201,7 +202,7 @@
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site">
-  <a class="wordmark" href="/" aria-label="TandaBill home"><img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark">Tanda<b>Bill</b></a>
+  <a class="wordmark" href="/" aria-label="TandaBill home"><img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark"><span>Tanda<b>Bill</b></span></a>
   <button class="menu-btn" type="button" popovertarget="site-menu" aria-label="Open menu">Menu</button>
   <nav class="top" id="site-menu" popover aria-label="Primary">
     <a href="#playground">Try it</a>
