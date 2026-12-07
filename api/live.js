@@ -4,13 +4,15 @@ export const config = { runtime: "edge" };
 // exactly (indexed, source, chain_id, bills_indexed, bills_resolved, blockNumber, as_of).
 import { getLiveStatusPayload } from "./live-status.js";
 
-let _mem = { t: 0, v: null };
+const MEM_TTL_MS = 20_000;
+let _mem = new Map(); // wave-13A: search-keyed memo (no cross-query collisions)
 export default async function handler(req) {
-  const now = Date.now();
-  if (now - _mem.t < 20000 && _mem.v) {
-    return new Response(_mem.v, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300", "x-feed-memo": "hit" } });
+  const search = new URL(req.url).search;
+  const hit = _mem.get(search);
+  if (hit && Date.now() - hit.t < MEM_TTL_MS) {
+    return new Response(hit.v, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300", "x-feed-memo": "hit" } });
   }
-  const p = await getLiveStatusPayload(new URL(req.url).search);
+  const p = await getLiveStatusPayload(search);
   const body = JSON.stringify({
     indexed: p.indexed === true,
     source: p.source,
@@ -20,6 +22,7 @@ export default async function handler(req) {
     blockNumber: p.blockNumber,
     as_of: p.as_of,
   });
-  _mem = { t: now, v: body };
+  if (_mem.size > 32) _mem.clear();
+  _mem.set(search, { t: Date.now(), v: body });
   return new Response(body, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300" } });
 }

@@ -13,13 +13,14 @@ const FALLBACK = JSON.stringify({
   source: "snapshot",
   top: { amount_units: "500000", token: "0x79a02482a880bce3f13e09da970dc34db4cd24d1", symbol: "USDC", via: "snapshot" },
 });
-let _mem = { t: 0, v: null };
+const MEM_TTL_MS = 20_000;
+let _mem = new Map(); // wave-13A: search-keyed memo (no cross-query collisions)
 export default async function handler(req) {
-  const now = Date.now();
-  if (now - _mem.t < 20000 && _mem.v) {
-    return new Response(_mem.v, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300", "x-feed-memo": "hit" } });
-  }
   const u = new URL(req.url);
+  const hit = _mem.get(u.search);
+  if (hit && Date.now() - hit.t < MEM_TTL_MS) {
+    return new Response(hit.v, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300", "x-feed-memo": "hit" } });
+  }
   const upstream = UP + (u.search ? u.search : "");
   let body = null;
   try {
@@ -31,7 +32,8 @@ export default async function handler(req) {
     if (r.ok) body = await r.text();
   } catch { /* upstream paused or slow - snapshot answers */ }
   if (!body || !body.trim()) body = FALLBACK;
-  _mem = { t: now, v: body };
+  if (_mem.size > 32) _mem.clear();
+  _mem.set(u.search, { t: Date.now(), v: body });
   return new Response(body, {
     status: 200,
     headers: {

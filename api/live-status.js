@@ -95,8 +95,12 @@ async function scan(topic0, address, billInTopic, deadline) {
 // Same-origin feed for the public landing page (AG-VIS-2-r1 P0 cors_live_stats).
 // The frozen miniapp adds no CORS headers, so the website proxies through its own
 // origin: browser never crosses origins, no secrets, public data only, edge-cached.
-export async function getLiveStatusPayload(search) {
-  const u = { search: search || "" };
+export async function getLiveStatusPayload(reqOrUrl) {
+  const urlStr = typeof reqOrUrl === "string"
+    ? reqOrUrl
+    : (reqOrUrl && reqOrUrl.url) ? reqOrUrl.url : "https://tandabill.world/api/live-status";
+  const u = new URL(urlStr, "https://tandabill.world");
+  const cacheKey = u.search || "";
   const t0 = Date.now();
   const deadline = t0 + BUDGET_MS;
   // v5: the three feeds start CONCURRENTLY (v4 awaited the miniapp passthrough before
@@ -180,18 +184,34 @@ export async function getLiveStatusPayload(search) {
   return body;
 }
 
-// wave-11: 20s per-isolate memo - repeated edge hits on one isolate answer from
-// memory inside the cache window; cross-isolate freshness still governed by
-// SCAN_WINDOW/UP_MS legs. Response assembly stays at the edge.
-let _mem = { t: 0, v: null };
+// wave-13A fold (#44 salvage): 20s SEARCH-KEYED memo — repeated edge hits on the same
+// query answer from memory inside the cache window; different queries never collide.
+const MEM_TTL_MS = 20_000;
+let _mem = new Map(); // key -> {t, v}
+function memoGet(search) {
+  const e = _mem.get(search || "");
+  if (e && Date.now() - e.t < MEM_TTL_MS) return e.v;
+  return null;
+}
+function memoPut(search, v) {
+  if (_mem.size > 32) _mem.clear(); // isolate-pressure guard: keyed lanes can multiply
+  _mem.set(search || "", { t: Date.now(), v });
+}
+export function isLiveStatusMemoHit(reqOrUrl) {
+  const urlStr = typeof reqOrUrl === "string" ? reqOrUrl : (reqOrUrl && reqOrUrl.url) || "";
+  const search = urlStr ? new URL(urlStr, "https://tandabill.world").search : "";
+  return memoGet(search) !== null;
+}
 export default async function handler(req) {
-  const now = Date.now();
-  if (now - _mem.t < 20000 && _mem.v) {
-    return new Response(_mem.v, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300", "x-feed-memo": "hit" } });
+  const search = new URL(req.url).search;
+  const hit = memoGet(search);
+  if (hit) {
+    return new Response(hit, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300", "x-feed-memo": "hit" } });
   }
-  const body = await getLiveStatusPayload(new URL(req.url).search);
-  _mem = { t: now, v: JSON.stringify(body) };
-  return new Response(_mem.v, {
+  const body = await getLiveStatusPayload(search);
+  const v = JSON.stringify(body);
+  memoPut(search, v);
+  return new Response(v, {
     status: 200,
     headers: {
       "content-type": "application/json",
