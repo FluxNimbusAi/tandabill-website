@@ -1,25 +1,59 @@
 export const config = { runtime: "edge" };
-// wave-11: zero-dep edge proxy to the canonical OG renderer on fluxnimbusai.com.
-// Valid bills B|C|DF1 only; 3s timeout; on any upstream trouble 302 to the static
-// brand card; unknown bill = 404 (never a silent wrong card).
-const VALID = ["B", "C", "DF1"];
+
+const VALID = new Set(["B", "C", "DF1"]);
+const ALIASES = {
+  "DF-1": "DF1",
+  "0XABE5154C7DAB3EF075ABF656F4BECABBD554208E": "B",
+  "0XB9004D09003B1BE5EE6D0D6D5A9F2781A956283F": "C",
+  "0XC0901CFD785C31DCB7C4F93620F46EAD11910222": "DF1",
+};
+
+function resolveBillKey(u) {
+  if (!u.searchParams.has("bill")) return "DF1";
+  const raw = String(u.searchParams.get("bill") || "").trim().toUpperCase();
+  const canonical = ALIASES[raw] || raw;
+  return VALID.has(canonical) ? canonical : null;
+}
+
 export default async function handler(req) {
-  const raw = new URL(req.url).searchParams.get("bill") || "";
-  const bill = raw.toUpperCase();
-  if (VALID.indexOf(bill) < 0) {
-    return new Response("unknown bill", { status: 404, headers: { "content-type": "text/plain" } });
+  const u = new URL(req && req.url ? req.url : "https://tandabill.world/api/og", "https://tandabill.world");
+  const key = resolveBillKey(u);
+  if (!key) {
+    return new Response(JSON.stringify({ error: "no settled bill by that id" }), {
+      status: 404,
+      headers: { "content-type": "application/json" },
+    });
   }
   try {
-    const r = await fetch("https://fluxnimbusai.com/api/og?bill=" + bill, {
-      headers: { accept: "image/png", "user-agent": "tandabill-website-og-proxy/1" },
-      cache: "no-store",
+    const r = await fetch("https://fluxnimbusai.com/api/og?bill=" + encodeURIComponent(key), {
+      headers: { accept: "image/png,image/*;q=0.8" },
       signal: AbortSignal.timeout(3000),
     });
-    const ct = (r.headers.get("content-type") || "");
-    if (!r.ok || ct.indexOf("image") < 0) throw 0;
-    const buf = await r.arrayBuffer();
-    return new Response(buf, { status: 200, headers: { "content-type": "image/png", "cache-control": "public, max-age=60, s-maxage=300" } });
+    if (r.status === 404) {
+      return new Response(JSON.stringify({ error: "no settled bill by that id" }), {
+        status: 404,
+        headers: { "content-type": "application/json" },
+      });
+    }
+    const ct = r.headers.get("content-type") || "";
+    if (r.ok && ct.startsWith("image/")) {
+      const buf = await r.arrayBuffer();
+      return new Response(buf, {
+        status: 200,
+        headers: {
+          "content-type": ct,
+          "cache-control": "public, max-age=600, s-maxage=3600, stale-while-revalidate=86400",
+        },
+      });
+    }
   } catch {
-    return new Response(null, { status: 302, headers: { location: "/assets/brand/og-image.jpg" } });
+    /* upstream unavailable or timed out -> redirect to brand OG card */
   }
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location: "/assets/brand/og-image.jpg",
+      "cache-control": "public, max-age=60",
+    },
+  });
 }
