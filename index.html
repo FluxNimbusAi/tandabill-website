@@ -10,6 +10,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tandabill.world/">
 <meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">
+  <meta property="og:image:width" content="1824">
+  <meta property="og:image:height" content="912">
+  <meta property="og:image:alt" content="TandaBill: a shared bill that settles when everyone pays">
+  <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <style>
@@ -28,7 +32,14 @@
   section:last-of-type{border-bottom:none}
   h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
   h1 span{color:var(--accent)}
-  header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0;flex-wrap:wrap;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
+  header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0;flex-wrap:nowrap;min-height:56px;max-height:64px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:inherit;border-radius:10px;padding:.45rem .7rem;font:inherit;min-height:44px;cursor:pointer}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:9;border-radius:0 0 10px 0}
+  .skip-link:focus{left:8px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:639px){.menu-btn{display:inline-flex;align-items:center}nav.top{display:none}nav.top:popover-open{display:flex;flex-direction:column;gap:.2rem;inset:auto auto auto 0;top:64px;left:12px;position:fixed;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.6rem;margin:0;min-width:220px;max-height:70vh;overflow:auto}}
+  @supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
+  @media (forced-colors:active){header.site,nav.top:popover-open{border:1px solid ButtonText}.hc1,.hc2{border:1px solid ButtonText}:focus-visible{outline:2px solid Highlight}}
   .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;margin-inline:-12px}
   .wordmark b{color:var(--accent);font-weight:800}
   nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.1rem;font-size:var(--fs-small)}
@@ -181,21 +192,24 @@
   @media (prefers-reduced-motion: reduce){#playground *{transition:none!important;animation:none!important}}
 .hero-ctas{display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
 .hc{padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
-.hc1{background:#e8c86a;color:#12140f}
-.hc2{border:1px solid #2a2f38;color:inherit}
+.hc1{background:var(--pink);color:#12140f}
+.hc2{border:1px solid var(--cyan);color:inherit}
 </style>
 </head>
 <body>
-<main>
+<main id="main-content">
 
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site">
-  <img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark">
-  <a class="wordmark" href="/" aria-label="TandaBill home">Tanda<b>Bill</b></a>
-  <nav class="top" aria-label="Primary">
+  <a class="wordmark" href="/" aria-label="TandaBill home"><img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark">Tanda<b>Bill</b></a>
+  <button class="menu-btn" type="button" popovertarget="site-menu" aria-label="Open menu">Menu</button>
+  <nav class="top" id="site-menu" popover aria-label="Primary">
     <a href="#playground">Try it</a>
     <a href="#how">How it settles</a>
     <a href="#trust">Why trust it</a>
     <a href="https://fluxnimbusai.com/tandabill/faq">Security FAQ</a>
+    <a href="https://fluxnimbusai.com/tandabill/support">Support</a>
+    <a href="https://fluxnimbusai.com/tandabill/">TandaBill Hub</a>
   </nav>
 </header>
 
@@ -447,7 +461,7 @@
 <a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">TandaRouter · front door that never holds money, forwards payments to escrow, holds nothing<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
 </details>
 <footer>
-  Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a>
+  Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a> · <a href="https://fluxnimbusai.com/tandabill/support">Support &amp; self-rescue</a> · <a href="https://fluxnimbusai.com/tandabill/">TandaBill Hub</a>
 </footer>
 
 </main>
@@ -468,8 +482,13 @@
     if(num(d.chain_id)){set("stat-chain",d.chain_id);chip("chip-chain","World Chain:",d.chain_id)}
     if(num(d.bills_indexed)){set("stat-bills",d.bills_indexed);chip("chip-bills","bills:",d.bills_indexed)}
     if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","settled:",d.bills_resolved)}
-    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" settled, 0 custody · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
+    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" settled, 0 custody · $0.00 fee (0 bps) · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
   }).catch(function(){});
+  /* wave-11 popover sync: >=640px the nav is inline, never a popover */
+  var mq=window.matchMedia("(min-width:640px)");
+  var nv=document.getElementById("site-menu");
+  function syncNav(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility()){nv.hidePopover()}}
+  mq.addEventListener?mq.addEventListener("change",syncNav):mq.addListener(syncNav);
   fetch("/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var t=d&&d.top;if(!t||!num(t.amount_units))return;
     var tok=String(t.token||"").toLowerCase();
