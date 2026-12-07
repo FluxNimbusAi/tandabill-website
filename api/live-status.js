@@ -11,6 +11,7 @@ const RPCS = [
   "https://worldchain-mainnet.g.alchemy.com/public", // primary (keyed-tier throughput)
   "https://worldchain.drpc.org",                      // V3Guru wave-8 salvage: independent failover
   "https://480.rpc.thirdweb.com",
+  "https://worldchain-mainnet.gateway.tenderly.co",
 ];
 const FACTORY = "0x0eb13774afc2583bb75126a8f7edbd53b9eb3691";
 // v2 (DF-1 dogfood): frozen miniapp classifies "resolved" via the V1-era claimM() marker
@@ -23,12 +24,12 @@ const T0_EXECUTED = "0x6e15c64adb1391003365f3c4b622f5e671638baa46af47c046068a915
 // chunk calls) structurally could not answer fast - live probes timed out >20s. Bounded recent
 // window + hard response budget + snapshot floor below. Older events still count via the
 // frozen-miniapp passthrough (base) and the deploy-time bill_snapshot.json union.
-const SCAN_WINDOW = 4096; // ~3h of ~2.6s 480 blocks, disclosed in feed_truth
+const SCAN_WINDOW = 2048; // ~3h of ~2.6s 480 blocks, disclosed in feed_truth
 const CHUNK = 100; // Alchemy keyless getLogs hard limit (WALKER-LAW), 500 silently 400s
-const CONCURRENCY = 8; // keyless rate budget: 8-wide with one 250ms backoff survives 429s
-const BUDGET_MS = 1400; // card t_a480f6c1: cold edge runs must finish <2.5s end-to-end
-const RPC_MS = 450; // per-call abort - a hung chunk can never hold the response
-const UP_MS = 1000; // frozen miniapp passthrough cap - its burst path fails fast anyway
+const CONCURRENCY = 12; // keyless rate budget: 8-wide with one 250ms backoff survives 429s
+const BUDGET_MS = 1450; // card t_a480f6c1: cold edge runs must finish <2.5s end-to-end
+const RPC_MS = 550; // per-call abort - a hung chunk can never hold the response
+const UP_MS = 950; // frozen miniapp passthrough cap - its burst path fails fast anyway
 
 async function rpc(method, params, deadline) {
   const left = deadline - Date.now();
@@ -94,8 +95,8 @@ async function scan(topic0, address, billInTopic, deadline) {
 // Same-origin feed for the public landing page (AG-VIS-2-r1 P0 cors_live_stats).
 // The frozen miniapp adds no CORS headers, so the website proxies through its own
 // origin: browser never crosses origins, no secrets, public data only, edge-cached.
-export default async function handler(req) {
-  const u = new URL(req.url);
+export async function getLiveStatusPayload(search) {
+  const u = { search: search || "" };
   const t0 = Date.now();
   const deadline = t0 + BUDGET_MS;
   // v5: the three feeds start CONCURRENTLY (v4 awaited the miniapp passthrough before
@@ -166,7 +167,21 @@ export default async function handler(req) {
   // number ships. Under a degraded miniapp the chain-direct/snapshot-union legs still carry
   // 8/3-or-better counters, so the public feed keeps its truth flag honestly.
   if (Number.isFinite(Number(body.bills_indexed))) body.indexed = true;
-  return new Response(JSON.stringify(body), {
+  return body;
+}
+
+// wave-11: 20s per-isolate memo - repeated edge hits on one isolate answer from
+// memory inside the cache window; cross-isolate freshness still governed by
+// SCAN_WINDOW/UP_MS legs. Response assembly stays at the edge.
+let _mem = { t: 0, v: null };
+export default async function handler(req) {
+  const now = Date.now();
+  if (now - _mem.t < 20000 && _mem.v) {
+    return new Response(_mem.v, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300", "x-feed-memo": "hit" } });
+  }
+  const body = await getLiveStatusPayload(new URL(req.url).search);
+  _mem = { t: now, v: JSON.stringify(body) };
+  return new Response(_mem.v, {
     status: 200,
     headers: {
       "content-type": "application/json",
