@@ -222,7 +222,7 @@
         <div class="stats" role="list" aria-label="Live chain numbers" data-testid="hero-stats">
     <span class="stat" role="listitem"><b id="stat-chain">480</b> World Chain</span>
     <span class="stat" role="listitem"><b id="stat-bills">8</b> bills on chain</span>
-    <span class="stat" role="listitem"><b id="stat-settled">4</b> settled on-chain</span>
+    <span class="stat" role="listitem"><b id="stat-settled">4</b> resolved on-chain</span>
     <span class="stat" role="listitem"><b>0</b> custody held by us</span>
   </div>
   <p class="live-note" id="live-foot">Live on World Chain · 8 bills, 4 resolved, 0 custody · zero protocol fees today · read from the public chain when you opened this page, last verified snapshot 2026-12-08. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
@@ -402,7 +402,7 @@
               <div class="chiprow">
                 <span class="chip" id="chip-chain">World Chain: <b>480</b></span>
                 <span class="chip" id="chip-bills">bills: <b>8</b></span>
-                <span class="chip" id="chip-settled">settled: <b>4</b></span>
+                <span class="chip" id="chip-settled">resolved: <b>4</b></span>
                 <span class="chip">held by us: <b>0</b></span>
               </div>
               <div class="banner">open this page tomorrow, watch the numbers move</div>
@@ -492,8 +492,8 @@
     if(!d||typeof d!=="object")return;
     if(num(d.chain_id)){set("stat-chain",d.chain_id);chip("chip-chain","World Chain:",d.chain_id)}
     if(num(d.bills_indexed)){set("stat-bills",d.bills_indexed);chip("chip-bills","bills:",d.bills_indexed)}
-    if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","settled:",d.bills_resolved)}
-    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" settled, 0 custody · $0.00 fee (0 bps) · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
+    if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","resolved:",d.bills_resolved)}
+    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" resolved, 0 custody · $0.00 fee (0 bps) · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
   }).catch(function(){});
   /* wave-11 popover sync: >=640px the nav is inline, never a popover */
   var mq=window.matchMedia("(min-width:640px)");
