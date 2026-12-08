@@ -183,18 +183,18 @@
   #playground .rc-line{margin-top:.35rem;font-size:var(--fs-h2);letter-spacing:-.01em;line-height:1.35;text-wrap:balance}
   #playground .rc-amt{margin-top:.5rem;font-size:var(--fs-lead);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
   #playground .rc-bill{margin-top:.3rem;font-size:var(--fs-small);color:var(--muted)}
-  #playground .rc-verify{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:.3rem;font-size:var(--fs-small)}
-  #playground .rc-verify summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;cursor:pointer}
-  #playground .rc-verify summary:hover{color:var(--accent)}
-  #playground .rc-verify a{display:block;min-height:44px;margin:.55rem 0;padding:.55rem .75rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;word-break:break-word}
-  #playground .rc-verify a:hover{border-color:var(--accent);text-decoration:none}
-  #playground .rc-verify code{display:block;font-size:var(--fs-nano);color:var(--muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-  #playground .rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
+  .rc-verify{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:.3rem;font-size:var(--fs-small);max-width:100%;overflow-wrap:anywhere}
+  .rc-verify summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;cursor:pointer}
+  .rc-verify summary:hover{color:var(--accent)}
+  .rc-verify a{display:block;min-height:44px;margin:.55rem 0;padding:.55rem .75rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+  .rc-verify a:hover{border-color:var(--accent);text-decoration:none}
+  .rc-verify code{display:block;font-size:var(--fs-nano);color:var(--muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .rc-verify .rc-note,.rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
   @media (prefers-reduced-motion: reduce){#playground *{transition:none!important;animation:none!important}}
 .hero-ctas{display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
 .hc{padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
 .hc1{background:var(--pink);color:#12140f}
-.hc2{border:1px solid var(--cyan);color:inherit}
+.hc2{border:1px solid var(--accent);color:inherit}
 </style>
 </head>
 <body>
@@ -222,10 +222,10 @@
         <div class="stats" role="list" aria-label="Live chain numbers" data-testid="hero-stats">
     <span class="stat" role="listitem"><b id="stat-chain">480</b> World Chain</span>
     <span class="stat" role="listitem"><b id="stat-bills">8</b> bills on chain</span>
-    <span class="stat" role="listitem"><b id="stat-settled">3</b> settled on-chain</span>
+    <span class="stat" role="listitem"><b id="stat-settled">4</b> settled on-chain</span>
     <span class="stat" role="listitem"><b>0</b> custody held by us</span>
   </div>
-  <p class="live-note" id="live-foot">Live on World Chain · 8 bills, 3 settled, 0 custody · zero protocol fees today · read from the public chain when you opened this page, last verified snapshot 2026-12-06. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
+  <p class="live-note" id="live-foot">Live on World Chain · 8 bills, 4 resolved, 0 custody · zero protocol fees today · read from the public chain when you opened this page, last verified snapshot 2026-12-08. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
 </section>
 
 <section id="playground" data-sc="dinner" data-path="happy" data-step="1" aria-label="Try TandaBill in practice mode">
@@ -303,6 +303,7 @@
     <details class="rc-verify">
       <summary>Verify on World Chain</summary>
       <p class="rc-note">This playground used demo numbers. Real bills settle on a public chain that anyone can read. These are real bills, settled by real people:</p>
+      <a href="https://worldscan.org/address/0xc0901cfd785c31dcb7c4f93620f46ead11910222" rel="noopener">Settled DF-1 USDC bill, opened on the explorer<br><code>0xc0901cfd785c31dcb7c4f93620f46ead11910222</code></a>
       <a href="https://worldscan.org/address/0xabe5154c7dab3ef075abf656f4becabbd554208e" rel="noopener">Settled USDC bill, opened on the explorer<br><code>0xabe5154c7dab3ef075abf656f4becabbd554208e</code></a>
       <a href="https://worldscan.org/address/0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f" rel="noopener">Settled WLD bill, opened on the explorer<br><code>0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f</code></a>
       <a href="https://worldscan.org/tx/0x42a066a1162d3e5cfe4327dbac36ef8e709f1e86909e8dd10273288cdb83adbb" rel="noopener">USDC bill settlement transaction<br><code>0x42a066a1162d3e5cfe4327db...</code></a>
@@ -317,6 +318,13 @@
     <p class="rc-amt"><span class="only-dinner">$72.00 back · $24.00 to each seat that paid</span><span class="only-ticket">$30.00 back to the one seat that paid</span><span class="only-trip">$180.00 back · $60.00 to each seat that paid</span></p>
     <p class="rc-bill"><span class="only-dinner">Dinner at the corner place</span><span class="only-ticket">One ticket, two friends</span><span class="only-trip">Weekend cabin</span> · the empty seat never paid a cent, so it never needed a refund</p>
     <p class="rc-bill">Every refund was one tap per person, no permission needed, no one to ask. That exit exists on every real bill too, up to 72 hours.</p>
+    <details class="rc-verify">
+      <summary>Verify a real 72h self-rescue on World Chain</summary>
+      <p class="rc-note">This is not just theory. Real bill D1 expired past 72 hours and returned 100% of its 0.10 USDC deposit via permissionless refundExpired() at block 38666680:</p>
+      <a href="https://worldscan.org/address/0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe" rel="noopener">Self-rescued USDC bill (D1), opened on the explorer<br><code>0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe</code></a>
+      <a href="https://worldscan.org/tx/0xa5f918d23deebea5173f13f651bb73b5f41eac0461a5760ed28a00e672c3d0fc" rel="noopener">D1 refundExpired() transaction (block 38666680)<br><code>0xa5f918d23deebea5173f13f6...</code></a>
+      <a href="/api/og?bill=D1" rel="noopener">Open D1 Living Receipt PNG card<br><code>tandabill.world/api/og?bill=D1</code></a>
+    </details>
   </figure>
 </section>
 
@@ -393,7 +401,7 @@
               <div class="chiprow">
                 <span class="chip" id="chip-chain">World Chain: <b>480</b></span>
                 <span class="chip" id="chip-bills">bills: <b>8</b></span>
-                <span class="chip" id="chip-settled">settled: <b>3</b></span>
+                <span class="chip" id="chip-settled">settled: <b>4</b></span>
                 <span class="chip">held by us: <b>0</b></span>
               </div>
               <div class="banner">open this page tomorrow, watch the numbers move</div>
