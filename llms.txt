@@ -1,0 +1,26 @@
+# TandaBill — Non-Custodial Group Bill Escrow on World Chain (480)
+
+> Split dinner tabs, shared household expenses, travel costs, and cultural savings circles (*tandas*, *vaquinhas*, *arisan*) in isolated World Chain Mainnet (chainId `480`) smart contracts with `$0.00` (`0 bps`) live MVP protocol fee and automatic 72-hour permissionless refund protection.
+
+## Core Consumer Guarantees
+- **Tokens Supported:** `USDC` and `WLD` (`$0.00` / `0 bps` live MVP protocol fee).
+- **Per-Bill Isolated Escrow:** Every group bill deploys its own dedicated proxy instance (`Factory 0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691`, `Router 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6`, `Implementation 0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a`).
+- **Bounded 5-Minute Permit2 Approvals:** Users sign an exact single-share Permit2 approval expiring in 5 minutes; infinite ERC-20 allowances are blocked.
+- **Per-Seat Pull Settlement & 72h Self-Rescue:** Confirmed groups clear after a 1-hour safety hold and recipients pull payouts directly via `claimSettlement()`. If any participant stalls past 72 hours, funders recover 100% of their stored share via permissionless `refundExpired()` with zero TandaHBS reputation penalty.
+- **Equal Access Without World ID:** Guest / BiStander participants share identical escrow safety up to `500 USDC`; Verified Humans start at Band 1 (`50 USDC`) and progress up to Band 5 (`15,000 USDC`) strictly through honest escrow closes (`reset advantage = 0`).
+
+## Where Humans & Testers Start (`EN · ES · PT · ID`)
+- **Consumer Web Front Door:** [https://tandabill.world/](https://tandabill.world/)
+- **Mini App Dual-Door Welcome Studio:** [https://app.tandabill.world/welcome](https://app.tandabill.world/welcome)
+- **Web Dual-Door Concierge & Rehearsal:** [https://fluxnimbusai.com/tandabill/welcome/](https://fluxnimbusai.com/tandabill/welcome/)
+- **Printable QR Table-Tent & Circle Invite Kit:** [https://fluxnimbusai.com/tandabill/invite/](https://fluxnimbusai.com/tandabill/invite/)
+- **60-Second Zero-Wallet Interactive Walkthrough:** [https://app.tandabill.world/try?invited=1](https://app.tandabill.world/try?invited=1)
+- **Zero-Wallet 6-Chain TandaHBS Trust Check:** [https://fluxnimbusai.com/tandabill/trust/](https://fluxnimbusai.com/tandabill/trust/)
+- **Zero-Panic Support (24h Builder Reply):** [https://fluxnimbusai.com/tandabill/support/](https://fluxnimbusai.com/tandabill/support/) (`support@fluxnimbusai.com`)
+
+## Machine-Readable Agent Surfaces (`$0` / 0 API Keys)
+- **A2A Agent Card:** [https://tandabill.world/.well-known/agent.json](https://tandabill.world/.well-known/agent.json)
+- **Agent Skill:** [https://tandabill.world/skills/tandabill-group-escrow/SKILL.md](https://tandabill.world/skills/tandabill-group-escrow/SKILL.md)
+- **Streamable HTTP MCP Server:** [https://fluxnimbusai.com/mcp](https://fluxnimbusai.com/mcp) (`tandahbs_check_wallet`, `tandahbs_compare_wallets`, `tandabill_prepare_escrow_split`, `tandabill_code_is_code_facts`, `tandabill_cyoa_quest_invite`)
+- **Live Mainnet Status Feed:** [https://tandabill.world/api/live](https://tandabill.world/api/live)
+- **UX Observation Intake:** `POST https://app.tandabill.world/api/ce-kaizen`

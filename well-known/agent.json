@@ -1,0 +1,45 @@
+{
+  "schema_version": "a2a-card/v1",
+  "name": "TandaBill Consumer Front Door & Group Escrow Guide",
+  "description": "Zero-paywall consumer entry point for non-custodial World Chain Mainnet (480) group bill escrow at $0.00 protocol fee with direct claimSettlement() payouts, 72h permissionless refundExpired() self-rescue, 4-locale Dual-Door Welcome Studios, and 6-chain TandaHBS standing checks.",
+  "url": "https://tandabill.world/",
+  "provider": {
+    "organization": "FluxNimbusAi",
+    "url": "https://fluxnimbusai.com",
+    "support_email": "support@fluxnimbusai.com"
+  },
+  "version": "1.0.0",
+  "authentication": {
+    "schemes": ["none"]
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/html", "text/markdown", "application/json"],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "endpoints": {
+    "welcome_studio_app": "https://app.tandabill.world/welcome",
+    "welcome_studio_web": "https://fluxnimbusai.com/tandabill/welcome/",
+    "circle_qr_invite_kit": "https://fluxnimbusai.com/tandabill/invite/",
+    "interactive_walkthrough": "https://app.tandabill.world/try?invited=1",
+    "trust_bureau": "https://fluxnimbusai.com/tandabill/trust/",
+    "mcp_streamable_http": "https://fluxnimbusai.com/mcp",
+    "live_status_api": "https://tandabill.world/api/live",
+    "support_center": "https://fluxnimbusai.com/tandabill/support/",
+    "ce_kaizen_feedback": "https://app.tandabill.world/api/ce-kaizen"
+  },
+  "governance": {
+    "chain_id": 480,
+    "world_miniapp_id": "app_d3f03e8bce15b7c4580069bf4ea882c2",
+    "protocol_fee_bps": 0,
+    "tokens": ["USDC", "WLD"],
+    "contracts": {
+      "router": "0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6",
+      "factory": "0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691",
+      "implementation": "0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a",
+      "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3"
+    }
+  }
+}
