@@ -37,7 +37,7 @@
   .skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:9;border-radius:0 0 10px 0}
   .skip-link:focus{left:8px}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  @media (max-width:639px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:popover-open{display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}}
+  @media (max-width:639px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:popover-open{display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;width:auto;z-index:9;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}nav.top[popover]::backdrop{background:rgba(9,11,16,.62);backdrop-filter:blur(3px)}}
   @supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
   @media (forced-colors:active){header.site,nav.top:popover-open{border:1px solid ButtonText}.hc1,.hc2{border:1px solid ButtonText}:focus-visible{outline:2px solid Highlight}}
   .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;margin-inline:-12px}
