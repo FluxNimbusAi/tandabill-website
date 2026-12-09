@@ -29,6 +29,7 @@
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-base);line-height:1.65;color:var(--ink);background:var(--paper)}
   main{max-width:46rem;margin:0 auto;padding:0 1.4rem}
   main::before{content:"";display:block;height:2px;border-radius:2px;margin-bottom:2.2rem;background:linear-gradient(90deg,var(--accent),transparent 55%)}
+  main>section:first-of-type{padding-top:2rem}
   section{padding:var(--section-pad) 0;border-bottom:1px solid var(--line)}
   section:last-of-type{border-bottom:none}
   h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
@@ -38,13 +39,13 @@
   .skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:9;border-radius:0 0 10px 0}
   .skip-link:focus{left:8px}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  @media (max-width:739px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}}
+  @media (max-width:739px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}nav.top a.nav-split{border-top:1px solid var(--line);margin-top:.25rem;padding-top:.25rem}}
   @supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
   @media (forced-colors:active){header.site,nav.top[popover]:is(:popover-open,.\:popover-open){border:1px solid ButtonText}.hc1,.hc2{border:1px solid ButtonText}:focus-visible{outline:2px solid Highlight}}
   .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;margin-inline:-8px;flex:0 0 auto}
   .wordmark b{color:var(--accent);font-weight:800}
   nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent;color:var(--ink)}
-  @media (min-width:740px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.1rem;font-size:var(--fs-tiny)}}
+  @media (min-width:740px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.1rem;font-size:var(--fs-tiny)}nav.top a.nav-split{border-left:1px solid var(--line);margin-left:.25rem;padding-left:.65rem}}
   nav.top a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:7px;flex:0 0 auto;white-space:nowrap}
   nav.top a:hover{color:var(--accent);text-decoration:none}
   h2{font-size:var(--fs-h2);margin-bottom:1.1rem;letter-spacing:-.01em}
@@ -74,9 +75,12 @@
   .lead-cta .anchor{font-size:var(--fs-small)}
   /* Live proof strip: three numbers, read from the public chain at load time;
      the figures below are the last verified snapshot if the read fails. */
-  .stats{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
-  .stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:var(--fs-small);color:var(--muted)}
+  .stats{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}
+  .stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;font-size:var(--fs-small);color:var(--muted)}
   .stat b{color:var(--accent);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .triad{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-top:.95rem}
+  .triad li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;font-size:var(--fs-tiny);color:var(--muted);line-height:1.35}
+  .triad li b{display:block;color:var(--ink);font-size:var(--fs-small)}
   .live-note{font-size:var(--fs-tiny);color:var(--muted);margin-top:.9rem}
   /* Phone tour: pure-CSS reconstructions of real app surfaces. Zero
      screenshots, zero binaries, real chain copy and numbers. */
@@ -111,10 +115,12 @@
   .lawline{font-size:var(--fs-small);color:var(--muted);margin-top:1.1rem;border-left:2px solid var(--pink);padding-left:.8rem}
   .lawline b{color:var(--ink)}
   .mech h3 a{color:var(--accent)}
-  .door-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 0}
+  .door-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.85rem 0 0}
   .door-btn{font:inherit;font-size:var(--fs-tiny);font-weight:700;min-height:44px;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
   .door-btn:hover{border-color:var(--accent);color:var(--ink)}
   .door-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(62,200,255,.12);color:var(--accent)}
+  .door-count{font-size:var(--fs-tiny);color:var(--muted);margin-top:.55rem;display:block}
+  .door-host{display:inline-block;margin-bottom:.35rem;font-size:var(--fs-nano);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.15rem .55rem}
   footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:var(--fs-small)}
   p>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
   li>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
@@ -196,7 +202,7 @@
   .rc-verify code{display:block;font-size:var(--fs-nano);color:var(--muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
   .rc-verify .rc-note,.rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
   @media (prefers-reduced-motion: reduce){#playground *{transition:none!important;animation:none!important}}
-.hero-ctas{display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.hero-ctas{display:flex;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
 .hc{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:var(--fs-small)}
 .hc1{background:var(--pink);color:#090B10}
 .hc2{border:1px solid var(--accent);color:var(--ink)}
@@ -214,7 +220,7 @@
     <a href="#how">How it settles</a>
     <a href="#trust">Why trust it</a>
     <a href="#doors">All doors</a>
-    <a href="/v3-flagship/">Cap simulator</a>
+    <a class="nav-split" href="/v3-flagship/">Cap simulator</a>
     <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">Trust Score</a>
     <a href="https://fluxnimbusai.com/tandabill/faq" rel="noopener">FAQ</a>
     <a href="https://fluxnimbusai.com/tandabill/support" rel="noopener">Support</a>
@@ -232,6 +238,11 @@
     <span class="stat" role="listitem"><b id="stat-settled">4</b> resolved on-chain</span>
     <span class="stat" role="listitem"><b>0</b> custody held by us</span>
   </div>
+  <ul class="triad" aria-label="Three core guarantees">
+    <li><b>Your own lockbox</b>Contract per bill</li>
+    <li><b>$0.00 fee</b>0 bps in MVP</li>
+    <li><b>72h exit</b>Auto self-refund</li>
+  </ul>
   <p class="live-note" id="live-foot">Live on World Chain · 8 bills, 4 resolved, 0 custody · zero protocol fees today · read from the public chain when you opened this page, last verified snapshot 2026-12-08. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
 </section>
 
@@ -470,28 +481,35 @@
     <button type="button" class="door-btn" data-door-filter="trust" aria-pressed="false">Check wallet trust</button>
     <button type="button" class="door-btn" data-door-filter="help" aria-pressed="false">Contracts &amp; support</button>
   </div>
+  <span class="door-count" id="door-count" aria-live="polite">Showing all 6 front doors</span>
   <div class="grid">
     <div class="mech" data-door-tags="start">
+      <span class="door-host">app.tandabill.world</span>
       <h3><a href="https://app.tandabill.world" rel="noopener">1. Live TandaBill App</a></h3>
       <p>Create, fund, confirm, claim, or self-rescue real splits on World Chain 480 with a $0.00 MVP protocol fee.</p>
     </div>
     <div class="mech" data-door-tags="start">
+      <span class="door-host">app.tandabill.world/try</span>
       <h3><a href="https://app.tandabill.world/try?invited=1" rel="noopener">2. 60-Second Quest Walkthrough</a></h3>
       <p>Simulate human, guest BiStander, and bounded AI agent splits and leave UX feedback with zero wallet required.</p>
     </div>
     <div class="mech" data-door-tags="trust">
+      <span class="door-host">fluxnimbusai.com/tandabill/trust</span>
       <h3><a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">3. 6-Chain Wallet Trust Score</a></h3>
       <p>Scan any World @username or 0x wallet for TandaHBS standing and Fair Escrow Comfort caps before you split.</p>
     </div>
     <div class="mech" data-door-tags="start trust help">
+      <span class="door-host">tandabill.world/v3-flagship</span>
       <h3><a href="/v3-flagship/">4. V3 Trust &amp; Cap Simulator</a></h3>
       <p>Test 5-band cap math, HBA mandate bounds, and red-team Sybil defenses interactively right on tandabill.world.</p>
     </div>
     <div class="mech" data-door-tags="trust">
+      <span class="door-host">fluxnimbusai.com/tandabill/rewards</span>
       <h3><a href="https://fluxnimbusai.com/tandabill/rewards/" rel="noopener">5. Trust Bands &amp; Community River</a></h3>
       <p>Preview post-V1 appreciation math and submit community Kaizen improvements through the Gate-0 portal.</p>
     </div>
     <div class="mech" data-door-tags="help">
+      <span class="door-host">fluxnimbusai.com/tandabill</span>
       <h3><a href="https://fluxnimbusai.com/tandabill/" rel="noopener">6. Multilingual Hub, FAQ &amp; Support</a></h3>
       <p>Full EN · ES · PT · ID guide, verified contract FAQ, and calm 72h self-rescue support at FluxNimbusAi.</p>
     </div>
@@ -594,6 +612,7 @@
   (function(){
     var bar=document.querySelector('[data-testid="doors-filter"]');
     var wrap=document.getElementById("doors");
+    var countEl=document.getElementById("door-count");
     if(!bar||!wrap)return;
     var btns=bar.querySelectorAll("[data-door-filter]");
     var cards=wrap.querySelectorAll("[data-door-tags]");
@@ -601,11 +620,15 @@
       var b=e.target&&e.target.closest?e.target.closest("[data-door-filter]"):null;
       if(!b)return;
       var f=b.getAttribute("data-door-filter")||"all";
+      var vis=0;
       for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i]===b?"true":"false");
       for(var j=0;j<cards.length;j++){
         var tags=(cards[j].getAttribute("data-door-tags")||"").split(/\s+/);
-        cards[j].hidden=(f!=="all"&&tags.indexOf(f)===-1);
+        var hide=(f!=="all"&&tags.indexOf(f)===-1);
+        cards[j].hidden=hide;
+        if(!hide)vis++;
       }
+      if(countEl)countEl.textContent=(f==="all"?"Showing all ":"Showing ")+vis+" of "+cards.length+" front doors";
     });
   })();
 })();
