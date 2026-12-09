@@ -25,26 +25,28 @@
      code, zero binary page weight. */
   :root{color-scheme:dark;--nl-bg:#090b10;--nl-surface:#111520;--nl-surface-raised:#171c2b;--nl-border:rgba(255,255,255,.12);--nl-text:#f4f6fb;--nl-text-muted:#a7adc0;--nl-blue:#3ec8ff;--nl-pink:#ff3e7f;--nl-mint:#34d399;--nl-amber:#f59e0b;--nl-cta-ink:#090b10;--ink:var(--nl-text);--paper:var(--nl-bg);--accent:var(--nl-blue);--pink:var(--nl-pink);--muted:var(--nl-text-muted);--line:rgba(255,255,255,.07);--card:var(--nl-surface);--surface-2:var(--nl-surface-raised);--fs-nano:.56rem;--fs-tiny:.72rem;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,7vw,3.1rem);--section-pad:4.2rem}
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-base);line-height:1.65;color:var(--ink);background:var(--paper)}
   main{max-width:46rem;margin:0 auto;padding:0 1.4rem}
   main::before{content:"";display:block;height:2px;border-radius:2px;margin-bottom:2.2rem;background:linear-gradient(90deg,var(--accent),transparent 55%)}
+  main>section:first-of-type{padding-top:2rem}
   section{padding:var(--section-pad) 0;border-bottom:1px solid var(--line)}
   section:last-of-type{border-bottom:none}
   h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
   h1 span{color:var(--accent)}
-  header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0;flex-wrap:nowrap;min-height:56px;max-height:60px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
+  header.site{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem 0;flex-wrap:nowrap;min-height:56px;max-height:60px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
   .menu-btn{display:none;background:none;border:1px solid var(--line);color:inherit;border-radius:10px;padding:.45rem .7rem;font:inherit;min-height:44px;cursor:pointer}
   .skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:9;border-radius:0 0 10px 0}
   .skip-link:focus{left:8px}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  @media (max-width:639px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:popover-open{display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;width:auto;z-index:9;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}nav.top[popover]::backdrop{background:rgba(9,11,16,.62);backdrop-filter:blur(3px)}}
+  @media (max-width:739px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;width:auto;z-index:9;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}nav.top[popover]::backdrop{background:rgba(9,11,16,.62);backdrop-filter:blur(3px)}nav.top a.nav-split{border-top:1px solid var(--line);margin-top:.25rem;padding-top:.25rem}}
   @supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
-  @media (forced-colors:active){header.site,nav.top:popover-open{border:1px solid ButtonText}.hc1,.hc2{border:1px solid ButtonText}:focus-visible{outline:2px solid Highlight}}
-  .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;margin-inline:-12px}
+  @media (forced-colors:active){header.site,nav.top[popover]:is(:popover-open,.\:popover-open){border:1px solid ButtonText}.hc1,.hc2{border:1px solid ButtonText}:focus-visible{outline:2px solid Highlight}}
+  .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;margin-inline:-8px;flex:0 0 auto}
   .wordmark b{color:var(--accent);font-weight:800}
   nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent;color:var(--ink)}
-  @media (min-width:640px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.2rem;font-size:var(--fs-tiny)}}
-  nav.top a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;flex:0 0 auto;white-space:nowrap}
+  @media (min-width:740px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.1rem;font-size:var(--fs-tiny)}nav.top a.nav-split{border-left:1px solid var(--line);margin-left:.25rem;padding-left:.65rem}}
+  nav.top a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:7px;flex:0 0 auto;white-space:nowrap}
   nav.top a:hover{color:var(--accent);text-decoration:none}
   h2{font-size:var(--fs-h2);margin-bottom:1.1rem;letter-spacing:-.01em}
   h3{font-size:var(--fs-h3);margin-bottom:.3rem}
@@ -73,9 +75,12 @@
   .lead-cta .anchor{font-size:var(--fs-small)}
   /* Live proof strip: three numbers, read from the public chain at load time;
      the figures below are the last verified snapshot if the read fails. */
-  .stats{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
-  .stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:var(--fs-small);color:var(--muted)}
+  .stats{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}
+  .stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;font-size:var(--fs-small);color:var(--muted)}
   .stat b{color:var(--accent);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .triad{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-top:.95rem}
+  .triad li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;font-size:var(--fs-tiny);color:var(--muted);line-height:1.35}
+  .triad li b{display:block;color:var(--ink);font-size:var(--fs-small)}
   .live-note{font-size:var(--fs-tiny);color:var(--muted);margin-top:.9rem}
   /* Phone tour: pure-CSS reconstructions of real app surfaces. Zero
      screenshots, zero binaries, real chain copy and numbers. */
@@ -110,6 +115,12 @@
   .lawline{font-size:var(--fs-small);color:var(--muted);margin-top:1.1rem;border-left:2px solid var(--pink);padding-left:.8rem}
   .lawline b{color:var(--ink)}
   .mech h3 a{color:var(--accent)}
+  .door-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.85rem 0 0}
+  .door-btn{font:inherit;font-size:var(--fs-tiny);font-weight:700;min-height:44px;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+  .door-btn:hover{border-color:var(--accent);color:var(--ink)}
+  .door-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(62,200,255,.12);color:var(--accent)}
+  .door-count{font-size:var(--fs-tiny);color:var(--muted);margin-top:.55rem;display:block}
+  .door-host{display:inline-block;margin-bottom:.35rem;font-size:var(--fs-nano);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.15rem .55rem}
   footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:var(--fs-small)}
   p>a:not(.cta){display:inline-block;padding:13px 12px;margin:-13px -12px}
   li>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
@@ -191,10 +202,10 @@
   .rc-verify code{display:block;font-size:var(--fs-nano);color:var(--muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
   .rc-verify .rc-note,.rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
   @media (prefers-reduced-motion: reduce){#playground *{transition:none!important;animation:none!important}}
-.hero-ctas{display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
-.hc{padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
-.hc1{background:var(--pink);color:#12140f}
-.hc2{border:1px solid var(--accent);color:inherit}
+.hero-ctas{display:flex;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
+.hc{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:var(--fs-small)}
+.hc1{background:var(--pink);color:#090B10}
+.hc2{border:1px solid var(--accent);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -203,15 +214,16 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site">
   <a class="wordmark" href="/" aria-label="TandaBill home"><img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark"><span>Tanda<b>Bill</b></span></a>
-  <button class="menu-btn" type="button" popovertarget="site-menu" aria-label="Open menu">Menu</button>
+  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
   <nav class="top" id="site-menu" popover aria-label="Primary">
     <a href="#playground">Try it</a>
     <a href="#how">How it settles</a>
     <a href="#trust">Why trust it</a>
+    <a href="#doors">All doors</a>
+    <a class="nav-split" href="/v3-flagship/">Cap simulator</a>
     <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">Trust Score</a>
-    <a href="https://fluxnimbusai.com/tandabill/faq">Security FAQ</a>
-    <a href="https://fluxnimbusai.com/tandabill/support">Support</a>
-    <a href="https://fluxnimbusai.com/tandabill/">TandaBill Hub</a>
+    <a href="https://fluxnimbusai.com/tandabill/faq" rel="noopener">FAQ</a>
+    <a href="https://fluxnimbusai.com/tandabill/support" rel="noopener">Support</a>
   </nav>
 </header>
 
@@ -226,6 +238,11 @@
     <span class="stat" role="listitem"><b id="stat-settled">4</b> resolved on-chain</span>
     <span class="stat" role="listitem"><b>0</b> custody held by us</span>
   </div>
+  <ul class="triad" aria-label="Three core guarantees">
+    <li><b>Your own lockbox</b>Contract per bill</li>
+    <li><b>$0.00 fee</b>0 bps in MVP</li>
+    <li><b>72h exit</b>Auto self-refund</li>
+  </ul>
   <p class="live-note" id="live-foot">Live on World Chain · 8 bills, 4 resolved, 0 custody · zero protocol fees today · read from the public chain when you opened this page, last verified snapshot 2026-12-08. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
 </section>
 
@@ -387,14 +404,14 @@
               <div class="mpill" id="pill-latest">Latest settled · 0.20 WLD · Paid out in full</div>
               <div class="brow"><span>paid from the bill's own contract</span><small>every step is a tx anyone can open</small></div>
             </div>
-            <div class="ph-tabs"><span class="on">Home</span><span>New</span><span>Explorer</span><span>Profile</span></div>
+            <div class="ph-tabs"><span class="on">Home</span><span>Bills</span><span>New</span><span>Explorer</span><span>Profile</span></div>
           </div>
         </div>
         <figcaption><b>01 · LIVE</b> Latest settlement</figcaption>
       </figure>
 
       <figure class="shot">
-        <div class="ph" role="img" aria-label="Chain census screen: World Chain 480, bills 8, settled 3">
+        <div class="ph" role="img" aria-label="Chain census screen: World Chain 480, bills 8, resolved 4">
           <div class="ph-screen">
             <div class="ph-status"><span>9:41</span><span><i>480</i> · mainnet</span></div>
             <div class="ph-title">Chain census</div>
@@ -408,7 +425,7 @@
               </div>
               <div class="banner">open this page tomorrow, watch the numbers move</div>
             </div>
-            <div class="ph-tabs"><span>Home</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
+            <div class="ph-tabs"><span>Home</span><span>Bills</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
           </div>
         </div>
         <figcaption><b>02 · PUBLIC</b> Chain census</figcaption>
@@ -424,7 +441,7 @@
               <div class="brow"><span>0.10 USDC</span><small><span class="pill">Paid out in full</span> · claimed per-seat via claimSettlement()</small></div>
               <div class="brow"><span>receipt = on-chain event</span><small>same bytes on the explorer</small></div>
             </div>
-            <div class="ph-tabs"><span>Home</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
+            <div class="ph-tabs"><span>Home</span><span>Bills</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
           </div>
         </div>
         <figcaption><b>03 · YOURS</b> Your share, claimed</figcaption>
@@ -453,6 +470,51 @@
   </div>
   <p class="lawline">Same rule, one more time because it matters: $TANDA is appreciation only, never money at checkout.</p>
 </section>
+
+<section id="doors" data-testid="ecosystem-doors">
+  <span class="tag">Front-door directory · every surface, one map</span>
+  <h2>Every door, organized in one place</h2>
+  <p class="lead">Start a real split, practice without a wallet, check any friend&apos;s 6-chain wallet standing, or verify our contracts and support guides.</p>
+  <div class="door-filters" data-testid="doors-filter" role="group" aria-label="Filter front doors">
+    <button type="button" class="door-btn" data-door-filter="all" aria-pressed="true">All 6 doors</button>
+    <button type="button" class="door-btn" data-door-filter="start" aria-pressed="false">First visit ($0 demo)</button>
+    <button type="button" class="door-btn" data-door-filter="trust" aria-pressed="false">Check wallet trust</button>
+    <button type="button" class="door-btn" data-door-filter="help" aria-pressed="false">Contracts &amp; support</button>
+  </div>
+  <span class="door-count" id="door-count" aria-live="polite">Showing all 6 front doors</span>
+  <div class="grid">
+    <div class="mech" data-door-tags="start">
+      <span class="door-host">app.tandabill.world</span>
+      <h3><a href="https://app.tandabill.world" rel="noopener">1. Live TandaBill App</a></h3>
+      <p>Create, fund, confirm, claim, or self-rescue real splits on World Chain 480 with a $0.00 MVP protocol fee.</p>
+    </div>
+    <div class="mech" data-door-tags="start">
+      <span class="door-host">app.tandabill.world/try</span>
+      <h3><a href="https://app.tandabill.world/try?invited=1" rel="noopener">2. 60-Second Quest Walkthrough</a></h3>
+      <p>Simulate human, guest BiStander, and bounded AI agent splits and leave UX feedback with zero wallet required.</p>
+    </div>
+    <div class="mech" data-door-tags="trust">
+      <span class="door-host">fluxnimbusai.com/tandabill/trust</span>
+      <h3><a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">3. 6-Chain Wallet Trust Score</a></h3>
+      <p>Scan any World @username or 0x wallet for TandaHBS standing and Fair Escrow Comfort caps before you split.</p>
+    </div>
+    <div class="mech" data-door-tags="start trust help">
+      <span class="door-host">tandabill.world/v3-flagship</span>
+      <h3><a href="/v3-flagship/">4. V3 Trust &amp; Cap Simulator</a></h3>
+      <p>Test 5-band cap math, HBA mandate bounds, and red-team Sybil defenses interactively right on tandabill.world.</p>
+    </div>
+    <div class="mech" data-door-tags="trust">
+      <span class="door-host">fluxnimbusai.com/tandabill/rewards</span>
+      <h3><a href="https://fluxnimbusai.com/tandabill/rewards/" rel="noopener">5. Trust Bands &amp; Community River</a></h3>
+      <p>Preview post-V1 appreciation math and submit community Kaizen improvements through the Gate-0 portal.</p>
+    </div>
+    <div class="mech" data-door-tags="help">
+      <span class="door-host">fluxnimbusai.com/tandabill</span>
+      <h3><a href="https://fluxnimbusai.com/tandabill/" rel="noopener">6. Multilingual Hub, FAQ &amp; Support</a></h3>
+      <p>Full EN · ES · PT · ID guide, verified contract FAQ, and calm 72h self-rescue support at FluxNimbusAi.</p>
+    </div>
+  </div>
+</section>
         <section>
   <h2>Ready when you are</h2>
   <p class="lead">One button, one minute. Bring your group, split the check, and watch the receipts land on a public chain.</p>
@@ -473,7 +535,7 @@
 <a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">TandaRouter · front door that never holds money, forwards payments to escrow, holds nothing<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
 </details>
 <footer>
-  Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a> · <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">TandaHBS Trust Score</a> · <a href="https://fluxnimbusai.com/tandabill/support">Support &amp; self-rescue</a> · <a href="https://fluxnimbusai.com/tandabill/">TandaBill Hub</a> · <a href="https://t.me/TandaBill" rel="noopener">Telegram (@TandaBill)</a>
+  Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a> · <a href="/v3-flagship/">Cap simulator</a> · <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">TandaHBS Trust Score</a> · <a href="https://fluxnimbusai.com/tandabill/support" rel="noopener">Support &amp; self-rescue</a> · <a href="https://fluxnimbusai.com/tandabill/" rel="noopener">TandaBill Hub</a> · <a href="https://t.me/TandaBill" rel="noopener">Telegram (@TandaBill)</a>
 </footer>
 
 </main>
@@ -496,8 +558,8 @@
     if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","resolved:",d.bills_resolved)}
     if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" resolved, 0 custody · $0.00 fee (0 bps) · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
   }).catch(function(){});
-  /* wave-11 popover sync: >=640px the nav is inline, never a popover */
-  var mq=window.matchMedia("(min-width:640px)");
+  /* wave-11 popover sync: >=740px the nav is inline, never a popover */
+  var mq=window.matchMedia("(min-width:740px)");
   var nv=document.getElementById("site-menu");
   function syncNav(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility()){nv.hidePopover()}}
   mq.addEventListener?mq.addEventListener("change",syncNav):mq.addListener(syncNav);
@@ -546,6 +608,28 @@
       }
     });
     paint();
+  })();
+  (function(){
+    var bar=document.querySelector('[data-testid="doors-filter"]');
+    var wrap=document.getElementById("doors");
+    var countEl=document.getElementById("door-count");
+    if(!bar||!wrap)return;
+    var btns=bar.querySelectorAll("[data-door-filter]");
+    var cards=wrap.querySelectorAll("[data-door-tags]");
+    bar.addEventListener("click",function(e){
+      var b=e.target&&e.target.closest?e.target.closest("[data-door-filter]"):null;
+      if(!b)return;
+      var f=b.getAttribute("data-door-filter")||"all";
+      var vis=0;
+      for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i]===b?"true":"false");
+      for(var j=0;j<cards.length;j++){
+        var tags=(cards[j].getAttribute("data-door-tags")||"").split(/\s+/);
+        var hide=(f!=="all"&&tags.indexOf(f)===-1);
+        cards[j].hidden=hide;
+        if(!hide)vis++;
+      }
+      if(countEl)countEl.textContent=(f==="all"?"Showing all ":"Showing ")+vis+" of "+cards.length+" front doors";
+    });
   })();
 })();
 </script>

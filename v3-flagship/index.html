@@ -5,10 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TandaBill V3 Flagship — TandaHBS v0.3 &amp; PSTI Simulator</title>
   <meta name="description" content="TandaBill V3 Flagship interactive simulator for TandaHBS v0.3 positive-sum behavioral trust tiers, fair bill splitting on World Chain (480), and Proof-of-Human safety caps.">
+  <link rel="icon" type="image/png" href="/assets/brand/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-stage">Skip to content</a>
   <header class="stage">
+    <div class="containment-bar">
+      <a class="wordmark" href="/" aria-label="tandabill.world Home">
+        <img src="/assets/brand/navbar-mark.png" width="26" height="26" alt="TandaBill brand mark">
+        <span>Tanda<b>Bill</b></span>
+      </a>
+      <nav class="door-pills" aria-label="TandaBill Front Doors">
+        <a href="/">← Back to Home</a>
+        <a href="https://app.tandabill.world" rel="noopener">Open Live App</a>
+        <a href="https://app.tandabill.world/try?invited=1" rel="noopener">60s CYOA Quest</a>
+        <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">Scan Real Wallet</a>
+      </nav>
+    </div>
+    <nav class="breadcrumb" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="/">tandabill.world Home</a></li>
+        <li><a href="/v3-flagship/" aria-current="page">V3 Trust &amp; Cap Simulator</a></li>
+      </ol>
+    </nav>
     <div class="topbar">
       <div>
         <span class="badge">World Chain 480 · Mainnet · 0 fee MVP</span>
@@ -24,7 +45,7 @@
     <p class="subtitle" id="pageSubtitle">Zero custody, $0.00 (0 bps) protocol fee MVP, direct per-seat claimSettlement(), and permissionless 72h refundExpired() on World Chain Mainnet (480).</p>
   </header>
 
-  <main class="stage">
+  <main id="main-stage" class="stage">
     <section class="card" aria-labelledby="tiersHeading">
       <h2 id="tiersHeading">Deal Scale &amp; Settlement Law</h2>
       <div class="tier-tabs" id="tierTabs" role="tablist" aria-labelledby="tiersHeading">
@@ -117,7 +138,14 @@
 
   <footer class="foot">
     <span>FluxNimbusAi · Chain 480 · <code>app_d3f03e8bce15b7c4580069bf4ea882c2</code></span>
-    <span>Support: <a href="mailto:support@fluxnimbusai.com">support@fluxnimbusai.com</a></span>
+    <span class="foot-links">
+      <a href="/">tandabill.world Home</a> ·
+      <a href="https://app.tandabill.world" rel="noopener">Live App</a> ·
+      <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">TandaHBS Trust Score</a> ·
+      <a href="https://fluxnimbusai.com/tandabill/" rel="noopener">TandaBill Hub</a> ·
+      <a href="https://fluxnimbusai.com/tandabill/faq/" rel="noopener">Security FAQ</a> ·
+      <a href="mailto:support@fluxnimbusai.com">Support</a>
+    </span>
   </footer>
 
   <script src="./data.js"></script>
