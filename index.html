@@ -25,6 +25,7 @@
      code, zero binary page weight. */
   :root{--ink:#e8eaf2;--paper:#0a0b10;--accent:#3ec8ff;--pink:#ff3e7f;--muted:#a7adc0;--line:rgba(255,255,255,.07);--card:#12141d;--surface-2:#171a25;--fs-nano:.56rem;--fs-tiny:.72rem;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,7vw,3.1rem);--section-pad:4.2rem}
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-base);line-height:1.65;color:var(--ink);background:var(--paper)}
   main{max-width:46rem;margin:0 auto;padding:0 1.4rem}
   main::before{content:"";display:block;height:2px;border-radius:2px;margin-bottom:2.2rem;background:linear-gradient(90deg,var(--accent),transparent 55%)}
@@ -32,19 +33,19 @@
   section:last-of-type{border-bottom:none}
   h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
   h1 span{color:var(--accent)}
-  header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0;flex-wrap:nowrap;min-height:56px;max-height:60px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
+  header.site{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem 0;flex-wrap:nowrap;min-height:56px;max-height:60px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
   .menu-btn{display:none;background:none;border:1px solid var(--line);color:inherit;border-radius:10px;padding:.45rem .7rem;font:inherit;min-height:44px;cursor:pointer}
   .skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:9;border-radius:0 0 10px 0}
   .skip-link:focus{left:8px}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  @media (max-width:639px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:popover-open{display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}}
+  @media (max-width:739px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}}
   @supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
-  @media (forced-colors:active){header.site,nav.top:popover-open{border:1px solid ButtonText}.hc1,.hc2{border:1px solid ButtonText}:focus-visible{outline:2px solid Highlight}}
-  .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;margin-inline:-12px}
+  @media (forced-colors:active){header.site,nav.top[popover]:is(:popover-open,.\:popover-open){border:1px solid ButtonText}.hc1,.hc2{border:1px solid ButtonText}:focus-visible{outline:2px solid Highlight}}
+  .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;margin-inline:-8px;flex:0 0 auto}
   .wordmark b{color:var(--accent);font-weight:800}
   nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent;color:var(--ink)}
-  @media (min-width:640px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.2rem;font-size:var(--fs-tiny)}}
-  nav.top a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;flex:0 0 auto;white-space:nowrap}
+  @media (min-width:740px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.1rem;font-size:var(--fs-tiny)}}
+  nav.top a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:7px;flex:0 0 auto;white-space:nowrap}
   nav.top a:hover{color:var(--accent);text-decoration:none}
   h2{font-size:var(--fs-h2);margin-bottom:1.1rem;letter-spacing:-.01em}
   h3{font-size:var(--fs-h3);margin-bottom:.3rem}
@@ -192,9 +193,9 @@
   .rc-verify .rc-note,.rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
   @media (prefers-reduced-motion: reduce){#playground *{transition:none!important;animation:none!important}}
 .hero-ctas{display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
-.hc{padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
-.hc1{background:var(--pink);color:#12140f}
-.hc2{border:1px solid var(--accent);color:inherit}
+.hc{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:var(--fs-small)}
+.hc1{background:var(--pink);color:#090B10}
+.hc2{border:1px solid var(--accent);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -203,15 +204,16 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site">
   <a class="wordmark" href="/" aria-label="TandaBill home"><img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark"><span>Tanda<b>Bill</b></span></a>
-  <button class="menu-btn" type="button" popovertarget="site-menu" aria-label="Open menu">Menu</button>
+  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
   <nav class="top" id="site-menu" popover aria-label="Primary">
     <a href="#playground">Try it</a>
     <a href="#how">How it settles</a>
     <a href="#trust">Why trust it</a>
+    <a href="#doors">All doors</a>
+    <a href="/v3-flagship/">Cap simulator</a>
     <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">Trust Score</a>
-    <a href="https://fluxnimbusai.com/tandabill/faq">Security FAQ</a>
-    <a href="https://fluxnimbusai.com/tandabill/support">Support</a>
-    <a href="https://fluxnimbusai.com/tandabill/">TandaBill Hub</a>
+    <a href="https://fluxnimbusai.com/tandabill/faq" rel="noopener">FAQ</a>
+    <a href="https://fluxnimbusai.com/tandabill/support" rel="noopener">Support</a>
   </nav>
 </header>
 
@@ -387,14 +389,14 @@
               <div class="mpill" id="pill-latest">Latest settled · 0.20 WLD · Paid out in full</div>
               <div class="brow"><span>paid from the bill's own contract</span><small>every step is a tx anyone can open</small></div>
             </div>
-            <div class="ph-tabs"><span class="on">Home</span><span>New</span><span>Explorer</span><span>Profile</span></div>
+            <div class="ph-tabs"><span class="on">Home</span><span>Bills</span><span>New</span><span>Explorer</span><span>Profile</span></div>
           </div>
         </div>
         <figcaption><b>01 · LIVE</b> Latest settlement</figcaption>
       </figure>
 
       <figure class="shot">
-        <div class="ph" role="img" aria-label="Chain census screen: World Chain 480, bills 8, settled 3">
+        <div class="ph" role="img" aria-label="Chain census screen: World Chain 480, bills 8, resolved 4">
           <div class="ph-screen">
             <div class="ph-status"><span>9:41</span><span><i>480</i> · mainnet</span></div>
             <div class="ph-title">Chain census</div>
@@ -408,7 +410,7 @@
               </div>
               <div class="banner">open this page tomorrow, watch the numbers move</div>
             </div>
-            <div class="ph-tabs"><span>Home</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
+            <div class="ph-tabs"><span>Home</span><span>Bills</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
           </div>
         </div>
         <figcaption><b>02 · PUBLIC</b> Chain census</figcaption>
@@ -424,7 +426,7 @@
               <div class="brow"><span>0.10 USDC</span><small><span class="pill">Paid out in full</span> · claimed per-seat via claimSettlement()</small></div>
               <div class="brow"><span>receipt = on-chain event</span><small>same bytes on the explorer</small></div>
             </div>
-            <div class="ph-tabs"><span>Home</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
+            <div class="ph-tabs"><span>Home</span><span>Bills</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
           </div>
         </div>
         <figcaption><b>03 · YOURS</b> Your share, claimed</figcaption>
@@ -453,6 +455,38 @@
   </div>
   <p class="lawline">Same rule, one more time because it matters: $TANDA is appreciation only, never money at checkout.</p>
 </section>
+
+<section id="doors" data-testid="ecosystem-doors">
+  <span class="tag">Front-door directory · every surface, one map</span>
+  <h2>Every door, organized in one place</h2>
+  <p class="lead">Start a real split, practice without a wallet, check any friend's 6-chain wallet standing, or verify our contracts and support guides.</p>
+  <div class="grid">
+    <div class="mech">
+      <h3><a href="https://app.tandabill.world" rel="noopener">1. Live TandaBill App</a></h3>
+      <p>Create, fund, confirm, claim, or self-rescue real splits on World Chain 480 with a $0.00 MVP protocol fee.</p>
+    </div>
+    <div class="mech">
+      <h3><a href="https://app.tandabill.world/try?invited=1" rel="noopener">2. 60-Second Quest Walkthrough</a></h3>
+      <p>Simulate human, guest BiStander, and bounded AI agent splits and leave UX feedback with zero wallet required.</p>
+    </div>
+    <div class="mech">
+      <h3><a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">3. 6-Chain Wallet Trust Score</a></h3>
+      <p>Scan any World @username or 0x wallet for TandaHBS standing and Fair Escrow Comfort caps before you split.</p>
+    </div>
+    <div class="mech">
+      <h3><a href="/v3-flagship/">4. V3 Trust &amp; Cap Simulator</a></h3>
+      <p>Test 5-band cap math, HBA mandate bounds, and red-team Sybil defenses interactively right on tandabill.world.</p>
+    </div>
+    <div class="mech">
+      <h3><a href="https://fluxnimbusai.com/tandabill/rewards/" rel="noopener">5. Trust Bands &amp; Community River</a></h3>
+      <p>Preview post-V1 appreciation math and submit community Kaizen improvements through the Gate-0 portal.</p>
+    </div>
+    <div class="mech">
+      <h3><a href="https://fluxnimbusai.com/tandabill/" rel="noopener">6. Multilingual Hub, FAQ &amp; Support</a></h3>
+      <p>Full EN · ES · PT · ID guide, verified contract FAQ, and calm 72h self-rescue support at FluxNimbusAi.</p>
+    </div>
+  </div>
+</section>
         <section>
   <h2>Ready when you are</h2>
   <p class="lead">One button, one minute. Bring your group, split the check, and watch the receipts land on a public chain.</p>
@@ -473,7 +507,7 @@
 <a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">TandaRouter · front door that never holds money, forwards payments to escrow, holds nothing<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
 </details>
 <footer>
-  Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a> · <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">TandaHBS Trust Score</a> · <a href="https://fluxnimbusai.com/tandabill/support">Support &amp; self-rescue</a> · <a href="https://fluxnimbusai.com/tandabill/">TandaBill Hub</a> · <a href="https://t.me/TandaBill" rel="noopener">Telegram (@TandaBill)</a>
+  Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a> · <a href="/v3-flagship/">Cap simulator</a> · <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">TandaHBS Trust Score</a> · <a href="https://fluxnimbusai.com/tandabill/support" rel="noopener">Support &amp; self-rescue</a> · <a href="https://fluxnimbusai.com/tandabill/" rel="noopener">TandaBill Hub</a> · <a href="https://t.me/TandaBill" rel="noopener">Telegram (@TandaBill)</a>
 </footer>
 
 </main>
@@ -496,8 +530,8 @@
     if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","resolved:",d.bills_resolved)}
     if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" resolved, 0 custody · $0.00 fee (0 bps) · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
   }).catch(function(){});
-  /* wave-11 popover sync: >=640px the nav is inline, never a popover */
-  var mq=window.matchMedia("(min-width:640px)");
+  /* wave-11 popover sync: >=740px the nav is inline, never a popover */
+  var mq=window.matchMedia("(min-width:740px)");
   var nv=document.getElementById("site-menu");
   function syncNav(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility()){nv.hidePopover()}}
   mq.addEventListener?mq.addEventListener("change",syncNav):mq.addListener(syncNav);
