@@ -111,6 +111,10 @@
   .lawline{font-size:var(--fs-small);color:var(--muted);margin-top:1.1rem;border-left:2px solid var(--pink);padding-left:.8rem}
   .lawline b{color:var(--ink)}
   .mech h3 a{color:var(--accent)}
+  .door-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 0}
+  .door-btn{font:inherit;font-size:var(--fs-tiny);font-weight:700;min-height:44px;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+  .door-btn:hover{border-color:var(--accent);color:var(--ink)}
+  .door-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(62,200,255,.12);color:var(--accent)}
   footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:var(--fs-small)}
   p>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
   li>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
@@ -459,29 +463,35 @@
 <section id="doors" data-testid="ecosystem-doors">
   <span class="tag">Front-door directory · every surface, one map</span>
   <h2>Every door, organized in one place</h2>
-  <p class="lead">Start a real split, practice without a wallet, check any friend's 6-chain wallet standing, or verify our contracts and support guides.</p>
+  <p class="lead">Start a real split, practice without a wallet, check any friend&apos;s 6-chain wallet standing, or verify our contracts and support guides.</p>
+  <div class="door-filters" data-testid="doors-filter" role="group" aria-label="Filter front doors">
+    <button type="button" class="door-btn" data-door-filter="all" aria-pressed="true">All 6 doors</button>
+    <button type="button" class="door-btn" data-door-filter="start" aria-pressed="false">First visit ($0 demo)</button>
+    <button type="button" class="door-btn" data-door-filter="trust" aria-pressed="false">Check wallet trust</button>
+    <button type="button" class="door-btn" data-door-filter="help" aria-pressed="false">Contracts &amp; support</button>
+  </div>
   <div class="grid">
-    <div class="mech">
+    <div class="mech" data-door-tags="start">
       <h3><a href="https://app.tandabill.world" rel="noopener">1. Live TandaBill App</a></h3>
       <p>Create, fund, confirm, claim, or self-rescue real splits on World Chain 480 with a $0.00 MVP protocol fee.</p>
     </div>
-    <div class="mech">
+    <div class="mech" data-door-tags="start">
       <h3><a href="https://app.tandabill.world/try?invited=1" rel="noopener">2. 60-Second Quest Walkthrough</a></h3>
       <p>Simulate human, guest BiStander, and bounded AI agent splits and leave UX feedback with zero wallet required.</p>
     </div>
-    <div class="mech">
+    <div class="mech" data-door-tags="trust">
       <h3><a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">3. 6-Chain Wallet Trust Score</a></h3>
       <p>Scan any World @username or 0x wallet for TandaHBS standing and Fair Escrow Comfort caps before you split.</p>
     </div>
-    <div class="mech">
+    <div class="mech" data-door-tags="start trust help">
       <h3><a href="/v3-flagship/">4. V3 Trust &amp; Cap Simulator</a></h3>
       <p>Test 5-band cap math, HBA mandate bounds, and red-team Sybil defenses interactively right on tandabill.world.</p>
     </div>
-    <div class="mech">
+    <div class="mech" data-door-tags="trust">
       <h3><a href="https://fluxnimbusai.com/tandabill/rewards/" rel="noopener">5. Trust Bands &amp; Community River</a></h3>
       <p>Preview post-V1 appreciation math and submit community Kaizen improvements through the Gate-0 portal.</p>
     </div>
-    <div class="mech">
+    <div class="mech" data-door-tags="help">
       <h3><a href="https://fluxnimbusai.com/tandabill/" rel="noopener">6. Multilingual Hub, FAQ &amp; Support</a></h3>
       <p>Full EN · ES · PT · ID guide, verified contract FAQ, and calm 72h self-rescue support at FluxNimbusAi.</p>
     </div>
@@ -580,6 +590,23 @@
       }
     });
     paint();
+  })();
+  (function(){
+    var bar=document.querySelector('[data-testid="doors-filter"]');
+    var wrap=document.getElementById("doors");
+    if(!bar||!wrap)return;
+    var btns=bar.querySelectorAll("[data-door-filter]");
+    var cards=wrap.querySelectorAll("[data-door-tags]");
+    bar.addEventListener("click",function(e){
+      var b=e.target&&e.target.closest?e.target.closest("[data-door-filter]"):null;
+      if(!b)return;
+      var f=b.getAttribute("data-door-filter")||"all";
+      for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i]===b?"true":"false");
+      for(var j=0;j<cards.length;j++){
+        var tags=(cards[j].getAttribute("data-door-tags")||"").split(/\s+/);
+        cards[j].hidden=(f!=="all"&&tags.indexOf(f)===-1);
+      }
+    });
   })();
 })();
 </script>
