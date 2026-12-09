@@ -57,17 +57,50 @@ function getHeader(headers, lowerName) {
   return "";
 }
 
+const MAX_RAW_BODY_BYTES = 262144;
+
 async function readRawBody(req) {
-  if (Buffer.isBuffer(req.body)) return req.body;
-  if (typeof req.body === "string") return Buffer.from(req.body, "utf8");
+  if (Buffer.isBuffer(req.body)) {
+    if (req.body.length > MAX_RAW_BODY_BYTES) {
+      const err = new Error("payload_too_large");
+      err.statusCode = 413;
+      throw err;
+    }
+    return req.body;
+  }
+  if (typeof req.body === "string") {
+    const buf = Buffer.from(req.body, "utf8");
+    if (buf.length > MAX_RAW_BODY_BYTES) {
+      const err = new Error("payload_too_large");
+      err.statusCode = 413;
+      throw err;
+    }
+    return buf;
+  }
   if (req.body && typeof req.body === "object") {
     // A parser ran despite bodyParser:false — best-effort compact
     // re-serialization; Svix serializes compact, so this round-trips in
     // practice. Raw stream below is always preferred when available.
-    return Buffer.from(JSON.stringify(req.body), "utf8");
+    const buf = Buffer.from(JSON.stringify(req.body), "utf8");
+    if (buf.length > MAX_RAW_BODY_BYTES) {
+      const err = new Error("payload_too_large");
+      err.statusCode = 413;
+      throw err;
+    }
+    return buf;
   }
   const chunks = [];
-  for await (const c of req) chunks.push(c);
+  let total = 0;
+  for await (const c of req) {
+    const buf = typeof c === "string" ? Buffer.from(c, "utf8") : Buffer.from(c);
+    total += buf.length;
+    if (total > MAX_RAW_BODY_BYTES) {
+      const err = new Error("payload_too_large");
+      err.statusCode = 413;
+      throw err;
+    }
+    chunks.push(buf);
+  }
   return Buffer.concat(chunks);
 }
 
@@ -132,8 +165,11 @@ function checkAndClaimDelivery(deliveryId, now = Date.now()) {
 
 function summarize(evt) {
   const id = String(evt.message_id || evt.id || evt.event_id || "");
+  const cleanEvent = String(evt.event_type || evt.type || "unknown")
+    .replace(/[^A-Za-z0-9._:-]/g, "_")
+    .slice(0, 60) || "unknown";
   return {
-    event: String(evt.event_type || evt.type || "unknown").slice(0, 60),
+    event: cleanEvent,
     at: new Date().toISOString(),
     ref: id ? createHash("sha256").update(id).digest("hex").slice(0, 12) : "n/a",
   };
@@ -147,7 +183,15 @@ export default async function handler(req, res, deps = {}) {
   if (!secret || !tracker || !ghToken || !TRACKER_REF_RE.test(tracker))
     return res.status(501).json({ error: "receiver not wired (missing env)" });
 
-  const raw = await readRawBody(req);
+  let raw;
+  try {
+    raw = await readRawBody(req);
+  } catch (err) {
+    if (err?.statusCode === 413) {
+      return res.status(413).json({ error: "payload too large" });
+    }
+    return res.status(400).json({ error: "bad body" });
+  }
   const svixOk = verifySvix(raw, req.headers, secret);
   const hexOk = !svixOk && verifyHexSignature(raw, req.headers, secret);
   if (!svixOk && !hexOk) return res.status(401).json({ error: "bad signature" });
@@ -178,18 +222,25 @@ export default async function handler(req, res, deps = {}) {
   const [repo, num] = [tracker.split(":")[0], tracker.split(":")[1]];
   const body = `agentmail-event \`${s.event}\` at ${s.at} — ref \`${s.ref}\` (sender/subject withheld by design)`;
   const fetchImpl = deps.fetch || fetch;
-  const r = await fetchImpl(
-    `https://api.github.com/repos/${repo}/issues/${num}/comments`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${ghToken}`,
-        "Content-Type": "application/json",
-        "X-GitHub-Api-Version": "2022-08-09",
-      },
-      body: JSON.stringify({ body }),
-    }
-  );
+  let r;
+  try {
+    r = await fetchImpl(
+      `https://api.github.com/repos/${repo}/issues/${num}/comments`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${ghToken}`,
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-08-09",
+        },
+        body: JSON.stringify({ body }),
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+  } catch {
+    _seenDeliveries.delete(claimedKey);
+    return res.status(502).json({ error: "ledger append timeout" });
+  }
   if (!r.ok) {
     _seenDeliveries.delete(claimedKey);
     return res.status(502).json({ error: "ledger append failed", code: r.status });

@@ -95,17 +95,11 @@ async function scan(topic0, address, billInTopic, deadline) {
 // Same-origin feed for the public landing page (AG-VIS-2-r1 P0 cors_live_stats).
 // The frozen miniapp adds no CORS headers, so the website proxies through its own
 // origin: browser never crosses origins, no secrets, public data only, edge-cached.
-export async function getLiveStatusPayload(reqOrUrl) {
-  const urlStr = typeof reqOrUrl === "string"
-    ? reqOrUrl
-    : (reqOrUrl && reqOrUrl.url) ? reqOrUrl.url : "https://tandabill.world/api/live-status";
-  const u = new URL(urlStr, "https://tandabill.world");
-  const cacheKey = u.search || "";
+export async function computeLiveStatusPayload() {
   const t0 = Date.now();
   const deadline = t0 + BUDGET_MS;
-  // v5: the three feeds start CONCURRENTLY (v4 awaited the miniapp passthrough before
-  // scanning; a hung upstream serialized the whole response).
-  const upP = fetch(UP + (u.search ? u.search : ""), {
+  // v5: the three feeds start CONCURRENTLY; never forward untrusted query strings upstream.
+  const upP = fetch(UP, {
     headers: { accept: "application/json", "user-agent": "tandabill-website-feed-proxy/2" },
     cache: "no-store",
     signal: AbortSignal.timeout(UP_MS),
@@ -167,16 +161,6 @@ export async function getLiveStatusPayload(reqOrUrl) {
     elapsed_ms: Date.now() - t0,
     upstream: upstreamState,
   };
-  // Output contract (card t_a480f6c1): indexed:true is OUR claim - valid only when a finite
-  // number ships. Under a degraded miniapp the chain-direct/snapshot-union legs still carry
-  // 8/3-or-better counters, so the public feed keeps its truth flag honestly.
-  // P2 degraded-truth disclosure (Flux ruling 2026-12-07, fold-in at next feed-touch):
-  // Theoretical all-legs-fail state (chain scan + miniapp + snapshot all empty) would
-  // report 0/0 WITH indexed:true. Structurally improbable - BILL_SNAPSHOT is a build-time
-  // inlined import that cannot fetch-fail; only an empty-snapshot DEPLOY could produce it,
-  // which is a build defect, not a runtime state. If counters ever read 0/0 while
-  // feed_truth.upstream says the snapshot floor is live, treat the DEPLOY as suspect, not
-  // the chain. Disclosure ships in feed_truth so consumers can grade it.
   if (body.bills_indexed === 0 && body.bills_resolved === 0 && body.feed_truth) {
     body.feed_truth.degraded_note = "zero counters across all legs - verify deploy artifact snapshot, not the chain";
   }
@@ -184,33 +168,47 @@ export async function getLiveStatusPayload(reqOrUrl) {
   return body;
 }
 
-// wave-13A fold (#44 salvage): 20s SEARCH-KEYED memo — repeated edge hits on the same
-// query answer from memory inside the cache window; different queries never collide.
 const MEM_TTL_MS = 20_000;
-let _mem = new Map(); // key -> {t, v}
-function memoGet(search) {
-  const e = _mem.get(search || "");
-  if (e && Date.now() - e.t < MEM_TTL_MS) return e.v;
-  return null;
-}
-function memoPut(search, v) {
-  if (_mem.size > 32) _mem.clear(); // isolate-pressure guard: keyed lanes can multiply
-  _mem.set(search || "", { t: Date.now(), v });
-}
-export function isLiveStatusMemoHit(reqOrUrl) {
-  const urlStr = typeof reqOrUrl === "string" ? reqOrUrl : (reqOrUrl && reqOrUrl.url) || "";
-  const search = urlStr ? new URL(urlStr, "https://tandabill.world").search : "";
-  return memoGet(search) !== null;
-}
-export default async function handler(req) {
-  const search = new URL(req.url).search;
-  const hit = memoGet(search);
-  if (hit) {
-    return new Response(hit, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300", "x-feed-memo": "hit" } });
+let _payloadMem = { t: 0, v: null };
+let _mem = { t: 0, v: null };
+let _inflight = null;
+
+export async function getLiveStatusPayload() {
+  if (_payloadMem.v && Date.now() - _payloadMem.t < MEM_TTL_MS) {
+    return _payloadMem.v;
   }
-  const body = await getLiveStatusPayload(search);
-  const v = JSON.stringify(body);
-  memoPut(search, v);
+  if (!_inflight) {
+    _inflight = computeLiveStatusPayload()
+      .then((payload) => {
+        const now = Date.now();
+        _payloadMem = { t: now, v: payload };
+        _mem = { t: now, v: JSON.stringify(payload) };
+        return payload;
+      })
+      .finally(() => {
+        _inflight = null;
+      });
+  }
+  return _inflight;
+}
+
+export function isLiveStatusMemoHit() {
+  return Boolean(_mem.v && Date.now() - _mem.t < MEM_TTL_MS);
+}
+
+export default async function handler() {
+  if (_mem.v && Date.now() - _mem.t < MEM_TTL_MS) {
+    return new Response(_mem.v, {
+      status: 200,
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300",
+        "x-feed-memo": "hit",
+      },
+    });
+  }
+  const body = await getLiveStatusPayload();
+  const v = _mem.v || JSON.stringify(body);
   return new Response(v, {
     status: 200,
     headers: {
