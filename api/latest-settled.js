@@ -14,17 +14,13 @@ const FALLBACK = JSON.stringify({
   top: { amount_units: "500000", token: "0x79a02482a880bce3f13e09da970dc34db4cd24d1", symbol: "USDC", via: "snapshot" },
 });
 const MEM_TTL_MS = 20_000;
-let _mem = new Map(); // wave-13A: search-keyed memo (no cross-query collisions)
-export default async function handler(req) {
-  const u = new URL(req.url);
-  const hit = _mem.get(u.search);
-  if (hit && Date.now() - hit.t < MEM_TTL_MS) {
-    return new Response(hit.v, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300", "x-feed-memo": "hit" } });
-  }
-  const upstream = UP + (u.search ? u.search : "");
+let _mem = { t: 0, v: null };
+let _inflight = null;
+
+async function fetchLatestSettledBody() {
   let body = null;
   try {
-    const r = await fetch(upstream, {
+    const r = await fetch(UP, {
       headers: { accept: "application/json", "user-agent": "tandabill-website-feed-proxy/1" },
       cache: "no-store",
       signal: AbortSignal.timeout(1500),
@@ -32,8 +28,27 @@ export default async function handler(req) {
     if (r.ok) body = await r.text();
   } catch { /* upstream paused or slow - snapshot answers */ }
   if (!body || !body.trim()) body = FALLBACK;
-  if (_mem.size > 32) _mem.clear();
-  _mem.set(u.search, { t: Date.now(), v: body });
+  _mem = { t: Date.now(), v: body };
+  return body;
+}
+
+export default async function handler() {
+  if (_mem.v && Date.now() - _mem.t < MEM_TTL_MS) {
+    return new Response(_mem.v, {
+      status: 200,
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300",
+        "x-feed-memo": "hit",
+      },
+    });
+  }
+  if (!_inflight) {
+    _inflight = fetchLatestSettledBody().finally(() => {
+      _inflight = null;
+    });
+  }
+  const body = await _inflight;
   return new Response(body, {
     status: 200,
     headers: {

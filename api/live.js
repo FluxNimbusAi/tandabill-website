@@ -5,24 +5,45 @@ export const config = { runtime: "edge" };
 import { getLiveStatusPayload } from "./live-status.js";
 
 const MEM_TTL_MS = 20_000;
-let _mem = new Map(); // wave-13A: search-keyed memo (no cross-query collisions)
-export default async function handler(req) {
-  const search = new URL(req.url).search;
-  const hit = _mem.get(search);
-  if (hit && Date.now() - hit.t < MEM_TTL_MS) {
-    return new Response(hit.v, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300", "x-feed-memo": "hit" } });
+let _mem = { t: 0, v: null };
+let _inflight = null;
+
+export default async function handler() {
+  if (_mem.v && Date.now() - _mem.t < MEM_TTL_MS) {
+    return new Response(_mem.v, {
+      status: 200,
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300",
+        "x-feed-memo": "hit",
+      },
+    });
   }
-  const p = await getLiveStatusPayload(search);
-  const body = JSON.stringify({
-    indexed: p.indexed === true,
-    source: p.source,
-    chain_id: p.chain_id,
-    bills_indexed: p.bills_indexed,
-    bills_resolved: p.bills_resolved,
-    blockNumber: p.blockNumber,
-    as_of: p.as_of,
+  if (!_inflight) {
+    _inflight = getLiveStatusPayload()
+      .then((p) => {
+        const body = JSON.stringify({
+          indexed: p.indexed === true,
+          source: p.source,
+          chain_id: p.chain_id,
+          bills_indexed: p.bills_indexed,
+          bills_resolved: p.bills_resolved,
+          blockNumber: p.blockNumber,
+          as_of: p.as_of,
+        });
+        _mem = { t: Date.now(), v: body };
+        return body;
+      })
+      .finally(() => {
+        _inflight = null;
+      });
+  }
+  const body = await _inflight;
+  return new Response(body, {
+    status: 200,
+    headers: {
+      "content-type": "application/json",
+      "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300",
+    },
   });
-  if (_mem.size > 32) _mem.clear();
-  _mem.set(search, { t: Date.now(), v: body });
-  return new Response(body, { status: 200, headers: { "content-type": "application/json", "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300" } });
 }
