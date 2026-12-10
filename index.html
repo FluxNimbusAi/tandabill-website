@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TandaBill — Split Bills in Escrow on World Chain</title>
-<meta name="description" content="TandaBill splits bills between verified humans and settles them on World Chain. Money waits in each bill's own contract: zero custody, exact-amount approvals, live numbers straight from the chain.">
-<meta property="og:title" content="TandaBill: split bills in escrow on World Chain">
+<title>TandaBill — Split Bills in Escrow on the World network</title>
+<meta name="description" content="TandaBill splits bills between verified humans and settles them on the World network. Money waits in each bill's own contract: zero custody, exact-amount approvals, live numbers straight from the chain.">
+<meta property="og:title" content="TandaBill: split bills in escrow on the World network">
 <meta property="og:description" content="A shared bill that settles when everyone pays: money moves only after everyone confirms, or it comes right back. Live on-chain numbers, zero custody, built in the open.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tandabill.world/">
@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://tandabill.world/">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">
 <link rel="service-desc" href="https://fluxnimbusai.com/openapi.json">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com","email":"support@fluxnimbusai.com","sameAs":["https://github.com/FluxNimbusAi","https://github.com/FluxNimbusAi/tanda"]},{"@type":"SoftwareApplication","name":"TandaBill","applicationCategory":"FinanceApplication","operatingSystem":"Web, World App","url":"https://tandabill.world/","installUrl":"https://app.tandabill.world/welcome","description":"Zero-custody group bill splitting and cultural savings circles on World Chain Mainnet (480). USDC and WLD only, $0.00 MVP fee, direct claimSettlement(), and permissionless 72-hour refundExpired().","offers":{"@type":"Offer","price":"0.00","priceCurrency":"USDC"},"publisher":{"@type":"Organization","name":"FluxNimbusAi"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com","email":"support@fluxnimbusai.com","sameAs":["https://github.com/FluxNimbusAi","https://github.com/FluxNimbusAi/tanda"]},{"@type":"SoftwareApplication","name":"TandaBill","applicationCategory":"FinanceApplication","operatingSystem":"Web, World App","url":"https://tandabill.world/","installUrl":"https://app.tandabill.world/welcome","description":"Zero-custody group bill splitting and cultural savings circles on the World network (480). USDC and WLD only, $0.00 MVP fee, direct claimSettlement(), and permissionless 72-hour refundExpired().","offers":{"@type":"Offer","price":"0.00","priceCurrency":"USDC"},"publisher":{"@type":"Organization","name":"FluxNimbusAi"}}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
@@ -236,12 +236,12 @@
 </header>
 
 <section>
-  <span class="tag">World Chain · Mainnet · live right now</span>
-  <h1>Split bills with anyone. <span>Settle on World Chain.</span></h1>
+  <span class="tag">World network · live right now</span>
+  <h1>Split bills with anyone. <span>Settle on World.</span></h1>
   <p class="lead">A shared bill that settles when everyone pays. The money waits in a contract built just for your bill, and it moves only after everyone confirms. If it never gets confirmed, it comes right back.</p>
   <div class="hero-ctas"><a class="hc hc1" href="https://app.tandabill.world" rel="noopener">Open live app</a><a class="hc hc2" href="#playground">Try the 30-second demo</a></div>
         <div class="stats" role="list" aria-label="Live chain numbers" data-testid="hero-stats">
-    <span class="stat" role="listitem"><b id="stat-chain">480</b> World Chain</span>
+    <span class="stat" role="listitem"><b id="stat-chain">480</b> World network</span>
     <span class="stat" role="listitem"><b id="stat-bills">8</b> bills on chain</span>
     <span class="stat" role="listitem"><b id="stat-settled">4</b> resolved on-chain</span>
     <span class="stat" role="listitem"><b>0</b> custody held by us</span>
@@ -251,7 +251,7 @@
     <li><b>$0.00 fee</b>0 bps in MVP</li>
     <li><b>72h exit</b>Auto self-refund</li>
   </ul>
-  <p class="live-note" id="live-foot">Live on World Chain · 8 bills, 4 resolved, 0 custody · zero protocol fees today · read from the public chain when you opened this page, last verified snapshot 2026-12-08. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
+  <p class="live-note" id="live-foot">Live on the World network · 8 bills, 4 resolved, 0 custody · zero protocol fees today · read from the public chain when you opened this page, last verified snapshot 2026-12-08. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
 </section>
 
 <section id="playground" data-sc="dinner" data-path="happy" data-step="1" aria-label="Try TandaBill in practice mode">
@@ -327,7 +327,7 @@
     <p class="rc-amt"><span class="only-dinner">$24.00 per person</span><span class="only-ticket">$30.00 per person</span><span class="only-trip">$60.00 per person</span></p>
     <p class="rc-bill"><span class="only-dinner">Dinner at the corner place</span><span class="only-ticket">One ticket, two friends</span><span class="only-trip">Weekend cabin</span> · settled in the demo just now</p>
     <details class="rc-verify">
-      <summary>Verify on World Chain</summary>
+      <summary>Verify on the World network</summary>
       <p class="rc-note">This playground used demo numbers. Real bills settle on a public chain that anyone can read. These are real bills, settled by real people:</p>
       <a href="https://worldscan.org/address/0xc0901cfd785c31dcb7c4f93620f46ead11910222" rel="noopener">Settled DF-1 USDC bill, opened on the explorer<br><code>0xc0901cfd785c31dcb7c4f93620f46ead11910222</code></a>
       <a href="https://worldscan.org/address/0xabe5154c7dab3ef075abf656f4becabbd554208e" rel="noopener">Settled USDC bill, opened on the explorer<br><code>0xabe5154c7dab3ef075abf656f4becabbd554208e</code></a>
@@ -345,7 +345,7 @@
     <p class="rc-bill"><span class="only-dinner">Dinner at the corner place</span><span class="only-ticket">One ticket, two friends</span><span class="only-trip">Weekend cabin</span> · the empty seat never paid a cent, so it never needed a refund</p>
     <p class="rc-bill">Every refund was one tap per person, no permission needed, no one to ask. That exit exists on every real bill too, up to 72 hours.</p>
     <details class="rc-verify">
-      <summary>Verify a real 72h self-rescue on World Chain</summary>
+      <summary>Verify a real 72h self-rescue on the World network</summary>
       <p class="rc-note">This is not just theory. Real bill D1 expired past 72 hours and returned 100% of its 0.10 USDC deposit via permissionless refundExpired() at block 38666680:</p>
       <a href="https://worldscan.org/address/0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe" rel="noopener">Self-rescued USDC bill (D1), opened on the explorer<br><code>0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe</code></a>
       <a href="https://worldscan.org/tx/0xa5f918d23deebea5173f13f651bb73b5f41eac0461a5760ed28a00e672c3d0fc" rel="noopener">D1 refundExpired() transaction (block 38666680)<br><code>0xa5f918d23deebea5173f13f6...</code></a>
@@ -398,14 +398,14 @@
 
 <section data-testid="feature-overview">
   <h2>What you see in the app</h2>
-  <p>These are the app's own surfaces, drawn straight from live World Chain receipts, refreshed when you load this page. Nothing to take on faith.</p>
+  <p>These are the app's own surfaces, drawn straight from live World network receipts, refreshed when you load this page. Nothing to take on faith.</p>
   <div class="tour" data-testid="app-flow">
     <div class="phones">
 
       <figure class="shot">
         <div class="ph" role="img" aria-label="Settlement screen: latest settled bill, 0.20 WLD, paid out">
           <div class="ph-screen">
-            <div class="ph-status"><span>9:41</span><span><i>480</i> · mainnet</span></div>
+            <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
             <div class="ph-title">Settlements</div>
             <div class="ph-sub">Money that already moved</div>
             <div class="ph-body">
@@ -419,14 +419,14 @@
       </figure>
 
       <figure class="shot">
-        <div class="ph" role="img" aria-label="Chain census screen: World Chain 480, bills 8, resolved 4">
+        <div class="ph" role="img" aria-label="Chain census screen: World network 480, bills 8, resolved 4">
           <div class="ph-screen">
-            <div class="ph-status"><span>9:41</span><span><i>480</i> · mainnet</span></div>
+            <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
             <div class="ph-title">Chain census</div>
             <div class="ph-sub">The public ledger, unedited</div>
             <div class="ph-body">
               <div class="chiprow">
-                <span class="chip" id="chip-chain">World Chain: <b>480</b></span>
+                <span class="chip" id="chip-chain">World network: <b>480</b></span>
                 <span class="chip" id="chip-bills">bills: <b>8</b></span>
                 <span class="chip" id="chip-settled">resolved: <b>4</b></span>
                 <span class="chip">held by us: <b>0</b></span>
@@ -442,7 +442,7 @@
       <figure class="shot">
         <div class="ph" role="img" aria-label="Receipt screen: 0.10 USDC paid out">
           <div class="ph-screen">
-            <div class="ph-status"><span>9:41</span><span><i>480</i> · mainnet</span></div>
+            <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
             <div class="ph-title">Your receipt</div>
             <div class="ph-sub">Claimed directly: your share is settled by claimSettlement(), which you or anyone can call once the bill executes</div>
             <div class="ph-body">
@@ -469,7 +469,7 @@
     <div class="mech">
       <h3>Zero protocol fees today</h3>
       <p>Split contracts charge 0 fee in MVP. Every seat claims 100% of its share directly via <code>claimSettlement()</code>, and studio ops run separately on open-book evaluator work.</p>
-      <p><strong>What does this cost me?</strong> Network gas only &mdash; cents on World Chain. The protocol&rsquo;s own fee is $0.00, 0 bps. Design direction when fees ever begin: a Community River &mdash; every cent of protocol fees flows back to the people at the table, never to a founder wallet.</p>
+      <p><strong>What does this cost me?</strong> Network gas only &mdash; cents on the World network. The protocol&rsquo;s own fee is $0.00, 0 bps. Design direction when fees ever begin: a Community River &mdash; every cent of protocol fees flows back to the people at the table, never to a founder wallet.</p>
     </div>
     <div class="mech">
       <h3>TandaHBS 5-band per-bill caps</h3>
@@ -494,7 +494,7 @@
     <div class="mech" data-door-tags="start">
       <span class="door-host">app.tandabill.world</span>
       <h3><a href="https://app.tandabill.world" rel="noopener">1. Live TandaBill App</a></h3>
-      <p>Create, fund, confirm, claim, or self-rescue real splits on World Chain 480 with a $0.00 MVP protocol fee.</p>
+      <p>Create, fund, confirm, claim, or self-rescue real splits on the World network 480 with a $0.00 MVP protocol fee.</p>
     </div>
     <div class="mech" data-door-tags="start">
       <span class="door-host">app.tandabill.world/try</span>
@@ -504,7 +504,7 @@
     <div class="mech" data-door-tags="trust">
       <span class="door-host">fluxnimbusai.com/tandabill/trust</span>
       <h3><a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">3. 6-Chain Wallet Trust Score</a></h3>
-      <p>Scan any World @username or 0x wallet for TandaHBS standing and Fair Escrow Comfort caps before you split.</p>
+      <p>Scan any World @username or wallet address for TandaHBS standing and Fair Escrow Comfort caps before you split.</p>
     </div>
     <div class="mech" data-door-tags="start trust help">
       <span class="door-host">tandabill.world/v3-flagship</span>
@@ -561,10 +561,10 @@
   function chip(id,label,n){var e=document.getElementById(id);if(e&&num(n)){var b=document.createElement("b");b.textContent=String(n);e.replaceChildren();e.append(label+" ",b)}}
   fetch(FEED,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     if(!d||typeof d!=="object")return;
-    if(num(d.chain_id)){set("stat-chain",d.chain_id);chip("chip-chain","World Chain:",d.chain_id)}
+    if(num(d.chain_id)){set("stat-chain",d.chain_id);chip("chip-chain","World network:",d.chain_id)}
     if(num(d.bills_indexed)){set("stat-bills",d.bills_indexed);chip("chip-bills","bills:",d.bills_indexed)}
     if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","resolved:",d.bills_resolved)}
-    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" resolved, 0 custody · $0.00 fee (0 bps) · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
+    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on the World network · "+d.bills_indexed+" bills, "+d.bills_resolved+" resolved, 0 custody · $0.00 fee (0 bps) · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
   }).catch(function(){});
   /* wave-11 popover sync: >=740px the nav is inline, never a popover */
   var mq=window.matchMedia("(min-width:740px)");
