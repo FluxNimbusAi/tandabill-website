@@ -403,13 +403,13 @@
     <div class="phones">
 
       <figure class="shot">
-        <div class="ph" role="img" aria-label="Settlement screen: latest settled bill, 0.20 WLD, paid out">
+        <div class="ph" role="img" aria-label="Settlement screen: latest settled bill">
           <div class="ph-screen">
             <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
             <div class="ph-title">Settlements</div>
             <div class="ph-sub">Money that already moved</div>
             <div class="ph-body">
-              <div class="mpill" id="pill-latest">Latest settled · 0.20 WLD · Paid out in full</div>
+              <div class="mpill" id="pill-latest">Latest settled</div>
               <div class="brow"><span>paid from the bill's own contract</span><small>every step is a tx anyone can open</small></div>
             </div>
             <div class="ph-tabs"><span class="on">Home</span><span>Bills</span><span>New</span><span>Explorer</span><span>Profile</span></div>
@@ -574,8 +574,10 @@
   fetch("/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var t=d&&d.top;if(!t||!num(t.amount_units))return;
     var tok=String(t.token||"").toLowerCase();
-    if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" WLD · Paid out in full")}
-    else if(tok===USDC){var u=t.amount_units/1e6;if(num(u))set("pill-latest","Latest settled · "+u.toFixed(2)+" USDC · Paid out in full")}
+    /* H1A-C1/#321 truth gate: the terminal claim rides the feed paid_out flag; never assert "Paid out" without claimed state. */
+    var tail=t.paid_out===true?"Paid out in full":(t.paid_out===false?"ready to claim":"");
+    if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" WLD"+(tail?" · "+tail:""))}
+    else if(tok===USDC){var u=t.amount_units/1e6;if(num(u))set("pill-latest","Latest settled · "+u.toFixed(2)+" USDC"+(tail?" · "+tail:""))}
   }).catch(function(){});
   /* Playground (Wave-4): flips attributes and a class, nothing else. The
      fetches above are the only network use on this page. */
