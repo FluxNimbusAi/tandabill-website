@@ -78,6 +78,9 @@ jobs:
         run: |
           # Every <script>...</script> body must parse under node --check - the
           # live-foot brace regression (ae374ebab2) shipped because no gate read JS.
-          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=[...s.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/g)];if(!m.length)process.exit(1);m.forEach((x,i)=>{const p='.scratch_'+i+'.js';fs.writeFileSync(p,x[1]);try{require('child_process').execSync('node --check '+p,{stdio:'pipe'})}catch(e){console.error('script#'+i+' SYNTAX FAIL');fs.unlinkSync(p);process.exit(1)}fs.unlinkSync(p)});console.log('inline scripts parse:',m.length)"
+          # Data-typed scripts (application/ld+json, application/json) are NOT JS:
+          # node --check fails on them by construction, so the gate captures script
+          # attrs and filters application/* types (sanctioned single-inline law).
+          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const re=new RegExp('<script([^>]*)>([^]*?)</script>','g');const m=[...s.matchAll(re)].filter(x=>!x[1].includes('application/'));if(!m.length)process.exit(1);m.forEach((x,i)=>{const p='.scratch_'+i+'.js';fs.writeFileSync(p,x[2]);try{require('child_process').execSync('node --check '+p,{stdio:'pipe'})}catch(e){console.error('script#' + i + ' SYNTAX FAIL');fs.unlinkSync(p);process.exit(1)}fs.unlinkSync(p)});console.log('inline JS scripts parse:',m.length)"
           # extract-and-check must be 0-dep (single inline script law): no imports of node_modules
-          grep -c '<script' index.html | grep -qx 1 || { echo 'multi-script file: keep the single-inline law'; exit 1; }
+          grep -c '<script>' index.html | grep -qx 1 || { echo 'inline JS script count != 1 (ld+json is data, not JS): keep the single-inline law'; exit 1; }
