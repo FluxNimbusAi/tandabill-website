@@ -468,8 +468,12 @@
     if(num(d.chain_id)){set("stat-chain",d.chain_id);chip("chip-chain","World Chain:",d.chain_id)}
     if(num(d.bills_indexed)){set("stat-bills",d.bills_indexed);chip("chip-bills","bills:",d.bills_indexed)}
     if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","settled:",d.bills_resolved)}
-    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" settled, 0 custody · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}}
-  }).catch(function(){});
+    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" settled, 0 custody · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
+  }).catch(function(){
+    // Honest fallback (founder CTO leap): never leave the hero silent or ellipsised.
+    var lf=document.getElementById("live-foot");
+    if(lf&&!lf.textContent.trim()){lf.textContent="Live feed unavailable right now — the printed snapshot below is the last verified chain print. No numbers invented."}
+  });
   fetch("/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var t=d&&d.top;if(!t||!num(t.amount_units))return;
     var tok=String(t.token||"").toLowerCase();

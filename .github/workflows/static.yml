@@ -58,3 +58,10 @@ jobs:
           grep -q -e '--fs-nano' -e '--fs-tiny' index.html
           # Page stays lean:
           test "$(wc -c < index.html)" -lt 61440
+      - name: inline-script syntax gate (wave-10 P0 law)
+        run: |
+          # Every <script>...</script> body must parse under node --check - the
+          # live-foot brace regression (ae374ebab2) shipped because no gate read JS.
+          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=[...s.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/g)];if(!m.length)process.exit(1);m.forEach((x,i)=>{const p='.scratch_'+i+'.js';fs.writeFileSync(p,x[1]);try{require('child_process').execSync('node --check '+p,{stdio:'pipe'})}catch(e){console.error('script#'+i+' SYNTAX FAIL');fs.unlinkSync(p);process.exit(1)}fs.unlinkSync(p)});console.log('inline scripts parse:',m.length)"
+          # extract-and-check must be 0-dep (single inline script law): no imports of node_modules
+          grep -c '<script' index.html | grep -qx 1 || { echo 'multi-script file: keep the single-inline law'; exit 1; }
