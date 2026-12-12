@@ -10,25 +10,26 @@ const UP = "https://app.tandabill.world/api/live-status";
 const RPCS = [
   "https://worldchain-mainnet.g.alchemy.com/public", // primary (keyed-tier throughput)
   "https://worldchain.drpc.org",                      // V3Guru wave-8 salvage: independent failover
-  "https://480.rpc.thirdweb.com",
+  "https://worldchain-mainnet.gateway.tenderly.co",
 ];
 const FACTORY = "0x0eb13774afc2583bb75126a8f7edbd53b9eb3691";
 // v2 (DF-1 dogfood): frozen miniapp classifies "resolved" via the V1-era claimM() marker
 // that V2 clones no longer expose (eth_call reverts), so genuine mainnet settlements never
-// increment its counter. Topics below are copied verbatim from mined DF-1 receipts
-// (proofs/mainnet480_settlement_receipts.json), not signature-derived guesses.
+// increment its counter. Topics below are copied verbatim from mined DF-1/D1 receipts
+// (proofs/mainnet480_settlement_receipts.json + mainnet480_d1_refund_receipt.json), not guessed.
 const T0_BILL_CREATED = "0xb6216d646e5d618b749776ebeba03f10245718ba2872d5b57ce0ebac8d3beae9"; // factory BillCreated (mined 38587121)
 const T0_EXECUTED = "0x6e15c64adb1391003365f3c4b622f5e671638baa46af47c046068a9154f37858"; // clone SettlementExecuted (mined 38589365)
+const T0_EXPIRED_RESCUE = "0x621cdceccffee978fe44dfcc547d1c06ea911d6eee5281e57d64e3edf40f263b"; // clone ExpiredRescueCompleted (mined 38666680)
 // v5 (owner wave-6 directive: p95 < 2.5s): the v4 full-24h scan (32768 blocks = up to 656
 // chunk calls) structurally could not answer fast - live probes timed out >20s. Bounded recent
 // window + hard response budget + snapshot floor below. Older events still count via the
 // frozen-miniapp passthrough (base) and the deploy-time bill_snapshot.json union.
-const SCAN_WINDOW = 4096; // ~3h of ~2.6s 480 blocks, disclosed in feed_truth
+const SCAN_WINDOW = 2048; // ~3h of ~2.6s 480 blocks, disclosed in feed_truth
 const CHUNK = 100; // Alchemy keyless getLogs hard limit (WALKER-LAW), 500 silently 400s
-const CONCURRENCY = 8; // keyless rate budget: 8-wide with one 250ms backoff survives 429s
-const BUDGET_MS = 1400; // card t_a480f6c1: cold edge runs must finish <2.5s end-to-end
-const RPC_MS = 450; // per-call abort - a hung chunk can never hold the response
-const UP_MS = 1000; // frozen miniapp passthrough cap - its burst path fails fast anyway
+const CONCURRENCY = 12; // keyless rate budget: 8-wide with one 250ms backoff survives 429s
+const BUDGET_MS = 1450; // card t_a480f6c1: cold edge runs must finish <2.5s end-to-end
+const RPC_MS = 550; // per-call abort - a hung chunk can never hold the response
+const UP_MS = 950; // frozen miniapp passthrough cap - its burst path fails fast anyway
 
 async function rpc(method, params, deadline) {
   const left = deadline - Date.now();
@@ -94,19 +95,17 @@ async function scan(topic0, address, billInTopic, deadline) {
 // Same-origin feed for the public landing page (AG-VIS-2-r1 P0 cors_live_stats).
 // The frozen miniapp adds no CORS headers, so the website proxies through its own
 // origin: browser never crosses origins, no secrets, public data only, edge-cached.
-export default async function handler(req) {
-  const u = new URL(req.url);
+export async function computeLiveStatusPayload() {
   const t0 = Date.now();
   const deadline = t0 + BUDGET_MS;
-  // v5: the three feeds start CONCURRENTLY (v4 awaited the miniapp passthrough before
-  // scanning; a hung upstream serialized the whole response).
-  const upP = fetch(UP + (u.search ? u.search : ""), {
+  // v5: the three feeds start CONCURRENTLY; never forward untrusted query strings upstream.
+  const upP = fetch(UP, {
     headers: { accept: "application/json", "user-agent": "tandabill-website-feed-proxy/2" },
     cache: "no-store",
     signal: AbortSignal.timeout(UP_MS),
   }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const createdP = scan(T0_BILL_CREATED, FACTORY, true, deadline);
-  const executedP = scan(T0_EXECUTED, null, false, deadline);
+  const executedP = scan([T0_EXECUTED, T0_EXPIRED_RESCUE], null, false, deadline);
 
   const rawBase = await upP;
   // card t_a480f6c1: the frozen miniapp intermittently answers HTTP 200 with
@@ -162,11 +161,55 @@ export default async function handler(req) {
     elapsed_ms: Date.now() - t0,
     upstream: upstreamState,
   };
-  // Output contract (card t_a480f6c1): indexed:true is OUR claim - valid only when a finite
-  // number ships. Under a degraded miniapp the chain-direct/snapshot-union legs still carry
-  // 8/3-or-better counters, so the public feed keeps its truth flag honestly.
+  if (body.bills_indexed === 0 && body.bills_resolved === 0 && body.feed_truth) {
+    body.feed_truth.degraded_note = "zero counters across all legs - verify deploy artifact snapshot, not the chain";
+  }
   if (Number.isFinite(Number(body.bills_indexed))) body.indexed = true;
-  return new Response(JSON.stringify(body), {
+  return body;
+}
+
+const MEM_TTL_MS = 20_000;
+let _payloadMem = { t: 0, v: null };
+let _mem = { t: 0, v: null };
+let _inflight = null;
+
+export async function getLiveStatusPayload() {
+  if (_payloadMem.v && Date.now() - _payloadMem.t < MEM_TTL_MS) {
+    return _payloadMem.v;
+  }
+  if (!_inflight) {
+    _inflight = computeLiveStatusPayload()
+      .then((payload) => {
+        const now = Date.now();
+        _payloadMem = { t: now, v: payload };
+        _mem = { t: now, v: JSON.stringify(payload) };
+        return payload;
+      })
+      .finally(() => {
+        _inflight = null;
+      });
+  }
+  return _inflight;
+}
+
+export function isLiveStatusMemoHit() {
+  return Boolean(_mem.v && Date.now() - _mem.t < MEM_TTL_MS);
+}
+
+export default async function handler() {
+  if (_mem.v && Date.now() - _mem.t < MEM_TTL_MS) {
+    return new Response(_mem.v, {
+      status: 200,
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "public, max-age=20, s-maxage=60, stale-while-revalidate=300",
+        "x-feed-memo": "hit",
+      },
+    });
+  }
+  const body = await getLiveStatusPayload();
+  const v = _mem.v || JSON.stringify(body);
+  return new Response(v, {
     status: 200,
     headers: {
       "content-type": "application/json",

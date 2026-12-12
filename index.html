@@ -4,12 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TandaBill — Split Bills in Escrow on World Chain</title>
-<meta name="description" content="TandaBill splits bills between verified humans and settles them on World Chain. Money waits in each bill's own contract: zero custody, exact-amount approvals, live numbers straight from the chain.">
-<meta property="og:title" content="TandaBill: split bills in escrow on World Chain">
+<meta name="description" content="TandaBill splits bills between verified humans and settles them on the World network. Money waits in each bill's own contract: zero custody, exact-amount approvals, live numbers straight from the chain.">
+<meta property="og:title" content="TandaBill: split bills in escrow on the World network">
 <meta property="og:description" content="A shared bill that settles when everyone pays: money moves only after everyone confirms, or it comes right back. Live on-chain numbers, zero custody, built in the open.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tandabill.world/">
 <meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">
+  <meta property="og:image:width" content="1824">
+  <meta property="og:image:height" content="912">
+  <meta property="og:image:alt" content="TandaBill: a shared bill that settles when everyone pays">
+  <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tandabill.world/">
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">
+<link rel="service-desc" href="https://fluxnimbusai.com/openapi.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com","email":"support@fluxnimbusai.com","sameAs":["https://github.com/FluxNimbusAi","https://github.com/FluxNimbusAi/tanda"]},{"@type":"SoftwareApplication","name":"TandaBill","applicationCategory":"FinanceApplication","operatingSystem":"Web, World App","url":"https://tandabill.world/","installUrl":"https://app.tandabill.world/welcome","description":"Zero-custody group bill splitting and cultural savings circles on the World network (480). USDC and WLD only, $0.00 MVP fee, direct claimSettlement(), and permissionless 72-hour refundExpired().","offers":{"@type":"Offer","price":"0.00","priceCurrency":"USDC"},"publisher":{"@type":"Organization","name":"FluxNimbusAi"}}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <style>
@@ -19,20 +28,30 @@
      the single inline block at the end: live proof strip reads plus the
      playground state toggles (Wave-4). Still zero frameworks, zero remote
      code, zero binary page weight. */
-  :root{--ink:#e8eaf2;--paper:#0a0b10;--accent:#3ec8ff;--pink:#ff3e7f;--muted:#a7adc0;--line:rgba(255,255,255,.07);--card:#12141d;--surface-2:#171a25;--fs-nano:.56rem;--fs-tiny:.72rem;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,7vw,3.1rem);--section-pad:4.2rem}
+  :root{color-scheme:dark;--nl-bg:#090b10;--nl-surface:#111520;--nl-surface-raised:#171c2b;--nl-border:rgba(255,255,255,.12);--nl-text:#f4f6fb;--nl-text-muted:#a7adc0;--nl-blue:#3ec8ff;--nl-pink:#ff3e7f;--nl-mint:#34d399;--nl-amber:#f59e0b;--nl-cta-ink:#090b10;--ink:var(--nl-text);--paper:var(--nl-bg);--accent:var(--nl-blue);--pink:var(--nl-pink);--muted:var(--nl-text-muted);--line:rgba(255,255,255,.07);--card:var(--nl-surface);--surface-2:var(--nl-surface-raised);--fs-nano:.56rem;--fs-tiny:.72rem;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,7vw,3.1rem);--section-pad:4.2rem}
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-base);line-height:1.65;color:var(--ink);background:var(--paper)}
   main{max-width:46rem;margin:0 auto;padding:0 1.4rem}
   main::before{content:"";display:block;height:2px;border-radius:2px;margin-bottom:2.2rem;background:linear-gradient(90deg,var(--accent),transparent 55%)}
+  main>section:first-of-type{padding-top:2rem}
   section{padding:var(--section-pad) 0;border-bottom:1px solid var(--line)}
   section:last-of-type{border-bottom:none}
   h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
   h1 span{color:var(--accent)}
-  header.site{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0;flex-wrap:wrap;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
-  .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;margin-inline:-12px}
+  header.site{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem 0;flex-wrap:nowrap;min-height:56px;max-height:60px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:inherit;border-radius:10px;padding:.45rem .7rem;font:inherit;min-height:44px;cursor:pointer}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;min-height:44px;display:inline-flex;align-items:center;z-index:9;border-radius:0 0 10px 0}
+  .skip-link:focus{left:8px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:739px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;width:auto;z-index:9;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}nav.top[popover]::backdrop{background:rgba(9,11,16,.62);backdrop-filter:blur(3px)}nav.top a.nav-split{border-top:1px solid var(--line);margin-top:.25rem;padding-top:.25rem}}
+  @supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
+  @media (forced-colors:active){header.site,nav.top[popover]:is(:popover-open,.\:popover-open){border:1px solid ButtonText}.hc1,.hc2{border:1px solid ButtonText}:focus-visible{outline:2px solid Highlight}}
+  .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;margin-inline:-8px;flex:0 0 auto}
   .wordmark b{color:var(--accent);font-weight:800}
-  nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.1rem;font-size:var(--fs-small)}
-  nav.top a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;flex:0 0 auto;white-space:nowrap}
+  nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent;color:var(--ink)}
+  @media (min-width:740px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.1rem;font-size:var(--fs-tiny)}nav.top a.nav-split{border-left:1px solid var(--line);margin-left:.25rem;padding-left:.65rem}}
+  nav.top a{color:var(--muted);display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding-inline:7px;flex:0 0 auto;white-space:nowrap}
   nav.top a:hover{color:var(--accent);text-decoration:none}
   h2{font-size:var(--fs-h2);margin-bottom:1.1rem;letter-spacing:-.01em}
   h3{font-size:var(--fs-h3);margin-bottom:.3rem}
@@ -52,7 +71,7 @@
   a:hover{text-decoration:underline}
   .cta{display:inline-block;margin-top:1.6rem;background:var(--ink);color:var(--paper);padding:.75rem 1.5rem;border-radius:8px;font-weight:600}
   .cta:hover{text-decoration:none;background:var(--pink)}
-  .cta--pill{margin-top:0;padding:.62rem 1.25rem;background:var(--pink);color:#1a0410;font-weight:700;border-radius:999px}
+  .cta--pill{margin-top:0;padding:.62rem 1.25rem;background:var(--pink);color:var(--nl-cta-ink);font-weight:700;border-radius:999px}
   .cta--pill:hover{filter:brightness(1.12)}
   .cta--ghost{background:transparent;color:var(--ink);border:1px solid var(--muted)}
   .cta--ghost:hover{background:transparent;border-color:var(--accent);color:var(--accent)}
@@ -60,10 +79,13 @@
   .lead-cta .cta{margin-top:0}
   .lead-cta .anchor{font-size:var(--fs-small)}
   /* Live proof strip: three numbers, read from the public chain at load time;
-     the figures below are the last verified snapshot if the read fails. */
-  .stats{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
-  .stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:var(--fs-small);color:var(--muted)}
+     the figures below stay neutral placeholders until the live read lands. */
+  .stats{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}
+  .stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;font-size:var(--fs-small);color:var(--muted)}
   .stat b{color:var(--accent);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .triad{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-top:.95rem}
+  .triad li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;font-size:var(--fs-tiny);color:var(--muted);line-height:1.35}
+  .triad li b{display:block;color:var(--ink);font-size:var(--fs-small)}
   .live-note{font-size:var(--fs-tiny);color:var(--muted);margin-top:.9rem}
   /* Phone tour: pure-CSS reconstructions of real app surfaces. Zero
      screenshots, zero binaries, real chain copy and numbers. */
@@ -98,8 +120,17 @@
   .lawline{font-size:var(--fs-small);color:var(--muted);margin-top:1.1rem;border-left:2px solid var(--pink);padding-left:.8rem}
   .lawline b{color:var(--ink)}
   .mech h3 a{color:var(--accent)}
+  .door-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.85rem 0 0}
+  .door-btn{font:inherit;font-size:var(--fs-tiny);font-weight:700;min-height:44px;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+  .door-btn:hover{border-color:var(--accent);color:var(--ink)}
+  .door-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(62,200,255,.12);color:var(--accent)}
+  .door-count{font-size:var(--fs-tiny);color:var(--muted);margin-top:.55rem;display:block}
+  .door-host{display:inline-block;margin-bottom:.35rem;font-size:var(--fs-nano);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.15rem .55rem}
   footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:var(--fs-small)}
-  p>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
+  p>a:not(.cta){display:inline-block;padding:13px 4px;margin:-13px 0}
+  p>a[href*="lang="]{min-width:44px;text-align:center}
+  h3>a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0}
+  footer a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0 6px}
   li>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
   /* Mobile containment: the verified-contract address is one unbreakable
      42-char token; without this it forces the grid track past 390px.
@@ -114,7 +145,7 @@
   #playground button{font:inherit;font-size:var(--fs-small);min-height:44px;padding:.5rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
   #playground button[aria-pressed="true"]{border-color:var(--accent);background:rgba(62,200,255,.10);color:var(--accent);font-weight:700}
   #playground .pg-opt--warn[aria-pressed="true"]{border-color:var(--pink);background:rgba(255,62,127,.10);color:var(--pink)}
-  #playground .pg-btn--go{background:var(--pink);border-color:var(--pink);color:#1a0410;font-weight:700}
+  #playground .pg-btn--go{background:var(--pink);border-color:var(--pink);color:var(--nl-cta-ink);font-weight:700}
   #playground button:disabled{opacity:.35;cursor:default}
   #playground .pg-setup{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:var(--fs-small);color:var(--muted);margin-top:1.2rem;font-variant-numeric:tabular-nums}
   section[id]{scroll-margin-top:5.5rem}
@@ -128,7 +159,7 @@
   #playground[data-step="4"] .pg-bar i{width:80%}
   #playground[data-step="5"] .pg-bar i{width:100%}
   #playground .pg-steps{margin-top:.6rem}
-  #playground .pg-steps li{opacity:.4;transition:opacity .25s ease}
+  #playground .pg-steps li{opacity:.76;transition:opacity .25s ease}
   #playground .pg-steps li p{color:var(--muted);font-size:var(--fs-small);margin-top:.25rem}
   #playground .pg-steps li b{display:flex;align-items:center;gap:.45rem}
   #playground .pg-steps li .done{color:var(--accent);visibility:hidden;flex:0 0 auto}
@@ -171,46 +202,56 @@
   #playground .rc-line{margin-top:.35rem;font-size:var(--fs-h2);letter-spacing:-.01em;line-height:1.35;text-wrap:balance}
   #playground .rc-amt{margin-top:.5rem;font-size:var(--fs-lead);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
   #playground .rc-bill{margin-top:.3rem;font-size:var(--fs-small);color:var(--muted)}
-  #playground .rc-verify{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:.3rem;font-size:var(--fs-small)}
-  #playground .rc-verify summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;cursor:pointer}
-  #playground .rc-verify summary:hover{color:var(--accent)}
-  #playground .rc-verify a{display:block;min-height:44px;margin:.55rem 0;padding:.55rem .75rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;word-break:break-word}
-  #playground .rc-verify a:hover{border-color:var(--accent);text-decoration:none}
-  #playground .rc-verify code{display:block;font-size:var(--fs-nano);color:var(--muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-  #playground .rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
+  .rc-verify{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:.3rem;font-size:var(--fs-small);max-width:100%;overflow-wrap:anywhere}
+  .rc-verify summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;cursor:pointer}
+  .rc-verify summary:hover{color:var(--accent)}
+  .rc-verify a{display:block;min-height:44px;margin:.55rem 0;padding:.55rem .75rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+  .rc-verify a:hover{border-color:var(--accent);text-decoration:none}
+  .rc-verify code{display:block;font-size:var(--fs-nano);color:var(--muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .rc-verify .rc-note,.rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
   @media (prefers-reduced-motion: reduce){#playground *{transition:none!important;animation:none!important}}
-.hero-ctas{display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
-.hc{padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
-.hc1{background:#e8c86a;color:#12140f}
-.hc2{border:1px solid #2a2f38;color:inherit}
+.hero-ctas{display:flex;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
+.hc{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:var(--fs-small)}
+.hc1{background:var(--pink);color:#090B10}
+.hc2{border:1px solid var(--accent);color:var(--ink)}
 </style>
 </head>
 <body>
-<main>
+<main id="main-content">
 
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site">
-  <img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark">
-  <a class="wordmark" href="/" aria-label="TandaBill home">Tanda<b>Bill</b></a>
-  <nav class="top" aria-label="Primary">
+  <a class="wordmark" href="/" aria-label="TandaBill home"><img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark"><span>Tanda<b>Bill</b></span></a>
+  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
+  <nav class="top" id="site-menu" popover aria-label="Primary">
     <a href="#playground">Try it</a>
     <a href="#how">How it settles</a>
     <a href="#trust">Why trust it</a>
-    <a href="https://fluxnimbusai.com/tandabill/faq">Security FAQ</a>
+    <a href="#doors">All doors</a>
+    <a class="nav-split" href="/v3-flagship/">Cap simulator</a>
+    <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">Trust Score</a>
+    <a href="https://fluxnimbusai.com/tandabill/faq" rel="noopener">FAQ</a>
+    <a href="https://fluxnimbusai.com/tandabill/support" rel="noopener">Support</a>
   </nav>
 </header>
 
 <section>
-  <span class="tag">World Chain · Mainnet · live right now</span>
-  <h1>Split bills with anyone. <span>Settle on World Chain.</span></h1>
+  <span class="tag">World network · live right now</span>
+  <h1>Split bills with anyone. <span>Settle on World.</span></h1>
   <p class="lead">A shared bill that settles when everyone pays. The money waits in a contract built just for your bill, and it moves only after everyone confirms. If it never gets confirmed, it comes right back.</p>
   <div class="hero-ctas"><a class="hc hc1" href="https://app.tandabill.world" rel="noopener">Open live app</a><a class="hc hc2" href="#playground">Try the 30-second demo</a></div>
         <div class="stats" role="list" aria-label="Live chain numbers" data-testid="hero-stats">
-    <span class="stat" role="listitem"><b id="stat-chain">480</b> World Chain</span>
-    <span class="stat" role="listitem"><b id="stat-bills">8</b> bills on chain</span>
-    <span class="stat" role="listitem"><b id="stat-settled">3</b> settled on-chain</span>
+    <span class="stat" role="listitem"><b id="stat-chain">480</b> World network</span>
+    <span class="stat" role="listitem"><b id="stat-bills">…</b> bills on chain</span>
+    <span class="stat" role="listitem"><b id="stat-settled">…</b> resolved on-chain</span>
     <span class="stat" role="listitem"><b>0</b> custody held by us</span>
   </div>
-  <p class="live-note" id="live-foot">Live on World Chain · 8 bills, 3 settled, 0 custody · zero protocol fees today · read from the public chain when you opened this page, last verified snapshot 2026-12-06. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
+  <ul class="triad" aria-label="Three core guarantees">
+    <li><b>Your own lockbox</b>Contract per bill</li>
+    <li><b>$0.00 fee</b>0 bps in MVP</li>
+    <li><b>72h exit</b>Auto self-refund</li>
+  </ul>
+  <p class="live-note" id="live-foot">Live on the World network · the bill census is read live from the public chain · zero custody, zero protocol fees. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
 </section>
 
 <section id="playground" data-sc="dinner" data-path="happy" data-step="1" aria-label="Try TandaBill in practice mode">
@@ -286,8 +327,9 @@
     <p class="rc-amt"><span class="only-dinner">$24.00 per person</span><span class="only-ticket">$30.00 per person</span><span class="only-trip">$60.00 per person</span></p>
     <p class="rc-bill"><span class="only-dinner">Dinner at the corner place</span><span class="only-ticket">One ticket, two friends</span><span class="only-trip">Weekend cabin</span> · settled in the demo just now</p>
     <details class="rc-verify">
-      <summary>Verify on World Chain</summary>
+      <summary>Verify on the World network</summary>
       <p class="rc-note">This playground used demo numbers. Real bills settle on a public chain that anyone can read. These are real bills, settled by real people:</p>
+      <a href="https://worldscan.org/address/0xc0901cfd785c31dcb7c4f93620f46ead11910222" rel="noopener">Settled DF-1 USDC bill, opened on the explorer<br><code>0xc0901cfd785c31dcb7c4f93620f46ead11910222</code></a>
       <a href="https://worldscan.org/address/0xabe5154c7dab3ef075abf656f4becabbd554208e" rel="noopener">Settled USDC bill, opened on the explorer<br><code>0xabe5154c7dab3ef075abf656f4becabbd554208e</code></a>
       <a href="https://worldscan.org/address/0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f" rel="noopener">Settled WLD bill, opened on the explorer<br><code>0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f</code></a>
       <a href="https://worldscan.org/tx/0x42a066a1162d3e5cfe4327dbac36ef8e709f1e86909e8dd10273288cdb83adbb" rel="noopener">USDC bill settlement transaction<br><code>0x42a066a1162d3e5cfe4327db...</code></a>
@@ -302,7 +344,15 @@
     <p class="rc-amt"><span class="only-dinner">$72.00 back · $24.00 to each seat that paid</span><span class="only-ticket">$30.00 back to the one seat that paid</span><span class="only-trip">$180.00 back · $60.00 to each seat that paid</span></p>
     <p class="rc-bill"><span class="only-dinner">Dinner at the corner place</span><span class="only-ticket">One ticket, two friends</span><span class="only-trip">Weekend cabin</span> · the empty seat never paid a cent, so it never needed a refund</p>
     <p class="rc-bill">Every refund was one tap per person, no permission needed, no one to ask. That exit exists on every real bill too, up to 72 hours.</p>
+    <details class="rc-verify">
+      <summary>Verify a real 72h self-rescue on the World network</summary>
+      <p class="rc-note">This is not just theory. Real bill D1 expired past 72 hours and returned 100% of its 0.10 USDC deposit via permissionless refundExpired() at block 38666680:</p>
+      <a href="https://worldscan.org/address/0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe" rel="noopener">Self-rescued USDC bill (D1), opened on the explorer<br><code>0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe</code></a>
+      <a href="https://worldscan.org/tx/0xa5f918d23deebea5173f13f651bb73b5f41eac0461a5760ed28a00e672c3d0fc" rel="noopener">D1 refundExpired() transaction (block 38666680)<br><code>0xa5f918d23deebea5173f13f6...</code></a>
+      <a href="/api/og?bill=D1" rel="noopener">Open D1 Living Receipt PNG card<br><code>tandabill.world/api/og?bill=D1</code></a>
+    </details>
   </figure>
+  <p class="live-note" data-testid="cyoa-tester-funnel">Want to test all three participant modes (verified humans, guests, and AI agents) in English, Spanish, Portuguese, or Indonesian and leave UX feedback? <a href="https://app.tandabill.world/try?invited=1" rel="noopener">Play the 3-level Choose Your Own Adventure quest</a> (no wallet needed, zero fees) or jump straight in: <a href="https://app.tandabill.world/try?invited=1&amp;persona=everyday" rel="noopener">Everyday Human</a> · <a href="https://app.tandabill.world/try?invited=1&amp;persona=venture" rel="noopener">Venture</a> · <a href="https://app.tandabill.world/try?invited=1&amp;persona=agent" rel="noopener">AI Agent</a> · <a href="https://app.tandabill.world/try?invited=1&amp;lang=es" rel="noopener">ES</a> / <a href="https://app.tandabill.world/try?invited=1&amp;lang=pt" rel="noopener">PT</a> / <a href="https://app.tandabill.world/try?invited=1&amp;lang=id" rel="noopener">ID</a>.</p>
 </section>
 
 <section id="how">
@@ -348,42 +398,42 @@
 
 <section data-testid="feature-overview">
   <h2>What you see in the app</h2>
-  <p>These are the app's own surfaces, drawn straight from live World Chain receipts, refreshed when you load this page. Nothing to take on faith.</p>
+  <p>These are the app's own surfaces, drawn straight from live World network receipts, refreshed when you load this page. Nothing to take on faith.</p>
   <div class="tour" data-testid="app-flow">
     <div class="phones">
 
       <figure class="shot">
-        <div class="ph" role="img" aria-label="Settlement screen: latest settled bill, 0.20 WLD, paid out">
+        <div class="ph" role="img" aria-label="Settlement screen: latest settled bill">
           <div class="ph-screen">
-            <div class="ph-status"><span>9:41</span><span><i>480</i> · mainnet</span></div>
+            <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
             <div class="ph-title">Settlements</div>
             <div class="ph-sub">Money that already moved</div>
             <div class="ph-body">
-              <div class="mpill" id="pill-latest">Latest settled · 0.20 WLD · Paid out in full</div>
+              <div class="mpill" id="pill-latest">Latest settled</div>
               <div class="brow"><span>paid from the bill's own contract</span><small>every step is a tx anyone can open</small></div>
             </div>
-            <div class="ph-tabs"><span class="on">Home</span><span>New</span><span>Explorer</span><span>Profile</span></div>
+            <div class="ph-tabs"><span class="on">Home</span><span>Bills</span><span>New</span><span>Explorer</span><span>Profile</span></div>
           </div>
         </div>
         <figcaption><b>01 · LIVE</b> Latest settlement</figcaption>
       </figure>
 
       <figure class="shot">
-        <div class="ph" role="img" aria-label="Chain census screen: World Chain 480, bills 8, settled 3">
+        <div class="ph" role="img" aria-label="Chain census screen: World network 480, live bill census">
           <div class="ph-screen">
-            <div class="ph-status"><span>9:41</span><span><i>480</i> · mainnet</span></div>
+            <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
             <div class="ph-title">Chain census</div>
             <div class="ph-sub">The public ledger, unedited</div>
             <div class="ph-body">
               <div class="chiprow">
-                <span class="chip" id="chip-chain">World Chain: <b>480</b></span>
-                <span class="chip" id="chip-bills">bills: <b>8</b></span>
-                <span class="chip" id="chip-settled">settled: <b>3</b></span>
+                <span class="chip" id="chip-chain">World network: <b>480</b></span>
+                <span class="chip" id="chip-bills">bills: <b>…</b></span>
+                <span class="chip" id="chip-settled">resolved: <b>…</b></span>
                 <span class="chip">held by us: <b>0</b></span>
               </div>
               <div class="banner">open this page tomorrow, watch the numbers move</div>
             </div>
-            <div class="ph-tabs"><span>Home</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
+            <div class="ph-tabs"><span>Home</span><span>Bills</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
           </div>
         </div>
         <figcaption><b>02 · PUBLIC</b> Chain census</figcaption>
@@ -392,14 +442,14 @@
       <figure class="shot">
         <div class="ph" role="img" aria-label="Receipt screen: 0.10 USDC paid out">
           <div class="ph-screen">
-            <div class="ph-status"><span>9:41</span><span><i>480</i> · mainnet</span></div>
+            <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
             <div class="ph-title">Your receipt</div>
             <div class="ph-sub">Claimed directly: your share is settled by claimSettlement(), which you or anyone can call once the bill executes</div>
             <div class="ph-body">
               <div class="brow"><span>0.10 USDC</span><small><span class="pill">Paid out in full</span> · claimed per-seat via claimSettlement()</small></div>
               <div class="brow"><span>receipt = on-chain event</span><small>same bytes on the explorer</small></div>
             </div>
-            <div class="ph-tabs"><span>Home</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
+            <div class="ph-tabs"><span>Home</span><span>Bills</span><span>New</span><span class="on">Explorer</span><span>Profile</span></div>
           </div>
         </div>
         <figcaption><b>03 · YOURS</b> Your share, claimed</figcaption>
@@ -419,6 +469,7 @@
     <div class="mech">
       <h3>Zero protocol fees today</h3>
       <p>Split contracts charge 0 fee in MVP. Every seat claims 100% of its share directly via <code>claimSettlement()</code>, and studio ops run separately on open-book evaluator work.</p>
+      <p><strong>What does this cost me?</strong> Network gas only &mdash; cents on the World network. The protocol&rsquo;s own fee is $0.00, 0 bps. Design direction when fees ever begin: a Community River &mdash; every cent of protocol fees flows back to the people at the table, never to a founder wallet.</p>
     </div>
     <div class="mech">
       <h3>TandaHBS 5-band per-bill caps</h3>
@@ -427,11 +478,56 @@
   </div>
   <p class="lawline">Same rule, one more time because it matters: $TANDA is appreciation only, never money at checkout.</p>
 </section>
+
+<section id="doors" data-testid="ecosystem-doors">
+  <span class="tag">Front-door directory · every surface, one map</span>
+  <h2>Every door, organized in one place</h2>
+  <p class="lead">Start a real split, practice without a wallet, check any friend&apos;s 6-chain wallet standing, or verify our contracts and support guides.</p>
+  <div class="door-filters" data-testid="doors-filter" role="group" aria-label="Filter front doors">
+    <button type="button" class="door-btn" data-door-filter="all" aria-pressed="true">All 6 doors</button>
+    <button type="button" class="door-btn" data-door-filter="start" aria-pressed="false">First visit ($0 demo)</button>
+    <button type="button" class="door-btn" data-door-filter="trust" aria-pressed="false">Check wallet trust</button>
+    <button type="button" class="door-btn" data-door-filter="help" aria-pressed="false">Contracts &amp; support</button>
+  </div>
+  <span class="door-count" id="door-count" aria-live="polite">Showing all 6 front doors</span>
+  <div class="grid">
+    <div class="mech" data-door-tags="start">
+      <span class="door-host">app.tandabill.world</span>
+      <h3><a href="https://app.tandabill.world" rel="noopener">1. Live TandaBill App</a></h3>
+      <p>Create, fund, confirm, claim, or self-rescue real splits on the World network 480 with a $0.00 MVP protocol fee.</p>
+    </div>
+    <div class="mech" data-door-tags="start">
+      <span class="door-host">app.tandabill.world/try</span>
+      <h3><a href="https://app.tandabill.world/try?invited=1" rel="noopener">2. 60-Second Quest Walkthrough</a></h3>
+      <p>Simulate human, guest BiStander, and bounded AI agent splits and leave UX feedback with zero wallet required.</p>
+    </div>
+    <div class="mech" data-door-tags="trust">
+      <span class="door-host">fluxnimbusai.com/tandabill/trust</span>
+      <h3><a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">3. 6-Chain Wallet Trust Score</a></h3>
+      <p>Scan any World @username or wallet address for TandaHBS standing and Fair Escrow Comfort caps before you split.</p>
+    </div>
+    <div class="mech" data-door-tags="start trust help">
+      <span class="door-host">tandabill.world/v3-flagship</span>
+      <h3><a href="/v3-flagship/">4. V3 Trust &amp; Cap Simulator</a></h3>
+      <p>Test 5-band cap math, HBA mandate bounds, and red-team Sybil defenses interactively right on tandabill.world.</p>
+    </div>
+    <div class="mech" data-door-tags="trust">
+      <span class="door-host">fluxnimbusai.com/tandabill/rewards</span>
+      <h3><a href="https://fluxnimbusai.com/tandabill/rewards/" rel="noopener">5. Trust Bands &amp; Community River</a></h3>
+      <p>Preview post-V1 appreciation math and submit community Kaizen improvements through the Gate-0 portal.</p>
+    </div>
+    <div class="mech" data-door-tags="help">
+      <span class="door-host">fluxnimbusai.com/tandabill</span>
+      <h3><a href="https://fluxnimbusai.com/tandabill/" rel="noopener">6. Multilingual Hub, FAQ &amp; Support</a></h3>
+      <p>Full EN · ES · PT · ID guide, verified contract FAQ, and calm 72h self-rescue support at FluxNimbusAi.</p>
+    </div>
+  </div>
+</section>
         <section>
   <h2>Ready when you are</h2>
   <p class="lead">One button, one minute. Bring your group, split the check, and watch the receipts land on a public chain.</p>
   <p class="lead-cta">
-    <a data-testid="launch-app" class="cta cta--pill" href="https://world.org/mini-app?app_id=app_e691f66620f3537878f639160a0e31f7">Open TandaBill in World App <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+    <a data-testid="launch-app" class="cta cta--pill" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2">Open TandaBill in World App <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
     <a class="anchor" href="https://fluxnimbusai.com/tandabill/faq">Security &amp; Technical FAQ <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
   </p>
 </section>
@@ -447,7 +543,7 @@
 <a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">TandaRouter · front door that never holds money, forwards payments to escrow, holds nothing<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
 </details>
 <footer>
-  Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a>
+  Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a> · <a href="/v3-flagship/">Cap simulator</a> · <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">TandaHBS Trust Score</a> · <a href="https://fluxnimbusai.com/tandabill/support" rel="noopener">Support &amp; self-rescue</a> · <a href="https://fluxnimbusai.com/tandabill/" rel="noopener">TandaBill Hub</a> · <a href="https://t.me/TandaBill" rel="noopener">Telegram (@TandaBill)</a>
 </footer>
 
 </main>
@@ -465,20 +561,27 @@
   function chip(id,label,n){var e=document.getElementById(id);if(e&&num(n)){var b=document.createElement("b");b.textContent=String(n);e.replaceChildren();e.append(label+" ",b)}}
   fetch(FEED,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     if(!d||typeof d!=="object")return;
-    if(num(d.chain_id)){set("stat-chain",d.chain_id);chip("chip-chain","World Chain:",d.chain_id)}
+    if(num(d.chain_id)){set("stat-chain",d.chain_id);chip("chip-chain","World network:",d.chain_id)}
     if(num(d.bills_indexed)){set("stat-bills",d.bills_indexed);chip("chip-bills","bills:",d.bills_indexed)}
-    if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","settled:",d.bills_resolved)}
-    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World Chain · "+d.bills_indexed+" bills, "+d.bills_resolved+" settled, 0 custody · read from the public chain a moment ago. Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
+    if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","resolved:",d.bills_resolved)}
+    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){var fresh="a moment ago";var fp=[];if(num(d.blockNumber))fp.push("block "+d.blockNumber.toLocaleString("en-US"));if(num(d.as_of)){var fi=new Date(d.as_of*1000).toISOString();fp.push("updated "+fi.slice(0,10)+" "+fi.slice(11,16)+" UTC")}if(fp.length)fresh=fp.join(" · ");lf.replaceChildren(document.createTextNode("Live on the World network · "+d.bills_indexed+" bills, "+d.bills_resolved+" resolved, 0 custody · $0.00 fee (0 bps) · read from the public chain · "+fresh+". Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
   }).catch(function(){
     // Honest fallback (founder CTO leap): never leave the hero silent or ellipsised.
     var lf=document.getElementById("live-foot");
     if(lf&&!lf.textContent.trim()){lf.textContent="Live feed unavailable right now — the printed snapshot below is the last verified chain print. No numbers invented."}
   });
+  /* wave-11 popover sync: >=740px the nav is inline, never a popover */
+  var mq=window.matchMedia("(min-width:740px)");
+  var nv=document.getElementById("site-menu");
+  function syncNav(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility()){nv.hidePopover()}}
+  mq.addEventListener?mq.addEventListener("change",syncNav):mq.addListener(syncNav);
   fetch("/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var t=d&&d.top;if(!t||!num(t.amount_units))return;
     var tok=String(t.token||"").toLowerCase();
-    if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" WLD · Paid out in full")}
-    else if(tok===USDC){var u=t.amount_units/1e6;if(num(u))set("pill-latest","Latest settled · "+u.toFixed(2)+" USDC · Paid out in full")}
+    /* H1A-C1/#321 truth gate: the terminal claim rides the feed paid_out flag; never assert "Paid out" without claimed state. */
+    var tail=t.paid_out===true?"Paid out in full":(t.paid_out===false?"ready to claim":"");
+    if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" WLD"+(tail?" · "+tail:""))}
+    else if(tok===USDC){var u=t.amount_units/1e6;if(num(u))set("pill-latest","Latest settled · "+u.toFixed(2)+" USDC"+(tail?" · "+tail:""))}
   }).catch(function(){});
   /* Playground (Wave-4): flips attributes and a class, nothing else. The
      fetches above are the only network use on this page. */
@@ -519,6 +622,28 @@
       }
     });
     paint();
+  })();
+  (function(){
+    var bar=document.querySelector('[data-testid="doors-filter"]');
+    var wrap=document.getElementById("doors");
+    var countEl=document.getElementById("door-count");
+    if(!bar||!wrap)return;
+    var btns=bar.querySelectorAll("[data-door-filter]");
+    var cards=wrap.querySelectorAll("[data-door-tags]");
+    bar.addEventListener("click",function(e){
+      var b=e.target&&e.target.closest?e.target.closest("[data-door-filter]"):null;
+      if(!b)return;
+      var f=b.getAttribute("data-door-filter")||"all";
+      var vis=0;
+      for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i]===b?"true":"false");
+      for(var j=0;j<cards.length;j++){
+        var tags=(cards[j].getAttribute("data-door-tags")||"").split(/\s+/);
+        var hide=(f!=="all"&&tags.indexOf(f)===-1);
+        cards[j].hidden=hide;
+        if(!hide)vis++;
+      }
+      if(countEl)countEl.textContent=(f==="all"?"Showing all ":"Showing ")+vis+" of "+cards.length+" front doors";
+    });
   })();
 })();
 </script>

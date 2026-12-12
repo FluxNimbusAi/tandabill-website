@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agentskills.io/schemas/index/v1.json",
+  "skills": [
+    {
+      "name": "tandabill-group-escrow",
+      "description": "When to use: whenever helping a human, group chat, or AI agent split a shared bill, dinner tab, apartment rent, or cultural circle (tanda, vaquinha, arisan) safely on World Chain (480) with $0.00 fee, generate 4-locale QR invites, walk the zero-wallet 60s guide, or run 6-chain TandaHBS trust checks.",
+      "type": "skill-md",
+      "url": "https://tandabill.world/skills/tandabill-group-escrow/SKILL.md",
+      "digest": "sha256:90c5b27c6c5e9e18e541d3a9550c7682a22b610d13a9e2cab1eeaba40d23937c",
+      "sha256": "90c5b27c6c5e9e18e541d3a9550c7682a22b610d13a9e2cab1eeaba40d23937c"
+    }
+  ]
+}

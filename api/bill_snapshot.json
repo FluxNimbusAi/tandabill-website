@@ -1,8 +1,8 @@
 {
  "schema": "tanda-bill-snapshot/v1",
- "generated_utc": "2026-12-06T17:43:05Z",
- "snapshot_block": 38621673,
- "source": "proofs/mainnet480_settlement_receipts.json + Chain-480 snapshots census (RPC-reconciled 2026-12-06)",
+ "generated_utc": "2026-12-08T00:15:00Z",
+ "snapshot_block": 38666680,
+ "source": "proofs/mainnet480_settlement_receipts.json + proofs/mainnet480_d1_refund_receipt.json (Chain-480 block 38666680)",
  "bills_created": [
   "0x409553ad09660a2b500be7bef563158e0d714f7f",
   "0x5dbda2c3270377fa6b2552c8d09a51dcc67112ca",
@@ -16,6 +16,7 @@
  "bills_settled": [
   "0xabe5154c7dab3ef075abf656f4becabbd554208e",
   "0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f",
-  "0xc0901cfd785c31dcb7c4f93620f46ead11910222"
+  "0xc0901cfd785c31dcb7c4f93620f46ead11910222",
+  "0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe"
  ]
 }

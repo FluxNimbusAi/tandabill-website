@@ -2,6 +2,10 @@ name: static-site
 on:
   pull_request:
   push: { branches: [main] }
+
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -16,6 +20,18 @@ jobs:
           ! grep -qiE '<script[^>]+src=|<iframe' index.html
           test ! -d node_modules
           test ! -f package.json
+      - name: inline script parses (P0 class guard, t_v3guru10)
+        run: |
+          # The live-foot SyntaxError (}}} vs }}) froze every DOM update on prod
+          # while all CI stayed green. Extract the single allowed inline <script>
+          # and make node parse it; zero-inline is fine (extraction yields empty).
+          python3 - <<'EOF'
+          import re, pathlib
+          html = pathlib.Path('index.html').read_text(encoding='utf-8')
+          m = re.search(r'<script>(.*?)</script>', html, re.S)
+          pathlib.Path('/tmp/inline.js').write_text(m.group(1) if m else '', encoding='utf-8')
+          EOF
+          node --check /tmp/inline.js
       - name: no secret-shaped strings tracked
         run: |
           ! grep -rniE 'vck_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|MNEMONIC|PRIVATE KEY' index.html references README.md
@@ -33,7 +49,7 @@ jobs:
           grep -q '0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691' index.html && grep -q '0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a' index.html && grep -q '0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6' index.html
           grep -q 'https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6' index.html
           # Single World App funnel (tandabill.world apex owns this CTA now):
-          grep -q 'world.org/mini-app?app_id=app_e691f66620f3537878f639160a0e31f7' index.html
+          grep -q 'world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2' index.html
           # Single-funnel lineage: launch surface is contract, not convention.
           grep -q 'data-testid="launch-app"' index.html
           grep -q 'data-testid="launch-app" class="cta cta--pill"' index.html

@@ -13,8 +13,9 @@
 // each an HMAC-SHA256 over "{svix-id}.{svix-timestamp}.{RAW body bytes}"
 // keyed with the base64-decoded whsec_ secret. Verification REQUIRES the
 // exact raw bytes, hence bodyParser is disabled below. A secondary
-// "X-AgentMail-Signature: sha256=<hex>" HMAC-of-body scheme is accepted as
-// fallback for alternate delivery surfaces.
+// "X-AgentMail-Signature: sha256=<hex>" fallback requires an accompanying
+// "X-AgentMail-Timestamp" (epoch seconds within +-300s) signed over
+// "{timestamp}.{RAW body bytes}" plus message-id replay deduplication.
 //
 // Required Vercel env (secret placement = owner/Flux action, never chat):
 //   AGENTMAIL_HOOK_SECRET  - Svix whsec_ secret (or plain secret for hex scheme)
@@ -31,18 +32,75 @@ import { createHmac, timingSafeEqual, createHash } from "node:crypto";
 export const config = { api: { bodyParser: false } };
 
 const TS_TOLERANCE_S = 300; // reject stale deliveries (5 min)
+const REPLAY_WINDOW_MS = (TS_TOLERANCE_S * 2 + 60) * 1000;
+const MAX_SEEN_DELIVERIES = 1024;
+const TRACKER_REF_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+:\d+$/;
+
+const _seenDeliveries = new Map();
+
+export function resetReplayCacheForTests() {
+  _seenDeliveries.clear();
+}
+
+function getHeader(headers, lowerName) {
+  if (!headers || typeof headers !== "object") return "";
+  if (headers[lowerName] !== undefined) {
+    const v = headers[lowerName];
+    return Array.isArray(v) ? String(v[0] || "") : String(v || "");
+  }
+  for (const k of Object.keys(headers)) {
+    if (k.toLowerCase() === lowerName) {
+      const v = headers[k];
+      return Array.isArray(v) ? String(v[0] || "") : String(v || "");
+    }
+  }
+  return "";
+}
+
+const MAX_RAW_BODY_BYTES = 262144;
 
 async function readRawBody(req) {
-  if (Buffer.isBuffer(req.body)) return req.body;
-  if (typeof req.body === "string") return Buffer.from(req.body, "utf8");
+  if (Buffer.isBuffer(req.body)) {
+    if (req.body.length > MAX_RAW_BODY_BYTES) {
+      const err = new Error("payload_too_large");
+      err.statusCode = 413;
+      throw err;
+    }
+    return req.body;
+  }
+  if (typeof req.body === "string") {
+    const buf = Buffer.from(req.body, "utf8");
+    if (buf.length > MAX_RAW_BODY_BYTES) {
+      const err = new Error("payload_too_large");
+      err.statusCode = 413;
+      throw err;
+    }
+    return buf;
+  }
   if (req.body && typeof req.body === "object") {
     // A parser ran despite bodyParser:false — best-effort compact
     // re-serialization; Svix serializes compact, so this round-trips in
     // practice. Raw stream below is always preferred when available.
-    return Buffer.from(JSON.stringify(req.body), "utf8");
+    const buf = Buffer.from(JSON.stringify(req.body), "utf8");
+    if (buf.length > MAX_RAW_BODY_BYTES) {
+      const err = new Error("payload_too_large");
+      err.statusCode = 413;
+      throw err;
+    }
+    return buf;
   }
   const chunks = [];
-  for await (const c of req) chunks.push(c);
+  let total = 0;
+  for await (const c of req) {
+    const buf = typeof c === "string" ? Buffer.from(c, "utf8") : Buffer.from(c);
+    total += buf.length;
+    if (total > MAX_RAW_BODY_BYTES) {
+      const err = new Error("payload_too_large");
+      err.statusCode = 413;
+      throw err;
+    }
+    chunks.push(buf);
+  }
   return Buffer.concat(chunks);
 }
 
@@ -51,11 +109,11 @@ function constantTimeEq(a, b) {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-function verifySvix(raw, headers, secret) {
-  const id = headers["svix-id"];
-  const ts = headers["svix-timestamp"];
-  const sig = headers["svix-signature"];
-  if (!id || !ts || !sig) return false;
+export function verifySvix(raw, headers, secret) {
+  const id = getHeader(headers, "svix-id").trim();
+  const ts = getHeader(headers, "svix-timestamp").trim();
+  const sig = getHeader(headers, "svix-signature").trim();
+  if (!id || !ts || !sig || !/^\d+$/.test(ts)) return false;
   const age = Math.abs(Date.now() / 1000 - Number(ts));
   if (!Number.isFinite(age) || age > TS_TOLERANCE_S) return false;
   let key;
@@ -64,6 +122,7 @@ function verifySvix(raw, headers, secret) {
   } catch {
     return false;
   }
+  if (!key || key.length === 0) return false;
   const signed = Buffer.concat([Buffer.from(`${id}.${ts}.`, "utf8"), raw]);
   const expected = createHmac("sha256", key).update(signed).digest("base64");
   return String(sig)
@@ -79,33 +138,63 @@ function verifySvix(raw, headers, secret) {
     });
 }
 
-function verifyHexSignature(raw, headers, secret) {
-  const sig = String(headers["x-agentmail-signature"] || "").replace(/^sha256=/, "");
-  if (!/^[0-9a-f]{64}$/i.test(sig)) return false;
-  const expected = createHmac("sha256", secret).update(raw).digest("hex");
+export function verifyHexSignature(raw, headers, secret) {
+  const sig = getHeader(headers, "x-agentmail-signature").trim().replace(/^sha256=/i, "");
+  const ts = getHeader(headers, "x-agentmail-timestamp").trim();
+  if (!/^[0-9a-f]{64}$/i.test(sig) || !/^\d+$/.test(ts)) return false;
+  const age = Math.abs(Date.now() / 1000 - Number(ts));
+  if (!Number.isFinite(age) || age > TS_TOLERANCE_S) return false;
+  const signed = Buffer.concat([Buffer.from(`${ts}.`, "utf8"), raw]);
+  const expected = createHmac("sha256", String(secret)).update(signed).digest("hex");
   return constantTimeEq(Buffer.from(expected, "hex"), Buffer.from(sig, "hex"));
+}
+
+function checkAndClaimDelivery(deliveryId, now = Date.now()) {
+  for (const [k, seenAt] of _seenDeliveries) {
+    if (now - seenAt > REPLAY_WINDOW_MS) _seenDeliveries.delete(k);
+  }
+  const key = createHash("sha256").update(deliveryId).digest("hex");
+  if (_seenDeliveries.has(key)) return null;
+  if (_seenDeliveries.size >= MAX_SEEN_DELIVERIES) {
+    const oldest = _seenDeliveries.keys().next().value;
+    if (oldest) _seenDeliveries.delete(oldest);
+  }
+  _seenDeliveries.set(key, now);
+  return key;
 }
 
 function summarize(evt) {
   const id = String(evt.message_id || evt.id || evt.event_id || "");
+  const cleanEvent = String(evt.event_type || evt.type || "unknown")
+    .replace(/[^A-Za-z0-9._:-]/g, "_")
+    .slice(0, 60) || "unknown";
   return {
-    event: String(evt.event_type || evt.type || "unknown").slice(0, 60),
+    event: cleanEvent,
     at: new Date().toISOString(),
     ref: id ? createHash("sha256").update(id).digest("hex").slice(0, 12) : "n/a",
   };
 }
 
-export default async function handler(req, res) {
+export default async function handler(req, res, deps = {}) {
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
   const secret = process.env.AGENTMAIL_HOOK_SECRET;
   const tracker = process.env.AGENTMAIL_TRACKER_REF; // "owner/repo:number"
   const ghToken = process.env.AGENTMAIL_GH_TOKEN;
-  if (!secret || !tracker || !ghToken)
+  if (!secret || !tracker || !ghToken || !TRACKER_REF_RE.test(tracker))
     return res.status(501).json({ error: "receiver not wired (missing env)" });
 
-  const raw = await readRawBody(req);
-  const ok = verifySvix(raw, req.headers, secret) || verifyHexSignature(raw, req.headers, secret);
-  if (!ok) return res.status(401).json({ error: "bad signature" });
+  let raw;
+  try {
+    raw = await readRawBody(req);
+  } catch (err) {
+    if (err?.statusCode === 413) {
+      return res.status(413).json({ error: "payload too large" });
+    }
+    return res.status(400).json({ error: "bad body" });
+  }
+  const svixOk = verifySvix(raw, req.headers, secret);
+  const hexOk = !svixOk && verifyHexSignature(raw, req.headers, secret);
+  if (!svixOk && !hexOk) return res.status(401).json({ error: "bad signature" });
 
   let payload;
   try {
@@ -113,21 +202,48 @@ export default async function handler(req, res) {
   } catch {
     return res.status(400).json({ error: "bad json" });
   }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return res.status(400).json({ error: "bad json" });
+  }
+
+  const deliveryId = (
+    (svixOk ? getHeader(req.headers, "svix-id") : getHeader(req.headers, "x-agentmail-id")) ||
+    String(payload.message_id || payload.id || payload.event_id || "")
+  ).trim();
+  if (!deliveryId) {
+    return res.status(400).json({ error: "missing message id" });
+  }
+  const claimedKey = checkAndClaimDelivery(deliveryId);
+  if (!claimedKey) {
+    return res.status(409).json({ error: "duplicate delivery" });
+  }
+
   const s = summarize(payload);
   const [repo, num] = [tracker.split(":")[0], tracker.split(":")[1]];
   const body = `agentmail-event \`${s.event}\` at ${s.at} — ref \`${s.ref}\` (sender/subject withheld by design)`;
-  const r = await fetch(
-    `https://api.github.com/repos/${repo}/issues/${num}/comments`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${ghToken}`,
-        "Content-Type": "application/json",
-        "X-GitHub-Api-Version": "2022-08-09",
-      },
-      body: JSON.stringify({ body }),
-    }
-  );
-  if (!r.ok) return res.status(502).json({ error: "ledger append failed", code: r.status });
+  const fetchImpl = deps.fetch || fetch;
+  let r;
+  try {
+    r = await fetchImpl(
+      `https://api.github.com/repos/${repo}/issues/${num}/comments`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${ghToken}`,
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-08-09",
+        },
+        body: JSON.stringify({ body }),
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+  } catch {
+    _seenDeliveries.delete(claimedKey);
+    return res.status(502).json({ error: "ledger append timeout" });
+  }
+  if (!r.ok) {
+    _seenDeliveries.delete(claimedKey);
+    return res.status(502).json({ error: "ledger append failed", code: r.status });
+  }
   return res.status(200).json({ ok: true, event: s.event });
 }
