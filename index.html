@@ -568,7 +568,7 @@
   }).catch(function(){
     // Honest fallback (founder CTO leap): never leave the hero silent or ellipsised.
     var lf=document.getElementById("live-foot");
-    if(lf&&!lf.textContent.trim()){lf.textContent="Live feed unavailable right now — the printed snapshot below is the last verified chain print. No numbers invented."}
+    if(lf&&!lf.textContent.trim()){lf.textContent="Live feed unavailable right now. The printed snapshot below is the last verified chain print. No numbers invented."}
   });
   /* wave-11 popover sync: >=740px the nav is inline, never a popover */
   var mq=window.matchMedia("(min-width:740px)");
