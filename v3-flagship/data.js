@@ -183,7 +183,7 @@ window.V3_FLAGSHIP_DATA = {
     en: {
       code: "EN",
       title: "TandaBill V3 Flagship",
-      subtitle: "Zero custody, $0.00 (0 bps) protocol fee MVP, direct per-seat claimSettlement(), and permissionless 72h refundExpired() on World Chain Mainnet (480).",
+      subtitle: "Zero custody, $0.00 (0 bps) protocol fee, direct per-seat claimSettlement(), and permissionless 72h refundExpired() on World Chain Mainnet (480).",
       tiersTitle: "Deal Scale & Settlement Law",
       claimLaw: "Every seat claims its own share directly via claimSettlement() after settlement. Zero host pull. Past 72h MAX_HOLD without full confirmation, refundExpired() returns 100% of stored deposits.",
       simTitle: "TandaHBS v0.3 & PSTI Attack Simulator",
@@ -220,7 +220,7 @@ window.V3_FLAGSHIP_DATA = {
     es: {
       code: "ES",
       title: "TandaBill V3 Insignia",
-      subtitle: "Cero custodia, tarifa $0.00 (0 bps) MVP, cobro directo por asiento con claimSettlement() y auto-rescate refundExpired() a las 72h en World Chain 480.",
+      subtitle: "Cero custodia, tarifa $0.00 (0 bps) de protocolo, cobro directo por asiento con claimSettlement() y auto-rescate refundExpired() a las 72h en World Chain 480.",
       tiersTitle: "Escala del Acuerdo y Regla de Cobro",
       claimLaw: "Cada asiento reclama su parte directamente con claimSettlement(). Sin retiro del anfitrión. Tras 72h sin confirmación completa, refundExpired() devuelve el 100%.",
       simTitle: "Simulador TandaHBS v0.3 y Ataques PSTI",
@@ -257,7 +257,7 @@ window.V3_FLAGSHIP_DATA = {
     pt: {
       code: "PT",
       title: "TandaBill V3 Flagship",
-      subtitle: "Custódia zero, taxa de protocolo $0.00 (0 bps) MVP, saque direto por assento com claimSettlement() e auto-resgate refundExpired() em 72h na World Chain 480.",
+      subtitle: "Custódia zero, taxa de protocolo $0.00 (0 bps), saque direto por assento com claimSettlement() e auto-resgate refundExpired() em 72h na World Chain 480.",
       tiersTitle: "Escala do Acordo e Regra de Saque",
       claimLaw: "Cada participante saca sua parte diretamente via claimSettlement(). Sem saque pelo anfitrião. Após 72h sem confirmação total, refundExpired() devolve 100%.",
       simTitle: "Simulador TandaHBS v0.3 e Ataques PSTI",
@@ -294,7 +294,7 @@ window.V3_FLAGSHIP_DATA = {
     id: {
       code: "ID",
       title: "TandaBill V3 Utama",
-      subtitle: "Tanpa kustodi, biaya protokol $0.00 (0 bps) MVP, klaim per kursi melalui claimSettlement(), dan penarikan mandiri refundExpired() 72 jam di World Chain 480.",
+      subtitle: "Tanpa kustodi, biaya protokol $0.00 (0 bps), klaim per kursi melalui claimSettlement(), dan penarikan mandiri refundExpired() 72 jam di World Chain 480.",
       tiersTitle: "Skala Kesepakatan & Aturan Klaim",
       claimLaw: "Setiap kursi mengklaim bagiannya langsung lewat claimSettlement(). Tanpa tarikan host. Lewat 72 jam tanpa konfirmasi penuh, refundExpired() mengembalikan 100% deposit.",
       simTitle: "Simulator TandaHBS v0.3 & Serangan PSTI",
