@@ -1,26 +1,30 @@
-# TandaBill — Non-Custodial Group Bill Escrow on World Chain (480)
+# TandaBill — Non-Custodial 4-Pillar Group Bill Escrow on World Chain (480)
 
-> Split dinner tabs, shared household expenses, travel costs, and cultural savings circles (*tandas*, *vaquinhas*, *arisan*) in isolated World Chain Mainnet (chainId `480`) smart contracts with `$0.00` (`0 bps`) live MVP protocol fee and automatic 72-hour permissionless refund protection.
+> Split dinner tabs, shared household expenses, travel costs, and cultural savings circles (*tandas*, *vaquinhas*, *arisan*) in isolated World Chain Mainnet (`chainId: 480`) escrow vaults with Protocol fee: `$0.00` (`0 bps`), World ID v4, TandaHBS v3.1, and automatic 72-hour permissionless refund protection.
 
-## Core Consumer Guarantees
-- **Tokens Supported:** `USDC` and `WLD` (`$0.00` / `0 bps` live MVP protocol fee).
-- **Per-Bill Isolated Escrow:** Every group bill deploys its own dedicated proxy instance (`Factory 0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691`, `Router 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6`, `Implementation 0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a`).
-- **Bounded 5-Minute Permit2 Approvals:** Users sign an exact single-share Permit2 approval expiring in 5 minutes; infinite ERC-20 allowances are blocked.
-- **Per-Seat Pull Settlement & 72h Self-Rescue:** Confirmed groups clear after a 1-hour safety hold and recipients pull payouts directly via `claimSettlement()`. If any participant stalls past 72 hours, funders recover 100% of their stored share via permissionless `refundExpired()` with zero TandaHBS reputation penalty.
-- **Equal Access Without World ID:** Guest / BiStander participants share identical escrow safety up to `500 USDC`; Verified Humans start at Band 1 (`50 USDC`) and progress up to Band 5 (`15,000 USDC`) strictly through honest escrow closes (`reset advantage = 0`).
+## 4-Pillar, 5-Tab Platform (`Home | Save | New | Learn | Profile`)
+1. **Pillar 1 — TandaBill Split Escrow (`New` tab):** Non-custodial per-bill lockboxes for `USDC` and `WLD` (`Protocol fee: $0.00`, `0 bps`). Isolated deployment (`Factory 0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691`, `Router 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6`, `Implementation 0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a`), exact 5-minute Permit2 approval, 1-hour safety hold, per-seat `claimSettlement()` pull claims, and 72-hour `refundExpired()` self-rescue with zero standing penalty.
+2. **Pillar 2 — TandaHBS v3.1 & World ID v4 (`Home` & `Profile` tabs):** Zero-paywall 6-chain zero-API behavioral trust oracle paired with World ID v4 uniqueness bounds (`reset_advantage_usdc = 0`, `paid_boosts_possible = false`, `FounderExcluded()`). Verified Humans scale `B1–B5` (`50 / 250 / 1,500 / 5,000 / 15,000 USDC`); Guest / BiStander participants share `25 / 100 / 300 / 500 / 500 USDC`; standalone AI bots cap at `250 USDC`.
+3. **Pillar 3 — TandaSave x Morpho (`Save` tab):** Autonomous, non-custodial World Chain `480` Re7 `USDC` and Re7 `WLD` vaults inside `https://app.tandabill.world/save`. Rates display live variable protocol APY from on-chain vault feeds and are never guaranteed; `0%` TandaBill principal fee, zero paid boosts, and strictly separated from `$0.00` split checkout.
+4. **Pillar 4 — `$TANDA` TandaRiver (`Profile` tab):** Fixed-cap Proof-of-Contribution (`PoC`) community appreciation (`33,000,000 $TANDA`, `0` presale, `0` ICO, `0` paid boosts, no streaks). Contributors pull-claim earned distributions while unclaimed/slashed pools burn deflationarily. Split checkout never requires `$TANDA` (`$0.00` split fee always).
 
-## Where Humans & Testers Start (`EN · ES · PT · ID`)
-- **Consumer Web Front Door:** [https://tandabill.world/](https://tandabill.world/)
-- **Mini App Dual-Door Welcome Studio:** [https://app.tandabill.world/welcome](https://app.tandabill.world/welcome)
-- **Web Dual-Door Concierge & Rehearsal:** [https://fluxnimbusai.com/tandabill/welcome/](https://fluxnimbusai.com/tandabill/welcome/)
-- **Printable QR Table-Tent & Circle Invite Kit:** [https://fluxnimbusai.com/tandabill/invite/](https://fluxnimbusai.com/tandabill/invite/)
-- **60-Second Zero-Wallet Interactive Walkthrough:** [https://app.tandabill.world/try?invited=1](https://app.tandabill.world/try?invited=1)
-- **Zero-Wallet 6-Chain TandaHBS Trust Check:** [https://fluxnimbusai.com/tandabill/trust/](https://fluxnimbusai.com/tandabill/trust/)
-- **Zero-Panic Support (24h Builder Reply):** [https://fluxnimbusai.com/tandabill/support/](https://fluxnimbusai.com/tandabill/support/) (`support@fluxnimbusai.com`)
+## Where Humans, Peers & Evaluators Start (`EN · ES · PT · ID`)
+- **Consumer Web Front Door:** https://tandabill.world/
+- **Agent Quickstart (`agents.md`):** https://tandabill.world/agents.md
+- **Live Mini App (`Home | Save | New | Learn | Profile`):** https://app.tandabill.world/
+- **Interactive Learn Hub & 60s Zero-Wallet Guide (`/welcome` & `/try` redirect here):** https://app.tandabill.world/learn?invited=1
+- **Non-Custodial Save Vaults (`Re7 USDC` & `Re7 WLD`):** https://app.tandabill.world/save
+- **Web Dual-Door Concierge & Rehearsal:** https://fluxnimbusai.com/tandabill/welcome/
+- **Printable QR Table-Tent & Circle Invite Kit:** https://fluxnimbusai.com/tandabill/invite/
+- **Zero-Wallet 6-Chain TandaHBS Trust Check:** https://fluxnimbusai.com/tandabill/trust/
+- **Protocol Comparison Matrix (`TandaBill` vs. `Trustless Work` & `Vaultion`):** https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison
+- **Zero-Panic Support (24h Builder Reply):** https://fluxnimbusai.com/tandabill/support/ (`support@fluxnimbusai.com`)
 
 ## Machine-Readable Agent Surfaces (`$0` / 0 API Keys)
-- **A2A Agent Card:** [https://tandabill.world/.well-known/agent.json](https://tandabill.world/.well-known/agent.json)
-- **Agent Skill:** [https://tandabill.world/skills/tandabill-group-escrow/SKILL.md](https://tandabill.world/skills/tandabill-group-escrow/SKILL.md)
-- **Streamable HTTP MCP Server:** [https://fluxnimbusai.com/mcp](https://fluxnimbusai.com/mcp) (`tandahbs_check_wallet`, `tandahbs_compare_wallets`, `tandabill_prepare_escrow_split`, `tandabill_code_is_code_facts`, `tandabill_cyoa_quest_invite`)
-- **Live Mainnet Status Feed:** [https://tandabill.world/api/live](https://tandabill.world/api/live)
+- **Agents Playbook (`agents.md`):** https://tandabill.world/agents.md
+- **A2A Agent Card:** https://tandabill.world/.well-known/agent.json
+- **Agent Skill:** https://tandabill.world/skills/tandabill-group-escrow/SKILL.md
+- **Streamable HTTP MCP Server:** https://fluxnimbusai.com/mcp (`tandahbs_check_wallet`, `tandahbs_compare_wallets`, `tandabill_prepare_escrow_split`, `tandabill_code_is_code_facts`, `tandabill_cyoa_quest_invite`, `tandahbs_plan_standing_and_river_utility`, `tandahbs_evaluate_circle_readiness`, `tandahbs_verify_trust_attestation`)
+- **Full Technical Reference & Matrix:** https://fluxnimbusai.com/llms-full.txt
+- **Live Mainnet Status Feed:** https://tandabill.world/api/live
 - **UX Observation Intake:** `POST https://app.tandabill.world/api/ce-kaizen`
