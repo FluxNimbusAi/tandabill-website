@@ -16,8 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tandabill.world/">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">
+<link rel="alternate" type="text/markdown" href="/agents.md" title="TandaBill Agents Guide">
 <link rel="service-desc" href="https://fluxnimbusai.com/openapi.json">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com","email":"support@fluxnimbusai.com","sameAs":["https://github.com/FluxNimbusAi","https://github.com/FluxNimbusAi/tanda"]},{"@type":"SoftwareApplication","name":"TandaBill","applicationCategory":"FinanceApplication","operatingSystem":"Web, World App","url":"https://tandabill.world/","installUrl":"https://app.tandabill.world/welcome","description":"Zero-custody group bill splitting and cultural savings circles on the World network (480). USDC and WLD only, $0.00 MVP fee, direct claimSettlement(), and permissionless 72-hour refundExpired().","offers":{"@type":"Offer","price":"0.00","priceCurrency":"USDC"},"publisher":{"@type":"Organization","name":"FluxNimbusAi"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com","email":"support@fluxnimbusai.com","sameAs":["https://github.com/FluxNimbusAi","https://github.com/FluxNimbusAi/tanda","https://tandabill.world"]},{"@type":"SoftwareApplication","name":"TandaBill","applicationCategory":"FinanceApplication","operatingSystem":"Web, World App","url":"https://tandabill.world/","installUrl":"https://app.tandabill.world/learn","description":"Four-pillar, five-tab (Home, Save, New, Learn, Profile) group bill escrow and financial standing app on World Chain (480) with World ID v4 and TandaHBS v3.1. Split checkout supports USDC and WLD at a $0.00 protocol fee with automatic 72-hour self-refunds; $TANDA is Proof-of-Contribution pull-claim credit only.","offers":{"@type":"Offer","price":"0.00","priceCurrency":"USDC"},"publisher":{"@type":"Organization","name":"FluxNimbusAi"}},{"@type":"FinancialProduct","name":"TandaSave x Morpho Non-Custodial Reserves","description":"Non-custodial Re7 USDC and Re7 WLD savings vaults on World Chain (480) in the Save tab. Live variable protocol APY fluctuates with market conditions and is never guaranteed; 0% TandaBill principal fee, zero paid boosts, and strictly isolated from $0.00 group bill splits.","provider":{"@type":"Organization","name":"FluxNimbusAi"},"url":"https://app.tandabill.world/save","feesAndCommissionsSpecification":"0% TandaBill principal fee; $0.00 protocol fee on bill split checkouts."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does splitting a bill on TandaBill cost?","acceptedAnswer":{"@type":"Answer","text":"TandaBill charges a $0.00 (0 bps) protocol fee on group bill splits in USDC and WLD, with direct per-person pull payouts and automatic 72-hour permissionless self-refunds if a circle stalls."}},{"@type":"Question","name":"How do World ID v4 and TandaHBS v3.1 work together?","acceptedAnswer":{"@type":"Answer","text":"World ID v4 verifies unique real people privately while TandaHBS v3.1 evaluates six-chain public history with zero paywalls, zero paid score boosts, and per-bill comfort bands up to 15,000 USDC for verified humans."}},{"@type":"Question","name":"How does TandaSave x Morpho work in the Save tab?","acceptedAnswer":{"@type":"Answer","text":"Users retain full self-custody in World Chain 480 Re7 USDC and Re7 WLD vaults. Protocol APY is variable and not guaranteed, TandaBill takes a 0% principal fee, and there are zero paid boosts."}},{"@type":"Question","name":"What is $TANDA TandaRiver?","acceptedAnswer":{"@type":"Answer","text":"$TANDA is Proof-of-Contribution community appreciation claimed on a pull basis with zero presale, zero paid boosts, no streaks, and $0.00 impact on bill split checkout fees."}}]}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
@@ -53,8 +54,8 @@
   @media (min-width:740px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.1rem;font-size:var(--fs-tiny)}nav.top a.nav-split{border-left:1px solid var(--line);margin-left:.25rem;padding-left:.65rem}}
   nav.top a{color:var(--muted);display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding-inline:7px;flex:0 0 auto;white-space:nowrap}
   nav.top a:hover{color:var(--accent);text-decoration:none}
-  h2{font-size:var(--fs-h2);margin-bottom:1.1rem;letter-spacing:-.01em}
-  h3{font-size:var(--fs-h3);margin-bottom:.3rem}
+  h2{font-size:var(--fs-h2);margin-bottom:1.1rem;letter-spacing:-.01em;text-wrap:balance}
+  h3{font-size:var(--fs-h3);margin-bottom:.3rem;text-wrap:balance}
   p.lead{font-size:var(--fs-lead);color:var(--muted);margin-top:1.1rem;max-width:38rem}
   ol.steps{list-style:none;counter-reset:step}
   ol.steps li{counter-increment:step;padding:.9rem 0 .9rem 3rem;position:relative;border-bottom:1px dashed var(--line)}
@@ -71,7 +72,7 @@
   a:hover{text-decoration:underline}
   .cta{display:inline-block;margin-top:1.6rem;background:var(--ink);color:var(--paper);padding:.75rem 1.5rem;border-radius:8px;font-weight:600}
   .cta:hover{text-decoration:none;background:var(--pink)}
-  .cta--pill{margin-top:0;padding:.62rem 1.25rem;background:var(--pink);color:var(--nl-cta-ink);font-weight:700;border-radius:999px}
+  .cta--pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:0;padding:.62rem 1.25rem;background:var(--pink);color:var(--nl-cta-ink);font-weight:700;border-radius:999px}
   .cta--pill:hover{filter:brightness(1.12)}
   .cta--ghost{background:transparent;color:var(--ink);border:1px solid var(--muted)}
   .cta--ghost:hover{background:transparent;border-color:var(--accent);color:var(--accent)}
@@ -145,7 +146,7 @@
   #playground button{font:inherit;font-size:var(--fs-small);min-height:44px;padding:.5rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
   #playground button[aria-pressed="true"]{border-color:var(--accent);background:rgba(62,200,255,.10);color:var(--accent);font-weight:700}
   #playground .pg-opt--warn[aria-pressed="true"]{border-color:var(--pink);background:rgba(255,62,127,.10);color:var(--pink)}
-  #playground .pg-btn--go{background:var(--pink);border-color:var(--pink);color:var(--nl-cta-ink);font-weight:700}
+  #playground .pg-btn--go{min-height:48px;background:var(--pink);border-color:var(--pink);color:var(--nl-cta-ink);font-weight:700}
   #playground button:disabled{opacity:.35;cursor:default}
   #playground .pg-setup{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:var(--fs-small);color:var(--muted);margin-top:1.2rem;font-variant-numeric:tabular-nums}
   section[id]{scroll-margin-top:5.5rem}
@@ -211,7 +212,7 @@
   .rc-verify .rc-note,.rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
   @media (prefers-reduced-motion: reduce){#playground *{transition:none!important;animation:none!important}}
 .hero-ctas{display:flex;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
-.hc{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:var(--fs-small)}
+.hc{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:var(--fs-small)}
 .hc1{background:var(--pink);color:#090B10}
 .hc2{border:1px solid var(--accent);color:var(--ink)}
 </style>
@@ -248,7 +249,7 @@
   </div>
   <ul class="triad" aria-label="Three core guarantees">
     <li><b>Your own lockbox</b>Contract per bill</li>
-    <li><b>$0.00 fee</b>0 bps in MVP</li>
+    <li><b>$0.00 fee</b>0 bps protocol fee</li>
     <li><b>72h exit</b>Auto self-refund</li>
   </ul>
   <p class="live-note" id="live-foot">Live on the World network · the bill census is read live from the public chain · zero custody, zero protocol fees. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
@@ -301,7 +302,7 @@
     </li>
     <li>
       <b>Paid out in one tap <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      <p class="v-h">Every seat claims its own share via claimSettlement() in one tap once the bill executes. No host pull, ever. The receipt lands below.</p>
+      <p class="v-h">Every person claims their own share in one tap once the bill settles. No host pull, ever. The receipt lands below.</p>
       <p class="v-g">Someone ghosts? Full refund, zero begging: the funders self-refund 100% once the 72-hour window passes. The money walks itself home.</p>
     </li>
   </ol>
@@ -360,15 +361,15 @@
   <div class="grid">
     <div class="mech">
       <h3>1. Split it, $0.00</h3>
-      <p>Add the people at the table and the exact amounts. Protocol fee in MVP: $0.00, 0 bps. TandaBill takes nothing from your dinner, ever.</p>
+      <p>Add the people at the table and the exact amounts. Protocol fee: $0.00, 0 bps. TandaBill takes nothing from your dinner, ever.</p>
     </div>
     <div class="mech">
       <h3>2. Fund it, about 5 minutes</h3>
-      <p>Every seat signs its exact amount with a one-time Permit2 witness. A stateless TandaRouter moves only what was signed, at most once, and never holds money between steps.</p>
+      <p>Every person approves only their exact share with a one-time signature. The lockbox moves only that exact amount, once, and never holds extra funds.</p>
     </div>
     <div class="mech">
       <h3>3. Settle, or self-rescue</h3>
-      <p>After the 1-hour safety hold, every seat claims 100% of its share directly via claimSettlement(). If nobody settles within 72 hours, refundExpired() returns each seat its own money in one tap, no permission needed.</p>
+      <p>After the 1-hour safety hold, everyone claims 100% of their share directly in one tap. If a bill does not settle within 72 hours, each person can take back 100% of their own deposit in one tap, no permission needed.</p>
     </div>
   </div>
 </section>
@@ -444,9 +445,9 @@
           <div class="ph-screen">
             <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
             <div class="ph-title">Your receipt</div>
-            <div class="ph-sub">Claimed directly: your share is settled by claimSettlement(), which you or anyone can call once the bill executes</div>
+            <div class="ph-sub">Claimed directly: your share releases straight to you in one tap once everyone confirms</div>
             <div class="ph-body">
-              <div class="brow"><span>0.10 USDC</span><small><span class="pill">Paid out in full</span> · claimed per-seat via claimSettlement()</small></div>
+              <div class="brow"><span>0.10 USDC</span><small><span class="pill">Paid out in full</span> · claimed directly by each seat</small></div>
               <div class="brow"><span>receipt = on-chain event</span><small>same bytes on the explorer</small></div>
             </div>
             <div class="ph-tabs"><span>Home</span><span>Save</span><span>New</span><span class="on">Learn</span><span>Profile</span></div>
@@ -463,17 +464,20 @@
 
 
 <section data-testid="rewards-preview">
-  <h2>Rewards, later and calmer</h2>
-  <p>TandaHBS trust bands recognize reliability with no streaks and no leaderboards. Coming after V1, computed from public receipts, auditable by anyone. Details once real: <a href="https://fluxnimbusai.com/tandabill/rewards" rel="noopener">the $TANDA rewards guide</a>.</p>
+  <h2>Four pillars, calm mechanics</h2>
+  <p>TandaHBS v3.1 bands work alongside World ID v4 with no streaks and no leaderboards across all five app tabs (Home, Save, New, Learn, Profile). Details: <a href="https://fluxnimbusai.com/tandabill/rewards" rel="noopener">$TANDA rewards guide</a> &middot; <a href="https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison" rel="noopener">Protocol comparison</a>.</p>
   <div class="grid" data-testid="v6-hbs-proofs">
     <div class="mech">
-      <h3>Zero protocol fees today</h3>
-      <p>Split contracts charge 0 fee in MVP. Every seat claims 100% of its share directly via <code>claimSettlement()</code>, and studio ops run separately on open-book evaluator work.</p>
-      <p><strong>What does this cost me?</strong> Network gas only &mdash; cents on the World network. The protocol&rsquo;s own fee is $0.00, 0 bps. Design direction when fees ever begin: a Community River &mdash; every cent of protocol fees flows back to the people at the table, never to a founder wallet.</p>
+      <h3>1 &amp; 2 · Splits ($0.00) + TandaHBS v3.1</h3>
+      <p>USDC &amp; WLD splits charge $0.00 (0 bps). Verified humans scale 50 / 250 / 1,500 / 5,000 / 15,000 USDC via World ID v4 &amp; 6-chain standing; Guest friends hold 25 / 100 / 300 / 500 / 500 USDC; standalone bots cap at 250 USDC.</p>
     </div>
     <div class="mech">
-      <h3>TandaHBS 5-band per-bill caps</h3>
-      <p>Verified humans: 50 / 250 / 1,500 / 5,000 / 15,000 USDC. Guest &amp; BiStander friends: 25 / 100 / 300 / 500 / 500 USDC ceiling. Standalone bots: 250 USDC max. Questions: <a href="mailto:support@fluxnimbusai.com">support@fluxnimbusai.com</a>.</p>
+      <h3>3 · TandaSave x Morpho (Save tab)</h3>
+      <p>Self-custodial Re7 USDC &amp; WLD vaults on World 480. Variable live APY fluctuates and is never guaranteed; 0% TandaBill principal fee, zero paid boosts, strictly separate from splits. <a href="https://app.tandabill.world/save" rel="noopener">Open Save tab</a>.</p>
+    </div>
+    <div class="mech">
+      <h3>4 · $TANDA TandaRiver (PoC pull-claims)</h3>
+      <p>Earned via Proof-of-Contribution &amp; pull-claimed; unclaimed pools burn deflationarily. Zero presale, zero paid boosts, no streaks. Network fee is tiny World cents only; Questions: <a href="mailto:support@fluxnimbusai.com">support@fluxnimbusai.com</a>.</p>
     </div>
   </div>
   <p class="lawline">Same rule, one more time because it matters: $TANDA is appreciation only, never money at checkout.</p>
@@ -494,7 +498,7 @@
     <div class="mech" data-door-tags="start">
       <span class="door-host">app.tandabill.world</span>
       <h3><a href="https://app.tandabill.world" rel="noopener">1. Live TandaBill App</a></h3>
-      <p>Create, fund, confirm, claim, or self-rescue real splits on the World network 480 with a $0.00 MVP protocol fee.</p>
+      <p>Create, fund, confirm, claim, or self-rescue real splits on the World network 480 with a $0.00 protocol fee.</p>
     </div>
     <div class="mech" data-door-tags="start">
       <span class="door-host">app.tandabill.world/try</span>

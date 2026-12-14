@@ -1,7 +1,7 @@
 export const config = {
   runtime: "edge",
   matcher: [
-    "/((?!api/|assets/|audits/|bridge/|docs/|references/|scripts/|well-known/|\\.well-known/|skills/|favicon\\.|robots\\.txt|sitemap\\.xml|llms\\.txt|SECURITY\\.md|README\\.md).*)",
+    "/((?!api/|assets/|audits/|bridge/|docs/|references/|scripts/|well-known/|\\.well-known/|skills/|favicon\\.|robots\\.txt|sitemap\\.xml|llms\\.txt|agents\\.md|SECURITY\\.md|README\\.md).*)",
   ],
 };
 
@@ -38,16 +38,23 @@ function normPath(pathname) {
 
 var ROUTES = {
   "/": [
-    "# TandaBill — Split Group Bills in Escrow on World Chain (480)",
+    "# TandaBill — 4-Pillar Group Bill Escrow on World Chain (480)",
     "",
-    "> Zero-custody per-bill smart-contract escrow on World Chain Mainnet (`chainId: 480`). `$0.00` (`0 bps`) live MVP protocol fee, `USDC` & `WLD` only, direct `claimSettlement()` pull payouts, and permissionless 72-hour `refundExpired()` self-rescue.",
+    "> Non-custodial World Chain Mainnet (`chainId: 480`) 4-Pillar / 5-Tab (`Home | Save | New | Learn | Profile`) platform with World ID v4 and TandaHBS v3.1. Protocol fee: `$0.00` (`0 bps`) on `USDC` & `WLD` splits, direct `claimSettlement()` pull payouts, and permissionless 72-hour `refundExpired()` self-rescue.",
+    "",
+    "## 4 Pillars (`app.tandabill.world`)",
+    "- **Pillar 1 · TandaBill Escrow (`New` tab):** Per-bill lockboxes, `$0.00` fee, 5-min exact Permit2 witness, 1h hold, 72h self-rescue.",
+    "- **Pillar 2 · TandaHBS v3.1 & World ID v4 (`Home` & `Profile`):** Zero-API 6-chain behavioral trust oracle (`50–15,000 USDC` Human; `25–500 USDC` BiStander; `250 USDC` Bot cap; zero paid boosts).",
+    "- **Pillar 3 · TandaSave x Morpho (`Save` tab):** Non-custodial World Chain `480` Re7 `USDC` & `WLD` vaults (`https://app.tandabill.world/save`), variable protocol APY honesty, `0%` principal fee, zero paid boosts.",
+    "- **Pillar 4 · $TANDA TandaRiver (`Profile`):** Proof-of-Contribution pull-claims, deflationary burn on unclaimed pools, zero presale, `$0.00` split fee, no streaks.",
     "",
     "## Quick Front Doors (`EN · ES · PT · ID`)",
-    "- **Consumer Mini App Welcome:** https://app.tandabill.world/welcome",
+    "- **Agents Playbook (`agents.md`):** https://tandabill.world/agents.md",
+    "- **Mini App Learn Hub (`/welcome` & `/try` redirect here):** https://app.tandabill.world/learn?invited=1",
     "- **Web Dual-Door Concierge & Split Rehearsal:** https://fluxnimbusai.com/tandabill/welcome/",
     "- **Printable QR Circle & Friendly-Tester Invite Kit:** https://fluxnimbusai.com/tandabill/invite/",
-    "- **60-Second Zero-Wallet Walkthrough:** https://app.tandabill.world/try?invited=1",
     "- **Zero-Wallet 6-Chain TandaHBS Trust Check:** https://fluxnimbusai.com/tandabill/trust/",
+    "- **Protocol Comparison Matrix (`TandaBill` vs. `Trustless Work` & `Vaultion`):** https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison",
     "- **V3 Trust & Cap Simulator:** https://tandabill.world/v3-flagship/",
     "",
     "## Verified Contracts (World Chain Mainnet `480`)",
@@ -57,9 +64,10 @@ var ROUTES = {
     "",
     "## Agent Discovery & Support (`24h` Reply SLA)",
     "- **llms.txt:** https://tandabill.world/llms.txt",
+    "- **agents.md:** https://tandabill.world/agents.md",
     "- **Agent Skill:** https://tandabill.world/skills/tandabill-group-escrow/SKILL.md",
     "- **A2A Agent Card:** https://tandabill.world/.well-known/agent.json",
-    "- **Streamable HTTP MCP (`0` API keys):** https://fluxnimbusai.com/mcp",
+    "- **Streamable HTTP MCP (`0` API keys, 8 tools):** https://fluxnimbusai.com/mcp",
     "- **Zero-Panic Support:** https://fluxnimbusai.com/tandabill/support/ (`support@fluxnimbusai.com`)",
   ].join("\n"),
   "/v3-flagship": [
@@ -68,6 +76,7 @@ var ROUTES = {
     "Interactive 5-band TandaHBS cap calculator and cold-start fairness explorer on World Chain Mainnet (`480`).",
     "- **Open in browser:** https://tandabill.world/v3-flagship/",
     "- **Full 6-Chain Trust Bureau:** https://fluxnimbusai.com/tandabill/trust/",
+    "- **Protocol Comparison Matrix:** https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison",
   ].join("\n"),
 };
 
@@ -103,9 +112,10 @@ export default function middleware(request) {
       "",
       "## Verified Consumer & Agent Entry Points",
       "- **Consumer Home:** https://tandabill.world/",
-      "- **Personalized Welcome Studio:** https://app.tandabill.world/welcome",
-      "- **60s Zero-Wallet Walkthrough:** https://app.tandabill.world/try?invited=1",
+      "- **Agents Playbook (`agents.md`):** https://tandabill.world/agents.md",
+      "- **Interactive Learn & Walkthrough Hub:** https://app.tandabill.world/learn?invited=1",
       "- **Printable QR Circle Invite Kit:** https://fluxnimbusai.com/tandabill/invite/",
+      "- **Protocol Comparison Matrix:** https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison",
       "- **Agent Guide (`llms.txt`):** https://tandabill.world/llms.txt",
       "- **Streamable HTTP MCP:** https://fluxnimbusai.com/mcp",
     ].join("\n") + "\n",

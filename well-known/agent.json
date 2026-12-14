@@ -1,14 +1,14 @@
 {
   "schema_version": "a2a-card/v1",
   "name": "TandaBill Consumer Front Door & Group Escrow Guide",
-  "description": "Zero-paywall consumer entry point for non-custodial World Chain Mainnet (480) group bill escrow at $0.00 protocol fee with direct claimSettlement() payouts, 72h permissionless refundExpired() self-rescue, 4-locale Dual-Door Welcome Studios, and 6-chain TandaHBS standing checks.",
+  "description": "Zero-paywall consumer entry point for non-custodial World Chain Mainnet (480) 4-Pillar / 5-Tab group bill escrow at $0.00 protocol fee, World ID v4 + TandaHBS v3.1 6-chain standing checks, non-custodial TandaSave x Morpho Re7 USDC/WLD vaults, and $TANDA Proof-of-Contribution pull-claims.",
   "url": "https://tandabill.world/",
   "provider": {
     "organization": "FluxNimbusAi",
     "url": "https://fluxnimbusai.com",
     "support_email": "support@fluxnimbusai.com"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "authentication": {
     "schemes": ["none"]
   },
@@ -20,11 +20,13 @@
     "stateTransitionHistory": false
   },
   "endpoints": {
-    "welcome_studio_app": "https://app.tandabill.world/welcome",
+    "agents_md": "https://tandabill.world/agents.md",
+    "learn_hub_app": "https://app.tandabill.world/learn?invited=1",
+    "save_vaults_app": "https://app.tandabill.world/save",
     "welcome_studio_web": "https://fluxnimbusai.com/tandabill/welcome/",
     "circle_qr_invite_kit": "https://fluxnimbusai.com/tandabill/invite/",
-    "interactive_walkthrough": "https://app.tandabill.world/try?invited=1",
     "trust_bureau": "https://fluxnimbusai.com/tandabill/trust/",
+    "protocol_comparison": "https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison",
     "mcp_streamable_http": "https://fluxnimbusai.com/mcp",
     "live_status_api": "https://tandabill.world/api/live",
     "support_center": "https://fluxnimbusai.com/tandabill/support/",
@@ -33,8 +35,25 @@
   "governance": {
     "chain_id": 480,
     "world_miniapp_id": "app_d3f03e8bce15b7c4580069bf4ea882c2",
+    "world_id_version": "v4",
+    "tandahbs_version": "v3.1",
     "protocol_fee_bps": 0,
     "tokens": ["USDC", "WLD"],
+    "app_tabs": ["Home", "Save", "New", "Learn", "Profile"],
+    "tandasave_morpho": {
+      "non_custodial": true,
+      "chain_id": 480,
+      "vaults": ["Re7 USDC", "Re7 WLD"],
+      "principal_fee_bps": 0,
+      "paid_boosts": false,
+      "variable_apy_honesty": true
+    },
+    "tanda_river": {
+      "poc_pull_claims": true,
+      "presale": false,
+      "paid_boosts": false,
+      "split_fee_usd": "0.00"
+    },
     "contracts": {
       "router": "0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6",
       "factory": "0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691",
