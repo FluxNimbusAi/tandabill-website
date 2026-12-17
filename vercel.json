@@ -1,4 +1,5 @@
 {
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)docs' ':(exclude)audits' ':(exclude)bridge' ':(exclude)references' ':(exclude)scripts' ':(exclude).github' ':(exclude)README.md' ':(exclude)SECURITY.md'",
   "rewrites": [
     { "source": "/.well-known/agent.json", "destination": "/well-known/agent.json" },
     { "source": "/.well-known/agent-card.json", "destination": "/well-known/agent.json" },
