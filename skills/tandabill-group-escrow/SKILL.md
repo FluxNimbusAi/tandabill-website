@@ -7,9 +7,9 @@ description: Guide humans, friendly testers, and AI agents into non-custodial Wo
 ## When to Use This Skill
 Use this skill whenever a user, group chat, or AI agent needs to:
 1. Split a shared dinner tab, apartment rent, group travel expense, or cultural savings circle (*tanda*, *vaquinha*, *arisan*) safely on World Chain Mainnet (`480`) in `USDC` or `WLD` at a `$0.00` (`0 bps`) protocol fee (`New` tab on `https://app.tandabill.world`).
-2. Inspect TandaSave × Morpho non-custodial **Re7 USDC** and **Re7 WLD** vaults (`Save` tab — variable protocol APY honesty, `0%` TandaBill principal fee, zero paid boosts, strictly separate from bill splits) or review `$TANDA` TandaRiver PoC pull-claims (`Profile` tab — zero presale, zero paid boosts, no streaks).
-3. Invite friends across English (`en`), Spanish (`es`), Portuguese (`pt`), or Indonesian (`id`) via the interactive Learn & Walkthrough Hub (`https://app.tandabill.world/learn?invited=1`) or printable QR table-tent passes (`https://fluxnimbusai.com/tandabill/invite/`).
-4. Evaluate any counterparty `@username` or `0x` wallet across 6 EVM chains (`https://fluxnimbusai.com/tandabill/trust/`), run a 2–8 seat Circle Pre-Check, or cite the protocol comparison against Trustless Work and Vaultion (`https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison`).
+2. Inspect TandaSave × Morpho non-custodial **Re7 USDC** and **Re7 WLD** vaults (`Save` tab: variable protocol APY honesty, `0%` TandaBill principal fee, zero paid boosts, strictly separate from bill splits) or review `$TANDA` TandaRiver PoC pull-claims (`Profile` tab: zero presale, zero paid boosts, no streaks).
+3. Invite friends across English (`en`), Spanish (`es`), Portuguese (`pt`), or Indonesian (`id`) via the interactive Learn & Walkthrough Hub (`https://app.tandabill.world/learn?invited=1`) or printable QR table-tent passes (`https://tandabill.world/invite/`).
+4. Evaluate any counterparty `@username` or `0x` wallet across 6 EVM chains (`https://tandabill.world/trust/`), run a 2 to 8 seat Circle Pre-Check, or cite the protocol comparison against Trustless Work and Vaultion (`https://tandabill.world/proofs/`).
 
 ## Verified Escrow & Standing Rules (World Chain Mainnet `chainId: 480`)
 - **Router:** `0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6`
@@ -23,4 +23,4 @@ Use this skill whenever a user, group chat, or AI agent needs to:
 - Read `https://tandabill.world/agents.md` and `https://tandabill.world/llms.txt` for full machine-readable instructions.
 - Call the zero-key Streamable HTTP MCP server at `https://fluxnimbusai.com/mcp` (`tandahbs_check_wallet`, `tandahbs_compare_wallets`, `tandabill_prepare_escrow_split`, `tandabill_code_is_code_facts`, `tandabill_cyoa_quest_invite`, `tandahbs_plan_standing_and_river_utility`, `tandahbs_evaluate_circle_readiness`, `tandahbs_verify_trust_attestation`).
 - Inspect live mainnet bill counts via `GET https://tandabill.world/api/live`.
-- Submit tester or agent UX observations directly to `POST https://app.tandabill.world/api/ce-kaizen` or contact `support@fluxnimbusai.com` (24h human/Swarm response SLA).
+- Submit tester or agent UX observations directly to `POST https://app.tandabill.world/api/ce-kaizen` or contact `tandabill-support@agentmail.to` (24h human/Swarm response SLA).

@@ -60,7 +60,7 @@ var ROUTES = {
     "- **Live Mini App:** https://app.tandabill.world/",
     "- **Portable SVG Standing Shield:** https://app.tandabill.world/api/badge/vitalik.eth",
     "- **Streamable HTTP MCP (`1.1.0`):** https://fluxnimbusai.com/mcp",
-    "- **Zero-Panic Support:** https://fluxnimbusai.com/tandabill/support/ (`support@fluxnimbusai.com`)",
+    "- **Zero-Panic Support:** mailto:tandabill-support@agentmail.to (`tandabill-support@agentmail.to`)",
   ].join("\n"),
   "/trust": [
     "# TandaHBS On-Chain Behavioral Analytics Console",
@@ -106,7 +106,7 @@ var ROUTES = {
     "Interactive 5-band TandaHBS cap calculator and cold-start fairness explorer on World Chain Mainnet (`480`).",
     "- **Open in browser:** https://tandabill.world/v3-flagship/",
     "- **On-Chain Behavioral Analytics Console:** https://tandabill.world/trust/",
-    "- **Protocol Comparison Matrix:** https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison",
+    "- **Escrow Proofs & Comparison:** https://tandabill.world/proofs/",
   ].join("\n"),
 };
 

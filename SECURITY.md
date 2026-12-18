@@ -1,8 +1,8 @@
-# Security Policy — tandabill-website
+# Security Policy: tandabill-website
 
 This is the public web presence of TandaBill: a static marketing surface
 plus one Vercel serverless function (`api/agentmail-hook.js`). No money
-logic lives here — the escrow contracts are in
+logic lives here; the escrow contracts are in
 [`FluxNimbusAi/tanda`](https://github.com/FluxNimbusAi/tanda) and the
 product app is in
 [`FluxNimbusAi/tanda-miniapp`](https://github.com/FluxNimbusAi/tanda-miniapp),
@@ -10,7 +10,7 @@ each with its own policy document.
 
 ## Reporting a vulnerability
 
-Email **support@fluxnimbusai.com** with the affected surface
+Email **tandabill-support@agentmail.to** with the affected surface
 (page, asset, or the webhook function) and a minimal reproduction using
 test routes only. We acknowledge within 72 hours. Anything that can reach
 user data or forge inbound events is treated as critical.
@@ -20,7 +20,7 @@ user data or forge inbound events is treated as critical.
 In scope:
 
 - `index.html` and static assets served at tandabill.world
-- `api/agentmail-hook.js` — the inbound agent-mail event receiver
+- `api/agentmail-hook.js`, the inbound agent-mail event receiver
 
 Out of scope:
 
@@ -45,7 +45,7 @@ Out of scope:
   alternate delivery surfaces.
 - PII stays out of the public record by design: the hook appends only
   event type, timestamp, and a sha256 prefix of the message id to the
-  private tracker — never sender, subject, or body.
+  private tracker, never sender, subject, or body.
 - Least-privilege token: the GitHub credential it uses is scoped to
   issues-write on one repository only.
 - Every commit carries provenance trailers

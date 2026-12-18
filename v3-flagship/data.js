@@ -5,7 +5,7 @@ window.V3_FLAGSHIP_DATA = {
   protocolFeeLabel: "$0.00 (0 bps)",
   claimFn: "claimSettlement()",
   rescueFn: "refundExpired()",
-  supportEmail: "support@fluxnimbusai.com",
+  supportEmail: "tandabill-support@agentmail.to",
   contracts: [
     { name: "TandaRouter (Stateless Permit2 Pull Path)", address: "0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" },
     { name: "TandaBillFactory (Per-Bill Proxy Deployer)", address: "0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691" },
@@ -206,7 +206,7 @@ window.V3_FLAGSHIP_DATA = {
       pstiFormula: "PSTI Check: payoff_breach(w,k) < forfeit(w) = at_risk_river + stake_forfeit + trust_devaluation",
       passBadge: "STRICTLY UNPROFITABLE TO BREACH (PSTI HOLDS)",
       cappedBadge: "CLAMPED AT CLASS / BAND CEILING",
-      revokedBadge: "RT-H5 REVOKED — AGENT LEG DROPPED TO 0 USDC",
+      revokedBadge: "RT-H5 REVOKED: AGENT LEG DROPPED TO 0 USDC",
       effectiveCapLabel: "Effective Cap",
       allowedEscrowLabel: "Allowed Escrow",
       breachVsForfeitLabel: "Breach Payoff vs Total Forfeit",
@@ -214,7 +214,7 @@ window.V3_FLAGSHIP_DATA = {
         { id: "t1", name: "Tier 1 · Split Dinner", share: "24.00 USDC / seat", rule: "4-of-4 confirm, $0.00 (0 bps) fee, per-seat claimSettlement(), 72h refundExpired()" },
         { id: "t2", name: "Tier 2 · Circle Pot", share: "200.00 USDC round", rule: "Recurring circle, $0.00 (0 bps) fee, 1h safety window, B2 Human / 100 BiStander" },
         { id: "t3", name: "Tier 3 · Co-Signer Escrow", share: "1,500 USDC max", rule: "Human co-signers + 1h safety hold, $0.00 (0 bps) fee, B3 Human / 300 BiStander / 150 HBA" },
-        { id: "t4", name: "Tier 4 · Milestone", share: "5,000–15,000 USDC", rule: "Per-seat claimSettlement(), B4–B5 Verified Human, open-book Chain-480 receipt" }
+        { id: "t4", name: "Tier 4 · Milestone", share: "5,000 to 15,000 USDC", rule: "Per-seat claimSettlement(), B4 to B5 Verified Human, open-book Chain-480 receipt" }
       ]
     },
     es: {
@@ -243,7 +243,7 @@ window.V3_FLAGSHIP_DATA = {
       pstiFormula: "Comprobación PSTI: payoff_breach(w,k) < forfeit(w) = at_risk_river + stake_forfeit + trust_devaluation",
       passBadge: "BRECHA ESTRICTAMENTE NO RENTABLE (PSTI CUMPLE)",
       cappedBadge: "LIMITADO AL TOPE DE CLASE / BANDA",
-      revokedBadge: "RT-H5 REVOCADO — AGENTE BAJA A 0 USDC",
+      revokedBadge: "RT-H5 REVOCADO: AGENTE BAJA A 0 USDC",
       effectiveCapLabel: "Límite Efectivo",
       allowedEscrowLabel: "Custodia Permitida",
       breachVsForfeitLabel: "Pago de Brecha vs Pérdida Total",
@@ -251,7 +251,7 @@ window.V3_FLAGSHIP_DATA = {
         { id: "t1", name: "Nivel 1 · Cena", share: "24.00 USDC / asiento", rule: "4-de-4 confirman, tarifa $0.00 (0 bps), claimSettlement(), salida 72h" },
         { id: "t2", name: "Nivel 2 · Círculo", share: "200.00 USDC ronda", rule: "Ronda recurrente, tarifa $0.00 (0 bps), espera 1h, B2 Humano / 100 BiStander" },
         { id: "t3", name: "Nivel 3 · Co-firmantes", share: "1,500 USDC máx.", rule: "Co-firmantes humanos + espera 1h, tarifa $0.00 (0 bps), B3 1,500 / 300 / 150" },
-        { id: "t4", name: "Nivel 4 · Hitos", share: "5,000–15,000 USDC", rule: "claimSettlement() por asiento, B4–B5 Humano Verificado, recibo público Chain 480" }
+        { id: "t4", name: "Nivel 4 · Hitos", share: "5,000 a 15,000 USDC", rule: "claimSettlement() por asiento, B4 a B5 Humano Verificado, recibo público Chain 480" }
       ]
     },
     pt: {
@@ -280,7 +280,7 @@ window.V3_FLAGSHIP_DATA = {
       pstiFormula: "Verificação PSTI: payoff_breach(w,k) < forfeit(w) = at_risk_river + stake_forfeit + trust_devaluation",
       passBadge: "VIOLAÇÃO ESTRITAMENTE NÃO LUCRATIVA (PSTI VÁLIDA)",
       cappedBadge: "LIMITADO AO TETO DA CLASSE / FAIXA",
-      revokedBadge: "RT-H5 REVOGADO — AGENTE VAI A 0 USDC",
+      revokedBadge: "RT-H5 REVOGADO: AGENTE VAI A 0 USDC",
       effectiveCapLabel: "Limite Efetivo",
       allowedEscrowLabel: "Custódia Permitida",
       breachVsForfeitLabel: "Ganho da Violação vs Perda Total",
@@ -288,7 +288,7 @@ window.V3_FLAGSHIP_DATA = {
         { id: "t1", name: "Nível 1 · Jantar", share: "24.00 USDC / assento", rule: "4-de-4 confirmam, taxa $0.00 (0 bps), claimSettlement(), resgate 72h" },
         { id: "t2", name: "Nível 2 · Roda", share: "200.00 USDC rodada", rule: "Roda recorrente, taxa $0.00 (0 bps), trava 1h, B2 Humano / 100 BiStander" },
         { id: "t3", name: "Nível 3 · Co-assinatura", share: "1,500 USDC máx.", rule: "Co-assinantes humanos + trava 1h, taxa $0.00 (0 bps), B3 1,500 / 300 / 150" },
-        { id: "t4", name: "Nível 4 · Marcos", share: "5,000–15,000 USDC", rule: "claimSettlement() por assento, B4–B5 Humano Verificado, recibo público Chain 480" }
+        { id: "t4", name: "Nível 4 · Marcos", share: "5,000 a 15,000 USDC", rule: "claimSettlement() por assento, B4 a B5 Humano Verificado, recibo público Chain 480" }
       ]
     },
     id: {
@@ -317,7 +317,7 @@ window.V3_FLAGSHIP_DATA = {
       pstiFormula: "Pemeriksaan PSTI: payoff_breach(w,k) < forfeit(w) = at_risk_river + stake_forfeit + trust_devaluation",
       passBadge: "PELANGGARAN TIDAK MENGUNTUNGKAN (PSTI TERBUKTI)",
       cappedBadge: "DIBATASI PADA LANGIT-LANGIT KELAS / PITA",
-      revokedBadge: "RT-H5 DICABUT — KAKI AGEN TURUN KE 0 USDC",
+      revokedBadge: "RT-H5 DICABUT: KAKI AGEN TURUN KE 0 USDC",
       effectiveCapLabel: "Batas Efektif",
       allowedEscrowLabel: "Escrow Diizinkan",
       breachVsForfeitLabel: "Hasil Pelanggaran vs Total Sitaan",
@@ -325,7 +325,7 @@ window.V3_FLAGSHIP_DATA = {
         { id: "t1", name: "Tingkat 1 · Patungan", share: "24.00 USDC / kursi", rule: "Konfirmasi 4-dari-4, biaya $0.00 (0 bps), claimSettlement(), 72 jam" },
         { id: "t2", name: "Tingkat 2 · Arisan", share: "200.00 USDC putaran", rule: "Putaran berulang, biaya $0.00 (0 bps), jeda 1 jam, B2 Manusia / 100 BiStander" },
         { id: "t3", name: "Tingkat 3 · Co-Signer", share: "1,500 USDC maks", rule: "Co-signer manusia + jeda aman 1 jam, biaya $0.00 (0 bps), B3 1,500 / 300 / 150" },
-        { id: "t4", name: "Tingkat 4 · Tonggak", share: "5,000–15,000 USDC", rule: "claimSettlement() per kursi, B4–B5 Manusia Terverifikasi, bukti publik Chain 480" }
+        { id: "t4", name: "Tingkat 4 · Tonggak", share: "5,000 hingga 15,000 USDC", rule: "claimSettlement() per kursi, B4 hingga B5 Manusia Terverifikasi, bukti publik Chain 480" }
       ]
     }
   }
