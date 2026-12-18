@@ -3,245 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TandaBill — Split Bills in Escrow on World Chain</title>
-<meta name="description" content="Non-custodial group bill split escrow on World Chain (480) in USDC and WLD. Money waits in each bill's own contract: $0.00 protocol fee, exact-amount approvals, 72h self-rescue, live numbers straight from the chain.">
+<title>TandaBill: Split Bills in Escrow on World Chain</title>
+<meta name="description" content="Non-custodial group bill split escrow on World Chain (480) in USDC and WLD. $0.00 protocol fee, exact-amount signatures, 72h self-rescue, and live 6-chain TandaHBS standing.">
 <meta property="og:title" content="TandaBill: split bills in escrow on the World network">
 <meta property="og:description" content="A shared bill that settles when everyone pays: non-custodial escrow on World Chain (480) in USDC and WLD, $0.00 protocol fee, 72h self-rescue when a seat stalls. Money moves only after everyone confirms, or it comes right back.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tandabill.world/">
 <meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">
-  <meta property="og:image:width" content="1824">
-  <meta property="og:image:height" content="912">
-  <meta property="og:image:alt" content="TandaBill: a shared bill that settles when everyone pays">
-  <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1824">
+<meta property="og:image:height" content="912">
+<meta property="og:image:alt" content="TandaBill: a shared bill that settles when everyone pays">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tandabill.world/">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">
 <link rel="alternate" type="text/markdown" href="/agents.md" title="TandaBill Agents Guide">
 <link rel="service-desc" href="https://fluxnimbusai.com/openapi.json">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com","email":"support@fluxnimbusai.com","sameAs":["https://github.com/FluxNimbusAi","https://github.com/FluxNimbusAi/tanda","https://tandabill.world"]},{"@type":"SoftwareApplication","name":"TandaBill","applicationCategory":"FinanceApplication","operatingSystem":"Web, World App","url":"https://tandabill.world/","installUrl":"https://app.tandabill.world/learn","description":"Four-pillar, five-tab (Home, Save, New, Learn, Profile) group bill escrow and financial standing app on World Chain (480) with World ID v4 and TandaHBS v3.1. Split checkout supports USDC and WLD at a $0.00 protocol fee with automatic 72-hour self-refunds; $TANDA is Proof-of-Contribution pull-claim credit only.","offers":{"@type":"Offer","price":"0.00","priceCurrency":"USDC"},"publisher":{"@type":"Organization","name":"FluxNimbusAi"}},{"@type":"FinancialProduct","name":"TandaSave x Morpho Non-Custodial Reserves","description":"Non-custodial Re7 USDC and Re7 WLD savings vaults on World Chain (480) in the Save tab. Live variable protocol APY fluctuates with market conditions and is never guaranteed; 0% TandaBill principal fee, zero paid boosts, and strictly isolated from $0.00 group bill splits.","provider":{"@type":"Organization","name":"FluxNimbusAi"},"url":"https://app.tandabill.world/save","feesAndCommissionsSpecification":"0% TandaBill principal fee; $0.00 protocol fee on bill split checkouts."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does splitting a bill on TandaBill cost?","acceptedAnswer":{"@type":"Answer","text":"TandaBill charges a $0.00 (0 bps) protocol fee on group bill splits in USDC and WLD, with direct per-person pull payouts and automatic 72-hour permissionless self-refunds if a circle stalls."}},{"@type":"Question","name":"How do World ID v4 and TandaHBS v3.1 work together?","acceptedAnswer":{"@type":"Answer","text":"World ID v4 verifies unique real people privately while TandaHBS v3.1 evaluates six-chain public history with zero paywalls, zero paid score boosts, and per-bill comfort bands up to 15,000 USDC for verified humans."}},{"@type":"Question","name":"How does TandaSave x Morpho work in the Save tab?","acceptedAnswer":{"@type":"Answer","text":"Users retain full self-custody in World Chain 480 Re7 USDC and Re7 WLD vaults. Protocol APY is variable and not guaranteed, TandaBill takes a 0% principal fee, and there are zero paid boosts."}},{"@type":"Question","name":"What is $TANDA TandaRiver?","acceptedAnswer":{"@type":"Answer","text":"$TANDA is Proof-of-Contribution community appreciation claimed on a pull basis with zero presale, zero paid boosts, no streaks, and $0.00 impact on bill split checkout fees."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com","email":"support@fluxnimbusai.com","sameAs":["https://github.com/FluxNimbusAi","https://github.com/FluxNimbusAi/tanda","https://tandabill.world"]},{"@type":"SoftwareApplication","name":"TandaBill","applicationCategory":"FinanceApplication","operatingSystem":"Web, World App","url":"https://tandabill.world/","installUrl":"https://app.tandabill.world/learn","description":"Four-pillar, five-tab (Home, Save, New, Learn, Profile) group bill escrow and financial standing platform on World Chain (480) with World ID v4 and TandaHBS v3.1. Split checkout supports USDC and WLD at a $0.00 protocol fee with automatic 72-hour self-rescue; $TANDA is Proof-of-Contribution pull-claim appreciation only.","offers":{"@type":"Offer","price":"0.00","priceCurrency":"USDC"},"publisher":{"@type":"Organization","name":"FluxNimbusAi"}},{"@type":"FinancialProduct","name":"TandaSave x Morpho Non-Custodial Reserves","description":"Non-custodial Re7 USDC and Re7 WLD savings vaults on World Chain (480) in the Save tab. Live variable protocol APY fluctuates with market conditions and is never guaranteed; 0% TandaBill principal fee, zero paid boosts, and strictly isolated from $0.00 group bill splits.","provider":{"@type":"Organization","name":"FluxNimbusAi"},"url":"https://app.tandabill.world/save","feesAndCommissionsSpecification":"0% TandaBill principal fee; $0.00 protocol fee on bill split checkouts."}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<style>
-  /* Crown-jewel apex pass (owner directive 12-05): same one type scale and
-     rhythm token set as the Nov showroom line, single-sourced. Blue = money
-     and signal, pink = the one action. Every script tag on this page sits in
-     the single inline block at the end: live proof strip reads plus the
-     playground state toggles (Wave-4). Still zero frameworks, zero remote
-     code, zero binary page weight. */
-  :root{color-scheme:dark;--nl-bg:#090b10;--nl-surface:#111520;--nl-surface-raised:#171c2b;--nl-border:rgba(255,255,255,.12);--nl-text:#f4f6fb;--nl-text-muted:#a7adc0;--nl-blue:#3ec8ff;--nl-pink:#ff3e7f;--nl-mint:#34d399;--nl-amber:#f59e0b;--nl-cta-ink:#090b10;--ink:var(--nl-text);--paper:var(--nl-bg);--accent:var(--nl-blue);--pink:var(--nl-pink);--muted:var(--nl-text-muted);--line:rgba(255,255,255,.07);--card:var(--nl-surface);--surface-2:var(--nl-surface-raised);--fs-nano:.56rem;--fs-tiny:.72rem;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,7vw,3.1rem);--section-pad:4.2rem}
-  *{box-sizing:border-box;margin:0;padding:0}
-  [hidden]{display:none!important}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-base);line-height:1.65;color:var(--ink);background:var(--paper)}
-  main{max-width:46rem;margin:0 auto;padding:0 1.4rem}
-  main::before{content:"";display:block;height:2px;border-radius:2px;margin-bottom:2.2rem;background:linear-gradient(90deg,var(--accent),transparent 55%)}
-  main>section:first-of-type{padding-top:2rem}
-  section{padding:var(--section-pad) 0;border-bottom:1px solid var(--line)}
-  section:last-of-type{border-bottom:none}
-  h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
-  h1 span{color:var(--accent)}
-  header.site{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem 0;flex-wrap:nowrap;min-height:56px;max-height:60px;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
-  .menu-btn{display:none;background:none;border:1px solid var(--line);color:inherit;border-radius:10px;padding:.45rem .7rem;font:inherit;min-height:44px;cursor:pointer}
-  .skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;min-height:44px;display:inline-flex;align-items:center;z-index:9;border-radius:0 0 10px 0}
-  .skip-link:focus{left:8px}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  @media (max-width:739px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;width:auto;z-index:9;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.65)}nav.top[popover]::backdrop{background:rgba(9,11,16,.62);backdrop-filter:blur(3px)}nav.top a.nav-split{border-top:1px solid var(--line);margin-top:.25rem;padding-top:.25rem}}
-  @supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
-  @media (forced-colors:active){header.site,nav.top[popover]:is(:popover-open,.\:popover-open){border:1px solid ButtonText}.hc1,.hc2{border:1px solid ButtonText}:focus-visible{outline:2px solid Highlight}}
-  .wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;margin-inline:-8px;flex:0 0 auto}
-  .wordmark b{color:var(--accent);font-weight:800}
-  nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent;color:var(--ink)}
-  @media (min-width:740px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.1rem;font-size:var(--fs-tiny)}nav.top a.nav-split{border-left:1px solid var(--line);margin-left:.25rem;padding-left:.65rem}}
-  nav.top a{color:var(--muted);display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding-inline:7px;flex:0 0 auto;white-space:nowrap}
-  nav.top a:hover{color:var(--accent);text-decoration:none}
-  h2{font-size:var(--fs-h2);margin-bottom:1.1rem;letter-spacing:-.01em;text-wrap:balance}
-  h3{font-size:var(--fs-h3);margin-bottom:.3rem;text-wrap:balance}
-  p.lead{font-size:var(--fs-lead);color:var(--muted);margin-top:1.1rem;max-width:38rem}
-  ol.steps{list-style:none;counter-reset:step}
-  ol.steps li{counter-increment:step;padding:.9rem 0 .9rem 3rem;position:relative;border-bottom:1px dashed var(--line)}
-  ol.steps li:last-child{border-bottom:none}
-  ol.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:.95rem;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
-  ol.steps li b{display:block}
-  .mech{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.4rem;margin-top:1.2rem}
-  .mech p{margin:.35rem 0}
-  .grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.2rem}
-  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-  .grid .mech{margin-top:0}
-  .tag{display:inline-block;font-size:var(--fs-micro);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);margin-bottom:1rem}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .cta{display:inline-block;margin-top:1.6rem;background:var(--ink);color:var(--paper);padding:.75rem 1.5rem;border-radius:8px;font-weight:600}
-  .cta:hover{text-decoration:none;background:var(--pink)}
-  .cta--pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:0;padding:.62rem 1.25rem;background:var(--pink);color:var(--nl-cta-ink);font-weight:700;border-radius:999px}
-  .cta--pill:hover{filter:brightness(1.12)}
-  .cta--ghost{background:transparent;color:var(--ink);border:1px solid var(--muted)}
-  .cta--ghost:hover{background:transparent;border-color:var(--accent);color:var(--accent)}
-  .lead-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;margin-top:1.6rem}
-  .lead-cta .cta{margin-top:0}
-  .lead-cta .anchor{font-size:var(--fs-small)}
-  /* Live proof strip: three numbers, read from the public chain at load time;
-     the figures below stay neutral placeholders until the live read lands. */
-  .stats{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}
-  .stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;font-size:var(--fs-small);color:var(--muted)}
-  .stat b{color:var(--accent);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-  .triad{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-top:.95rem}
-  .triad li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;font-size:var(--fs-tiny);color:var(--muted);line-height:1.35}
-  .triad li b{display:block;color:var(--ink);font-size:var(--fs-small)}
-  .live-note{font-size:var(--fs-tiny);color:var(--muted);margin-top:.9rem}
-  /* Phone tour: pure-CSS reconstructions of real app surfaces. Zero
-     screenshots, zero binaries, real chain copy and numbers. */
-  .tour{margin-top:1.6rem}
-  .phones{display:flex;gap:1rem;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 0 1rem;scrollbar-width:thin}
-  @media(min-width:640px){.phones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;overflow:visible;padding-top:.4rem}}
-  .shot{scroll-snap-align:start;flex:0 0 13.4rem;min-width:13.4rem}
-  @media(min-width:640px){.shot{flex:none;min-width:0}}
-  .shot figcaption{display:flex;align-items:baseline;gap:.5rem;margin-top:.7rem;font-size:var(--fs-small);color:var(--muted)}
-  .shot figcaption b{color:var(--accent);font-weight:700;font-size:var(--fs-tiny);font-variant-numeric:tabular-nums;letter-spacing:.08em}
-  .ph{background:var(--paper);border:1px solid rgba(255,255,255,.14);border-radius:1.4rem;padding:.55rem;box-shadow:0 14px 34px -18px rgba(0,0,0,.8)}
-  .ph-screen{background:var(--surface-2);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;min-height:13.5rem}
-  .ph-status{display:flex;justify-content:space-between;padding:.45rem .7rem .35rem;font-size:var(--fs-nano);color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
-  .ph-status i{font-style:normal;color:var(--accent)}
-  .ph-title{padding:0 .7rem;font-size:var(--fs-small);font-weight:800;letter-spacing:-.01em}
-  .ph-sub{padding:0 .7rem .5rem;font-size:var(--fs-nano);color:var(--muted)}
-  .ph-body{flex:1;padding:.2rem .7rem .6rem;display:flex;flex-direction:column;gap:.4rem}
-  .ph-tabs{display:flex;border-top:1px solid var(--line);background:var(--card)}
-  .ph-tabs span{flex:1;text-align:center;padding:.45rem 0;font-size:var(--fs-nano);color:var(--muted);border-bottom:2px solid transparent}
-  .ph-tabs .on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
-  .brow{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.4rem .55rem}
-  .brow span,.brow small{display:block}
-  .brow span{font-size:var(--fs-tiny);font-weight:600;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-  .brow small{color:var(--muted);font-size:var(--fs-nano);font-variant-numeric:tabular-nums}
-  .pill{display:inline-block;color:var(--accent)}
-  .mpill{display:block;text-align:center;background:rgba(255,62,127,.10);border:1px solid rgba(255,62,127,.4);border-radius:.5rem;padding:.4rem .5rem;font-size:var(--fs-tiny);font-weight:700;color:var(--ink)}
-  .banner{background:rgba(62,200,255,.09);border:1px solid rgba(62,200,255,.35);border-radius:.5rem;padding:.4rem .55rem;font-size:var(--fs-tiny);font-weight:700;color:var(--accent);text-align:center}
-  .chiprow{display:flex;flex-wrap:wrap;gap:.3rem}
-  .chip{font-size:var(--fs-nano);color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.16rem .5rem;font-variant-numeric:tabular-nums}
-  .chip b{color:var(--accent);font-weight:700}
-  .tour-note{font-size:var(--fs-tiny);color:var(--muted);margin-top:.9rem}
-  .lawline{font-size:var(--fs-small);color:var(--muted);margin-top:1.1rem;border-left:2px solid var(--pink);padding-left:.8rem}
-  .lawline b{color:var(--ink)}
-  .mech h3 a{color:var(--accent)}
-  .door-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.85rem 0 0}
-  .door-btn{font:inherit;font-size:var(--fs-tiny);font-weight:700;min-height:44px;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
-  .door-btn:hover{border-color:var(--accent);color:var(--ink)}
-  .door-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(62,200,255,.12);color:var(--accent)}
-  .door-count{font-size:var(--fs-tiny);color:var(--muted);margin-top:.55rem;display:block}
-  .door-host{display:inline-block;margin-bottom:.35rem;font-size:var(--fs-nano);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.15rem .55rem}
-  footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:var(--fs-small)}
-  p>a:not(.cta){display:inline-block;padding:13px 4px;margin:-13px 0}
-  p>a[href*="lang="]{min-width:44px;text-align:center}
-  h3>a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0}
-  footer a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0 6px}
-  li>a:not(.cta){display:inline-block;min-height:44px;line-height:44px;vertical-align:middle;padding-inline:12px;margin-inline:-12px}
-  /* Mobile containment: the verified-contract address is one unbreakable
-     42-char token; without this it forces the grid track past 390px.
-     Must be 'anywhere': break-word leaves min-content sizing untouched. */
-  .grid .mech{overflow-wrap:anywhere}
-  .receipt,figure{overflow-wrap:break-word}
-  /* Playground (Wave-4 zero-wallet demo): all state lives in three
-     attributes on #playground (sc, path, step); the rules below read them.
-     No emoji glyphs on this page: every icon is inline stroke SVG. */
-  #playground .pg-kicker{font-size:var(--fs-nano);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.1rem 0 .45rem}
-  #playground .pg-row{display:flex;flex-wrap:wrap;gap:.55rem}
-  #playground button{font:inherit;font-size:var(--fs-small);min-height:44px;padding:.5rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-  #playground button[aria-pressed="true"]{border-color:var(--accent);background:rgba(62,200,255,.10);color:var(--accent);font-weight:700}
-  #playground .pg-opt--warn[aria-pressed="true"]{border-color:var(--pink);background:rgba(255,62,127,.10);color:var(--pink)}
-  #playground .pg-btn--go{min-height:48px;background:var(--pink);border-color:var(--pink);color:var(--nl-cta-ink);font-weight:700}
-  #playground button:disabled{opacity:.35;cursor:default}
-  #playground .pg-setup{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:var(--fs-small);color:var(--muted);margin-top:1.2rem;font-variant-numeric:tabular-nums}
-  section[id]{scroll-margin-top:5.5rem}
-  #playground .pg-rescue{display:none;margin-top:1.2rem;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:.95rem 1.1rem;font-size:var(--fs-small);color:var(--muted)}
-  #playground[data-path="ghost"] .pg-rescue{display:block}
-  #playground .pg-rescue b{color:var(--ink);display:block;margin-bottom:.2rem}
-  #playground .pg-bar{height:3px;background:var(--line);border-radius:3px;margin:1.5rem 0 .3rem;overflow:hidden}
-  #playground .pg-bar i{display:block;height:100%;width:20%;border-radius:3px;background:var(--accent);transition:width .3s ease}
-  #playground[data-step="2"] .pg-bar i{width:40%}
-  #playground[data-step="3"] .pg-bar i{width:60%}
-  #playground[data-step="4"] .pg-bar i{width:80%}
-  #playground[data-step="5"] .pg-bar i{width:100%}
-  #playground .pg-steps{margin-top:.6rem}
-  #playground .pg-steps li{opacity:.76;transition:opacity .25s ease}
-  #playground .pg-steps li p{color:var(--muted);font-size:var(--fs-small);margin-top:.25rem}
-  #playground .pg-steps li b{display:flex;align-items:center;gap:.45rem}
-  #playground .pg-steps li .done{color:var(--accent);visibility:hidden;flex:0 0 auto}
-  #playground .pg-steps .v-h,#playground .pg-steps .v-g{display:none}
-  #playground[data-path="happy"] .pg-steps .v-h{display:block}
-  #playground[data-path="ghost"] .pg-steps .v-g{display:block}
-  #playground .only-dinner,#playground .only-ticket,#playground .only-trip,#playground .only-2,#playground .only-4{display:none}
-  #playground[data-sc="dinner"] .only-dinner,#playground[data-sc="trip"] .only-trip,#playground[data-sc="ticket"] .only-ticket{display:inline}
-  #playground[data-sc="ticket"] .only-2{display:inline}
-  #playground[data-sc="dinner"] .only-4,#playground[data-sc="trip"] .only-4{display:inline}
-  #playground[data-step="1"] .pg-steps li:nth-child(-n+1),#playground[data-step="1"] .pg-steps li:nth-child(-n+1) .done,
-  #playground[data-step="2"] .pg-steps li:nth-child(-n+2),#playground[data-step="2"] .pg-steps li:nth-child(-n+2) .done,
-  #playground[data-step="3"] .pg-steps li:nth-child(-n+3),#playground[data-step="3"] .pg-steps li:nth-child(-n+3) .done,
-  #playground[data-step="4"] .pg-steps li:nth-child(-n+4),#playground[data-step="4"] .pg-steps li:nth-child(-n+4) .done,
-  #playground[data-step="5"] .pg-steps li:nth-child(-n+5),#playground[data-step="5"] .pg-steps li:nth-child(-n+5) .done{opacity:1;visibility:visible}
-  #playground .pg-seats{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
-  #playground .seat{display:inline-flex;align-items:center;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.4rem .75rem;font-size:var(--fs-tiny);color:var(--muted);transition:opacity .25s ease}
-  #playground .seat b{color:var(--ink);font-weight:600}
-  #playground .seat .cs,#playground .seat .gs{display:none;font-style:normal;font-weight:700}
-  #playground .seat .cs{color:var(--accent)}
-  #playground[data-step="1"] .seat .c1,
-  #playground[data-step="2"] .seat .c2,#playground[data-step="3"] .seat .c2,#playground[data-step="4"] .seat .c2,
-  #playground[data-step="5"][data-path="happy"] .seat .c3,
-  #playground[data-step="5"][data-path="ghost"] .seat .c4{display:inline}
-  #playground[data-step="5"][data-path="ghost"] .seat.off .c4{display:none}
-  #playground .seat.off{border-style:dashed;color:var(--muted)}
-  #playground .seat.off .cs{display:none}
-  #playground .seat.off .gs{color:var(--pink)}
-  #playground .seat.off .gs1{display:inline}
-  #playground[data-step="5"] .seat.off .gs1{display:none}
-  #playground[data-step="5"] .seat.off .gs2{display:inline}
-  #playground[data-sc="ticket"] .s4a,#playground[data-sc="ticket"] .s4b{display:none}
-  #playground .pg-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.3rem}
-  #playground .pg-count{font-size:var(--fs-tiny);color:var(--muted);font-variant-numeric:tabular-nums}
-  #playground .receipt{display:none;margin-top:1.5rem;background:linear-gradient(180deg,var(--surface-2),var(--card));border:1px solid rgba(62,200,255,.4);border-radius:14px;padding:1.3rem 1.2rem 1.1rem;box-shadow:0 18px 44px -24px rgba(0,0,0,.9)}
-  #playground[data-step="5"][data-path="happy"] .r-h{display:block}
-  #playground[data-step="5"][data-path="ghost"] .r-g{display:block}
-  #playground .rc-mark{display:flex;align-items:center;gap:.55rem;color:var(--accent);margin-bottom:.55rem}
-  #playground .rc-kicker{font-size:var(--fs-nano);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  #playground .rc-line{margin-top:.35rem;font-size:var(--fs-h2);letter-spacing:-.01em;line-height:1.35;text-wrap:balance}
-  #playground .rc-amt{margin-top:.5rem;font-size:var(--fs-lead);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-  #playground .rc-bill{margin-top:.3rem;font-size:var(--fs-small);color:var(--muted)}
-  .rc-verify{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:.3rem;font-size:var(--fs-small);max-width:100%;overflow-wrap:anywhere}
-  .rc-verify summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;cursor:pointer}
-  .rc-verify summary:hover{color:var(--accent)}
-  .rc-verify a{display:block;min-height:44px;margin:.55rem 0;padding:.55rem .75rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
-  .rc-verify a:hover{border-color:var(--accent);text-decoration:none}
-  .rc-verify code{display:block;font-size:var(--fs-nano);color:var(--muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-  .rc-verify .rc-note,.rc-note{color:var(--muted);font-size:var(--fs-tiny);margin:.45rem 0 .2rem}
-  @media (prefers-reduced-motion: reduce){#playground *{transition:none!important;animation:none!important}}
-.hero-ctas{display:flex;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
-.hc{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:var(--fs-small)}
-.hc1{background:var(--pink);color:#090B10}
-.hc2{border:1px solid var(--accent);color:var(--ink)}
-</style>
+<style>:root{color-scheme:dark;--nl-bg:#070B14;--nl-surface:#0D1526;--nl-surface-raised:#131E35;--nl-border:rgba(148,163,184,.16);--nl-specular:rgba(255,255,255,.09);--nl-text:#F1F5F9;--nl-text-muted:#94A3B8;--nl-blue:#38BDF8;--nl-pink:#EC4899;--nl-mint:#10B981;--nl-amber:#F59E0B;--nl-cta-ink:#090B10;--ink:var(--nl-text);--paper:var(--nl-bg);--accent:var(--nl-blue);--pink:var(--nl-pink);--muted:var(--nl-text-muted);--line:var(--nl-border);--card:var(--nl-surface);--surface-2:var(--nl-surface-raised);--fs-nano:.56rem;--fs-tiny:.72rem;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,6vw,2.9rem);--section-pad:3.2rem}*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-base);line-height:1.65;color:var(--ink);background:var(--paper)}main{max-width:64rem;margin:0 auto;padding:0 1.4rem}main::before{content:"";display:block;height:2px;border-radius:2px;margin-bottom:1.6rem;background:linear-gradient(90deg,var(--accent),var(--pink) 45%,transparent 75%)}section{padding:var(--section-pad) 0;border-bottom:1px solid var(--line)}section:last-of-type{border-bottom:none}h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance;max-width:46rem}h1 span{color:var(--accent)}h2{font-size:var(--fs-h2);margin-bottom:.95rem;letter-spacing:-.01em;text-wrap:balance}h3{font-size:var(--fs-h3);margin-bottom:.3rem;text-wrap:balance}p.lead{font-size:var(--fs-lead);color:var(--muted);margin-top:.9rem;max-width:44rem}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;min-height:44px;display:inline-flex;align-items:center;z-index:9;border-radius:0 0 10px 0}.skip-link:focus{left:8px}header.site{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;flex-wrap:nowrap;min-height:56px;max-height:60px;position:sticky;top:0;background:rgba(7,11,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:3}.wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;gap:.38rem;min-height:44px;padding-inline:4px;flex:0 0 auto;white-space:nowrap}.wordmark b{color:var(--accent);font-weight:800}.menu-btn{display:none;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.45rem .8rem;font:inherit;min-height:44px;cursor:pointer}nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent;color:var(--ink)}@media (max-width:979px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;width:auto;z-index:9;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.75)}nav.top[popover]::backdrop{background:rgba(7,11,20,.65);backdrop-filter:blur(4px)}nav.top a.nav-split{border-top:1px solid var(--line);margin-top:.25rem;padding-top:.25rem}}@supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}@media (min-width:980px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.1rem;font-size:var(--fs-tiny)}nav.top a.nav-split{border-left:1px solid var(--line);margin-left:.25rem;padding-left:.55rem}}nav.top a{color:var(--muted);display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding-inline:7px;flex:0 0 auto;white-space:nowrap;border-radius:8px}nav.top a:hover,nav.top a[aria-current="page"]{color:var(--accent);text-decoration:none;background:rgba(56,189,248,.10)}.breadcrumb{margin:.4rem 0 .8rem;font-size:var(--fs-tiny);color:var(--muted)}.breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.breadcrumb li+li::before{content:"/";margin-right:.4rem;color:var(--line)}.breadcrumb a{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}.tag{display:inline-block;font-size:var(--fs-micro);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);margin-bottom:.7rem}.mech{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.3rem;margin-top:1rem;box-shadow:inset 0 1px 0 var(--nl-specular);overflow-wrap:anywhere}.mech p{margin:.35rem 0}.grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}.grid .mech{margin-top:0}.hero-ctas{display:flex;gap:10px;margin:1.1rem 0 .5rem;flex-wrap:wrap}.hc{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:var(--fs-small);cursor:pointer}.hc1{background:var(--pink);color:#090B10;border:0}.hc2{border:1px solid var(--accent);color:var(--ink);background:transparent}.cta{display:inline-block;margin-top:1.3rem;background:var(--ink);color:var(--paper);padding:.75rem 1.5rem;border-radius:8px;font-weight:600}.cta--pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:0;padding:.62rem 1.25rem;background:var(--pink);color:var(--nl-cta-ink);font-weight:700;border-radius:999px}.cta--pill:hover,.hc1:hover,.hbs-btn:hover{filter:brightness(1.08);text-decoration:none}.tbl-wrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:inset 0 1px 0 var(--nl-specular)}table{width:100%;border-collapse:collapse;font-size:var(--fs-small);font-variant-numeric:tabular-nums}th,td{padding:.7rem .85rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:var(--fs-tiny);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);background:var(--surface-2)}tr:last-child td{border-bottom:none}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;color:var(--accent)}.lawline{font-size:var(--fs-small);color:var(--muted);margin-top:1rem;border-left:2px solid var(--pink);padding-left:.8rem}.lawline b{color:var(--ink)}footer{padding:2rem 0 2.8rem;color:var(--muted);font-size:var(--fs-small)}footer a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0 6px}@media (forced-colors:active){header.site,nav.top[popover]:is(:popover-open,.\:popover-open),.hc1,.hc2{border:1px solid ButtonText}}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}dialog#desktop-qr-dialog{margin:auto;background:var(--nl-surface);color:var(--nl-text);border:1px solid rgba(56,189,248,.35);border-radius:18px;padding:1.3rem;max-width:25rem;width:calc(100% - 2rem);box-shadow:inset 0 1px 0 var(--nl-specular),0 24px 60px rgba(0,0,0,.85)}dialog#desktop-qr-dialog::backdrop{background:rgba(7,11,20,.78);backdrop-filter:blur(6px)}.qr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}.qr-kicker{display:block;font-size:var(--fs-nano);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--nl-blue)}.qr-close{min-height:44px;min-width:44px;padding:.4rem .85rem;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--fs-tiny);cursor:pointer}.qr-sub,.qr-status{font-size:var(--fs-tiny);color:var(--muted);margin-top:.65rem}.qr-box{display:flex;justify-content:center;margin:1rem 0}.qr-canvas{background:#F1F5F9;padding:12px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}.qr-actions{display:flex;flex-direction:column;gap:.55rem}.qr-actions .hc{width:100%}.suite-grid{display:grid;grid-template-columns:1fr;gap:1.1rem;margin-top:1.4rem}@media(min-width:820px){.suite-grid{grid-template-columns:1.05fr .95fr;align-items:stretch}}.glass-card{background:linear-gradient(180deg,var(--surface-2),var(--card));border:1px solid var(--line);border-radius:16px;padding:1.15rem;box-shadow:inset 0 1px 0 var(--nl-specular);display:flex;flex-direction:column;gap:.75rem}.hbs-form{display:flex;flex-direction:column;gap:.6rem}.hbs-input-row{display:flex;flex-wrap:wrap;gap:.55rem}.hbs-input{flex:1 1 13rem;min-height:48px;padding:.65rem .85rem;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:var(--fs-small)}.hbs-btn{min-height:48px;padding:.65rem 1.2rem;border-radius:12px;border:0;background:var(--pink);color:var(--nl-cta-ink);font:inherit;font-size:var(--fs-small);font-weight:700;cursor:pointer}.hbs-chips{display:flex;flex-wrap:wrap;gap:.4rem}.hbs-chip{min-height:44px;padding:.35rem .75rem;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font:inherit;font-size:var(--fs-tiny);cursor:pointer}.hbs-chip:hover,.hbs-chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}.hbs-out{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.85rem;font-size:var(--fs-tiny)}.hbs-out-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}.badge-img{max-width:100%;height:auto;border-radius:10px;display:block;margin-top:.6rem}.hbs-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.hbs-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .85rem;border-radius:10px;border:1px solid var(--accent);color:var(--accent);font-size:var(--fs-tiny);font-weight:700}.passport-card{background:radial-gradient(circle at top right,rgba(56,189,248,.14),transparent 58%),var(--card);border:1px solid rgba(56,189,248,.28);border-radius:16px;padding:1.15rem;box-shadow:inset 0 1px 0 var(--nl-specular);display:flex;flex-direction:column;justify-content:space-between;gap:.8rem}@media(min-width:540px){.passport-card{aspect-ratio:1.586/1}}.sp-tabs{display:flex;flex-wrap:wrap;gap:.4rem}.sp-btn{min-height:44px;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font:inherit;font-size:var(--fs-tiny);font-weight:600;cursor:pointer}.sp-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(56,189,248,.14);color:var(--accent)}.sp-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem}.sp-score{font-size:var(--fs-h2);font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}.sp-cap{font-size:var(--fs-small);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.sp-meta{font-size:var(--fs-tiny);color:var(--muted)}.privacy-pill{display:inline-flex;align-items:center;gap:.35rem;font-size:var(--fs-tiny);color:var(--nl-mint);font-weight:600}.prov-pill{display:inline-block;margin:.2rem 0 .7rem;font-size:var(--fs-tiny);color:var(--muted);letter-spacing:.02em}.stats{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.15rem}.stat{display:inline-flex;align-items:baseline;gap:.45rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.42rem .85rem;font-size:var(--fs-small);color:var(--muted)}.stat b{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}.triad{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-top:.9rem}.triad li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.55rem .65rem;font-size:var(--fs-tiny);color:var(--muted);line-height:1.35}.triad li b{display:block;color:var(--ink);font-size:var(--fs-small)}.live-note{font-size:var(--fs-tiny);color:var(--muted);margin-top:.85rem}.tour{margin-top:1.3rem}.phones{display:flex;gap:1rem;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 0 1rem;scrollbar-width:thin}@media(min-width:640px){.phones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;overflow:visible;padding-top:.4rem}}.shot{scroll-snap-align:start;flex:0 0 13.4rem;min-width:13.4rem}@media(min-width:640px){.shot{flex:none;min-width:0}}.shot figcaption{display:flex;align-items:baseline;gap:.5rem;margin-top:.65rem;font-size:var(--fs-small);color:var(--muted)}.shot figcaption b{color:var(--accent);font-weight:700;font-size:var(--fs-tiny);font-variant-numeric:tabular-nums;letter-spacing:.08em}.ph{background:var(--paper);border:1px solid rgba(148,163,184,.2);border-radius:1.4rem;padding:.55rem;box-shadow:0 14px 34px -18px rgba(0,0,0,.85)}.ph-screen{background:var(--surface-2);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;min-height:13rem}.ph-status{display:flex;justify-content:space-between;padding:.45rem .7rem .35rem;font-size:var(--fs-nano);color:var(--muted);font-variant-numeric:tabular-nums}.ph-status i{font-style:normal;color:var(--accent)}.ph-title{padding:0 .7rem;font-size:var(--fs-small);font-weight:800}.ph-sub{padding:0 .7rem .5rem;font-size:var(--fs-nano);color:var(--muted)}.ph-body{flex:1;padding:.2rem .7rem .6rem;display:flex;flex-direction:column;gap:.4rem}.ph-tabs{display:flex;border-top:1px solid var(--line);background:var(--card)}.ph-tabs span{flex:1;text-align:center;padding:.42rem 0;font-size:var(--fs-nano);color:var(--muted);border-bottom:2px solid transparent}.ph-tabs .on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}.brow{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.4rem .55rem}.brow span{display:block;font-size:var(--fs-tiny);font-weight:600;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.brow small{display:block;color:var(--muted);font-size:var(--fs-nano);font-variant-numeric:tabular-nums}.mpill{display:block;text-align:center;background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.4);border-radius:.5rem;padding:.4rem .5rem;font-size:var(--fs-tiny);font-weight:700;color:var(--ink)}.banner{background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.35);border-radius:.5rem;padding:.4rem .55rem;font-size:var(--fs-tiny);font-weight:700;color:var(--accent);text-align:center}.chiprow{display:flex;flex-wrap:wrap;gap:.3rem}.chip{font-size:var(--fs-nano);color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.16rem .5rem;font-variant-numeric:tabular-nums}.chip b{color:var(--accent)}.door-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}.door-btn{font:inherit;font-size:var(--fs-tiny);font-weight:700;min-height:44px;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}.door-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(56,189,248,.14);color:var(--accent)}.door-count{font-size:var(--fs-tiny);color:var(--muted);margin-top:.55rem;display:block}.door-host{display:inline-block;margin-bottom:.35rem;font-size:var(--fs-nano);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.15rem .55rem}ol.steps{list-style:none;counter-reset:step}ol.steps li{counter-increment:step;padding:.8rem 0 .8rem 2.8rem;position:relative;border-bottom:1px dashed var(--line)}ol.steps li:last-child{border-bottom:none}ol.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:.85rem;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}ol.steps li b{display:block}#playground .pg-kicker{font-size:var(--fs-nano);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.95rem 0 .4rem}#playground .pg-row{display:flex;flex-wrap:wrap;gap:.5rem}#playground button{font:inherit;font-size:var(--fs-small);min-height:44px;padding:.45rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}#playground button[aria-pressed="true"]{border-color:var(--accent);background:rgba(56,189,248,.12);color:var(--accent);font-weight:700}#playground .pg-opt--warn[aria-pressed="true"]{border-color:var(--pink);background:rgba(236,72,153,.12);color:var(--pink)}#playground .pg-btn--go{min-height:48px;background:var(--pink);border-color:var(--pink);color:var(--nl-cta-ink);font-weight:700}#playground button:disabled{opacity:.35;cursor:default}#playground .pg-setup{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.65rem .85rem;font-size:var(--fs-small);color:var(--muted);margin-top:.95rem;font-variant-numeric:tabular-nums}#playground .pg-rescue{display:none;margin-top:.95rem;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:.85rem 1rem;font-size:var(--fs-small);color:var(--muted)}#playground[data-path="ghost"] .pg-rescue{display:block}#playground .pg-bar{height:3px;background:var(--line);border-radius:3px;margin:1.1rem 0 .25rem;overflow:hidden}#playground .pg-bar i{display:block;height:100%;width:20%;background:var(--accent)}#playground[data-step="2"] .pg-bar i{width:40%}#playground[data-step="3"] .pg-bar i{width:60%}#playground[data-step="4"] .pg-bar i{width:80%}#playground[data-step="5"] .pg-bar i{width:100%}#playground .pg-steps li{opacity:.76}#playground .pg-steps li p{color:var(--muted);font-size:var(--fs-small);margin-top:.2rem}#playground .pg-steps .v-h,#playground .pg-steps .v-g{display:none}#playground[data-path="happy"] .pg-steps .v-h{display:block}#playground[data-path="ghost"] .pg-steps .v-g{display:block}#playground .only-dinner,#playground .only-ticket,#playground .only-trip,#playground .only-2,#playground .only-4{display:none}#playground[data-sc="dinner"] .only-dinner,#playground[data-sc="trip"] .only-trip,#playground[data-sc="ticket"] .only-ticket{display:inline}#playground[data-sc="ticket"] .only-2{display:inline}#playground[data-sc="dinner"] .only-4,#playground[data-sc="trip"] .only-4{display:inline}#playground[data-step="1"] .pg-steps li:nth-child(-n+1),#playground[data-step="2"] .pg-steps li:nth-child(-n+2),#playground[data-step="3"] .pg-steps li:nth-child(-n+3),#playground[data-step="4"] .pg-steps li:nth-child(-n+4),#playground[data-step="5"] .pg-steps li:nth-child(-n+5){opacity:1}#playground .pg-seats{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}#playground .seat{display:inline-flex;align-items:center;gap:.38rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;font-size:var(--fs-tiny);color:var(--muted)}#playground .seat b{color:var(--ink)}.seat .cs,.seat .gs{display:none;font-style:normal;font-weight:700}.seat .cs{color:var(--accent)}#playground[data-step="1"] .seat .c1,#playground[data-step="2"] .seat .c2,#playground[data-step="3"] .seat .c2,#playground[data-step="4"] .seat .c2,#playground[data-step="5"][data-path="happy"] .seat .c3,#playground[data-step="5"][data-path="ghost"] .seat .c4{display:inline}#playground[data-step="5"][data-path="ghost"] .seat.off .c4{display:none}#playground .seat.off{border-style:dashed}.seat.off .cs{display:none}.seat.off .gs{color:var(--pink)}#playground .seat.off .gs1{display:inline}#playground[data-step="5"] .seat.off .gs1{display:none}#playground[data-step="5"] .seat.off .gs2{display:inline}#playground[data-sc="ticket"] .s4a,#playground[data-sc="ticket"] .s4b{display:none}#playground .pg-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-top:1rem}#playground .receipt{display:none;margin-top:1.1rem;background:linear-gradient(180deg,var(--surface-2),var(--card));border:1px solid rgba(56,189,248,.4);border-radius:14px;padding:1.1rem}#playground[data-step="5"][data-path="happy"] .r-h,#playground[data-step="5"][data-path="ghost"] .r-g{display:block}.rc-verify{margin-top:.95rem;border-top:1px solid var(--line);padding-top:.3rem;font-size:var(--fs-small);overflow-wrap:anywhere}.rc-verify summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;cursor:pointer}.rc-verify a{display:block;min-height:44px;margin:.5rem 0;padding:.5rem .75rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;word-break:break-word}.rc-verify code{display:block;font-size:var(--fs-nano);color:var(--muted);word-break:break-all}.lead-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;margin-top:1.2rem}</style>
 </head>
 <body>
 <main id="main-content">
-
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site">
-  <a class="wordmark" href="/" aria-label="TandaBill home"><img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="28" height="28" alt="TandaBill brand mark"><span>Tanda<b>Bill</b></span></a>
-  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
-  <nav class="top" id="site-menu" popover aria-label="Primary">
-    <a href="#playground">Try it</a>
-    <a href="#how">How it settles</a>
-    <a href="#trust">Why trust it</a>
-    <a href="#doors">All doors</a>
-    <a class="nav-split" href="/v3-flagship/">Cap simulator</a>
-    <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">Trust Score</a>
-    <a href="https://fluxnimbusai.com/tandabill/support" rel="noopener">FAQ</a>
-    <a href="https://fluxnimbusai.com/tandabill/support" rel="noopener">Support</a>
-  </nav>
-</header>
+<header class="site"><a class="wordmark" href="/" aria-label="TandaBill home"><svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest B1 PoH PoC" data-testid="tanda-shield-crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F59E0B"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070B14" stroke="#38BDF8" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#10B981" stroke-width="1.6" stroke-linecap="round"/></svg><img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="24" height="24" alt="TandaBill mark"><span>Tanda<b>Bill</b></span></a><button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button><nav class="top" id="site-menu" popover aria-label="Primary"><a href="/" aria-current="page">Overview</a><a href="/trust/">Trust</a><a href="/proofs/">Proofs</a><a href="/invite/">Invite</a><a href="/whitepaper/">Whitepaper</a><a href="/monograph/">Monograph</a><a href="/v3-flagship/">Simulator</a><a class="nav-split" href="https://app.tandabill.world/create" rel="noopener">Split Bill</a><a href="https://app.tandabill.world/save" rel="noopener">TandaSave</a><a href="https://fluxnimbusai.com/mcp" rel="noopener">MCP 1.1.0</a></nav></header>
 
 <section>
-  <span class="tag">World network · live right now</span>
+  <span class="prov-pill">Brought to you by FluxNimbusAi · World Chain 480 live now</span>
   <h1>Split bills with anyone. <span>Settle on World.</span></h1>
-  <p class="lead">A shared bill that settles when everyone pays. The money waits in a contract built just for your bill, and it moves only after everyone confirms. If it never gets confirmed, it comes right back.</p>
-  <div class="hero-ctas"><a class="hc hc1" href="https://app.tandabill.world" rel="noopener">Open live app</a><a class="hc hc2" href="#playground">Try the 30-second demo</a></div>
-        <div class="stats" role="list" aria-label="Live chain numbers" data-testid="hero-stats">
+  <p class="lead">A shared bill that settles when everyone pays. Each group share sits safely in its own lockbox and moves only after everyone confirms, or returns in full after 72 hours.</p>
+  <div class="hero-ctas">
+    <a class="hc hc1" href="https://app.tandabill.world" rel="noopener">Open live app</a>
+    <a class="hc hc2" href="#playground">Try 30-second demo</a>
+    <a class="hc hc2" href="/invite/">Invite via QR</a>
+  </div>
+  <div class="stats" role="list" aria-label="Live chain numbers" data-testid="hero-stats">
     <span class="stat" role="listitem"><b id="stat-chain">480</b> World network</span>
     <span class="stat" role="listitem"><b id="stat-bills">…</b> bills on chain</span>
     <span class="stat" role="listitem"><b id="stat-settled">…</b> resolved on-chain</span>
@@ -250,16 +47,16 @@
   <ul class="triad" aria-label="Three core guarantees">
     <li><b>Your own lockbox</b>Contract per bill</li>
     <li><b>$0.00 fee</b>0 bps protocol fee</li>
-    <li><b>72h exit</b>Auto self-refund</li>
+    <li><b>72h exit</b>Auto self-rescue</li>
   </ul>
-  <p class="live-note" id="live-foot">Live on the World network · the bill census is read live from the public chain · zero custody, zero protocol fees. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
+  <p class="live-note" id="live-foot">Live on World network · zero custody, zero protocol fees. Watch it change yourself: <a href="https://app.tandabill.world" data-testid="truth-app-link">the app shows the same numbers, no login</a>.</p>
+  <div class="suite-grid" data-testid="hbs-hero-scanner"><div class="glass-card"><div><span class="tag" style="margin-bottom:.35rem">TandaHBS Live Scanner</span><h3>Check any 6-chain wallet or @username</h3><p class="sp-meta">Keyless public lookup across six networks (480, 1, 8453, 42161, 10, 137). Zero paywalls, zero paid boosts.</p></div><form class="hbs-form" id="hbs-scan-form" action="/trust/" method="get"><label for="hbs-q" class="sp-meta">Enter a 42-char 0x address, World @username, or .eth handle</label><div class="hbs-input-row"><input class="hbs-input" id="hbs-q" name="q" type="text" autocomplete="off" spellcheck="false" placeholder="0x... or @username or vitalik.eth" value="vitalik.eth"><button class="hbs-btn" type="submit">Scan Standing</button></div></form><div class="hbs-chips" role="group" aria-label="Sample subjects"><button type="button" class="hbs-chip" data-sample="vitalik.eth">vitalik.eth</button><button type="button" class="hbs-chip" data-sample="@alice">@alice</button><button type="button" class="hbs-chip" data-sample="0x098B716B8Aaf21512996dC57EB0615e2383E2f96">Quarantined Canary</button></div><div class="hbs-out" id="hbs-scan-out" aria-live="polite"><div class="hbs-out-top"><b id="hbs-out-label">vitalik.eth</b><span id="hbs-out-status" class="privacy-pill">Ready to inspect live on app.tandabill.world</span></div><img id="hbs-badge-preview" class="badge-img" width="340" height="88" loading="lazy" src="https://app.tandabill.world/api/badge/vitalik.eth" alt="Portable TandaHBS standing SVG badge"><div class="hbs-acts"><a class="hbs-link" id="hbs-live-link" href="https://app.tandabill.world/trust/vitalik.eth" rel="noopener">Open Full 6-Chain Standing</a><button type="button" class="hbs-chip" id="hbs-copy-md">Copy Badge Markdown</button></div></div></div><div class="passport-card" data-testid="passport-specimen-preview" id="passport-card"><div class="sp-tabs" role="group" aria-label="Preview standing specimen"><button type="button" class="sp-btn" data-specimen="newcomer" aria-pressed="true">Newcomer B1</button><button type="button" class="sp-btn" data-specimen="steward" aria-pressed="false">PoH + PoC Steward</button><button type="button" class="sp-btn" data-specimen="hba" aria-pressed="false">Human-Backed Agent</button></div><div class="sp-head"><div style="display:flex;align-items:center;gap:.65rem"><svg id="sp-crest" viewBox="0 0 36 40" width="38" height="42" role="img" aria-label="Specimen TandaShield Crest" fill="none"><path id="sp-crown" d="M10 9l3-5 5 3 5-3 3 5Z" stroke="#475569" stroke-width="1.4"/><path id="sp-rim" d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070B14" stroke="#38BDF8" stroke-width="1.8"/><path id="sp-heart" d="M14 23a4 4 0 1 0 8 0a4 4 0 1 0-8 0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/></svg><div><b id="sp-title">Newcomer B1</b><div class="sp-meta" id="sp-band">Band B1 · Starter Dignity</div></div></div><div class="sp-score" id="sp-score">50 / 100</div></div><div class="sp-cap" id="sp-cap">$50 USDC Human · $25 USDC Guest</div><div class="sp-meta" id="sp-meta">Starter dignity · Zero red warning chrome · Balances Stay Private</div><div class="privacy-pill">Free · 6 Chains Scanned · Balances Stay Private</div></div></div>
 </section>
 
 <section id="playground" data-sc="dinner" data-path="happy" data-step="1" aria-label="Try TandaBill in practice mode">
   <span class="tag">Try it now · no wallet, no money, nothing real moves</span>
   <h2>See what happens before anyone pays a cent</h2>
-  <p class="lead">Pick a plan, pick how it goes, then tap through the five steps. It runs Practice mode: no wallet needed, no money moves. Nothing here can charge anyone anything.</p>
-
+  <p class="lead">Pick a plan, pick how it goes, then tap through the five steps in Practice mode.</p>
   <p class="pg-kicker">The plan</p>
   <div class="pg-row" role="group" aria-label="Choose a plan">
     <button type="button" data-set="sc=dinner" aria-pressed="true">Split dinner</button>
@@ -271,385 +68,131 @@
     <button type="button" data-set="path=happy" aria-pressed="true">Happy path</button>
     <button type="button" class="pg-opt--warn" data-set="path=ghost" aria-pressed="false">Someone ghosts</button>
   </div>
-
-  <p class="pg-setup"><span class="only-dinner">Dinner at the corner place. $96.00 between four seats, that is $24.00 each.</span><span class="only-ticket">One concert ticket, $60.00 between two seats, that is $30.00 each.</span><span class="only-trip">Weekend cabin, $240.00 between four seats, that is $60.00 each.</span></p>
-
-  <div class="pg-rescue">
-    <b><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.4V8l2.5 1.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg> Nobody has to beg for their money back.</b>
-    If nobody settles within 72 hours, every seat gets its full share back in one tap: automatically, no permission from anyone, no support ticket. (That is separate from the 1-hour safety hold on the final settlement: a short lock that protects the payer, never a lock on your refund.) No bill can hold a person's money past 72 hours. Worst case, that is the ceiling, and everyone takes their own exit.
-  </div>
-
+  <p class="pg-setup"><span class="only-dinner">Dinner at the corner place: $96.00 across 4 seats ($24.00 each).</span><span class="only-ticket">One concert ticket: $60.00 across 2 seats ($30.00 each).</span><span class="only-trip">Weekend cabin: $240.00 across 4 seats ($60.00 each).</span></p>
+  <div class="pg-rescue"><b>Nobody has to beg for their money back.</b> If a bill does not settle within 72 hours, every seat gets its full share back in one tap without permission or support tickets.</div>
   <div class="pg-bar" aria-hidden="true"><i></i></div>
   <ol class="steps pg-steps">
-    <li>
-      <b>You set the bill up <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      <p>You name the bill and the seats: Alice, Ben<span class="only-4">, Chloe, and Dana</span>. Nothing moves yet. This is Practice mode, no wallet needed. The steps are the real ones.</p>
-    </li>
-    <li>
-      <b>Fund the exact share <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      <p class="v-h">Each seat approves one number and nothing else: <span class="only-dinner">$24.00</span><span class="only-ticket">$30.00</span><span class="only-trip">$60.00</span>. No open permissions, nothing recurring. The money waits inside this bill, not in anyone's account.</p>
-      <p class="v-g">The seats that show up approve exactly their share: <span class="only-dinner">$24.00</span><span class="only-ticket">$30.00</span><span class="only-trip">$60.00</span>. The empty seat approves nothing, so it has nothing to lose.</p>
-    </li>
-    <li>
-      <b>Everyone confirms the deal <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      <p class="v-h">Each person approves exactly their share, from their own side. Nobody can be charged more than the number on the bill.</p>
-      <p class="v-g">Confirmation needs every seat. One never arrived, so the money is not released to anybody, and nobody gets stuck.</p>
-    </li>
-    <li>
-      <b>The 1-hour safety hold <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      <p class="v-h">After the last confirm, a 1-hour hold runs. It is the window where money can still come back if something looks wrong.</p>
-      <p class="v-g">The hold window passes with the bill one seat short. Nothing is released, so nothing has to be undone.</p>
-    </li>
-    <li>
-      <b>Paid out in one tap <svg class="done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.1 8.3 6.9 10.1 10.9 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      <p class="v-h">Every person claims their own share in one tap once the bill settles. No host pull, ever. The receipt lands below.</p>
-      <p class="v-g">Someone ghosts? Full refund, zero begging: the funders self-refund 100% once the 72-hour window passes. The money walks itself home.</p>
-    </li>
+    <li><b>You set the bill up</b><p>You name the bill and seats: Alice, Ben<span class="only-4">, Chloe, and Dana</span>.</p></li>
+    <li><b>Fund the exact share</b><p class="v-h">Each seat approves only <span class="only-dinner">$24.00</span><span class="only-ticket">$30.00</span><span class="only-trip">$60.00</span> with no open permissions.</p><p class="v-g">Showing seats fund <span class="only-dinner">$24.00</span><span class="only-ticket">$30.00</span><span class="only-trip">$60.00</span>; the absent seat pays $0.</p></li>
+    <li><b>Everyone confirms the deal</b><p class="v-h">Each participant confirms directly from their own side.</p><p class="v-g">Full quorum did not land, so no money releases to anybody.</p></li>
+    <li><b>The 1-hour safety hold</b><p class="v-h">After the last confirm, a 1-hour safety window runs cleanly.</p><p class="v-g">The hold window expires with one seat short; funds remain untouched.</p></li>
+    <li><b>Paid out in one tap</b><p class="v-h">Every seat claims directly in one tap once settled.</p><p class="v-g">Someone ghosts: every paid seat takes a 100% refund after 72 hours.</p></li>
   </ol>
-
   <p class="pg-seats" aria-hidden="true">
-    <span class="seat"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="4.8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 13.4c.4-2.6 2.6-3.9 5.2-3.9s4.8 1.3 5.2 3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>Alice</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
-    <span class="seat gh2"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="4.8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 13.4c.4-2.6 2.6-3.9 5.2-3.9s4.8 1.3 5.2 3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>Ben</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
-    <span class="seat s4a"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="4.8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 13.4c.4-2.6 2.6-3.9 5.2-3.9s4.8 1.3 5.2 3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>Chloe</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
-    <span class="seat s4b gh4"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="4.8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 13.4c.4-2.6 2.6-3.9 5.2-3.9s4.8 1.3 5.2 3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b>Dana</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
+    <span class="seat"><b>Alice</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
+    <span class="seat gh2"><b>Ben</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
+    <span class="seat s4a"><b>Chloe</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
+    <span class="seat s4b gh4"><b>Dana</b><i class="cs c1">invited</i><i class="cs c2">paid in</i><i class="cs c3">claimed</i><i class="cs c4">refunded</i><i class="gs gs1">never joined</i><i class="gs gs2">never paid</i></span>
   </p>
-
   <p class="pg-nav">
     <button type="button" data-nav="back">Back</button>
     <button type="button" class="pg-btn--go" data-nav="next">Next step</button>
     <button type="button" data-nav="again" hidden>Run it again</button>
     <span class="pg-count" id="pg-count" aria-live="polite">Step 1 of 5</span>
   </p>
-
   <figure class="receipt r-h">
-    <p class="rc-mark"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.4 12.4l3.1 3.1 6.1-6.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-    <figcaption class="rc-kicker">Your receipt</figcaption>
-    <h3 class="rc-line"><span class="only-dinner">Dinner split 4 ways</span><span class="only-ticket">Ticket split 2 ways</span><span class="only-trip">Cabin split 4 ways</span> · everyone paid their share · money released</h3>
-    <p class="rc-amt"><span class="only-dinner">$24.00 per person</span><span class="only-ticket">$30.00 per person</span><span class="only-trip">$60.00 per person</span></p>
-    <p class="rc-bill"><span class="only-dinner">Dinner at the corner place</span><span class="only-ticket">One ticket, two friends</span><span class="only-trip">Weekend cabin</span> · settled in the demo just now</p>
-    <details class="rc-verify">
-      <summary>Verify on the World network</summary>
-      <p class="rc-note">This playground used demo numbers. Real bills settle on a public chain that anyone can read. These are real bills, settled by real people:</p>
-      <a href="https://worldscan.org/address/0xc0901cfd785c31dcb7c4f93620f46ead11910222" rel="noopener">Settled DF-1 USDC bill, opened on the explorer<br><code>0xc0901cfd785c31dcb7c4f93620f46ead11910222</code></a>
-      <a href="https://worldscan.org/address/0xabe5154c7dab3ef075abf656f4becabbd554208e" rel="noopener">Settled USDC bill, opened on the explorer<br><code>0xabe5154c7dab3ef075abf656f4becabbd554208e</code></a>
-      <a href="https://worldscan.org/address/0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f" rel="noopener">Settled WLD bill, opened on the explorer<br><code>0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f</code></a>
-      <a href="https://worldscan.org/tx/0x42a066a1162d3e5cfe4327dbac36ef8e709f1e86909e8dd10273288cdb83adbb" rel="noopener">USDC bill settlement transaction<br><code>0x42a066a1162d3e5cfe4327db...</code></a>
-      <a href="https://worldscan.org/tx/0xdd72a082a364fe2ddf7081fa765021dcb166e01ad23697572e8d0316cee8a603" rel="noopener">WLD bill settlement transaction<br><code>0xdd72a082a364fe2ddf7081fa...</code></a>
+    <figcaption class="tag" style="margin-bottom:.25rem">Your receipt</figcaption>
+    <h3><span class="only-dinner">Dinner split 4 ways</span><span class="only-ticket">Ticket split 2 ways</span><span class="only-trip">Cabin split 4 ways</span> · settled</h3>
+    <p><span class="only-dinner">$24.00 per person</span><span class="only-ticket">$30.00 per person</span><span class="only-trip">$60.00 per person</span></p>
+    <details class="rc-verify"><summary>Verify live bills on World network</summary>
+      <a href="https://worldscan.org/address/0xc0901cfd785c31dcb7c4f93620f46ead11910222" rel="noopener">Settled USDC bill DF-1<br><code>0xc0901cfd785c31dcb7c4f93620f46ead11910222</code></a>
+      <a href="https://worldscan.org/address/0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f" rel="noopener">Settled WLD bill<br><code>0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f</code></a>
     </details>
   </figure>
-
   <figure class="receipt r-g">
-    <p class="rc-mark"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6.8 10.6a7.6 7.6 0 1 1-.8 2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.4 5.8v4.9h4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-    <figcaption class="rc-kicker">Refund receipt</figcaption>
-    <h3 class="rc-line">Nobody lost money · every deposit returned in full</h3>
-    <p class="rc-amt"><span class="only-dinner">$72.00 back · $24.00 to each seat that paid</span><span class="only-ticket">$30.00 back to the one seat that paid</span><span class="only-trip">$180.00 back · $60.00 to each seat that paid</span></p>
-    <p class="rc-bill"><span class="only-dinner">Dinner at the corner place</span><span class="only-ticket">One ticket, two friends</span><span class="only-trip">Weekend cabin</span> · the empty seat never paid a cent, so it never needed a refund</p>
-    <p class="rc-bill">Every refund was one tap per person, no permission needed, no one to ask. That exit exists on every real bill too, up to 72 hours.</p>
-    <details class="rc-verify">
-      <summary>Verify a real 72h self-rescue on the World network</summary>
-      <p class="rc-note">This is not just theory. Real bill D1 expired past 72 hours and returned 100% of its 0.10 USDC deposit via permissionless refundExpired() at block 38666680:</p>
-      <a href="https://worldscan.org/address/0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe" rel="noopener">Self-rescued USDC bill (D1), opened on the explorer<br><code>0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe</code></a>
-      <a href="https://worldscan.org/tx/0xa5f918d23deebea5173f13f651bb73b5f41eac0461a5760ed28a00e672c3d0fc" rel="noopener">D1 refundExpired() transaction (block 38666680)<br><code>0xa5f918d23deebea5173f13f6...</code></a>
-      <a href="/api/og?bill=D1" rel="noopener">Open D1 Living Receipt PNG card<br><code>tandabill.world/api/og?bill=D1</code></a>
+    <figcaption class="tag" style="margin-bottom:.25rem">Refund receipt</figcaption>
+    <h3>Every deposit returned in full</h3>
+    <p><span class="only-dinner">$72.00 back ($24.00 each)</span><span class="only-ticket">$30.00 back</span><span class="only-trip">$180.00 back ($60.00 each)</span></p>
+    <details class="rc-verify"><summary>Verify a real 72h refundExpired() self-rescue</summary>
+      <p class="rc-note">Real bill D1 expired past 72 hours and returned 100% of its 0.10 USDC deposit via permissionless refundExpired() at block 38666680.</p>
+      <a href="https://worldscan.org/address/0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe" rel="noopener">Self-rescued USDC bill D1<br><code>0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe</code></a>
     </details>
   </figure>
-  <p class="live-note" data-testid="cyoa-tester-funnel">Want to test all three participant modes (verified humans, guests, and AI agents) in English, Spanish, Portuguese, or Indonesian and leave UX feedback? <a href="https://app.tandabill.world/learn?invited=1" rel="noopener">Play the 3-level Choose Your Own Adventure quest</a> (no wallet needed, zero fees) or jump straight in: <a href="https://app.tandabill.world/learn?invited=1&amp;persona=everyday" rel="noopener">Everyday Human</a> · <a href="https://app.tandabill.world/learn?invited=1&amp;persona=venture" rel="noopener">Venture</a> · <a href="https://app.tandabill.world/learn?invited=1&amp;persona=agent" rel="noopener">AI Agent</a> · <a href="https://app.tandabill.world/learn?invited=1&amp;lang=es" rel="noopener">ES</a> / <a href="https://app.tandabill.world/learn?invited=1&amp;lang=pt" rel="noopener">PT</a> / <a href="https://app.tandabill.world/learn?invited=1&amp;lang=id" rel="noopener">ID</a>.</p>
+  <p class="live-note" data-testid="cyoa-tester-funnel">Try the 3-level Choose Your Own Adventure quest (<a href="https://app.tandabill.world/learn?invited=1" rel="noopener">Everyday Human</a> · <a href="https://app.tandabill.world/learn?invited=1&amp;persona=venture" rel="noopener">Venture</a> · <a href="https://app.tandabill.world/learn?invited=1&amp;persona=agent" rel="noopener">AI Agent</a> · <a href="/invite/?lang=es">ES</a> / <a href="/invite/?lang=pt">PT</a> / <a href="/invite/?lang=id">ID</a>).</p>
 </section>
 
 <section id="how">
   <h2>How a bill works</h2>
   <div class="grid">
-    <div class="mech">
-      <h3>1. Split it, $0.00</h3>
-      <p>Add the people at the table and the exact amounts. Protocol fee: $0.00, 0 bps. TandaBill takes nothing from your dinner, ever.</p>
-    </div>
-    <div class="mech">
-      <h3>2. Fund it, about 5 minutes</h3>
-      <p>Every person approves only their exact share with a one-time signature. The lockbox moves only that exact amount, once, and never holds extra funds.</p>
-    </div>
-    <div class="mech">
-      <h3>3. Settle, or self-rescue</h3>
-      <p>After the 1-hour safety hold, everyone claims 100% of their share directly in one tap. If a bill does not settle within 72 hours, each person can take back 100% of their own deposit in one tap, no permission needed.</p>
-    </div>
+    <div class="mech"><h3>1. Split it, $0.00</h3><p>Protocol fee: $0.00 (0 bps). TandaBill takes nothing from your group checkout.</p></div>
+    <div class="mech"><h3>2. Fund exact shares</h3><p>Every person approves one exact share with short-lived protection and no open allowances.</p></div>
+    <div class="mech"><h3>3. Settle, or self-rescue</h3><p>Claim directly after the 1-hour safety hold, or reclaim 100% after 72 hours with zero penalty.</p></div>
   </div>
 </section>
 
 <section id="trust">
   <h2>Why people trust it</h2>
   <div class="grid">
-    <div class="mech">
-      <h3>Zero custody</h3>
-      <p>Your money moves from your wallet into the bill's own contract, never into a TandaBill account. We hold nothing to lose, freeze, or walk away with.</p>
-    </div>
-    <div class="mech">
-      <h3>Exact-amount approvals</h3>
-      <p>Every approval covers exactly one share for one bill, and it expires within minutes. Endless approvals are refused by the contract itself, not just discouraged in the app.</p>
-    </div>
-    <div class="mech">
-      <h3>Real humans (World ID)</h3>
-      <p>Every seat belongs to a person World has verified as real. TandaBill sees only that the check passed. No name, no biometrics, no profile.</p>
-    </div>
-    <div class="mech">
-      <h3>72-hour self-service exit</h3>
-      <p>No bill can hold anyone's money longer than 72 hours. Past that, each person gets their full share back, directly on the explorer, even if this website ever went dark.</p>
-    </div>
+    <div class="mech"><h3>Zero custody</h3><p>Funds move strictly into the bill lockbox. We never hold deposits to freeze or sweep.</p></div>
+    <div class="mech"><h3>6-Chain TandaHBS Analytics</h3><p>Read-only public ledger standing (B1 to B5) starts newcomers calmly at 50/100 with zero paywalls. <a href="/trust/">Inspect standing rules</a>.</p></div>
+    <div class="mech"><h3>Real humans (World ID)</h3><p>Verify uniqueness privately via World ID 4.0 without exposing names or biometrics.</p></div>
+    <div class="mech"><h3>72-hour self-service exit</h3><p>Every participant keeps an unconditional exit directly on the public ledger past 72 hours. <a href="/proofs/">View live proofs</a>.</p></div>
   </div>
   <p class="lawline"><b>The rule, stated plainly:</b> bill settlement stays strictly USDC &amp; WLD; $TANDA is appreciation, never money at checkout.</p>
 </section>
 
 <section data-testid="feature-overview">
   <h2>What you see in the app</h2>
-  <p>These are the app's own surfaces, drawn straight from live World network receipts, refreshed when you load this page. Nothing to take on faith.</p>
+  <p>Five contained app tabs (Home, Save, New, Learn, Profile) synchronized with tandabill.world.</p>
   <div class="tour" data-testid="app-flow">
     <div class="phones">
-
-      <figure class="shot">
-        <div class="ph" role="img" aria-label="Settlement screen: latest settled bill">
-          <div class="ph-screen">
-            <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
-            <div class="ph-title">Settlements</div>
-            <div class="ph-sub">Money that already moved</div>
-            <div class="ph-body">
-              <div class="mpill" id="pill-latest">Latest settled</div>
-              <div class="brow"><span>paid from the bill's own contract</span><small>every step is a tx anyone can open</small></div>
-            </div>
-            <div class="ph-tabs"><span class="on">Home</span><span>Save</span><span>New</span><span>Learn</span><span>Profile</span></div>
-          </div>
-        </div>
-        <figcaption><b>01 · LIVE</b> Latest settlement</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="ph" role="img" aria-label="Chain census screen: World network 480, live bill census">
-          <div class="ph-screen">
-            <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
-            <div class="ph-title">Chain census</div>
-            <div class="ph-sub">The public ledger, unedited</div>
-            <div class="ph-body">
-              <div class="chiprow">
-                <span class="chip" id="chip-chain">World network: <b>480</b></span>
-                <span class="chip" id="chip-bills">bills: <b>…</b></span>
-                <span class="chip" id="chip-settled">resolved: <b>…</b></span>
-                <span class="chip">held by us: <b>0</b></span>
-              </div>
-              <div class="banner">open this page tomorrow, watch the numbers move</div>
-            </div>
-            <div class="ph-tabs"><span>Home</span><span>Save</span><span>New</span><span class="on">Learn</span><span>Profile</span></div>
-          </div>
-        </div>
-        <figcaption><b>02 · PUBLIC</b> Chain census</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="ph" role="img" aria-label="Receipt screen: 0.10 USDC paid out">
-          <div class="ph-screen">
-            <div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div>
-            <div class="ph-title">Your receipt</div>
-            <div class="ph-sub">Claimed directly: your share releases straight to you in one tap once everyone confirms</div>
-            <div class="ph-body">
-              <div class="brow"><span>0.10 USDC</span><small><span class="pill">Paid out in full</span> · claimed directly by each seat</small></div>
-              <div class="brow"><span>receipt = on-chain event</span><small>same bytes on the explorer</small></div>
-            </div>
-            <div class="ph-tabs"><span>Home</span><span>Save</span><span>New</span><span class="on">Learn</span><span>Profile</span></div>
-          </div>
-        </div>
-        <figcaption><b>03 · YOURS</b> Your share, claimed</figcaption>
-      </figure>
-
+      <figure class="shot"><div class="ph" role="img" aria-label="Settlement screen: latest settled bill"><div class="ph-screen"><div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div><div class="ph-title">Settlements</div><div class="ph-sub">Money that already moved</div><div class="ph-body"><div class="mpill" id="pill-latest">Latest settled</div><div class="brow"><span>paid from the bill lockbox</span><small>public explorer verifiable</small></div></div><div class="ph-tabs"><span class="on">Home</span><span>Save</span><span>New</span><span>Learn</span><span>Profile</span></div></div></div><figcaption><b>01 · LIVE</b> Latest settlement</figcaption></figure>
+      <figure class="shot"><div class="ph" role="img" aria-label="Chain census screen: World network 480, live bill census"><div class="ph-screen"><div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div><div class="ph-title">Chain census</div><div class="ph-sub">The public ledger</div><div class="ph-body"><div class="chiprow"><span class="chip" id="chip-chain">World network: <b>480</b></span><span class="chip" id="chip-bills">bills: <b>…</b></span><span class="chip" id="chip-settled">resolved: <b>…</b></span><span class="chip">held by us: <b>0</b></span></div><div class="banner">verified public counts</div></div><div class="ph-tabs"><span>Home</span><span>Save</span><span>New</span><span class="on">Learn</span><span>Profile</span></div></div></div><figcaption><b>02 · PUBLIC</b> Chain census</figcaption></figure>
+      <figure class="shot"><div class="ph" role="img" aria-label="Receipt screen: 0.10 USDC paid out"><div class="ph-screen"><div class="ph-status"><span>9:41</span><span><i>480</i> · live</span></div><div class="ph-title">Your receipt</div><div class="ph-sub">Claimed directly per seat</div><div class="ph-body"><div class="brow"><span>0.10 USDC</span><small>Paid out in full</small></div><div class="brow"><span>on-chain receipt</span><small>transparent proof</small></div></div><div class="ph-tabs"><span>Home</span><span>Save</span><span>New</span><span class="on">Learn</span><span>Profile</span></div></div></div><figcaption><b>03 · YOURS</b> Your share, claimed</figcaption></figure>
     </div>
   </div>
-  <p class="tour-note">The figures above are the live chain numbers, refreshed from the public feed when you load this page. The exact bill behind any figure is one tap away in the app.</p>
 </section>
-
-
 
 <section data-testid="rewards-preview">
   <h2>Four pillars, calm mechanics</h2>
-  <p>TandaHBS v3.1 bands work alongside World ID v4 with no streaks and no leaderboards across all five app tabs (Home, Save, New, Learn, Profile). Details: <a href="https://fluxnimbusai.com/tandabill/rewards" rel="noopener">$TANDA rewards guide</a> &middot; <a href="https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison" rel="noopener">Protocol comparison</a>.</p>
+  <p>Zero streaks, zero paid score boosts, zero paywalls. Read <a href="/whitepaper/">Whitepaper v1.0</a> or <a href="/monograph/">TandaHBS Monograph</a>.</p>
   <div class="grid" data-testid="v6-hbs-proofs">
-    <div class="mech">
-      <h3>1 &amp; 2 · Splits ($0.00) + TandaHBS v3.1</h3>
-      <p>USDC &amp; WLD splits charge $0.00 (0 bps). Verified humans scale 50 / 250 / 1,500 / 5,000 / 15,000 USDC via World ID v4 &amp; 6-chain standing; Guest friends hold 25 / 100 / 300 / 500 / 500 USDC; standalone bots cap at 250 USDC.</p>
-    </div>
-    <div class="mech">
-      <h3>3 · TandaSave x Morpho (Save tab)</h3>
-      <p>Self-custodial Re7 USDC &amp; WLD vaults on World 480. Variable live APY fluctuates and is never guaranteed; 0% TandaBill principal fee, zero paid boosts, strictly separate from splits. <a href="https://app.tandabill.world/save" rel="noopener">Open Save tab</a>.</p>
-    </div>
-    <div class="mech">
-      <h3>4 · $TANDA TandaRiver (PoC pull-claims)</h3>
-      <p>Earned via Proof-of-Contribution &amp; pull-claimed; unclaimed pools burn deflationarily. Zero presale, zero paid boosts, no streaks. Network fee is tiny World cents only; Questions: <a href="mailto:support@fluxnimbusai.com">support@fluxnimbusai.com</a>.</p>
-    </div>
+    <div class="mech"><h3>1 &amp; 2 · Splits ($0.00) + TandaHBS v3.1</h3><p>USDC &amp; WLD splits charge $0.00 (0 bps). Verified Humans scale 50 / 250 / 1,500 / 5,000 / 15,000 USDC; Guests hold 25 / 100 / 300 / 500 / 500 USDC; standalone bots cap at 250 USDC.</p></div>
+    <div class="mech"><h3>3 · TandaSave x Morpho (Save tab)</h3><p>Non-custodial Re7 USDC &amp; WLD vaults on World 480. Variable live APY is never guaranteed; 0% principal fee, zero paid boosts. <a href="https://app.tandabill.world/save" rel="noopener">Open Save tab</a>.</p></div>
+    <div class="mech"><h3>4 · $TANDA TandaRiver (Paused TRAIN-2)</h3><p>33,000,000 fixed cap (PAUSED_NO_GO, $0 extractable value today). Earned via Proof-of-Contribution with no streaks and $0.00 split impact. Questions: <a href="mailto:support@fluxnimbusai.com">support@fluxnimbusai.com</a>.</p></div>
   </div>
   <p class="lawline">Same rule, one more time because it matters: $TANDA is appreciation only, never money at checkout.</p>
 </section>
 
 <section id="doors" data-testid="ecosystem-doors">
-  <span class="tag">Front-door directory · every surface, one map</span>
+  <span class="tag">Unified interoperability suite</span>
   <h2>Every door, organized in one place</h2>
-  <p class="lead">Start a real split, practice without a wallet, check any friend&apos;s 6-chain wallet standing, or verify our contracts and support guides.</p>
   <div class="door-filters" data-testid="doors-filter" role="group" aria-label="Filter front doors">
     <button type="button" class="door-btn" data-door-filter="all" aria-pressed="true">All 6 doors</button>
-    <button type="button" class="door-btn" data-door-filter="start" aria-pressed="false">First visit ($0 demo)</button>
-    <button type="button" class="door-btn" data-door-filter="trust" aria-pressed="false">Check wallet trust</button>
-    <button type="button" class="door-btn" data-door-filter="help" aria-pressed="false">Contracts &amp; support</button>
+    <button type="button" class="door-btn" data-door-filter="start" aria-pressed="false">Start or invite</button>
+    <button type="button" class="door-btn" data-door-filter="trust" aria-pressed="false">Trust &amp; research</button>
+    <button type="button" class="door-btn" data-door-filter="help" aria-pressed="false">Proofs &amp; support</button>
   </div>
   <span class="door-count" id="door-count" aria-live="polite">Showing all 6 front doors</span>
   <div class="grid">
-    <div class="mech" data-door-tags="start">
-      <span class="door-host">app.tandabill.world</span>
-      <h3><a href="https://app.tandabill.world" rel="noopener">1. Live TandaBill App</a></h3>
-      <p>Create, fund, confirm, claim, or self-rescue real splits on the World network 480 with a $0.00 protocol fee.</p>
-    </div>
-    <div class="mech" data-door-tags="start">
-      <span class="door-host">app.tandabill.world/learn</span>
-      <h3><a href="https://app.tandabill.world/learn?invited=1" rel="noopener">2. 60-Second Quest Walkthrough</a></h3>
-      <p>Simulate human, guest BiStander, and bounded AI agent splits and leave UX feedback with zero wallet required.</p>
-    </div>
-    <div class="mech" data-door-tags="trust">
-      <span class="door-host">fluxnimbusai.com/tandabill/trust</span>
-      <h3><a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">3. 6-Chain Wallet Trust Score</a></h3>
-      <p>Scan any World @username or wallet address for TandaHBS standing and Fair Escrow Comfort caps before you split.</p>
-    </div>
-    <div class="mech" data-door-tags="start trust help">
-      <span class="door-host">tandabill.world/v3-flagship</span>
-      <h3><a href="/v3-flagship/">4. V3 Trust &amp; Cap Simulator</a></h3>
-      <p>Test 5-band cap math, HBA mandate bounds, and red-team Sybil defenses interactively right on tandabill.world.</p>
-    </div>
-    <div class="mech" data-door-tags="trust">
-      <span class="door-host">fluxnimbusai.com/tandabill/rewards</span>
-      <h3><a href="https://fluxnimbusai.com/tandabill/rewards/" rel="noopener">5. Trust Bands &amp; Community River</a></h3>
-      <p>Preview post-V1 appreciation math and submit community Kaizen improvements through the Gate-0 portal.</p>
-    </div>
-    <div class="mech" data-door-tags="help">
-      <span class="door-host">fluxnimbusai.com/tandabill</span>
-      <h3><a href="https://fluxnimbusai.com/tandabill/" rel="noopener">6. Multilingual Hub, FAQ &amp; Support</a></h3>
-      <p>Full EN · ES · PT · ID guide, verified contract FAQ, and calm 72h self-rescue support at FluxNimbusAi.</p>
-    </div>
+    <div class="mech" data-door-tags="start"><span class="door-host">app.tandabill.world</span><h3><a href="https://app.tandabill.world" rel="noopener">1. Live TandaBill App</a></h3><p>Split bills on World 480 at a $0.00 protocol fee with instant TandaShield Passport.</p></div>
+    <div class="mech" data-door-tags="start"><span class="door-host">tandabill.world/invite</span><h3><a href="/invite/">2. Protected QR &amp; Invite Kit</a></h3><p>Launch protected circle splits in EN, ES, PT, or ID via inline QR or direct web share.</p></div>
+    <div class="mech" data-door-tags="trust"><span class="door-host">tandabill.world/trust</span><h3><a href="/trust/">3. TandaHBS Analytics Console</a></h3><p>Scan 0x wallets or @usernames across 6 networks and embed portable SVG shields.</p></div>
+    <div class="mech" data-door-tags="help"><span class="door-host">tandabill.world/proofs</span><h3><a href="/proofs/">4. Chain-480 Escrow Proofs</a></h3><p>Inspect non-custodial USDC/WLD contract locks, 72h rescue receipts, and live totals.</p></div>
+    <div class="mech" data-door-tags="trust help"><span class="door-host">tandabill.world/whitepaper</span><h3><a href="/whitepaper/">5. Whitepaper &amp; Monograph</a></h3><p>Read <a href="/whitepaper/">$Tanda Whitepaper v1.0</a>, <a href="/monograph/">TandaHBS Part 2 Monograph</a>, and <a href="/v3-flagship/">V3 Simulator</a>.</p></div>
+    <div class="mech" data-door-tags="help"><span class="door-host">fluxnimbusai.com/tandabill</span><h3><a href="https://fluxnimbusai.com/tandabill/" rel="noopener">6. FluxNimbusAi Hub &amp; MCP 1.1.0</a></h3><p>Explore the flagship studio engineering hub, 8 zero-key MCP tools, and 24h calm support.</p></div>
   </div>
 </section>
-        <section>
+
+<section>
   <h2>Ready when you are</h2>
-  <p class="lead">One button, one minute. Bring your group, split the check, and watch the receipts land on a public chain.</p>
+  <p class="lead">One button, one minute. Launch via QR on desktop or open straight inside World App on phone.</p>
   <p class="lead-cta">
-    <a data-testid="launch-app" class="cta cta--pill" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2">Open TandaBill in World App <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-    <a class="anchor" href="https://fluxnimbusai.com/tandabill/support">Security &amp; Technical FAQ <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+    <a data-testid="launch-app" class="cta cta--pill" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2">Open TandaBill in World App</a>
+    <a class="hc hc2" href="https://app.tandabill.world/create" rel="noopener">Open Web App</a>
   </p>
 </section>
 
-
-
-
 <details class="rc-verify" data-testid="contract-verify">
-  <summary>Read the contracts: every address, named for what it is</summary>
-<p class="rc-note">Your money only ever sits in one place: your own lockbox, deployed from a public, verified blueprint. No contract can move funds on its own. Read every line, no permission needed:</p>
-<a href="https://worldscan.org/address/0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691" rel="noopener">TandaBillFactory · deploys your lockbox (never holds funds)<br><code>0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691</code></a>
-<a href="https://worldscan.org/address/0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a" rel="noopener">TandaBillV2 escrow blueprint · the settled logic your clone runs (source verified)<br><code>0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a</code></a>
-<a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">TandaRouter · front door that never holds money, forwards payments to escrow, holds nothing<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
+  <summary>Verify contracts on WorldScan (World Chain Mainnet 480)</summary>
+  <p class="rc-note">Verified World Chain Mainnet contracts (PERMIT2 300s exact bound, stateless TandaRouter forwarding, claimSettlement() pulls, 72h refundExpired() self-rescue):</p>
+  <a href="https://worldscan.org/address/0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691" rel="noopener">TandaBillFactory<br><code>0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691</code></a>
+  <a href="https://worldscan.org/address/0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a" rel="noopener">TandaBillV2 Implementation<br><code>0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a</code></a>
+  <a href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">TandaRouter<br><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></a>
 </details>
-<footer>
-  Built in the open by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a> · <a href="/v3-flagship/">Cap simulator</a> · <a href="https://fluxnimbusai.com/tandabill/trust/" rel="noopener">TandaHBS Trust Score</a> · <a href="https://fluxnimbusai.com/tandabill/support" rel="noopener">Support &amp; self-rescue</a> · <a href="https://fluxnimbusai.com/tandabill/" rel="noopener">TandaBill Hub</a> · <a href="https://t.me/TandaBill" rel="noopener">Telegram (@TandaBill)</a>
-</footer>
-
+<footer>Brought to you by <a href="https://fluxnimbusai.com" rel="noopener">FluxNimbusAi</a> · <a href="/trust/">Trust</a> · <a href="/proofs/">Proofs</a> · <a href="/invite/">Invite</a> · <a href="/whitepaper/">Whitepaper</a> · <a href="/monograph/">Monograph</a> · <a href="/v3-flagship/">Cap simulator</a> · <a href="https://app.tandabill.world/profile" rel="noopener">Live Standing</a> · <a href="https://fluxnimbusai.com/tandabill/" rel="noopener">Support Hub</a> · <a href="https://fluxnimbusai.com/mcp" rel="noopener">MCP 1.1.0</a></footer>
+<dialog id="desktop-qr-dialog" data-testid="desktop-qr-dialog" closedby="any" aria-labelledby="qr-dlg-title"><div class="qr-head"><div><span class="qr-kicker">Calm Desktop Handoff</span><h3 id="qr-dlg-title">Open TandaBill on phone or web</h3></div><button type="button" class="qr-close" id="qr-dlg-close" aria-label="Close modal">Close</button></div><p class="qr-sub">Scan with your phone camera or World App, or continue directly on the web app without regional redirects.</p><div class="qr-box"><div id="qr-dlg-canvas" class="qr-canvas"></div></div><div class="qr-actions"><a class="hc hc1" id="qr-dlg-web" href="https://app.tandabill.world" rel="noopener">Open Web App (app.tandabill.world)</a><button type="button" class="hc hc2" id="qr-dlg-copy">Copy App Link</button></div><p class="qr-status" id="qr-dlg-status" aria-live="polite">Direct web access verified at app.tandabill.world.</p></dialog>
 </main>
-<script>
-/* Crown-jewel live proof strip (owner directive 12-05): one inline fetch of the
-   public chain feed. No remote code, no storage, no tracking. If the read fails,
-   the printed snapshot below stays standing as the honest fallback. */
-(function(){
-  var FEED="/api/live-status";
-  var TOP="0x2cfc85d8e48f8eab294be644d9e25c3030863003";
-  var USDC="0x79a02482a880bce3f13e09da970dc34db4cd24d1";
-  function set(id,v){var e=document.getElementById(id);if(e&&v!=null)e.textContent=v}
-  function txt(id,v){var e=document.getElementById(id);if(e)e.textContent=v}
-  function num(v){return typeof v==="number"&&isFinite(v)}
-  function chip(id,label,n){var e=document.getElementById(id);if(e&&num(n)){var b=document.createElement("b");b.textContent=String(n);e.replaceChildren();e.append(label+" ",b)}}
-  fetch(FEED,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    if(!d||typeof d!=="object")return;
-    if(num(d.chain_id)){set("stat-chain",d.chain_id);chip("chip-chain","World network:",d.chain_id)}
-    if(num(d.bills_indexed)){set("stat-bills",d.bills_indexed);chip("chip-bills","bills:",d.bills_indexed)}
-    if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","resolved:",d.bills_resolved)}
-    if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){var fresh="a moment ago";var fp=[];if(num(d.blockNumber))fp.push("block "+d.blockNumber.toLocaleString("en-US"));if(num(d.as_of)){var fi=new Date(d.as_of*1000).toISOString();fp.push("updated "+fi.slice(0,10)+" "+fi.slice(11,16)+" UTC")}if(fp.length)fresh=fp.join(" · ");lf.replaceChildren(document.createTextNode("Live on the World network · "+d.bills_indexed+" bills, "+d.bills_resolved+" resolved, 0 custody · $0.00 fee (0 bps) · read from the public chain · "+fresh+". Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}
-  }).catch(function(){
-    // Honest fallback (founder CTO leap): never leave the hero silent or ellipsised.
-    var lf=document.getElementById("live-foot");
-    if(lf&&!lf.textContent.trim()){lf.textContent="Live feed unavailable right now. The printed snapshot below is the last verified chain print. No numbers invented."}
-  });
-  /* wave-11 popover sync: >=740px the nav is inline, never a popover */
-  var mq=window.matchMedia("(min-width:740px)");
-  var nv=document.getElementById("site-menu");
-  function syncNav(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility()){nv.hidePopover()}}
-  mq.addEventListener?mq.addEventListener("change",syncNav):mq.addListener(syncNav);
-  fetch("/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    var t=d&&d.top;if(!t||!num(t.amount_units))return;
-    var tok=String(t.token||"").toLowerCase();
-    /* H1A-C1/#321 truth gate: the terminal claim rides the feed paid_out flag; never assert "Paid out" without claimed state. */
-    var tail=t.paid_out===true?"Paid out in full":(t.paid_out===false?"ready to claim":"");
-    if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" WLD"+(tail?" · "+tail:""))}
-    else if(tok===USDC){var u=t.amount_units/1e6;if(num(u))set("pill-latest","Latest settled · "+u.toFixed(2)+" USDC"+(tail?" · "+tail:""))}
-  }).catch(function(){});
-  /* Playground (Wave-4): flips attributes and a class, nothing else. The
-     fetches above are the only network use on this page. */
-  (function(){
-    var pg=document.getElementById("playground");if(!pg)return;
-    var btns=pg.getElementsByTagName("button");
-    var seats=pg.getElementsByClassName("seat");
-    function byNav(v){for(var i=0;i<btns.length;i++){if(btns[i].getAttribute("data-nav")===v)return btns[i]}}
-    var bBack=byNav("back"),bNext=byNav("next"),bAgain=byNav("again");
-    var cnt=document.getElementById("pg-count");
-    function isOff(el,n){return (" "+el.className+" ").indexOf(" "+n+" ")>-1}
-    function paint(){
-      var sc=pg.getAttribute("data-sc"),gh=pg.getAttribute("data-path")==="ghost";
-      for(var i=0;i<seats.length;i++){
-        var off=(sc==="ticket"?isOff(seats[i],"gh2"):isOff(seats[i],"gh4"))&&gh;
-        seats[i].className=seats[i].className.replace(/ ?\boff\b/g,"")+(off?" off":"");
-      }
-      var st=pg.getAttribute("data-step");
-      if(cnt)cnt.textContent="Step "+st+" of 5";
-      if(bBack)bBack.disabled=(st==="1");
-      if(bNext)bNext.disabled=(st==="5");
-      if(bAgain)bAgain.hidden=(st!=="5");
-    }
-    function press(kind,val){
-      for(var i=0;i<btns.length;i++){
-        var s=btns[i].getAttribute("data-set");
-        if(s&&s.indexOf(kind+"=")===0)btns[i].setAttribute("aria-pressed",s===kind+"="+val?"true":"false");
-      }
-    }
-    pg.addEventListener("click",function(e){
-      var el=e.target;
-      while(el&&el!==pg){
-        var s=el.getAttribute&&el.getAttribute("data-set");
-        if(s){var kv=s.split("=");pg.setAttribute("data-"+kv[0],kv[1]);pg.setAttribute("data-step","1");press(kv[0],kv[1]);paint();return}
-        var n=el.getAttribute&&el.getAttribute("data-nav");
-        if(n){var st=parseInt(pg.getAttribute("data-step"),10)+(n==="next"?1:n==="back"?-1:0);if(n==="again")st=1;st=st<1?1:st>5?5:st;pg.setAttribute("data-step",String(st));paint();return}
-        el=el.parentNode;
-      }
-    });
-    paint();
-  })();
-  (function(){
-    var bar=document.querySelector('[data-testid="doors-filter"]');
-    var wrap=document.getElementById("doors");
-    var countEl=document.getElementById("door-count");
-    if(!bar||!wrap)return;
-    var btns=bar.querySelectorAll("[data-door-filter]");
-    var cards=wrap.querySelectorAll("[data-door-tags]");
-    bar.addEventListener("click",function(e){
-      var b=e.target&&e.target.closest?e.target.closest("[data-door-filter]"):null;
-      if(!b)return;
-      var f=b.getAttribute("data-door-filter")||"all";
-      var vis=0;
-      for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i]===b?"true":"false");
-      for(var j=0;j<cards.length;j++){
-        var tags=(cards[j].getAttribute("data-door-tags")||"").split(/\s+/);
-        var hide=(f!=="all"&&tags.indexOf(f)===-1);
-        cards[j].hidden=hide;
-        if(!hide)vis++;
-      }
-      if(countEl)countEl.textContent=(f==="all"?"Showing all ":"Showing ")+vis+" of "+cards.length+" front doors";
-    });
-  })();
-})();
-</script>
+<script>(function(){var FEED="/api/live-status",TOP="0x2cfc85d8e48f8eab294be644d9e25c3030863003",USDC="0x79a02482a880bce3f13e09da970dc34db4cd24d1";function set(id,v){var e=document.getElementById(id);if(e&&v!=null)e.textContent=v}function num(v){return typeof v==="number"&&isFinite(v)}function chip(id,lb,n){var e=document.getElementById(id);if(e&&num(n)){var b=document.createElement("b");b.textContent=String(n);e.replaceChildren(lb+" ",b)}}fetch(FEED,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||typeof d!=="object")return;if(num(d.chain_id)){set("stat-chain",d.chain_id);chip("chip-chain","World network:",d.chain_id)}if(num(d.bills_indexed)){set("stat-bills",d.bills_indexed);chip("chip-bills","bills:",d.bills_indexed)}if(num(d.bills_resolved)){set("stat-settled",d.bills_resolved);chip("chip-settled","resolved:",d.bills_resolved)}if(d.indexed===true&&num(d.bills_indexed)&&num(d.bills_resolved)){var lf=document.getElementById("live-foot");if(lf){lf.replaceChildren(document.createTextNode("Live on World network · "+d.bills_indexed+" bills, "+d.bills_resolved+" resolved, 0 custody · $0.00 fee (0 bps). Watch it change yourself: "));var la=document.createElement("a");la.href="https://app.tandabill.world";la.setAttribute("data-testid","truth-app-link");la.textContent="the app shows the same numbers, no login";lf.appendChild(la)}}}).catch(function(){});fetch("/api/latest-settled",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var t=d&&d.top;if(!t||!num(t.amount_units))return;var tok=String(t.token||"").toLowerCase();var tail=t.paid_out===true?"Paid out in full":(t.paid_out===false?"ready to claim":"");if(tok===TOP){var w=t.amount_units/1e18;if(num(w))set("pill-latest","Latest settled · "+w.toFixed(2)+" WLD"+(tail?" · "+tail:""))}else if(tok===USDC){var u=t.amount_units/1e6;if(num(u))set("pill-latest","Latest settled · "+u.toFixed(2)+" USDC"+(tail?" · "+tail:""))}}).catch(function(){});(function(){var pg=document.getElementById("playground");if(!pg)return;var btns=pg.getElementsByTagName("button"),seats=pg.getElementsByClassName("seat"),cnt=document.getElementById("pg-count");function byNav(v){for(var i=0;i<btns.length;i++)if(btns[i].getAttribute("data-nav")===v)return btns[i]}var bBack=byNav("back"),bNext=byNav("next"),bAgain=byNav("again");function hasC(el,n){return (" "+el.className+" ").indexOf(" "+n+" ")>-1}function paint(){var sc=pg.getAttribute("data-sc"),gh=pg.getAttribute("data-path")==="ghost";for(var i=0;i<seats.length;i++){var off=(sc==="ticket"?hasC(seats[i],"gh2"):hasC(seats[i],"gh4"))&&gh;seats[i].className=seats[i].className.replace(/ ?\boff\b/g,"")+(off?" off":"")}var st=pg.getAttribute("data-step");if(cnt)cnt.textContent="Step "+st+" of 5";if(bBack)bBack.disabled=(st==="1");if(bNext)bNext.disabled=(st==="5");if(bAgain)bAgain.hidden=(st!=="5")}function press(k,v){for(var i=0;i<btns.length;i++){var s=btns[i].getAttribute("data-set");if(s&&s.indexOf(k+"=")===0)btns[i].setAttribute("aria-pressed",s===k+"="+v?"true":"false")}}pg.addEventListener("click",function(e){var el=e.target;while(el&&el!==pg){var s=el.getAttribute&&el.getAttribute("data-set");if(s){var kv=s.split("=");pg.setAttribute("data-"+kv[0],kv[1]);pg.setAttribute("data-step","1");press(kv[0],kv[1]);paint();return}var n=el.getAttribute&&el.getAttribute("data-nav");if(n){var st=parseInt(pg.getAttribute("data-step"),10)+(n==="next"?1:n==="back"?-1:0);if(n==="again")st=1;st=st<1?1:st>5?5:st;pg.setAttribute("data-step",String(st));paint();return}el=el.parentNode}});paint()})();(function(){var bar=document.querySelector("[data-testid=\"doors-filter\"]"),wrap=document.getElementById("doors"),ce=document.getElementById("door-count");if(!bar||!wrap)return;var btns=bar.querySelectorAll("[data-door-filter]"),cards=wrap.querySelectorAll("[data-door-tags]");bar.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("[data-door-filter]"):null;if(!b)return;var f=b.getAttribute("data-door-filter")||"all",vis=0;btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});cards.forEach(function(c){var tg=(c.getAttribute("data-door-tags")||"").split(/\s+/),hd=(f!=="all"&&tg.indexOf(f)===-1);c.hidden=hd;if(!hd)vis++});if(ce)ce.textContent=(f==="all"?"Showing all ":"Showing ")+vis+" of "+cards.length+" front doors"})})();function qrSvg(t,m){m=m||3;var E=new Uint8Array(512),L=new Uint8Array(256),x=1,i,j,r,c;for(i=0;i<255;i++){E[i]=x;L[x]=i;x<<=1;if(x&256)x^=285}for(i=255;i<512;i++)E[i]=E[i-255];function gm(a,b){return a&&b?E[L[a]+L[b]]:0}function rs(d,ec){var g=[1],k,nx,p;for(i=0;i<ec;i++){nx=Array(g.length+1).fill(0);for(j=0;j<g.length;j++){nx[j+1]^=g[j];nx[j]^=gm(g[j],E[i])}g=nx}var tp=g.slice(0,ec).reverse(),rs2=Array(ec).fill(0);for(k=0;k<d.length;k++){var f=d[k]^rs2.shift();rs2.push(0);if(f)for(i=0;i<ec;i++)rs2[i]^=gm(f,tp[i])}return rs2}var by=Array.from(new TextEncoder().encode(t)),EC={1:7,2:10,3:15,4:20,5:26},DC={1:19,2:34,3:55,4:80,5:108},BC={1:17,2:32,3:53,4:78,5:106};var v=[1,2,3,4,5].find(function(k){return by.length<=BC[k]});if(!v)return{d:"",size:21};var bt=[];function pb(val,n){for(i=n-1;i>=0;i--)bt.push((val>>i)&1)}pb(4,4);pb(by.length,8);by.forEach(function(b){pb(b,8)});pb(0,Math.min(4,DC[v]*8-bt.length));while(bt.length%8)bt.push(0);var cw=[];for(i=0;i<bt.length;i+=8){x=0;for(j=0;j<8;j++)x=(x<<1)|bt[i+j];cw.push(x)}var pd=[236,17];while(cw.length<DC[v])cw.push(pd[(cw.length-bt.length/8)%2]);var all=cw.slice(0,DC[v]).concat(rs(cw.slice(0,DC[v]),EC[v])),n=4*v+17;var mx=Array.from({length:n},function(){return new Int8Array(n).fill(-1)});function fd(r0,c0){for(r=-1;r<=7;r++)for(c=-1;c<=7;c++){var rr=r0+r,cc=c0+c;if(rr>=0&&cc>=0&&rr<n&&cc<n)mx[rr][cc]=r>=0&&r<=6&&c>=0&&c<=6&&(r===0||r===6||c===0||c===6||(r>=2&&r<=4&&c>=2&&c<=4))?1:0}}fd(0,0);fd(0,n-7);fd(n-7,0);for(i=8;i<n-8;i++){mx[6][i]=i%2===0?1:0;mx[i][6]=i%2===0?1:0}if(v>=2){var a=n-7;for(r=-2;r<=2;r++)for(c=-2;c<=2;c++)mx[a+r][a+c]=Math.max(Math.abs(r),Math.abs(c))!==1?1:0}function sr(rr,cc){if(mx[rr][cc]===-1)mx[rr][cc]=2}for(i=0;i<=8;i++)if(i!==6){sr(8,i);sr(i,8)}for(i=0;i<8;i++)sr(8,n-1-i);for(i=0;i<7;i++)sr(n-1-i,8);mx[n-8][8]=1;var st=[];all.forEach(function(b){for(i=7;i>=0;i--)st.push((b>>i)&1)});var ix=0,up=true,cl;for(cl=n-1;cl>=1;cl-=2){if(cl===6)cl=5;for(var sp=0;sp<n;sp++){var rw=up?n-1-sp:sp;[cl,cl-1].forEach(function(cc){if(mx[rw][cc]===-1){var b2=ix<st.length?st[ix++]:0;mx[rw][cc]=(rw+cc)%2===0?b2^1:b2}})};up=!up}var F="111011111000100",tl=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];for(i=0;i<15;i++){mx[tl[i][0]][tl[i][1]]=+F[i]}for(i=0;i<=7;i++)mx[8][n-8+i]=+F[7+i];for(i=0;i<=6;i++)mx[n-7+i][8]=+F[6-i];var d="";for(r=0;r<n;r++)for(c=0;c<n;c++)if(mx[r][c]===1)d+="M"+(c*m)+" "+(r*m)+"h"+m+"v"+m+"h-"+m+"z";return{d:d,size:n*m}}var SPECIMENS={"newcomer":{"title":"Newcomer B1","band":"B1","score":"50 / 100","rim":"#38BDF8","heart":"#94A3B8","crown":"#475569","cap":"$50 USDC Human \u00b7 $25 USDC Guest","meta":"Starter dignity \u00b7 Zero red warning chrome \u00b7 Balances Stay Private"},"steward":{"title":"PoH + PoC Steward","band":"B4","score":"86 / 100","rim":"#F59E0B","heart":"#10B981","crown":"#F59E0B","cap":"$5,000 USDC Human \u00b7 $750 HBA Mandate","meta":"World ID 4.0 PoH verified \u00b7 Active PoC crown \u00b7 6-chain durability"},"hba":{"title":"Human-Backed Agent","band":"B3","score":"72 / 100","rim":"#10B981","heart":"#38BDF8","crown":"#475569","cap":"$150 HBA Sponsored ($250 Bot Cap)","meta":"Sponsor kill-switch armed \u00b7 Instant $0 stop \u00b7 Chain-480 scope"}};function initQrDialog(){var dlg=document.getElementById("desktop-qr-dialog"),cls=document.getElementById("qr-dlg-close"),cpy=document.getElementById("qr-dlg-copy"),cv=document.getElementById("qr-dlg-canvas"),st=document.getElementById("qr-dlg-status"),wb=document.getElementById("qr-dlg-web");if(!dlg||!cv)return;function openModal(targetUrl){var url=targetUrl||"https://app.tandabill.world";var q=qrSvg(url.length<=106?url:"https://app.tandabill.world",5);var ns="http://www.w3.org/2000/svg",sv=document.createElementNS(ns,"svg");sv.setAttribute("viewBox","0 0 "+q.size+" "+q.size);sv.setAttribute("width","176");sv.setAttribute("height","176");sv.setAttribute("role","img");sv.setAttribute("aria-label","QR code for "+url);var pt=document.createElementNS(ns,"path");pt.setAttribute("d",q.d);pt.setAttribute("fill","#070B14");sv.appendChild(pt);cv.replaceChildren(sv);if(wb)wb.href=url;if(st)st.textContent="Target: "+url;if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");}function isDesk(){return !(/Android|iPhone|iPad|iPod|Mobile|WorldApp/i.test(navigator.userAgent))&&window.matchMedia("(min-width:768px)").matches}document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-testid=\"launch-app\"],[data-world-handoff]"):null;if(!el||!isDesk())return;e.preventDefault();openModal("https://app.tandabill.world");});if(cls)cls.addEventListener("click",function(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")});if(cpy)cpy.addEventListener("click",function(){var u=(wb&&wb.href)||"https://app.tandabill.world";if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){if(st)st.textContent="Copied: "+u}).catch(function(){});});}function initNavSync(){var mq=window.matchMedia("(min-width:980px)"),nv=document.getElementById("site-menu");function sn(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility())nv.hidePopover()}mq.addEventListener?mq.addEventListener("change",sn):mq.addListener(sn);}function initHbsSuite(){var fm=document.getElementById("hbs-scan-form"),qi=document.getElementById("hbs-q"),ol=document.getElementById("hbs-out-label"),os=document.getElementById("hbs-out-status"),im=document.getElementById("hbs-badge-preview"),lk=document.getElementById("hbs-live-link"),cm=document.getElementById("hbs-copy-md");var vetoAddr="0x098b716b8aaf21512996dc57eb0615e2383e2f96";function cleanTarget(raw){return String(raw||"").trim().replace(/^\s+|\s+$/g,"")}function isValidTarget(t){return /^0x[a-fA-F0-9]{40}$/.test(t)||/^@[a-zA-Z0-9_.-]{2,32}$/.test(t)||/^[a-zA-Z0-9][a-zA-Z0-9_.-]{1,63}$/.test(t)}function renderScan(val){var t=cleanTarget(val);if(!t)return;if(!isValidTarget(t)){if(os)os.textContent="Enter a 42-char 0x address, @username, or .eth handle.";return}var enc=encodeURIComponent(t);var trustUrl="https://app.tandabill.world/trust/"+enc;var badgeUrl="https://app.tandabill.world/api/badge/"+enc;if(ol)ol.textContent=t.length>24?(t.slice(0,8)+"..."+t.slice(-6)):t;if(os){os.textContent=t.toLowerCase()===vetoAddr?"Blocked ($0 Cap) · Quarantined (0/100 Registry Veto)":"Live 6-chain badge & profile ready"}if(lk)lk.href=trustUrl;if(im){im.src=badgeUrl;im.alt="TandaHBS portable badge for "+t}if(cm)cm.setAttribute("data-md","[![TandaHBS Standing]("+badgeUrl+")]("+trustUrl+")");}if(fm&&qi){fm.addEventListener("submit",function(e){e.preventDefault();renderScan(qi.value);if(location.pathname.indexOf("/trust")===0&&window.history&&history.replaceState){history.replaceState(null,"","?q="+encodeURIComponent(cleanTarget(qi.value)))}})}document.querySelectorAll(".hbs-chip[data-sample]").forEach(function(b){b.addEventListener("click",function(){var s=b.getAttribute("data-sample")||"";if(qi)qi.value=s;renderScan(s)})});if(cm)cm.addEventListener("click",function(){var md=cm.getAttribute("data-md")||"[![TandaHBS Standing](https://app.tandabill.world/api/badge/vitalik.eth)](https://app.tandabill.world/trust/vitalik.eth)";if(navigator.clipboard)navigator.clipboard.writeText(md).then(function(){if(os)os.textContent="Copied Markdown snippet!"}).catch(function(){})});var spCards=document.getElementById("passport-card");if(spCards){var spBtns=spCards.querySelectorAll("[data-specimen]");spBtns.forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-specimen"),s=SPECIMENS[k];if(!s)return;spBtns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});var st=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};st("sp-title",s.title);st("sp-band",s.band);st("sp-score",s.score);st("sp-cap",s.cap);st("sp-meta",s.meta);var r=document.getElementById("sp-rim"),ht=document.getElementById("sp-heart"),cr=document.getElementById("sp-crown");if(r)r.setAttribute("stroke",s.rim);if(ht)ht.setAttribute("stroke",s.heart);if(cr){if(k==="steward"){cr.setAttribute("fill",s.crown);cr.removeAttribute("stroke")}else{cr.setAttribute("fill","none");cr.setAttribute("stroke",s.crown)}}})});}var qp=new URLSearchParams(location.search).get("q");if(qp&&qi){qi.value=qp;renderScan(qp)}else{renderScan("vitalik.eth")}}initQrDialog();initNavSync();initHbsSuite();})();</script>
 </body>
 </html>
