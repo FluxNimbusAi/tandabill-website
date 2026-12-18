@@ -47,7 +47,7 @@ var ROUTES = {
     "- **On-Chain Behavioral Analytics Console (`TandaHBS`):** https://tandabill.world/trust/",
     "- **Chain-480 Non-Custodial Proofs:** https://tandabill.world/proofs/",
     "- **Protected QR Circle Invite Hub (`EN / ES / PT / ID`):** https://tandabill.world/invite/",
-    "- **$TANDA WhitePaper v1.0:** https://tandabill.world/whitepaper/",
+    "- **$TANDA WhitePaper v1.1:** https://tandabill.world/whitepaper/",
     "- **TandaHBS Part 2 Public Monograph:** https://tandabill.world/monograph/",
     "- **V3 Trust & Cap Simulator:** https://tandabill.world/v3-flagship/",
     "",
@@ -89,10 +89,11 @@ var ROUTES = {
     "- **Zero-Wallet Interactive Quest:** https://app.tandabill.world/learn?invited=1",
   ].join("\n"),
   "/whitepaper": [
-    "# $TANDA WhitePaper v1.0 (Canonical Architecture & Economic Constitution)",
+    "# $TANDA WhitePaper v1.1 (Canonical Architecture & Economic Constitution)",
     "",
-    "Governance Posture: Phase 1 Active (`$0.00` Consumer Dollar Checkout Live on World Chain `480`) | Phase 2 Token & Vault Contracts `PAUSED_NO_GO` (`$0` Extractable Market Value Today, `33,000,000 $TANDA` fixed cap).",
+    "Governance Posture: Phase 1 PoC River Ledger ACTIVE (off-chain attribution + `$0.00` Consumer Dollar Checkout Live on World Chain `480`) | Phase 2 Token & Vault Contracts `PAUSED_NO_GO` (`$0` Extractable Market Value Today, `33,000,000 $TANDA` fixed cap).",
     "- **Web Reader:** https://tandabill.world/whitepaper/",
+    "- **PoC Kaizen Intake:** mailto:tandabill@agentmail.to (or PoC Drawer on `/whitepaper/`)",
   ].join("\n"),
   "/monograph": [
     "# TandaHBS Wallet Trust Score IP v1.0 (Part 2 Public Monograph)",

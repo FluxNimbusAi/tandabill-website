@@ -63,6 +63,14 @@ def main() -> int:
         for wrong in ("25/100/500/1000/3000", "25, 100, 500, 1000, 3000"):
             if wrong in text and "wrong" not in text[max(0,text.find(wrong)-300):text.find(wrong)+len(wrong)+100].lower():
                 violations.append(f"{rel}: WRONG BiStander cap sequence '{wrong}' (canonical 25/100/300/500/500)")
+        # Private Enclave IP redaction lock: block 3/10/25/60 band progression tuple in public files
+        if "3/10/25/60" in text:
+            violations.append(f"{rel}: REDACTED progression tuple '3/10/25/60' exposed")
+        plain = re.sub(r"<[^>]+>", " ", text)
+        plain = re.sub(r"\s+", " ", plain)
+        tuple_pairs = (r"\b3\s*/\s*2\b", r"\b10\s*/\s*4\b", r"\b25\s*/\s*8\b", r"\b60\s*/\s*15\b")
+        if all(re.search(pat, plain) for pat in tuple_pairs):
+            violations.append(f"{rel}: REDACTED numeric band progression tuple (3/2, 10/4, 25/8, 60/15) exposed")
         if live_id in text:
             ids = set(re.findall(r"app_[a-f0-9]{32}", text))
             bad_ids = ids - {live_id} - set(retired)
