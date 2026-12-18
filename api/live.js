@@ -30,6 +30,7 @@ export default async function handler() {
           bills_resolved: p.bills_resolved,
           blockNumber: p.blockNumber,
           as_of: p.as_of,
+          morpho_save: p.morpho_save,
         });
         _mem = { t: Date.now(), v: body };
         return body;

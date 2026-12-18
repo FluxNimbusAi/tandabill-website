@@ -92,14 +92,70 @@ async function scan(topic0, address, billInTopic, deadline) {
   return { count: seen.size, addrs: Array.from(seen), head, from, calls, failed, truncated };
 }
 
+const MORPHO_UP = "https://app.tandabill.world/api/morpho-save";
+
+function parseMorphoSave(raw) {
+  if (!raw || typeof raw !== "object" || !Array.isArray(raw.vaults)) {
+    return {
+      ok: false,
+      usdcApy: null,
+      wldApy: null,
+      headlineMetric: "Live Morpho APY · Syncing",
+      asOfUtc: null,
+      utcStamp: "Variable APY · syncing live UTC",
+    };
+  }
+  let usdcApy = null;
+  let wldApy = null;
+  for (const v of raw.vaults) {
+    const sym = String((v && v.assetSymbol) || "").toUpperCase();
+    const open = v && typeof v.openApy === "number" && Number.isFinite(v.openApy) ? v.openApy : null;
+    const base = v && typeof v.apy === "number" && Number.isFinite(v.apy) ? v.apy : null;
+    const rate = open !== null ? open : base;
+    if (sym.includes("USDC") && usdcApy === null) usdcApy = rate;
+    if (sym.includes("WLD") && wldApy === null) wldApy = rate;
+  }
+  let headlineMetric = "Live Morpho APY · Syncing";
+  if (usdcApy !== null && wldApy !== null) {
+    headlineMetric = `${usdcApy.toFixed(2)}% USDC · ${wldApy.toFixed(2)}% WLD APY`;
+  } else if (usdcApy !== null) {
+    headlineMetric = `${usdcApy.toFixed(2)}% USDC · Live WLD APY`;
+  } else if (wldApy !== null) {
+    headlineMetric = `Live USDC · ${wldApy.toFixed(2)}% WLD APY`;
+  }
+  const asOfUtc = raw.asOfUtc || (raw.freshnessWatermark && raw.freshnessWatermark.asOfIso) || null;
+  let utcStamp = "Variable APY · syncing live UTC";
+  if (typeof asOfUtc === "string" && asOfUtc.trim()) {
+    const dt = new Date(asOfUtc);
+    if (!Number.isNaN(dt.getTime())) {
+      const hh = String(dt.getUTCHours()).padStart(2, "0");
+      const mm = String(dt.getUTCMinutes()).padStart(2, "0");
+      utcStamp = `Variable APY · as of ${hh}:${mm} UTC`;
+    }
+  }
+  return {
+    ok: usdcApy !== null || wldApy !== null,
+    usdcApy,
+    wldApy,
+    headlineMetric,
+    asOfUtc,
+    utcStamp,
+  };
+}
+
 // Same-origin feed for the public landing page (AG-VIS-2-r1 P0 cors_live_stats).
 // The frozen miniapp adds no CORS headers, so the website proxies through its own
 // origin: browser never crosses origins, no secrets, public data only, edge-cached.
 export async function computeLiveStatusPayload() {
   const t0 = Date.now();
   const deadline = t0 + BUDGET_MS;
-  // v5: the three feeds start CONCURRENTLY; never forward untrusted query strings upstream.
+  // v5: the feeds start CONCURRENTLY; never forward untrusted query strings upstream.
   const upP = fetch(UP, {
+    headers: { accept: "application/json", "user-agent": "tandabill-website-feed-proxy/2" },
+    cache: "no-store",
+    signal: AbortSignal.timeout(UP_MS),
+  }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const morphoP = fetch(MORPHO_UP, {
     headers: { accept: "application/json", "user-agent": "tandabill-website-feed-proxy/2" },
     cache: "no-store",
     signal: AbortSignal.timeout(UP_MS),
@@ -107,7 +163,7 @@ export async function computeLiveStatusPayload() {
   const createdP = scan(T0_BILL_CREATED, FACTORY, true, deadline);
   const executedP = scan([T0_EXECUTED, T0_EXPIRED_RESCUE], null, false, deadline);
 
-  const rawBase = await upP;
+  const [rawBase, rawMorpho] = await Promise.all([upP, morphoP]);
   // card t_a480f6c1: the frozen miniapp intermittently answers HTTP 200 with
   // {indexed:false, note:"both planes unavailable: fetch failed"} - REACHED but DEGRADED.
   // Passing it through injects nulls as "truth" and its indexed:false would mask ours.
@@ -149,6 +205,7 @@ export async function computeLiveStatusPayload() {
   body.bills_resolved = Math.max((base && base.bills_resolved) || 0, settledUnion.size);
   if (!body.chain_id) body.chain_id = 480;
   if (!body.blockNumber) body.blockNumber = fallbackBlock;
+  body.morpho_save = parseMorphoSave(rawMorpho);
   body.feed_truth = {
     method: "chain-480 event scan (topics from mined DF-1 receipts) + inlined snapshot set-union",
     created_window: created ? created.count : null,
