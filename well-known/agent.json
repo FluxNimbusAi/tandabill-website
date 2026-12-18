@@ -6,7 +6,7 @@
   "provider": {
     "organization": "FluxNimbusAi",
     "url": "https://fluxnimbusai.com",
-    "support_email": "support@fluxnimbusai.com"
+    "support_email": "tandabill-support@agentmail.to"
   },
   "version": "1.1.0",
   "authentication": {
@@ -23,13 +23,13 @@
     "agents_md": "https://tandabill.world/agents.md",
     "learn_hub_app": "https://app.tandabill.world/learn?invited=1",
     "save_vaults_app": "https://app.tandabill.world/save",
-    "welcome_studio_web": "https://fluxnimbusai.com/tandabill/welcome/",
-    "circle_qr_invite_kit": "https://fluxnimbusai.com/tandabill/invite/",
-    "trust_bureau": "https://fluxnimbusai.com/tandabill/trust/",
-    "protocol_comparison": "https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison",
+    "welcome_studio_web": "https://tandabill.world/",
+    "circle_qr_invite_kit": "https://tandabill.world/invite/",
+    "trust_bureau": "https://tandabill.world/trust/",
+    "protocol_comparison": "https://tandabill.world/proofs/",
     "mcp_streamable_http": "https://fluxnimbusai.com/mcp",
     "live_status_api": "https://tandabill.world/api/live",
-    "support_center": "https://fluxnimbusai.com/tandabill/support/",
+    "support_center": "mailto:tandabill-support@agentmail.to",
     "ce_kaizen_feedback": "https://app.tandabill.world/api/ce-kaizen"
   },
   "governance": {

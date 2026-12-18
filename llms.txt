@@ -14,11 +14,11 @@
 - **Live Mini App (`Home | Save | New | Learn | Profile`):** https://app.tandabill.world/
 - **Interactive Learn Hub & 60s Zero-Wallet Guide (`/welcome` & `/try` redirect here):** https://app.tandabill.world/learn?invited=1
 - **Non-Custodial Save Vaults (`Re7 USDC` & `Re7 WLD`):** https://app.tandabill.world/save
-- **Web Dual-Door Concierge & Rehearsal:** https://fluxnimbusai.com/tandabill/welcome/
-- **Printable QR Table-Tent & Circle Invite Kit:** https://fluxnimbusai.com/tandabill/invite/
-- **Zero-Wallet 6-Chain TandaHBS Trust Check:** https://fluxnimbusai.com/tandabill/trust/
-- **Protocol Comparison Matrix (`TandaBill` vs. `Trustless Work` & `Vaultion`):** https://fluxnimbusai.com/tandabill/trust/compare/#protocol-comparison
-- **Zero-Panic Support (24h Builder Reply):** https://fluxnimbusai.com/tandabill/support/ (`support@fluxnimbusai.com`)
+- **Web Dual-Door Concierge & Rehearsal:** https://tandabill.world/
+- **Printable QR Table-Tent & Circle Invite Kit:** https://tandabill.world/invite/
+- **Zero-Wallet 6-Chain TandaHBS Trust Check:** https://tandabill.world/trust/
+- **Escrow Proofs & Comparison (`TandaBill` vs. `Trustless Work` & `Vaultion`):** https://tandabill.world/proofs/
+- **Zero-Panic Support (24h Builder Reply):** `mailto:tandabill-support@agentmail.to` (`tandabill-support@agentmail.to`)
 
 ## Machine-Readable Agent Surfaces (`$0` / 0 API Keys)
 - **Agents Playbook (`agents.md`):** https://tandabill.world/agents.md

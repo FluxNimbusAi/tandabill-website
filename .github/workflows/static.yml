@@ -66,6 +66,8 @@ jobs:
           test "$(grep -c 'never money at checkout' index.html)" -eq 2
           # Supreme Law S0: zero Unicode em/en dashes or Sprint U2 leaks across HTML routes:
           python3 -c 'import pathlib,re,sys; files=["index.html","trust/index.html","proofs/index.html","invite/index.html","whitepaper/index.html","monograph/index.html"]; bad=[f for f in files if "\u2014" in pathlib.Path(f).read_text(encoding="utf-8") or "\u2013" in pathlib.Path(f).read_text(encoding="utf-8")]; sys.exit("DASH:"+",".join(bad) if bad else 0)'
+          # Zero legacy unrouted email or retired hub links in shipped files:
+          ! grep -rnE 'suppor[t]@fluxnimbusai\.com|fluxnimbusai\.com/tandabil[l]' index.html trust proofs invite whitepaper monograph v3-flagship well-known middleware.js llms.txt agents.md SECURITY.md skills scripts/ssot.json
           # OG banner is the app-brand 1824x912 asset:
           grep -q 'og-banner-1824x912.png' index.html
           # APEX (xeon/apex-overhaul): single type scale + hero stat chips.
