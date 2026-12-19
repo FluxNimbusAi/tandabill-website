@@ -13,7 +13,7 @@
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
-:root{color-scheme:dark;--v3-canvas:#070B14;--v3-card:#0D1526;--v3-sheet:#131D33;--v3-border:rgba(255,255,255,.07);--v3-spec:rgba(255,255,255,.12);--v3-hair:rgba(255,255,255,.06);--v3-text:#F8FAFC;--v3-muted:#8B95A8;--v3-zima:#38BDF8;--v3-pink:#EC4899;--v3-mint:#10B981;--v3-amber:#F59E0B;--v3-red:#EF4444;--v3-navy:#172554;--v3-cta-ink:#070B14;--fs-nano:.625rem;--fs-tiny:.6875rem;--fs-micro:.75rem;--fs-small:.875rem;--fs-base:1rem;--fs-h3:1.0625rem;--fs-lead:1rem;--fs-h2:1.35rem;--fs-h1:clamp(1.65rem,5vw,2.6rem)}
+:root{color-scheme:dark;--v3-canvas:#070A10;--v3-card:#0F141F;--v3-sheet:#131A28;--v3-border:rgba(255,255,255,.08);--v3-spec:rgba(255,255,255,.07);--v3-hair:rgba(255,255,255,.06);--v3-text:#F5F7FA;--v3-muted:#94A0B8;--v3-zima:#38BDF8;--v3-pink:#EC4899;--v3-mint:#10B981;--v3-amber:#F59E0B;--v3-red:#EF4444;--v3-navy:#172554;--v3-cta-ink:#070A10;--fs-nano:.625rem;--fs-tiny:.6875rem;--fs-micro:.75rem;--fs-small:.875rem;--fs-base:1rem;--fs-h3:1.0625rem;--fs-lead:1rem;--fs-h2:1.35rem;--fs-h1:clamp(1.65rem,5vw,2.6rem)}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
 html,body{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--v3-canvas);color:var(--v3-text)}
 body{font-size:var(--fs-base);line-height:1.55;overflow-x:clip}
@@ -24,18 +24,18 @@ a{color:var(--v3-zima);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--v3-zima);outline-offset:2px}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--v3-canvas);color:var(--v3-text);padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;z-index:20}
 .skip-link:focus{left:8px}
-header.site{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;position:sticky;top:0;background:rgba(7,11,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--v3-hair);z-index:10;padding:8px 0}
+header.site{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;position:sticky;top:0;background:rgba(7,10,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--v3-hair);z-index:10;padding:8px 0}
 .wordmark{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:var(--fs-h3);color:var(--v3-text);white-space:nowrap;flex:0 0 auto}
 .wordmark b{color:var(--v3-zima)}
 .menu-btn{display:none;background:var(--v3-card);border:1px solid var(--v3-border);color:var(--v3-text);border-radius:12px;padding:8px 14px;font:inherit;font-size:var(--fs-small);min-height:44px;cursor:pointer}
 nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent}
-@media(max-width:959px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;position:fixed;inset:auto;top:64px;left:12px;right:12px;width:auto;z-index:20;background:var(--v3-sheet);border:1px solid var(--v3-border);border-radius:16px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.78)}nav.top[popover]::backdrop{background:rgba(7,11,20,.68);backdrop-filter:blur(4px)}}
+@media(max-width:959px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;position:fixed;inset:auto;top:64px;left:12px;right:12px;width:auto;z-index:20;background:var(--v3-sheet);border:1px solid var(--v3-border);border-radius:16px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.78)}nav.top[popover]::backdrop{background:rgba(7,10,16,.68);backdrop-filter:blur(4px)}}
 @supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
 @media(min-width:960px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;flex:1 1 auto;justify-content:flex-end;align-items:center;gap:2px;font-size:var(--fs-micro)}}
 nav.top a{color:var(--v3-muted);display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;white-space:nowrap;border-radius:10px;font-weight:500}
 nav.top a:hover,nav.top a[aria-current="page"]{color:var(--v3-text);background:rgba(56,189,248,.12);text-decoration:none}
 .overline{display:block;font-size:var(--fs-tiny);font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--v3-muted);margin:32px 0 10px}
-.v3-card{background:var(--v3-card);border:1px solid var(--v3-border);border-radius:20px;padding:20px;box-shadow:inset 0 1px 0 var(--v3-spec);min-width:0;max-width:100%}
+.v3-card{background:var(--v3-card);border:1px solid var(--v3-border);border-radius:18px;padding:20px;box-shadow:inset 0 1px 0 var(--v3-spec);min-width:0;max-width:100%}
 .v3-row{padding:14px 0;border-top:1px solid var(--v3-hair)}
 .v3-row:first-child{border-top:0;padding-top:0}
 .v3-row:last-child{padding-bottom:0}
@@ -99,7 +99,7 @@ footer.sig a{color:var(--v3-zima)}
 <main id="main-content">
 <header class="site">
   <a class="wordmark" href="/" aria-label="TandaBill home">
-    <svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F59E0B"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070B14" stroke="#38BDF8" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#10B981" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F59E0B"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070A10" stroke="#38BDF8" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#10B981" stroke-width="1.6" stroke-linecap="round"/></svg>
     <span>Tanda<b>Bill</b></span>
   </a>
   <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
@@ -159,15 +159,15 @@ footer.sig a{color:var(--v3-zima)}
           <line x1="58" y1="10" x2="58" y2="94" stroke="rgba(255,255,255,.06)"/>
           <line x1="14" y1="52" x2="102" y2="52" stroke="rgba(255,255,255,.06)"/>
           <polygon id="radar-polygon" data-testid="companion-radar-polygon" points="58,14 84,27 95,52 75,69 58,73 43,67 36,52 43,37" fill="rgba(56,189,248,.22)" stroke="#38BDF8" stroke-width="1.8"/>
-          <circle cx="58" cy="52" r="2.2" fill="#8B95A8"/>
-          <text x="58" y="6" text-anchor="middle" fill="#8B95A8" font-size="6">AGE</text>
-          <text x="93" y="20" text-anchor="start" fill="#8B95A8" font-size="6">CAD</text>
-          <text x="104" y="54" text-anchor="start" fill="#8B95A8" font-size="6">DIV</text>
-          <text x="92" y="88" text-anchor="start" fill="#8B95A8" font-size="6">HYG</text>
-          <text x="58" y="102" text-anchor="middle" fill="#8B95A8" font-size="6">ESC</text>
-          <text x="23" y="88" text-anchor="end" fill="#8B95A8" font-size="6">PEER</text>
-          <text x="12" y="54" text-anchor="end" fill="#8B95A8" font-size="6">RESC</text>
-          <text x="23" y="20" text-anchor="end" fill="#8B95A8" font-size="6">SAVE</text>
+          <circle cx="58" cy="52" r="2.2" fill="#94A0B8"/>
+          <text x="58" y="6" text-anchor="middle" fill="#94A0B8" font-size="6">AGE</text>
+          <text x="93" y="20" text-anchor="start" fill="#94A0B8" font-size="6">CAD</text>
+          <text x="104" y="54" text-anchor="start" fill="#94A0B8" font-size="6">DIV</text>
+          <text x="92" y="88" text-anchor="start" fill="#94A0B8" font-size="6">HYG</text>
+          <text x="58" y="102" text-anchor="middle" fill="#94A0B8" font-size="6">ESC</text>
+          <text x="23" y="88" text-anchor="end" fill="#94A0B8" font-size="6">PEER</text>
+          <text x="12" y="54" text-anchor="end" fill="#94A0B8" font-size="6">RESC</text>
+          <text x="23" y="20" text-anchor="end" fill="#94A0B8" font-size="6">SAVE</text>
         </svg>
       </div>
       <div class="meta num" id="radar-status-note" style="text-align:center">Mondrian conformal lower bound calibrated against public chain peers.</div>
@@ -205,7 +205,14 @@ footer.sig a{color:var(--v3-zima)}
   </div>
   <pre class="code-well" id="hbs-md-snippet">[![TandaHBS Standing](https://app.tandabill.world/api/badge/vitalik.eth)](https://app.tandabill.world/trust/vitalik.eth)</pre>
   <pre class="code-well" id="hbs-html-snippet">&lt;a href="https://app.tandabill.world/trust/vitalik.eth"&gt;&lt;img src="https://app.tandabill.world/api/badge/vitalik.eth" width="380" height="88" alt="TandaHBS Standing" /&gt;&lt;/a&gt;</pre>
-  <div class="meta" id="hbs-copy-status" aria-live="polite" style="margin-top:8px">Tip: autonomous agents can also verify EIP-712 TrustAttestationV2 (v4) receipts via <code>POST https://app.tandabill.world/api/verify-receipt</code>.</div>
+  <pre class="code-well" id="hbs-sdk-snippet" data-testid="companion-trust-guard-snippet">import { checkStanding } from "@tandabill/trust-guard";
+
+const result = await checkStanding({
+  subject: "vitalik.eth",
+  chainId: 480,
+});
+// result.band ("B1" to "B5"), result.headlineScore, result.verifiedFloor</pre>
+  <div class="meta" id="hbs-copy-status" aria-live="polite" style="margin-top:8px">Tip: autonomous agents can also verify EIP-712 TrustAttestationV2 (v4) receipts via <code>POST https://app.tandabill.world/api/verify-receipt</code> or install <code>@tandabill/trust-guard</code>.</div>
 </section>
 
 <span class="overline">Conformal Fair Escrow Comfort Ladder · B1 to B5</span>
@@ -225,10 +232,24 @@ footer.sig a{color:var(--v3-zima)}
       </tbody>
     </table>
   </div>
-  <div class="v3-row" id="reserves">
-    <h3>TandaSave Reserve Isolation</h3>
-    <p class="meta">Non-custodial Morpho Re7 USDC and Re7 WLD vaults on World Chain (480) stay strictly isolated from $0.00 bill split escrow. Live protocol rates fluctuate and never buy standing boosts.</p>
-    <a class="navy-pill" href="/learn/#reserves">Read Reserve Vault Mechanics &amp; Risk Notes</a>
+</section>
+
+<span class="overline">TandaSave · Morpho Re7 &amp; Merkl v4 Mechanics</span>
+<section class="v3-card" id="reserves" data-testid="companion-reserves-deepdive">
+  <h2>Non-Custodial Reserve Routing on World Chain (480)</h2>
+  <p class="meta">TandaSave reserves stay strictly isolated from $0.00 TandaBill escrow lockboxes. Live protocol rates fluctuate with market utilization and never purchase standing boosts.</p>
+  <div class="v3-row">
+    <h3>Morpho Re7 ERC-4626 Vaults</h3>
+    <p class="meta">Read-only telemetry tracks World Chain (480) Morpho MetaMorpho ERC-4626 vaults curated by Re7: canonical <strong>USDC</strong> (<code>0x79A0...24d1</code>) and canonical <strong>World WLD</strong> (<code>0x2cFc...3003</code>). Share accounting stays 100% non-custodial inside each vault contract with zero Tanda protocol spread (0 bps).</p>
+  </div>
+  <div class="v3-row">
+    <h3>Merkl v4 Incentives &amp; BPS Parity</h3>
+    <p class="meta">Variable Reserve Rates combine base borrower interest (native ERC-4626 share appreciation) with any active Merkl v4 distribution campaigns reported directly from live on-chain APIs. Rates displayed on <code>app.tandabill.world/save</code> and <code>tandabill.world</code> pull from the same UTC-stamped SSOT snapshot so figures match 1:1 in basis points.</p>
+  </div>
+  <div class="v3-row">
+    <h3>Risk Notes &amp; Liquidity Boundaries</h3>
+    <p class="meta">Immediate withdrawals depend on unborrowed liquidity inside the underlying Morpho market. High utilization can queue redemptions until borrowers repay or supply returns. Review curator parameters, oracle risk, and smart-contract risk before signing. Web deposits remain gated in Preview Mode while <code>NEXT_PUBLIC_SAVE_WRITES_LIVE</code> stays off.</p>
+    <a class="navy-pill" href="/learn/#reserves">Open Reserve FAQ &amp; TandaNomics v3.1</a>
   </div>
 </section>
 
