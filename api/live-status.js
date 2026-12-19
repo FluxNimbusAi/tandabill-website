@@ -100,9 +100,9 @@ function parseMorphoSave(raw) {
       ok: false,
       usdcApy: null,
       wldApy: null,
-      headlineMetric: "Live Morpho APY · Syncing",
+      headlineMetric: "Live Morpho rates · Syncing",
       asOfUtc: null,
-      utcStamp: "Variable APY · syncing live UTC",
+      utcStamp: "Variable Reserve Rate · syncing live UTC",
     };
   }
   let usdcApy = null;
@@ -115,22 +115,22 @@ function parseMorphoSave(raw) {
     if (sym.includes("USDC") && usdcApy === null) usdcApy = rate;
     if (sym.includes("WLD") && wldApy === null) wldApy = rate;
   }
-  let headlineMetric = "Live Morpho APY · Syncing";
+  let headlineMetric = "Live Morpho rates · Syncing";
   if (usdcApy !== null && wldApy !== null) {
-    headlineMetric = `${usdcApy.toFixed(2)}% USDC · ${wldApy.toFixed(2)}% WLD APY`;
+    headlineMetric = `${usdcApy.toFixed(2)}% USDC · ${wldApy.toFixed(2)}% WLD`;
   } else if (usdcApy !== null) {
-    headlineMetric = `${usdcApy.toFixed(2)}% USDC · Live WLD APY`;
+    headlineMetric = `${usdcApy.toFixed(2)}% USDC · Live WLD rate`;
   } else if (wldApy !== null) {
-    headlineMetric = `Live USDC · ${wldApy.toFixed(2)}% WLD APY`;
+    headlineMetric = `Live USDC · ${wldApy.toFixed(2)}% WLD`;
   }
   const asOfUtc = raw.asOfUtc || (raw.freshnessWatermark && raw.freshnessWatermark.asOfIso) || null;
-  let utcStamp = "Variable APY · syncing live UTC";
+  let utcStamp = "Variable Reserve Rate · syncing live UTC";
   if (typeof asOfUtc === "string" && asOfUtc.trim()) {
     const dt = new Date(asOfUtc);
     if (!Number.isNaN(dt.getTime())) {
       const hh = String(dt.getUTCHours()).padStart(2, "0");
       const mm = String(dt.getUTCMinutes()).padStart(2, "0");
-      utcStamp = `Variable APY · as of ${hh}:${mm} UTC`;
+      utcStamp = `Variable Reserve Rate · as of ${hh}:${mm} UTC`;
     }
   }
   return {
