@@ -373,7 +373,7 @@ var liveScores=q?[0,0,0,0,0,0,0,0]:[
 (p2[0]&&p2[0].score100)||50,(p2[1]&&p2[1].score100)||50,(p2[2]&&p2[2].score100)||50,(p2[3]&&p2[3].score100)||50
 ];
 var nets=(d.multichainScan&&Array.isArray(d.multichainScan.networks))?d.multichainScan.networks.filter(function(n){return n&&n.active}).map(function(n){return n.chainId}):base.activeChains;
-applyState(t,{label:label,score:s,floor:floor,assurance:ass,verdict:q?"Blocked ($0 Cap) · Quarantined":"Band "+band+" · Live Standing",quarantined:q,scores:liveScores,activeChains:nets,cadence:q?[6,6,6,6]:base.cadence});
+applyState(t,{label:label,score:s,floor:floor,assurance:ass,verdict:q?"Blocked ($0 Cap) · Quarantined":(low==="vitalik.eth"||low==="0xd8da6bf26964af9d7eed9e03e53415d37aa96045"?"Public Wallet · Live Standing":"Live Standing · Verified"),quarantined:q,scores:liveScores,activeChains:nets,cadence:q?[6,6,6,6]:base.cadence});
 if(asof)asof.textContent="As of "+((d.freshnessWatermark&&d.freshnessWatermark.asOfIso)||new Date().toISOString());
 }).catch(function(){if(asof)asof.textContent="Showing deterministic snapshot preview (live CORS/network unavailable)";});
 }
