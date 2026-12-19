@@ -1,7 +1,7 @@
 {
   "schema": "tanda-bill-snapshot/v1",
-  "generated_utc": "2026-12-19T15:22:03Z",
-  "snapshot_block": 39179029,
+  "generated_utc": "2026-12-19T17:26:31Z",
+  "snapshot_block": 39182753,
   "source": "tanda-miniapp origin/snapshots:bill_snapshot.json (World Chain 480)",
   "bills_created": [
     "0x0cddc50b30d3f300e03324b83fdd8574f086a2fd",
@@ -24,6 +24,7 @@
     "0x5e041ca9da3eda63ef65b68aec037e0eaee7a07f",
     "0x7ba9a0e4d5f3bef62b656904df7d51fa1e21dd49",
     "0xabe5154c7dab3ef075abf656f4becabbd554208e",
+    "0xaf224be2244653e56bdd1cb708869b3c70cfbd02",
     "0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f",
     "0xc0901cfd785c31dcb7c4f93620f46ead11910222",
     "0xcdcf3689dcd5ec478967a757e48945f38ae2d733",
@@ -99,11 +100,11 @@
     {
       "bill_id": "0xaf224be2244653e56bdd1cb708869b3c70cfbd02",
       "creator": "0x3339c511143da4c1654d6a5210a1bbacfa10e1f3",
-      "status": "open",
+      "status": "executed",
       "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
-      "amount_units": null,
+      "amount_units": 100000,
       "seat_count": 2,
-      "settled_at": null,
+      "settled_at": "2026-12-19T17:03:55Z",
       "tx_hash": "0x3d0bf16a95b3b85745549a2b80890b2d68896b678752fb2d63ae440bc24e7c90",
       "protocol_canary": true
     },

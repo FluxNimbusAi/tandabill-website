@@ -126,7 +126,7 @@ footer.sig a{color:var(--v3-zima)}
   </form>
   <div class="chip-row" role="group" aria-label="Sample wallets">
     <button type="button" class="btn-quiet" data-sample="vitalik.eth" aria-pressed="true">vitalik.eth</button>
-    <button type="button" class="btn-quiet" data-sample="0x2cF606F6cA5a5159816AC3C55eed64c672e54a1b" aria-pressed="false">B1 Starter</button>
+    <button type="button" class="btn-quiet" data-sample="0x2cF606F6cA5a5159816AC3C55eed64c672e54a1b" aria-pressed="false">Starter</button>
     <button type="button" class="btn-quiet" data-sample="0x098B716B8Aaf21512996dC57EB0615e2383E2f96" aria-pressed="false">Score-0 Veto</button>
   </div>
   <div class="v3-row" style="margin-top:16px">
@@ -136,7 +136,7 @@ footer.sig a{color:var(--v3-zima)}
         <div class="hero-metric" id="hbs-score-num">64 / 100</div>
       </div>
       <div style="text-align:right">
-        <div id="hbs-standing-verdict" style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;justify-content:flex-end"><span class="dot dot-mint" id="hbs-verdict-dot" aria-hidden="true"></span><span id="hbs-verdict-text">Band B1 · Public Wallet</span></div>
+        <div id="hbs-standing-verdict" style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;justify-content:flex-end"><span class="dot dot-mint" id="hbs-verdict-dot" aria-hidden="true"></span><span id="hbs-verdict-text">Public Wallet · Floor 59.7</span></div>
         <div class="meta num" id="hbs-floor-text">Verified Floor 59.7 · Assurance 87%</div>
         <div class="meta num" id="hbs-asof-text">Live read via app.tandabill.world/api/hbs-standing</div>
       </div>
@@ -218,7 +218,7 @@ const result = await checkStanding({
 <span class="overline">Conformal Fair Escrow Comfort Ladder · B1 to B5</span>
 <section class="v3-card">
   <h2>Conformal Verified Floor &amp; Caps</h2>
-  <p class="meta">Verified newcomers start calmly at 50/100 (Band B1) with zero red danger chrome. The founder address is pinned to 50/100 via <code>FounderExcluded()</code>. Explicit security registry vetoes clamp to 0/100 <code>Blocked ($0 Cap) · Quarantined</code>.</p>
+  <p class="meta">Verified newcomers start calmly at 50/100 (Starter Standing) with zero red danger chrome. The founder address is pinned to 50/100 via <code>FounderExcluded()</code>. Explicit security registry vetoes clamp to 0/100 <code>Blocked ($0 Cap) · Quarantined</code>.</p>
   <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="ladder-caption">
     <table>
       <caption id="ladder-caption" class="meta" style="text-align:left;padding-bottom:8px">Fair Escrow Comfort Ladder across World Chain (480)</caption>
@@ -276,8 +276,8 @@ var AXES=[
 ["save","Save (Part II)"]
 ];
 var PRESETS={
-"vitalik.eth":{label:"vitalik.eth",score:64,floor:"59.7",assurance:"87%",verdict:"Band B1 · Public Wallet",quarantined:false,scores:[90,82,84,55,50,50,50,50],activeChains:[480,1,8453,42161,10,137],cadence:[44,68,82,96]},
-"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b":{label:"0x2cF6...4a1b",score:50,floor:"45.0",assurance:"78%",verdict:"Band B1 · Starter Dignity",quarantined:false,scores:[50,50,50,50,50,50,50,50],activeChains:[480],cadence:[28,36,42,50]},
+"vitalik.eth":{label:"vitalik.eth",score:64,floor:"59.7",assurance:"87%",verdict:"Public Wallet · Floor 59.7",quarantined:false,scores:[90,82,84,55,50,50,50,50],activeChains:[480,1,8453,42161,10,137],cadence:[44,68,82,96]},
+"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b":{label:"0x2cF6...4a1b",score:50,floor:"45.0",assurance:"78%",verdict:"Starter Standing · Floor 45.0",quarantined:false,scores:[50,50,50,50,50,50,50,50],activeChains:[480],cadence:[28,36,42,50]},
 "0x098b716b8aaf21512996dc57eb0615e2383e2f96":{label:"0x098B...2f96",score:0,floor:"0.0",assurance:"99%",verdict:"Blocked ($0 Cap) · Quarantined",quarantined:true,scores:[0,0,0,0,0,0,0,0],activeChains:[],cadence:[6,6,6,6]}
 };
 function pt(idx,val){
@@ -353,7 +353,7 @@ function scan(raw){
 var t=String(raw||"").trim();
 if(!t)return;
 var low=t.toLowerCase();
-var base=PRESETS[low]||{label:t.length>20?t.slice(0,8)+"..."+t.slice(-6):t,score:50,floor:"45.0",assurance:"80%",verdict:low===VETO?"Blocked ($0 Cap) · Quarantined":"Band B1 · Public Lookup",quarantined:low===VETO,scores:low===VETO?[0,0,0,0,0,0,0,0]:[50,50,50,50,50,50,50,50],activeChains:[480],cadence:[32,40,48,54]};
+var base=PRESETS[low]||{label:t.length>20?t.slice(0,8)+"..."+t.slice(-6):t,score:50,floor:"45.0",assurance:"80%",verdict:low===VETO?"Blocked ($0 Cap) · Quarantined":"Public Lookup · Floor 45.0",quarantined:low===VETO,scores:low===VETO?[0,0,0,0,0,0,0,0]:[50,50,50,50,50,50,50,50],activeChains:[480],cadence:[32,40,48,54]};
 applyState(t,base);
 var asof=document.getElementById("hbs-asof-text");
 if(asof)asof.textContent="Querying live app.tandabill.world/api/hbs-standing...";
