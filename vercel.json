@@ -11,6 +11,16 @@
       ],
       "destination": "https://tandabill.world/:path*",
       "permanent": true
+    },
+    {
+      "source": "/support",
+      "destination": "https://tandabill.world/proofs/",
+      "statusCode": 308
+    },
+    {
+      "source": "/support/",
+      "destination": "https://tandabill.world/proofs/",
+      "statusCode": 308
     }
   ],
   "rewrites": [
