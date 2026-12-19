@@ -3,58 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chain-480 Escrow Proofs &amp; Contracts | tandabill.world</title>
-<meta name="description" content="Inspect World Chain 480 non-custodial USDC and WLD escrow architecture, PERMIT2 300s bounds, claimSettlement() pulls, and 72h refundExpired() proofs.">
-<meta property="og:title" content="Chain-480 Escrow Proofs &amp; Contracts | tandabill.world">
-<meta property="og:description" content="Inspect World Chain 480 non-custodial USDC and WLD escrow architecture, PERMIT2 300s bounds, claimSettlement() pulls, and 72h refundExpired() proofs.">
+<title>Chain-480 Escrow Proofs &amp; LiveExplorer | tandabill.world</title>
+<meta name="description" content="Full searchable World Chain 480 LiveExplorer ledger with Protocol Canary toggles, non-custodial contract stack, and Worldscan links.">
+<meta property="og:title" content="Chain-480 Escrow Proofs &amp; LiveExplorer | tandabill.world">
+<meta property="og:description" content="Searchable World Chain 480 bill settlement explorer with Protocol Canary filters, exact PERMIT2 bounds, and 72h refundExpired() proofs.">
 <meta property="og:url" content="https://tandabill.world/proofs/">
 <meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">
 <link rel="canonical" href="https://tandabill.world/proofs/">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<style>:root{color-scheme:dark;--nl-bg:#070B14;--nl-surface:#0D1526;--nl-surface-raised:#131E35;--nl-border:rgba(148,163,184,.16);--nl-specular:rgba(255,255,255,.09);--nl-text:#F1F5F9;--nl-text-muted:#94A3B8;--nl-blue:#38BDF8;--nl-pink:#EC4899;--nl-mint:#10B981;--nl-amber:#F59E0B;--nl-cta-ink:#090B10;--ink:var(--nl-text);--paper:var(--nl-bg);--accent:var(--nl-blue);--pink:var(--nl-pink);--muted:var(--nl-text-muted);--line:var(--nl-border);--card:var(--nl-surface);--surface-2:var(--nl-surface-raised);--fs-nano:.56rem;--fs-tiny:.72rem;--fs-micro:.78rem;--fs-small:.88rem;--fs-base:1.0625rem;--fs-h3:1.06rem;--fs-lead:1.18rem;--fs-h2:1.35rem;--fs-h1:clamp(1.55rem,6vw,2.9rem);--section-pad:3.2rem}*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}html,body{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}body{font-size:var(--fs-base);line-height:1.65;color:var(--ink);background:var(--paper)}main{width:100%;max-width:28rem;margin:0 auto;padding:0 1.25rem}@media(min-width:640px){main{max-width:720px;padding:0 1.5rem}}@media(min-width:960px){main{max-width:1080px;padding:0 2rem}}main::before{content:"";display:block;height:2px;border-radius:2px;margin-bottom:1.6rem;background:linear-gradient(90deg,var(--accent),var(--pink) 45%,transparent 75%)}section{padding:var(--section-pad) 0;border-bottom:1px solid var(--line)}section:last-of-type{border-bottom:none}h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;text-wrap:balance;max-width:46rem}h1 span{color:var(--accent)}h2{font-size:var(--fs-h2);margin-bottom:.95rem;letter-spacing:-.01em;text-wrap:balance}h3{font-size:var(--fs-h3);margin-bottom:.3rem;text-wrap:balance}p.lead{font-size:var(--fs-lead);color:var(--muted);margin-top:.9rem;max-width:44rem}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;min-height:44px;display:inline-flex;align-items:center;z-index:9;border-radius:0 0 10px 0}.skip-link:focus{left:8px}header.site{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;flex-wrap:nowrap;min-height:56px;max-height:60px;min-width:0;max-width:100%;position:sticky;top:0;background:rgba(7,11,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:3}.wordmark{font-weight:800;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink);display:inline-flex;align-items:center;gap:.38rem;min-height:44px;padding-inline:4px;flex:0 0 auto;white-space:nowrap}.wordmark b{color:var(--accent);font-weight:800}.menu-btn{display:none;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.45rem .8rem;font:inherit;min-height:44px;cursor:pointer}nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent;color:var(--ink)}@media (max-width:959px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;inset:auto;top:60px;left:12px;right:12px;width:auto;z-index:9;position:fixed;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 16px 40px rgba(0,0,0,.75)}nav.top[popover]::backdrop{background:rgba(7,11,20,.65);backdrop-filter:blur(4px)}nav.top a.nav-split{border-top:1px solid var(--line);margin-top:.25rem;padding-top:.25rem}}@supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}@media (min-width:960px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;inset:auto;width:auto;max-width:100%;min-width:0;flex:1 1 auto;justify-content:flex-end;height:auto;overflow:visible;flex-wrap:nowrap;align-items:center;gap:.05rem;font-size:var(--fs-tiny)}nav.top a.nav-split{border-left:1px solid var(--line);margin-left:.2rem;padding-left:.45rem}}nav.top a{color:var(--muted);display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding-inline:5px;flex:0 1 auto;white-space:nowrap;border-radius:8px}@media (min-width:1080px){nav.top a{padding-inline:7px}}nav.top a:hover,nav.top a[aria-current="page"]{color:var(--accent);text-decoration:none;background:rgba(56,189,248,.10)}.breadcrumb{margin:.4rem 0 .8rem;font-size:var(--fs-tiny);color:var(--muted)}.breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.breadcrumb li+li::before{content:"/";margin-right:.4rem;color:var(--line)}.breadcrumb a{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}.tag{display:inline-block;font-size:var(--fs-micro);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);margin-bottom:.7rem}section,article,footer,li{min-width:0;max-width:100%}ul,ol{grid-template-columns:minmax(0,1fr);max-width:100%}p,li,dd,dt,figcaption,.sp-meta,.sp-cap{overflow-wrap:anywhere}.mech,.glass-card,.inst-box{background:var(--card);border:1px solid var(--line);border-radius:16px;min-width:0;max-width:100%;box-shadow:inset 0 1px 0 var(--nl-specular)}.mech{padding:1.15rem 1.3rem;margin-top:1rem;overflow-wrap:anywhere}.mech p{margin:.35rem 0}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1rem}@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.grid>*,.suite-grid>*,.hbs-out,.hbs-input,.sp-head,.sp-head>div{min-width:0;max-width:100%}.grid .mech{margin-top:0}.hero-ctas{display:flex;gap:10px;margin:1.1rem 0 .5rem;flex-wrap:wrap}.hc{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:var(--fs-small);cursor:pointer}.hc1{background:var(--pink);color:#090B10;border:0}.hc2{border:1px solid var(--accent);color:var(--ink);background:transparent}.cta{display:inline-block;margin-top:1.3rem;background:var(--ink);color:var(--paper);padding:.75rem 1.5rem;border-radius:8px;font-weight:600}.cta--pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:0;padding:.62rem 1.25rem;background:var(--pink);color:var(--nl-cta-ink);font-weight:700;border-radius:999px}.cta--pill:hover,.hc1:hover,.hbs-btn:hover{filter:brightness(1.08);text-decoration:none}.tbl-wrap{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin:1rem 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:inset 0 1px 0 var(--nl-specular)}table{width:100%;min-width:34rem;border-collapse:collapse;font-size:var(--fs-small);font-variant-numeric:tabular-nums}th,td{padding:.7rem .85rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:var(--fs-tiny);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);background:var(--surface-2)}tr:last-child td{border-bottom:none}code,.inst-box b,.spec-line{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{font-size:.9em;color:var(--accent);overflow-wrap:anywhere;word-break:break-word}td code,th code{word-break:normal;overflow-wrap:anywhere}pre{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;padding:.75rem .9rem;border-radius:12px;background:var(--card);border:1px solid var(--line)}pre code{overflow-wrap:normal;word-break:normal;white-space:pre}.lawline{font-size:var(--fs-small);color:var(--muted);margin-top:1rem;border-left:2px solid var(--pink);padding-left:.8rem}.lawline b{color:var(--ink)}footer{padding:2rem 0 2.8rem;color:var(--muted);font-size:var(--fs-small)}footer a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0 6px}@media (forced-colors:active){header.site,nav.top[popover]:is(:popover-open,.\:popover-open),.hc1,.hc2{border:1px solid ButtonText}}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}dialog#desktop-qr-dialog{margin:auto;background:var(--nl-surface);color:var(--nl-text);border:1px solid rgba(56,189,248,.35);border-radius:18px;padding:1.3rem;max-width:25rem;width:calc(100% - 2rem);box-shadow:inset 0 1px 0 var(--nl-specular),0 24px 60px rgba(0,0,0,.85)}dialog#desktop-qr-dialog::backdrop{background:rgba(7,11,20,.78);backdrop-filter:blur(6px)}.qr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}.qr-kicker{display:block;font-size:var(--fs-nano);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--nl-blue)}.qr-close{min-height:44px;min-width:44px;padding:.4rem .85rem;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--fs-tiny);cursor:pointer}.qr-sub,.qr-status{font-size:var(--fs-tiny);color:var(--muted);margin-top:.65rem}.qr-box{display:flex;justify-content:center;margin:1rem 0}.qr-canvas{max-width:100%;background:#F1F5F9;padding:12px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}.qr-canvas svg{max-width:100%;height:auto;display:block}.qr-actions{display:flex;flex-direction:column;gap:.55rem}.qr-actions .hc{width:100%}.suite-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem;margin-top:1.4rem}@media(min-width:820px){.suite-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}}.tonal-well,.hbs-out{background:rgba(255,255,255,.03);border:0;border-radius:12px}.glass-card{padding:1.15rem;display:flex;flex-direction:column;gap:.75rem}.inst-box{display:block;min-height:48px;padding:1rem 1.1rem;color:var(--ink)}.inst-box:hover{text-decoration:none}.inst-rose:hover{border-color:rgba(236,72,153,.48)}.inst-cyan:hover{border-color:rgba(56,189,248,.48)}.inst-box article{display:flex;flex-direction:column;gap:.45rem;height:100%}.inst-box h3{display:flex;align-items:center;gap:.45rem;margin:0}.inst-box h3 i{width:8px;height:8px;border-radius:50%;flex:none}.inst-box b{font-size:var(--fs-base);font-variant-numeric:tabular-nums}.inst-box p{font-size:var(--fs-small);color:var(--muted);line-height:1.45}.inst-box .cue{align-self:flex-end;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:.35rem .85rem;border-radius:12px;font-size:var(--fs-tiny);font-weight:700}.cue-rose{background:var(--pink);color:var(--nl-cta-ink)}.cue-cyan{background:rgba(255,255,255,.04);color:var(--accent)}.hbs-form{display:flex;flex-direction:column;gap:.6rem}.hbs-input-row{display:flex;flex-wrap:wrap;gap:.55rem}.hbs-input{flex:1 1 12rem;min-height:48px;padding:.65rem .85rem;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:var(--fs-small)}.hbs-btn{min-height:48px;padding:.65rem 1.2rem;border-radius:12px;border:0;background:var(--pink);color:var(--nl-cta-ink);font:inherit;font-size:var(--fs-small);font-weight:700;cursor:pointer}.hbs-chips{display:flex;flex-wrap:wrap;gap:.4rem}.hbs-chip{min-height:44px;padding:.35rem .75rem;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font:inherit;font-size:var(--fs-tiny);cursor:pointer}.hbs-chip:hover,.hbs-chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}.hbs-out{padding:.85rem;font-size:var(--fs-tiny)}.hbs-out-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}.badge-img{max-width:100%;height:auto;border-radius:10px;display:block;margin-top:.6rem}.hbs-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.hbs-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .85rem;border-radius:10px;border:1px solid var(--accent);color:var(--accent);font-size:var(--fs-tiny);font-weight:700}.passport-card{background:radial-gradient(circle at top right,rgba(56,189,248,.14),transparent 58%),var(--card);border:1px solid rgba(56,189,248,.28);border-radius:16px;padding:1.15rem;box-shadow:inset 0 1px 0 var(--nl-specular);display:flex;flex-direction:column;justify-content:space-between;gap:.8rem}@media(min-width:540px){.passport-card{aspect-ratio:1.586/1}}.sp-tabs{display:flex;flex-wrap:wrap;gap:.4rem}.sp-btn{min-height:44px;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font:inherit;font-size:var(--fs-tiny);font-weight:600;cursor:pointer}.sp-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(56,189,248,.14);color:var(--accent)}.sp-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem}.sp-score{font-size:var(--fs-h2);font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}.sp-cap{font-size:var(--fs-small);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.sp-meta{font-size:var(--fs-tiny);color:var(--muted)}.privacy-pill{display:inline-flex;align-items:center;gap:.35rem;font-size:var(--fs-tiny);color:var(--nl-mint);font-weight:600}.prov-pill{display:inline-block;margin:.2rem 0 .7rem;font-size:var(--fs-tiny);color:var(--muted);letter-spacing:.02em}</style>
+<style>
+:root{color-scheme:dark;--v3-canvas:#070B14;--v3-card:#0D1526;--v3-sheet:#131D33;--v3-border:rgba(255,255,255,.07);--v3-spec:rgba(255,255,255,.12);--v3-hair:rgba(255,255,255,.06);--v3-text:#F8FAFC;--v3-muted:#8B95A8;--v3-zima:#38BDF8;--v3-pink:#EC4899;--v3-mint:#10B981;--v3-amber:#F59E0B;--v3-navy:#172554;--v3-cta-ink:#070B14;--fs-tiny:.6875rem;--fs-micro:.75rem;--fs-small:.875rem;--fs-base:1rem;--fs-h3:1.0625rem;--fs-h2:1.35rem;--fs-h1:clamp(1.65rem,5vw,2.6rem)}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html,body{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--v3-canvas);color:var(--v3-text)}
+body{font-size:var(--fs-base);line-height:1.55;overflow-x:clip}
+main{width:100%;max-width:440px;margin:0 auto;padding:0 16px 48px}
+@media(min-width:640px){main{max-width:720px;padding:0 24px 56px}}
+@media(min-width:960px){main{max-width:1080px;padding:0 32px 64px}}
+a{color:var(--v3-zima);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--v3-zima);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--v3-canvas);color:var(--v3-text);padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;z-index:20}
+.skip-link:focus{left:8px}
+header.site{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;position:sticky;top:0;background:rgba(7,11,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--v3-hair);z-index:10;padding:8px 0}
+.wordmark{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:var(--fs-h3);color:var(--v3-text);white-space:nowrap;flex:0 0 auto}
+.wordmark b{color:var(--v3-zima)}
+.menu-btn{display:none;background:var(--v3-card);border:1px solid var(--v3-border);color:var(--v3-text);border-radius:12px;padding:8px 14px;font:inherit;font-size:var(--fs-small);min-height:44px;cursor:pointer}
+nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent}
+@media(max-width:959px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;position:fixed;inset:auto;top:64px;left:12px;right:12px;width:auto;z-index:20;background:var(--v3-sheet);border:1px solid var(--v3-border);border-radius:16px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.78)}nav.top[popover]::backdrop{background:rgba(7,11,20,.68);backdrop-filter:blur(4px)}}
+@supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
+@media(min-width:960px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;flex:1 1 auto;justify-content:flex-end;align-items:center;gap:2px;font-size:var(--fs-micro)}}
+nav.top a{color:var(--v3-muted);display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;white-space:nowrap;border-radius:10px;font-weight:500}
+nav.top a:hover,nav.top a[aria-current="page"]{color:var(--v3-text);background:rgba(56,189,248,.12);text-decoration:none}
+.overline{display:block;font-size:var(--fs-tiny);font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--v3-muted);margin:32px 0 10px}
+.v3-card{background:var(--v3-card);border:1px solid var(--v3-border);border-radius:20px;padding:20px;box-shadow:inset 0 1px 0 var(--v3-spec);min-width:0;max-width:100%}
+h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin-bottom:8px}
+h1 span{color:var(--v3-zima)}
+h2{font-size:var(--fs-h2);font-weight:600;margin-bottom:6px}
+.lead{font-size:1rem;color:var(--v3-muted);max-width:64ch}
+.meta{font-size:var(--fs-micro);color:var(--v3-muted)}
+.num{font-variant-numeric:tabular-nums}
+.kpi-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--v3-hair)}
+@media(min-width:640px){.kpi-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi-val{font-size:28px;font-weight:700;color:var(--v3-zima);font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.search-in{flex:1 1 220px;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--v3-border);background:var(--v3-canvas);color:var(--v3-text);font:inherit;font-size:var(--fs-small);min-width:0}
+.seg-row{display:flex;flex-wrap:wrap;gap:6px}
+.seg-btn{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--v3-border);background:rgba(255,255,255,.03);color:var(--v3-muted);font:inherit;font-size:var(--fs-micro);font-weight:600;cursor:pointer;white-space:nowrap}
+.seg-btn[aria-pressed="true"]{border-color:rgba(56,189,248,.5);background:rgba(56,189,248,.12);color:var(--v3-text)}
+.btn-pink{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--v3-pink);color:var(--v3-cta-ink);font-weight:700;font-size:var(--fs-small);white-space:nowrap;margin-top:14px}
+.btn-pink:hover{filter:brightness(1.08);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dot-mint{background:var(--v3-mint)}.dot-amber{background:var(--v3-amber)}.dot-zima{background:var(--v3-zima)}
+.canary-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(56,189,248,.14);color:var(--v3-zima);margin-left:6px;white-space:nowrap}
+.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:min(620px,80vh);container-type:inline-size;margin-top:14px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+thead th{position:sticky;inset-block-start:0;z-index:2;text-align:left;font-size:var(--fs-tiny);text-transform:uppercase;letter-spacing:.06em;color:var(--v3-muted);padding:10px 12px;background:var(--v3-card);border-bottom:1px solid var(--v3-border)}
+tbody td,tbody th{padding:12px;border-bottom:1px solid var(--v3-hair);text-align:left;vertical-align:middle}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:var(--v3-zima);overflow-wrap:anywhere}
+@container (width < 680px){
+  table,thead,tbody,tr,th,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{padding:14px 0;border-bottom:1px solid var(--v3-border)}
+  tbody th{padding:0 0 6px;border-bottom:0;font-size:var(--fs-small)}
+  tbody td{padding:3px 0;border-bottom:0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  tbody td::before{content:attr(data-label);color:var(--v3-muted);font-size:var(--fs-tiny);text-transform:uppercase;letter-spacing:.05em}
+}
+.navy-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--v3-navy);color:#93C5FD;border:1px solid rgba(96,165,250,.28);font-size:var(--fs-micro);font-weight:600;margin-top:12px}
+.navy-pill:hover{filter:brightness(1.12);text-decoration:none}
+footer.sig{margin-top:40px;padding-top:20px;border-top:1px solid var(--v3-hair);font-size:var(--fs-micro);color:var(--v3-muted);text-align:center}
+footer.sig a{color:var(--v3-zima)}
+@media(forced-colors:active){.v3-card,.seg-btn,.btn-pink,.navy-pill{border:1px solid ButtonText}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-<main id="main-content">
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site"><a class="wordmark" href="/" aria-label="TandaBill home"><svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest B1 PoH PoC" data-testid="tanda-shield-crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F59E0B"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070B14" stroke="#38BDF8" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#10B981" stroke-width="1.6" stroke-linecap="round"/></svg><img data-testid="navbar-brand-mark" src="/assets/brand/navbar-mark.png" width="24" height="24" alt="TandaBill mark"><span>Tanda<b>Bill</b></span></a><button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button><nav class="top" id="site-menu" popover aria-label="Primary"><a href="/">Overview</a><a href="/trust/">Trust</a><a href="/proofs/" aria-current="page">Proofs</a><a href="/invite/">Invite</a><a href="/whitepaper/">Whitepaper</a><a href="/monograph/">Monograph</a><a href="/v3-flagship/">Simulator</a><a class="nav-split" href="https://app.tandabill.world/create" rel="noopener">Split Bill</a><a href="https://app.tandabill.world/save" rel="noopener">TandaSave</a><a href="https://fluxnimbusai.com/mcp" rel="noopener">MCP 1.1.0</a></nav></header>
-<nav class="breadcrumb" aria-label="Breadcrumbs"><ol><li><a href="/">Overview</a></li><li><span aria-current="page">Chain Proofs</span></li></ol></nav>
+<main id="main-content">
+<header class="site">
+  <a class="wordmark" href="/" aria-label="TandaBill home">
+    <svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F59E0B"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070B14" stroke="#38BDF8" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#10B981" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>Tanda<b>Bill</b></span>
+  </a>
+  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
+  <nav class="top" id="site-menu" popover aria-label="Primary">
+    <a href="/">Overview</a>
+    <a href="/trust/">Trust</a>
+    <a href="/proofs/" aria-current="page">Proofs</a>
+    <a href="/learn/">Learn</a>
+    <a href="/invite/">Invite</a>
+    <a href="/whitepaper/">Whitepaper</a>
+    <a href="/monograph/">Monograph</a>
+    <a href="https://app.tandabill.world/create" rel="noopener">Open App</a>
+  </nav>
+</header>
 
-<section>
-  <span class="prov-pill">Brought to you by FluxNimbusAi · World Chain 480 Verifiable Escrow</span>
+<span class="overline">World Chain 480 · Public Proof Ledger</span>
+<section class="v3-card">
   <h1>Non-Custodial <span>Mainnet Proofs</span></h1>
-  <p class="lead">Every split bill deploys a deterministic minimal-proxy clone in USDC or WLD with a $0.00 (0 bps) protocol fee, 300-second exact PERMIT2 bounds, pull-only <code>claimSettlement()</code> payouts, and unpausable 72-hour <code>refundExpired()</code> self-rescue with zero standing penalty.</p>
-  <div class="hero-ctas">
-    <a class="hc hc1" href="https://app.tandabill.world/create?view=live-receipts" rel="noopener">Open Live Chain-480 Receipts</a>
-    <a class="hc hc2" data-world-handoff="1" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2">Launch in World App</a>
-  </div>
-  <div class="grid">
-    <div class="mech"><h3>Live Indexed Bills</h3><p><b id="pr-bills" style="font-size:1.4rem;color:var(--accent)">...</b> settled &amp; open on World Chain 480 ($0.00 protocol fee).</p></div>
-    <div class="mech"><h3>Resolved On-Chain</h3><p><b id="pr-resolved" style="font-size:1.4rem;color:var(--nl-mint)">...</b> completed cleanly via pull claims or permissionless exits.</p></div>
+  <p class="lead">Every split bill deploys a minimal-proxy lockbox clone in USDC or WLD with a $0.00 fee, 300s exact PERMIT2 bounds, pull-only payouts, and unpausable 72h self-rescue.</p>
+  <a class="btn-pink" href="https://app.tandabill.world/create" rel="noopener">Create Escrowed Split</a>
+  <div class="kpi-row">
+    <div><div class="kpi-val" id="pr-bills">13</div><div class="meta">Indexed Bills</div></div>
+    <div><div class="kpi-val" id="pr-resolved" style="color:var(--v3-mint)">9</div><div class="meta">Resolved On-Chain</div></div>
+    <div><div class="kpi-val" style="color:var(--v3-text)">$0.00</div><div class="meta">Protocol Fee (0 bps)</div></div>
+    <div><div class="kpi-val" id="pr-block" style="font-size:20px;line-height:1.45;color:var(--v3-muted)">39179029</div><div class="meta">Snapshot Block</div></div>
   </div>
 </section>
 
-<section>
-  <h2>Verified World Chain Mainnet (480) Stack</h2>
-  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Scrollable data table">
+<span class="overline">Relocated LiveExplorer · Searchable Chain-480 Table</span>
+<section class="v3-card" data-testid="companion-live-explorer">
+  <h2 id="proofs-ledger-caption">Chain-480 Escrow Explorer</h2>
+  <p class="meta" id="explorer-sync-note">Seeded from Chain-480 snapshot block 39179029 and syncing live from app.tandabill.world/api/recent-splits.</p>
+  <div class="controls">
+    <input class="search-in" id="explorer-search" type="search" placeholder="Search 0x bill address or creator..." aria-label="Search bills by address or creator">
+    <div class="seg-row" role="group" aria-label="Filter by bill status">
+      <button type="button" class="seg-btn" data-status="all" aria-pressed="true">All</button>
+      <button type="button" class="seg-btn" data-status="executed" aria-pressed="false">Settled</button>
+      <button type="button" class="seg-btn" data-status="refunded" aria-pressed="false">Refunded</button>
+      <button type="button" class="seg-btn" data-status="open" aria-pressed="false">Open</button>
+    </div>
+    <div class="seg-row" role="group" aria-label="Filter by Protocol Canary HBA">
+      <button type="button" class="seg-btn" data-canary="all" aria-pressed="true">All Bills</button>
+      <button type="button" class="seg-btn" data-canary="human" aria-pressed="false">Human Only</button>
+      <button type="button" class="seg-btn" data-canary="canary" aria-pressed="false">Protocol Canary</button>
+    </div>
+  </div>
+  <div class="meta num" id="explorer-count" style="margin-top:10px" aria-live="polite">Showing 13 bills</div>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="proofs-ledger-caption">
+    <table>
+      <thead>
+        <tr>
+          <th>Bill Lockbox</th>
+          <th>Status</th>
+          <th>Token / Amount</th>
+          <th>Seats</th>
+          <th>Verify</th>
+        </tr>
+      </thead>
+      <tbody id="explorer-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<span class="overline">Verified Mainnet Contracts · World Chain 480</span>
+<section class="v3-card">
+  <h2>Source-Verified Contract Stack</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="Verified contracts">
     <table>
       <thead><tr><th>Component</th><th>Chain-480 Address</th><th>Security Guarantee</th></tr></thead>
       <tbody>
-        <tr><td><b>TandaRouter</b></td><td><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></td><td>Stateless entrypoint; forwards PERMIT2 single-bill transfers (1 &lt; ttl &lt;= 300s); holds $0.</td></tr>
-        <tr><td><b>TandaBillFactory</b></td><td><code>0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691</code></td><td>Deploys isolated 45 B EIP-1167 lockbox clones per bill; trusted <code>callBill</code> forwarder.</td></tr>
-        <tr><td><b>TandaBillV2 Impl</b></td><td><code>0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a</code></td><td>1h settlement hold, direct <code>claimSettlement()</code>, unpausable 48-slot paginated <code>refundExpired()</code> past 72h.</td></tr>
+        <tr><th>TandaRouter</th><td data-label="Address"><code>0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6</code></td><td data-label="Guarantee">Stateless entrypoint; 300s exact PERMIT2 forwarder; holds $0.</td></tr>
+        <tr><th>TandaBillFactory</th><td data-label="Address"><code>0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691</code></td><td data-label="Guarantee">Deploys isolated 45 B EIP-1167 clones per bill; trusted forwarder.</td></tr>
+        <tr><th>TandaBillV2 Impl</th><td data-label="Address"><code>0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a</code></td><td data-label="Guarantee">1h safety hold, pull claims, unpausable 72h <code>refundExpired()</code>.</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="grid">
-    <div class="mech"><h3>Settled USDC &amp; WLD Anchors</h3><p><a href="https://worldscan.org/address/0xc0901cfd785c31dcb7c4f93620f46ead11910222" rel="noopener">Settled DF-1 USDC Bill</a> · <a href="https://worldscan.org/address/0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f" rel="noopener">Settled WLD Bill</a></p></div>
-    <div class="mech"><h3>Verified 72h Self-Rescue (D1)</h3><p>Block <code>38666680</code> permissionless <code>refundExpired()</code> returned 100% deposit: <a href="https://worldscan.org/address/0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe" rel="noopener">Inspect on WorldScan</a>.</p></div>
-  </div>
+  <a class="navy-pill" href="https://worldscan.org/address/0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" rel="noopener">Inspect TandaRouter on Worldscan</a>
 </section>
 
-<footer data-testid="page-signature-footer">~brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi.com</a> · <a href="/trust/">Trust</a> · <a href="/proofs/">Proofs</a> · <a href="/invite/">Invite</a> · <a href="/whitepaper/">Whitepaper</a> · <a href="/monograph/">Monograph</a> · <a href="/v3-flagship/">Cap simulator</a> · <a href="https://app.tandabill.world/profile" rel="noopener">Live Standing</a> · <a href="mailto:tandabill-support@agentmail.to">Support</a> · <a href="https://fluxnimbusai.com/mcp" rel="noopener">MCP 1.1.0</a></footer>
-<dialog id="desktop-qr-dialog" data-testid="desktop-qr-dialog" closedby="any" aria-labelledby="qr-dlg-title"><div class="qr-head"><div><span class="qr-kicker">Calm Desktop Handoff</span><h3 id="qr-dlg-title">Open TandaBill on phone or web</h3></div><button type="button" class="qr-close" id="qr-dlg-close" aria-label="Close modal">Close</button></div><p class="qr-sub">Scan with your phone camera or World App, or continue directly on the web app without regional redirects.</p><div class="qr-box"><div id="qr-dlg-canvas" class="qr-canvas"></div></div><div class="qr-actions"><a class="hc hc1" id="qr-dlg-web" href="https://app.tandabill.world" rel="noopener">Open Web App (app.tandabill.world)</a><button type="button" class="hc hc2" id="qr-dlg-copy">Copy App Link</button></div><p class="qr-status" id="qr-dlg-status" aria-live="polite">Direct web access verified at app.tandabill.world.</p></dialog>
+<footer class="sig" data-testid="page-signature-footer">~brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi.com</a> · <a href="/">Overview</a> · <a href="/trust/">Trust</a> · <a href="/learn/">Learn</a> · <a href="/whitepaper/">Whitepaper</a> · <a href="mailto:tandabill-support@agentmail.to">Support</a> · <a href="https://fluxnimbusai.com/mcp" rel="noopener">MCP 1.1.0</a></footer>
 </main>
-<script>(function(){function qrSvg(t,m){m=m||3;var E=new Uint8Array(512),L=new Uint8Array(256),x=1,i,j,r,c;for(i=0;i<255;i++){E[i]=x;L[x]=i;x<<=1;if(x&256)x^=285}for(i=255;i<512;i++)E[i]=E[i-255];function gm(a,b){return a&&b?E[L[a]+L[b]]:0}function rs(d,ec){var g=[1],k,nx,p;for(i=0;i<ec;i++){nx=Array(g.length+1).fill(0);for(j=0;j<g.length;j++){nx[j+1]^=g[j];nx[j]^=gm(g[j],E[i])}g=nx}var tp=g.slice(0,ec).reverse(),rs2=Array(ec).fill(0);for(k=0;k<d.length;k++){var f=d[k]^rs2.shift();rs2.push(0);if(f)for(i=0;i<ec;i++)rs2[i]^=gm(f,tp[i])}return rs2}var by=Array.from(new TextEncoder().encode(t)),EC={1:7,2:10,3:15,4:20,5:26},DC={1:19,2:34,3:55,4:80,5:108},BC={1:17,2:32,3:53,4:78,5:106};var v=[1,2,3,4,5].find(function(k){return by.length<=BC[k]});if(!v)return{d:"",size:21};var bt=[];function pb(val,n){for(i=n-1;i>=0;i--)bt.push((val>>i)&1)}pb(4,4);pb(by.length,8);by.forEach(function(b){pb(b,8)});pb(0,Math.min(4,DC[v]*8-bt.length));while(bt.length%8)bt.push(0);var cw=[];for(i=0;i<bt.length;i+=8){x=0;for(j=0;j<8;j++)x=(x<<1)|bt[i+j];cw.push(x)}var pd=[236,17];while(cw.length<DC[v])cw.push(pd[(cw.length-bt.length/8)%2]);var all=cw.slice(0,DC[v]).concat(rs(cw.slice(0,DC[v]),EC[v])),n=4*v+17;var mx=Array.from({length:n},function(){return new Int8Array(n).fill(-1)});function fd(r0,c0){for(r=-1;r<=7;r++)for(c=-1;c<=7;c++){var rr=r0+r,cc=c0+c;if(rr>=0&&cc>=0&&rr<n&&cc<n)mx[rr][cc]=r>=0&&r<=6&&c>=0&&c<=6&&(r===0||r===6||c===0||c===6||(r>=2&&r<=4&&c>=2&&c<=4))?1:0}}fd(0,0);fd(0,n-7);fd(n-7,0);for(i=8;i<n-8;i++){mx[6][i]=i%2===0?1:0;mx[i][6]=i%2===0?1:0}if(v>=2){var a=n-7;for(r=-2;r<=2;r++)for(c=-2;c<=2;c++)mx[a+r][a+c]=Math.max(Math.abs(r),Math.abs(c))!==1?1:0}function sr(rr,cc){if(mx[rr][cc]===-1)mx[rr][cc]=2}for(i=0;i<=8;i++)if(i!==6){sr(8,i);sr(i,8)}for(i=0;i<8;i++)sr(8,n-1-i);for(i=0;i<7;i++)sr(n-1-i,8);mx[n-8][8]=1;var st=[];all.forEach(function(b){for(i=7;i>=0;i--)st.push((b>>i)&1)});var ix=0,up=true,cl;for(cl=n-1;cl>=1;cl-=2){if(cl===6)cl=5;for(var sp=0;sp<n;sp++){var rw=up?n-1-sp:sp;[cl,cl-1].forEach(function(cc){if(mx[rw][cc]===-1){var b2=ix<st.length?st[ix++]:0;mx[rw][cc]=(rw+cc)%2===0?b2^1:b2}})};up=!up}var F="111011111000100",tl=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];for(i=0;i<15;i++){mx[tl[i][0]][tl[i][1]]=+F[i]}for(i=0;i<=7;i++)mx[8][n-8+i]=+F[7+i];for(i=0;i<=6;i++)mx[n-7+i][8]=+F[6-i];var d="";for(r=0;r<n;r++)for(c=0;c<n;c++)if(mx[r][c]===1)d+="M"+(c*m)+" "+(r*m)+"h"+m+"v"+m+"h-"+m+"z";return{d:d,size:n*m}}var SPECIMENS={"newcomer":{"title":"Newcomer B1","band":"B1","score":"50 / 100","rim":"#38BDF8","heart":"#94A3B8","crown":"#475569","cap":"$50 USDC Human \u00b7 $25 USDC Guest","meta":"Starter dignity \u00b7 Zero red warning chrome \u00b7 Balances Stay Private"},"steward":{"title":"PoH + PoC Steward","band":"B4","score":"86 / 100","rim":"#F59E0B","heart":"#10B981","crown":"#F59E0B","cap":"$5,000 USDC Human \u00b7 $750 HBA Mandate","meta":"World ID 4.0 PoH verified \u00b7 Active PoC crown \u00b7 6-chain durability"},"hba":{"title":"Human-Backed Agent","band":"B3","score":"72 / 100","rim":"#10B981","heart":"#38BDF8","crown":"#475569","cap":"$150 HBA Sponsored ($250 Bot Cap)","meta":"Sponsor kill-switch armed \u00b7 Instant $0 stop \u00b7 Chain-480 scope"}};function initQrDialog(){var dlg=document.getElementById("desktop-qr-dialog"),cls=document.getElementById("qr-dlg-close"),cpy=document.getElementById("qr-dlg-copy"),cv=document.getElementById("qr-dlg-canvas"),st=document.getElementById("qr-dlg-status"),wb=document.getElementById("qr-dlg-web");if(!dlg||!cv)return;function openModal(targetUrl){var url=targetUrl||"https://app.tandabill.world";var q=qrSvg(url.length<=106?url:"https://app.tandabill.world",5);var ns="http://www.w3.org/2000/svg",sv=document.createElementNS(ns,"svg");sv.setAttribute("viewBox","0 0 "+q.size+" "+q.size);sv.setAttribute("width","176");sv.setAttribute("height","176");sv.setAttribute("role","img");sv.setAttribute("aria-label","QR code for "+url);var pt=document.createElementNS(ns,"path");pt.setAttribute("d",q.d);pt.setAttribute("fill","#070B14");sv.appendChild(pt);cv.replaceChildren(sv);if(wb)wb.href=url;if(st)st.textContent="Target: "+url;if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");}function isDesk(){return !(/Android|iPhone|iPad|iPod|Mobile|WorldApp/i.test(navigator.userAgent))&&window.matchMedia("(min-width:768px)").matches}document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-testid=\"launch-app\"],[data-world-handoff]"):null;if(!el||!isDesk())return;e.preventDefault();openModal("https://app.tandabill.world");});if(cls)cls.addEventListener("click",function(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")});if(cpy)cpy.addEventListener("click",function(){var u=(wb&&wb.href)||"https://app.tandabill.world";if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){if(st)st.textContent="Copied: "+u}).catch(function(){});});}function initNavSync(){var mq=window.matchMedia("(min-width:960px)"),nv=document.getElementById("site-menu");function sn(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility())nv.hidePopover()}mq.addEventListener?mq.addEventListener("change",sn):mq.addListener(sn);}function initHbsSuite(){var fm=document.getElementById("hbs-scan-form"),qi=document.getElementById("hbs-q"),ol=document.getElementById("hbs-out-label"),os=document.getElementById("hbs-out-status"),im=document.getElementById("hbs-badge-preview"),lk=document.getElementById("hbs-live-link"),cm=document.getElementById("hbs-copy-md");var vetoAddr="0x098b716b8aaf21512996dc57eb0615e2383e2f96";function cleanTarget(raw){return String(raw||"").trim().replace(/^\s+|\s+$/g,"")}function isValidTarget(t){return /^0x[a-fA-F0-9]{40}$/.test(t)||/^@[a-zA-Z0-9_.-]{2,32}$/.test(t)||/^[a-zA-Z0-9][a-zA-Z0-9_.-]{1,63}$/.test(t)}function renderScan(val){var t=cleanTarget(val);if(!t)return;if(!isValidTarget(t)){if(os)os.textContent="Enter a 42-char 0x address, @username, or .eth handle.";return}var enc=encodeURIComponent(t);var trustUrl="https://app.tandabill.world/trust/"+enc;var badgeUrl="https://app.tandabill.world/api/badge/"+enc;if(ol)ol.textContent=t.length>24?(t.slice(0,8)+"..."+t.slice(-6)):t;if(os){os.textContent=t.toLowerCase()===vetoAddr?"Blocked ($0 Cap) · Quarantined (0/100 Registry Veto)":"Live 6-chain badge & profile ready"}if(lk)lk.href=trustUrl;if(im){im.src=badgeUrl;im.alt="TandaHBS portable badge for "+t}if(cm)cm.setAttribute("data-md","[![TandaHBS Standing]("+badgeUrl+")]("+trustUrl+")");}if(fm&&qi){fm.addEventListener("submit",function(e){e.preventDefault();renderScan(qi.value);if(location.pathname.indexOf("/trust")===0&&window.history&&history.replaceState){history.replaceState(null,"","?q="+encodeURIComponent(cleanTarget(qi.value)))}})}document.querySelectorAll(".hbs-chip[data-sample]").forEach(function(b){b.addEventListener("click",function(){var s=b.getAttribute("data-sample")||"";if(qi)qi.value=s;renderScan(s)})});if(cm)cm.addEventListener("click",function(){var md=cm.getAttribute("data-md")||"[![TandaHBS Standing](https://app.tandabill.world/api/badge/vitalik.eth)](https://app.tandabill.world/trust/vitalik.eth)";if(navigator.clipboard)navigator.clipboard.writeText(md).then(function(){if(os)os.textContent="Copied Markdown snippet!"}).catch(function(){})});var spCards=document.getElementById("passport-card");if(spCards){var spBtns=spCards.querySelectorAll("[data-specimen]");spBtns.forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-specimen"),s=SPECIMENS[k];if(!s)return;spBtns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});var st=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};st("sp-title",s.title);st("sp-band",s.band);st("sp-score",s.score);st("sp-cap",s.cap);st("sp-meta",s.meta);var r=document.getElementById("sp-rim"),ht=document.getElementById("sp-heart"),cr=document.getElementById("sp-crown");if(r)r.setAttribute("stroke",s.rim);if(ht)ht.setAttribute("stroke",s.heart);if(cr){if(k==="steward"){cr.setAttribute("fill",s.crown);cr.removeAttribute("stroke")}else{cr.setAttribute("fill","none");cr.setAttribute("stroke",s.crown)}}})});}var qp=new URLSearchParams(location.search).get("q");if(qp&&qi){qi.value=qp;renderScan(qp)}else{renderScan("vitalik.eth")}}initQrDialog();initNavSync();initHbsSuite();fetch("/api/live-status",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;var b=document.getElementById("pr-bills"),s=document.getElementById("pr-resolved");if(b&&typeof d.bills_indexed==="number")b.textContent=String(d.bills_indexed);if(s&&typeof d.bills_resolved==="number")s.textContent=String(d.bills_resolved);}).catch(function(){});})();</script>
+<script>(function(){
+var USDC="0x79a02482a880bce3f13e09da970dc34db4cd24d1";
+var WLD="0x2cfc85d8e48f8eab294be644d9e25c3030863003";
+var SEED=[
+{bill_id:"0x0cddc50b30d3f300e03324b83fdd8574f086a2fd",creator:"0x4edc9dd38117702303fb78ab0db8118b28ccfcd1",status:"executed",token:WLD,amount_units:500000000000000000,seat_count:1,settled_at:"2026-12-19T15:10:21Z",protocol_canary:true},
+{bill_id:"0x7ba9a0e4d5f3bef62b656904df7d51fa1e21dd49",creator:"0x3339c511143da4c1654d6a5210a1bbacfa10e1f3",status:"executed",token:USDC,amount_units:200000,seat_count:1,settled_at:"2026-12-19T07:55:27Z",protocol_canary:true},
+{bill_id:"0xaf224be2244653e56bdd1cb708869b3c70cfbd02",creator:"0x3339c511143da4c1654d6a5210a1bbacfa10e1f3",status:"open",token:USDC,amount_units:100000,seat_count:2,settled_at:null,protocol_canary:true},
+{bill_id:"0x5e041ca9da3eda63ef65b68aec037e0eaee7a07f",creator:"0x31509269cfd3c227f5a7b2640bc03bd1da44084f",status:"executed",token:USDC,amount_units:200000,seat_count:2,settled_at:"2026-12-08T12:43:25Z",protocol_canary:false},
+{bill_id:"0xc0901cfd785c31dcb7c4f93620f46ead11910222",creator:"0xf76b2c6ea85c30ef3562b471a1e33c8d57786d5f",status:"executed",token:USDC,amount_units:500000,seat_count:2,settled_at:"2026-12-05T23:46:09Z",protocol_canary:false},
+{bill_id:"0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"executed",token:WLD,amount_units:200000000000000000,seat_count:2,settled_at:"2026-12-04T15:44:57Z",protocol_canary:false},
+{bill_id:"0xabe5154c7dab3ef075abf656f4becabbd554208e",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"executed",token:USDC,amount_units:100000,seat_count:2,settled_at:"2026-12-04T15:44:01Z",protocol_canary:false},
+{bill_id:"0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"refunded",token:USDC,amount_units:100000,seat_count:2,settled_at:null,protocol_canary:false},
+{bill_id:"0x409553ad09660a2b500be7bef563158e0d714f7f",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"refunded",token:USDC,amount_units:null,seat_count:2,settled_at:null,protocol_canary:false},
+{bill_id:"0xcdcf3689dcd5ec478967a757e48945f38ae2d733",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"refunded",token:USDC,amount_units:null,seat_count:2,settled_at:null,protocol_canary:false},
+{bill_id:"0x5dbda2c3270377fa6b2552c8d09a51dcc67112ca",creator:"0x31509269cfd3c227f5a7b2640bc03bd1da44084f",status:"open",token:USDC,amount_units:null,seat_count:2,settled_at:null,protocol_canary:false},
+{bill_id:"0xdbe352ea759e53f4ef93041799b8cec4907cc31d",creator:"0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",status:"open",token:USDC,amount_units:null,seat_count:2,settled_at:null,protocol_canary:false},
+{bill_id:"0xf38115a3747c2e5e07ecb775313e232987c7e2e1",creator:"0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",status:"open",token:USDC,amount_units:null,seat_count:3,settled_at:null,protocol_canary:false}
+];
+var rows=SEED.slice();
+var state={q:"",status:"all",canary:"all"};
+function shortAddr(a){a=String(a||"");return a.length>14?a.slice(0,6)+"..."+a.slice(-4):a}
+function fmtAmt(r){
+var tok=String(r.token||"").toLowerCase();
+var n=Number(r.amount_units);
+if(!isFinite(n)||n<=0)return tok===WLD?"WLD":"USDC";
+if(tok===WLD)return (n/1e18).toFixed(2)+" WLD";
+return "$"+(n/1e6).toFixed(2)+" USDC";
+}
+function render(){
+var tb=document.getElementById("explorer-tbody");if(!tb)return;
+var q=state.q.trim().toLowerCase();
+var filtered=rows.filter(function(r){
+if(state.status!=="all"&&r.status!==state.status)return false;
+if(state.canary==="canary"&&!r.protocol_canary)return false;
+if(state.canary==="human"&&r.protocol_canary)return false;
+if(q&&String(r.bill_id||"").toLowerCase().indexOf(q)===-1&&String(r.creator||"").toLowerCase().indexOf(q)===-1)return false;
+return true;
+});
+tb.replaceChildren();
+filtered.forEach(function(r){
+var tr=document.createElement("tr");
+var th=document.createElement("th");
+var appA=document.createElement("a");appA.href="https://app.tandabill.world/bills/"+r.bill_id;appA.rel="noopener";appA.textContent=shortAddr(r.bill_id);
+th.appendChild(appA);
+if(r.protocol_canary){var ct=document.createElement("span");ct.className="canary-tag";ct.textContent="Protocol Canary";th.appendChild(ct)}
+var tdSt=document.createElement("td");tdSt.setAttribute("data-label","Status");
+var dt=document.createElement("span");dt.className="dot "+(r.status==="executed"?"dot-mint":(r.status==="refunded"?"dot-zima":"dot-amber"));dt.setAttribute("aria-hidden","true");
+var stWrap=document.createElement("span");stWrap.appendChild(dt);stWrap.appendChild(document.createTextNode(r.status==="executed"?"Settled":(r.status==="refunded"?"Refunded (72h)":"Open")));
+tdSt.appendChild(stWrap);
+var tdAm=document.createElement("td");tdAm.setAttribute("data-label","Amount");tdAm.className="num";tdAm.textContent=fmtAmt(r);
+var tdSe=document.createElement("td");tdSe.setAttribute("data-label","Seats");tdSe.className="num";tdSe.textContent=String(r.seat_count||1);
+var tdLk=document.createElement("td");tdLk.setAttribute("data-label","Verify");
+var ws=document.createElement("a");ws.href="https://worldscan.org/address/"+r.bill_id;ws.rel="noopener";ws.textContent="Worldscan";
+tdLk.appendChild(ws);
+tr.appendChild(th);tr.appendChild(tdSt);tr.appendChild(tdAm);tr.appendChild(tdSe);tr.appendChild(tdLk);
+tb.appendChild(tr);
+});
+var cnt=document.getElementById("explorer-count");
+if(cnt)cnt.textContent="Showing "+filtered.length+" of "+rows.length+" bills";
+}
+var si=document.getElementById("explorer-search");if(si)si.addEventListener("input",function(){state.q=si.value;render()});
+document.querySelectorAll("[data-status]").forEach(function(b){b.addEventListener("click",function(){state.status=b.getAttribute("data-status")||"all";document.querySelectorAll("[data-status]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render()})});
+document.querySelectorAll("[data-canary]").forEach(function(b){b.addEventListener("click",function(){state.canary=b.getAttribute("data-canary")||"all";document.querySelectorAll("[data-canary]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render()})});
+render();
+fetch("/api/live-status",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+if(!d)return;
+var b=document.getElementById("pr-bills"),s=document.getElementById("pr-resolved"),bl=document.getElementById("pr-block");
+if(b&&typeof d.bills_indexed==="number")b.textContent=String(d.bills_indexed);
+if(s&&typeof d.bills_resolved==="number")s.textContent=String(d.bills_resolved);
+if(bl&&typeof d.blockNumber==="number")bl.textContent=String(d.blockNumber);
+}).catch(function(){});
+fetch("https://app.tandabill.world/api/recent-splits?limit=25",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+if(!d||!Array.isArray(d.splits)||!d.splits.length)return;
+var byId={};rows.forEach(function(r){byId[r.bill_id.toLowerCase()]=r});
+d.splits.forEach(function(sp){
+var id=String(sp.bill_id||"").toLowerCase();if(!id)return;
+var ex=byId[id]||{bill_id:id,creator:"",status:"executed",token:sp.token||USDC,amount_units:sp.amount_units||null,seat_count:1,settled_at:sp.settled_at?new Date(sp.settled_at*1000).toISOString():null,protocol_canary:sp.protocol_canary===true};
+if(sp.amount_units)ex.amount_units=sp.amount_units;
+if(sp.token)ex.token=sp.token;
+if(sp.protocol_canary===true)ex.protocol_canary=true;
+ex.status="executed";
+byId[id]=ex;
+});
+rows=Object.keys(byId).map(function(k){return byId[k]}).sort(function(a,b){return String(b.settled_at||"").localeCompare(String(a.settled_at||""))});
+var nt=document.getElementById("explorer-sync-note");if(nt)nt.textContent="Live Chain-480 feed synced from app.tandabill.world/api/recent-splits plus snapshot baseline.";
+render();
+}).catch(function(){});
+var mq=window.matchMedia("(min-width:960px)"),nv=document.getElementById("site-menu");
+function sn(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility())nv.hidePopover()}
+if(mq.addEventListener)mq.addEventListener("change",sn);
+})();</script>
 </body>
 </html>

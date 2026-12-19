@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.1 | tandabill.world</title>
+<meta name="description" content="Deep-dive companion guide to TandaSave x Morpho ERC-4626 reserve vault mechanics, Merkl incentives, TandaNomics v3.1 (40/35/25), and FAQ archive.">
+<meta property="og:title" content="TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.1">
+<meta property="og:description" content="Non-custodial Morpho Re7 USDC &amp; WLD reserve architecture, TandaNomics v3.1 off-chain recognition, and World Chain 480 FAQ archive.">
+<meta property="og:url" content="https://tandabill.world/learn/">
+<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">
+<link rel="canonical" href="https://tandabill.world/learn/">
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{color-scheme:dark;--v3-canvas:#070B14;--v3-card:#0D1526;--v3-sheet:#131D33;--v3-border:rgba(255,255,255,.07);--v3-spec:rgba(255,255,255,.12);--v3-hair:rgba(255,255,255,.06);--v3-text:#F8FAFC;--v3-muted:#8B95A8;--v3-zima:#38BDF8;--v3-pink:#EC4899;--v3-mint:#10B981;--v3-amber:#F59E0B;--v3-navy:#172554;--v3-cta-ink:#070B14;--fs-tiny:.6875rem;--fs-micro:.75rem;--fs-small:.875rem;--fs-base:1rem;--fs-h3:1.0625rem;--fs-h2:1.35rem;--fs-h1:clamp(1.65rem,5vw,2.6rem)}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html,body{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--v3-canvas);color:var(--v3-text)}
+body{font-size:var(--fs-base);line-height:1.58;overflow-x:clip}
+main{width:100%;max-width:440px;margin:0 auto;padding:0 16px 48px}
+@media(min-width:640px){main{max-width:720px;padding:0 24px 56px}}
+@media(min-width:960px){main{max-width:1080px;padding:0 32px 64px}}
+a{color:var(--v3-zima);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--v3-zima);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--v3-canvas);color:var(--v3-text);padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;z-index:20}
+.skip-link:focus{left:8px}
+header.site{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;position:sticky;top:0;background:rgba(7,11,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--v3-hair);z-index:10;padding:8px 0}
+.wordmark{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:var(--fs-h3);color:var(--v3-text);white-space:nowrap;flex:0 0 auto}
+.wordmark b{color:var(--v3-zima)}
+.menu-btn{display:none;background:var(--v3-card);border:1px solid var(--v3-border);color:var(--v3-text);border-radius:12px;padding:8px 14px;font:inherit;font-size:var(--fs-small);min-height:44px;cursor:pointer}
+nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent}
+@media(max-width:959px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;position:fixed;inset:auto;top:64px;left:12px;right:12px;width:auto;z-index:20;background:var(--v3-sheet);border:1px solid var(--v3-border);border-radius:16px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.78)}nav.top[popover]::backdrop{background:rgba(7,11,20,.68);backdrop-filter:blur(4px)}}
+@supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
+@media(min-width:960px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;flex:1 1 auto;justify-content:flex-end;align-items:center;gap:2px;font-size:var(--fs-micro)}}
+nav.top a{color:var(--v3-muted);display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;white-space:nowrap;border-radius:10px;font-weight:500}
+nav.top a:hover,nav.top a[aria-current="page"]{color:var(--v3-text);background:rgba(56,189,248,.12);text-decoration:none}
+.overline{display:block;font-size:var(--fs-tiny);font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--v3-muted);margin:32px 0 10px}
+.v3-card{background:var(--v3-card);border:1px solid var(--v3-border);border-radius:20px;padding:20px;box-shadow:inset 0 1px 0 var(--v3-spec);min-width:0;max-width:100%}
+.v3-row{padding:14px 0;border-top:1px solid var(--v3-hair)}
+.v3-row:first-child{border-top:0;padding-top:0}
+.v3-row:last-child{padding-bottom:0}
+h1{font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin-bottom:8px}
+h1 span{color:var(--v3-zima)}
+h2{font-size:var(--fs-h2);font-weight:600;margin-bottom:6px}
+h3{font-size:var(--fs-h3);font-weight:600;margin-bottom:4px}
+.lead{font-size:1rem;color:var(--v3-muted);max-width:64ch}
+.meta{font-size:var(--fs-micro);color:var(--v3-muted)}
+.num{font-variant-numeric:tabular-nums}
+.rate-hero{font-size:28px;font-weight:700;color:var(--v3-zima);font-variant-numeric:tabular-nums;margin-top:8px}
+.btn-pink{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--v3-pink);color:var(--v3-cta-ink);font-weight:700;font-size:var(--fs-small);margin-top:14px}
+.btn-pink:hover{filter:brightness(1.08);text-decoration:none}
+.split-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px}
+@media(min-width:640px){.split-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pillar-pct{font-size:32px;font-weight:700;color:var(--v3-zima);font-variant-numeric:tabular-nums}
+.navy-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--v3-navy);color:#93C5FD;border:1px solid rgba(96,165,250,.28);font-size:var(--fs-micro);font-weight:600;margin-top:12px}
+.navy-pill:hover{filter:brightness(1.12);text-decoration:none}
+details summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;font-size:var(--fs-small);list-style:none}
+details p{padding-bottom:10px;font-size:var(--fs-small);color:var(--v3-muted)}
+footer.sig{margin-top:40px;padding-top:20px;border-top:1px solid var(--v3-hair);font-size:var(--fs-micro);color:var(--v3-muted);text-align:center}
+footer.sig a{color:var(--v3-zima)}
+@media(forced-colors:active){.v3-card,.btn-pink,.navy-pill{border:1px solid ButtonText}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<main id="main-content">
+<header class="site">
+  <a class="wordmark" href="/" aria-label="TandaBill home">
+    <svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F59E0B"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070B14" stroke="#38BDF8" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#10B981" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>Tanda<b>Bill</b></span>
+  </a>
+  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
+  <nav class="top" id="site-menu" popover aria-label="Primary">
+    <a href="/">Overview</a>
+    <a href="/trust/">Trust</a>
+    <a href="/proofs/">Proofs</a>
+    <a href="/learn/" aria-current="page">Learn</a>
+    <a href="/invite/">Invite</a>
+    <a href="/whitepaper/">Whitepaper</a>
+    <a href="/monograph/">Monograph</a>
+    <a href="https://app.tandabill.world/learn" rel="noopener">Practice App</a>
+  </nav>
+</header>
+
+<span class="overline">TandaBill Companion Library · Deep-Dive Specifications</span>
+<section class="v3-card">
+  <h1>Reserve Mechanics &amp; <span>TandaNomics v3.1</span></h1>
+  <p class="lead">Everything relocated off the compact mobile app tabs lives here in full clarity: Morpho ERC-4626 reserve architecture, Merkl distribution, TandaNomics v3.1 recognition rules, and the complete FAQ archive.</p>
+  <a class="btn-pink" href="https://app.tandabill.world/learn" rel="noopener">Open 60s Practice Table</a>
+</section>
+
+<span class="overline" id="reserves">TandaSave x Morpho · Non-Custodial Reserve Architecture</span>
+<section class="v3-card" data-testid="companion-reserves-guide">
+  <h2>Chain-480 Reserve Vault Mechanics</h2>
+  <p class="meta">TandaSave routes idle USDC and WLD directly into pinned Re7 ERC-4626 vaults on World Chain (480) under your own keys, kept strictly isolated from $0.00 bill split escrow.</p>
+  <div class="rate-hero" id="learn-save-rate">Syncing live Variable Reserve Rate</div>
+  <div class="meta num" id="learn-save-utc">Variable Reserve Rate · syncing UTC</div>
+  <div class="v3-row" style="margin-top:16px">
+    <h3>Pinned ERC-4626 Routing &amp; 0% Principal Fee</h3>
+    <p class="meta">Deposits use exact-amount ERC-20 approvals (never unlimited MAX_UINT256). TandaBill charges 0% principal fee and enforces strict basis-point parity between displayed and computed rates.</p>
+  </div>
+  <div class="v3-row">
+    <h3>Merkl v4 Campaign Mechanics</h3>
+    <p class="meta">Any optional promotional campaign rewards distribute directly via Merkl v4 pull claims and are disclosed separately from the base Variable Reserve Rate. Rates fluctuate continuously and are never guaranteed.</p>
+  </div>
+  <div class="v3-row">
+    <h3>Liquidity, Utilization &amp; Smart-Contract Risk</h3>
+    <p class="meta">Immediate withdrawals depend on unborrowed vault liquidity. Utilized capital queues until borrowers repay. Always review vault utilization, curator parameters, and Chain-480 smart-contract risk before signing. Live deposits remain gated behind Preview Mode until formal release approval.</p>
+  </div>
+</section>
+
+<span class="overline" id="tandanomics">TandaNomics v3.1 · Glass-Box Recognition Constitution</span>
+<section class="v3-card" data-testid="companion-tandanomics-guide">
+  <h2>40% / 35% / 25% Effort-Fair PoC Recognition</h2>
+  <p class="meta">Phase 1 tracks off-chain Proof-of-Contribution recognition only. Consumer bill checkout remains strictly $0.00 (USDC and WLD only, zero $TANDA at checkout).</p>
+  <div class="split-grid">
+    <div class="v3-row" style="border-top:0;padding-top:0"><div class="pillar-pct">40%</div><h3>Kaizen Contributions</h3><p class="meta">Verified bug fixes, security disclosures, UX improvements, and audited PRs.</p></div>
+    <div class="v3-row" style="border-top:0;padding-top:0"><div class="pillar-pct">35%</div><h3>Diverse Escrow</h3><p class="meta">Spaced arm's-length settlements using CCQC concave Sybil compression.</p></div>
+    <div class="v3-row" style="border-top:0;padding-top:0"><div class="pillar-pct">25%</div><h3>TandaSave Participation</h3><p class="meta">Long-horizon reserve stewardship isolated from bill split checkouts.</p></div>
+  </div>
+  <div class="v3-row">
+    <h3>Immutable Supply &amp; Distribution Invariants</h3>
+    <p class="meta">Fixed 33,000,000 $TANDA lifetime cap (98% Community River, 2% Protocol-Owned Liquidity, 0% VC allocation, and <code>FounderExcluded()</code>). Phase 2 token and vault contracts remain <strong>PAUSED_NO_GO</strong> with $0 extractable market value today.</p>
+  </div>
+  <a class="navy-pill" href="/whitepaper/">Read Whitepaper v1.1 &amp; Section 9 PoC Kaizen Drawer</a>
+</section>
+
+<span class="overline">FAQ Archive · Security &amp; Recovery</span>
+<section class="v3-card">
+  <h2>Frequently Asked Questions</h2>
+  <details class="v3-row" open><summary>Does TandaBill ever hold custody of my group bill?</summary><p>No. Every bill deploys its own isolated EIP-1167 lockbox clone on World Chain (480). Funds release only after every seat confirms, or unlock for 100% permissionless self-rescue past 72 hours.</p></details>
+  <details class="v3-row"><summary>Can anyone pay to boost their TandaHBS score?</summary><p>No. TandaHBS has zero paywalls and zero paid boosts. $TANDA never buys standing and never enters checkout.</p></details>
+  <details class="v3-row"><summary>What happens if a wallet is flagged by an explicit security registry?</summary><p>Confirmed registry vetoes clamp immediately to 0/100 Blocked ($0 Cap) Quarantined, collapsing the 8-axis radar polygon to the center origin. Upstream RPC lag never triggers a false quarantine.</p></details>
+  <details class="v3-row"><summary>Are TandaSave deposits currently enabled on the web?</summary><p>TandaSave displays live read-only Variable Reserve Rate telemetry and projections in Preview Mode while NEXT_PUBLIC_SAVE_WRITES_LIVE remains off.</p></details>
+</section>
+
+<footer class="sig" data-testid="page-signature-footer">~brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi.com</a> · <a href="/">Overview</a> · <a href="/trust/">Trust</a> · <a href="/proofs/">Proofs</a> · <a href="/whitepaper/">Whitepaper</a> · <a href="mailto:tandabill-support@agentmail.to">Support</a> · <a href="https://fluxnimbusai.com/mcp" rel="noopener">MCP 1.1.0</a></footer>
+</main>
+<script>(function(){
+fetch("/api/live-status",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+var ms=d&&d.morpho_save;if(!ms)return;
+var rt=document.getElementById("learn-save-rate"),ut=document.getElementById("learn-save-utc");
+if(rt&&ms.headlineMetric)rt.textContent=ms.headlineMetric;
+if(ut&&ms.utcStamp)ut.textContent=ms.utcStamp;
+}).catch(function(){});
+var mq=window.matchMedia("(min-width:960px)"),nv=document.getElementById("site-menu");
+function sn(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility())nv.hidePopover()}
+if(mq.addEventListener)mq.addEventListener("change",sn);
+})();</script>
+</body>
+</html>

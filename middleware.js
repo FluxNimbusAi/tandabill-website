@@ -101,6 +101,14 @@ var ROUTES = {
     "Symbolic behavioral trust architecture, Five Ethical Axioms, Aggregate Concurrent PSTI reservation locks, World ID 4.0 recovery dignity, and `TrustLeaseV2` capacity leases (`0` Part-1 private weights exposed).",
     "- **Web Reader:** https://tandabill.world/monograph/",
   ].join("\n"),
+  "/learn": [
+    "# TandaBill Learn: Reserve Vault Mechanics & TandaNomics v3.1",
+    "",
+    "Companion deep dive for app.tandabill.world/learn and /save.",
+    "- **Reserves (`#reserves`):** https://tandabill.world/learn/#reserves (non-custodial Chain-480 Morpho Re7 USDC & Re7 WLD vaults, 0% principal fee, variable live rates, instant exit subject to liquid availability).",
+    "- **TandaNomics v3.1 (`#tandanomics`):** https://tandabill.world/learn/#tandanomics (40% Kaizen / 35% Diverse Escrow / 25% TandaSave Phase 1 off-chain recognition, 33,000,000 fixed cap, TRAIN-2 PAUSED_NO_GO).",
+    "- **WhitePaper v1.1 & PoC Kaizen Drawer:** https://tandabill.world/whitepaper/",
+  ].join("\n"),
   "/v3-flagship": [
     "# TandaBill V3 Trust & Fair Cap Simulator",
     "",

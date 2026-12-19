@@ -1,22 +1,177 @@
 {
- "schema": "tanda-bill-snapshot/v1",
- "generated_utc": "2026-12-08T00:15:00Z",
- "snapshot_block": 38666680,
- "source": "proofs/mainnet480_settlement_receipts.json + proofs/mainnet480_d1_refund_receipt.json (Chain-480 block 38666680)",
- "bills_created": [
-  "0x409553ad09660a2b500be7bef563158e0d714f7f",
-  "0x5dbda2c3270377fa6b2552c8d09a51dcc67112ca",
-  "0x5e041ca9da3eda63ef65b68aec037e0eaee7a07f",
-  "0xabe5154c7dab3ef075abf656f4becabbd554208e",
-  "0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f",
-  "0xc0901cfd785c31dcb7c4f93620f46ead11910222",
-  "0xcdcf3689dcd5ec478967a757e48945f38ae2d733",
-  "0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe"
- ],
- "bills_settled": [
-  "0xabe5154c7dab3ef075abf656f4becabbd554208e",
-  "0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f",
-  "0xc0901cfd785c31dcb7c4f93620f46ead11910222",
-  "0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe"
- ]
+  "schema": "tanda-bill-snapshot/v1",
+  "generated_utc": "2026-12-19T15:22:03Z",
+  "snapshot_block": 39179029,
+  "source": "tanda-miniapp origin/snapshots:bill_snapshot.json (World Chain 480)",
+  "bills_created": [
+    "0x0cddc50b30d3f300e03324b83fdd8574f086a2fd",
+    "0x409553ad09660a2b500be7bef563158e0d714f7f",
+    "0x5dbda2c3270377fa6b2552c8d09a51dcc67112ca",
+    "0x5e041ca9da3eda63ef65b68aec037e0eaee7a07f",
+    "0x7ba9a0e4d5f3bef62b656904df7d51fa1e21dd49",
+    "0xabe5154c7dab3ef075abf656f4becabbd554208e",
+    "0xaf224be2244653e56bdd1cb708869b3c70cfbd02",
+    "0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f",
+    "0xc0901cfd785c31dcb7c4f93620f46ead11910222",
+    "0xcdcf3689dcd5ec478967a757e48945f38ae2d733",
+    "0xdbe352ea759e53f4ef93041799b8cec4907cc31d",
+    "0xf38115a3747c2e5e07ecb775313e232987c7e2e1",
+    "0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe"
+  ],
+  "bills_settled": [
+    "0x0cddc50b30d3f300e03324b83fdd8574f086a2fd",
+    "0x409553ad09660a2b500be7bef563158e0d714f7f",
+    "0x5e041ca9da3eda63ef65b68aec037e0eaee7a07f",
+    "0x7ba9a0e4d5f3bef62b656904df7d51fa1e21dd49",
+    "0xabe5154c7dab3ef075abf656f4becabbd554208e",
+    "0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f",
+    "0xc0901cfd785c31dcb7c4f93620f46ead11910222",
+    "0xcdcf3689dcd5ec478967a757e48945f38ae2d733",
+    "0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe"
+  ],
+  "records": [
+    {
+      "bill_id": "0x0cddc50b30d3f300e03324b83fdd8574f086a2fd",
+      "creator": "0x4edc9dd38117702303fb78ab0db8118b28ccfcd1",
+      "status": "executed",
+      "token": "0x2cfc85d8e48f8eab294be644d9e25c3030863003",
+      "amount_units": 500000000000000000,
+      "seat_count": 1,
+      "settled_at": "2026-12-19T15:10:21Z",
+      "tx_hash": "0x44e607f608812735a2ff76ca3acdb7860cb16e3484eefe9eb9ace9d76d6e7f5b",
+      "protocol_canary": true
+    },
+    {
+      "bill_id": "0x409553ad09660a2b500be7bef563158e0d714f7f",
+      "creator": "0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",
+      "status": "refunded",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": null,
+      "seat_count": 2,
+      "settled_at": null,
+      "tx_hash": "0xbbc092a9bf378f2ce5dd622be76516332ad2741c6171e3a37de75d098c15f4cc",
+      "protocol_canary": false
+    },
+    {
+      "bill_id": "0x5dbda2c3270377fa6b2552c8d09a51dcc67112ca",
+      "creator": "0x31509269cfd3c227f5a7b2640bc03bd1da44084f",
+      "status": "open",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": null,
+      "seat_count": 2,
+      "settled_at": null,
+      "tx_hash": "0xb4eb383f2a9c755887eb4349950f75957cf0f20a9cbc1a8bedce8a04e6667720",
+      "protocol_canary": false
+    },
+    {
+      "bill_id": "0x5e041ca9da3eda63ef65b68aec037e0eaee7a07f",
+      "creator": "0x31509269cfd3c227f5a7b2640bc03bd1da44084f",
+      "status": "executed",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": null,
+      "seat_count": 2,
+      "settled_at": "2026-12-08T12:43:25Z",
+      "tx_hash": "0x821e2ebf5124b3c689359463fe1f44ce72c9e1593b041aa9ca088ffcd06c730f",
+      "protocol_canary": false
+    },
+    {
+      "bill_id": "0x7ba9a0e4d5f3bef62b656904df7d51fa1e21dd49",
+      "creator": "0x3339c511143da4c1654d6a5210a1bbacfa10e1f3",
+      "status": "executed",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": 200000,
+      "seat_count": 1,
+      "settled_at": "2026-12-19T07:55:27Z",
+      "tx_hash": "0xecbba07118c2f0ef803f6c928fbf9a3125763cf5254b25d3c4730da197c841f2",
+      "protocol_canary": true
+    },
+    {
+      "bill_id": "0xabe5154c7dab3ef075abf656f4becabbd554208e",
+      "creator": "0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",
+      "status": "executed",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": 50000,
+      "seat_count": 2,
+      "settled_at": "2026-12-04T15:44:01Z",
+      "tx_hash": "0x99d22267d264d6323977d60ac50dfb347c4728e48224d9a65f57710d67a48384",
+      "protocol_canary": false
+    },
+    {
+      "bill_id": "0xaf224be2244653e56bdd1cb708869b3c70cfbd02",
+      "creator": "0x3339c511143da4c1654d6a5210a1bbacfa10e1f3",
+      "status": "open",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": null,
+      "seat_count": 2,
+      "settled_at": null,
+      "tx_hash": "0x3d0bf16a95b3b85745549a2b80890b2d68896b678752fb2d63ae440bc24e7c90",
+      "protocol_canary": true
+    },
+    {
+      "bill_id": "0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f",
+      "creator": "0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",
+      "status": "executed",
+      "token": "0x2cfc85d8e48f8eab294be644d9e25c3030863003",
+      "amount_units": 100000000000000000,
+      "seat_count": 2,
+      "settled_at": "2026-12-04T15:44:57Z",
+      "tx_hash": "0x3aeda84d7d499c95fd78c51907878555bd32ffdae8fd64ac1926547401b7cec3",
+      "protocol_canary": false
+    },
+    {
+      "bill_id": "0xc0901cfd785c31dcb7c4f93620f46ead11910222",
+      "creator": "0xf76b2c6ea85c30ef3562b471a1e33c8d57786d5f",
+      "status": "executed",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": 250000,
+      "seat_count": 2,
+      "settled_at": "2026-12-05T23:46:09Z",
+      "tx_hash": "0xe6b7947859b0a8fc9b9f87ef7732a0925da65f7c8feb0a2abddb1f5fe1aa9d7b",
+      "protocol_canary": false
+    },
+    {
+      "bill_id": "0xcdcf3689dcd5ec478967a757e48945f38ae2d733",
+      "creator": "0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",
+      "status": "refunded",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": null,
+      "seat_count": 2,
+      "settled_at": null,
+      "tx_hash": "0x1656932a520dff7697d6e75ea4809299e5c8c2263a198260f82f797f36ff6ecf",
+      "protocol_canary": false
+    },
+    {
+      "bill_id": "0xdbe352ea759e53f4ef93041799b8cec4907cc31d",
+      "creator": "0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",
+      "status": "open",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": null,
+      "seat_count": 2,
+      "settled_at": null,
+      "tx_hash": "0x0aadd216f95c3b362d5c6abfde90e064f146e594543264dffb38a6c389f51374",
+      "protocol_canary": false
+    },
+    {
+      "bill_id": "0xf38115a3747c2e5e07ecb775313e232987c7e2e1",
+      "creator": "0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",
+      "status": "open",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": null,
+      "seat_count": 3,
+      "settled_at": null,
+      "tx_hash": "0x1c588ab92d3bb9c53948ecb792aea1e956f676e017a796ef83dc440dc50ecdd3",
+      "protocol_canary": false
+    },
+    {
+      "bill_id": "0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe",
+      "creator": "0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",
+      "status": "refunded",
+      "token": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+      "amount_units": null,
+      "seat_count": 2,
+      "settled_at": null,
+      "tx_hash": "0xe562b43fe061ff66fda688e30e0a8d960c2c3df9cd40d1e293e7478c8a76e6b5",
+      "protocol_canary": false
+    }
+  ]
 }
