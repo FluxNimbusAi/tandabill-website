@@ -47,6 +47,10 @@
     {
       "source": "/AUTH.md",
       "destination": "/auth.md"
+    },
+    {
+      "source": "/api/badge/:wallet",
+      "destination": "/api/badge?wallet=:wallet"
     }
   ],
   "headers": [
@@ -274,6 +278,19 @@
         {
           "key": "Vary",
           "value": "Accept"
+        }
+      ]
+    },
+    {
+      "source": "/api/badge(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Expose-Headers",
+          "value": "X-TandaHBS-Verified-Floor, X-TandaHBS-Floor-Basis, X-TandaHBS-Floor-Digest, X-TandaHBS-Band, X-TandaHBS-Role, X-TandaHBS-Degraded, X-TandaHBS-Quarantined"
         }
       ]
     }
