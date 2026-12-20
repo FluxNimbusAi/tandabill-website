@@ -1,7 +1,7 @@
 export const config = {
   runtime: "edge",
   matcher: [
-    "/((?!api/|assets/|audits/|bridge/|docs/|references/|scripts/|well-known/|\\.well-known/|skills/|favicon\\.|robots\\.txt|sitemap\\.xml|llms\\.txt|agents\\.md|auth\\.md|AUTH\\.md|pricing\\.md|SECURITY\\.md|README\\.md).*)",
+    "/((?!api/|assets/|audits/|bridge/|docs/|references/|scripts/|well-known/|\\.well-known/|skills/|packages/|favicon\\.|robots\\.txt|sitemap\\.xml|llms\\.txt|agents\\.md|auth\\.md|AUTH\\.md|pricing\\.md|SECURITY\\.md|README\\.md).*)",
   ],
 };
 
@@ -119,8 +119,30 @@ var ROUTES = {
   ].join("\n"),
 };
 
+var INVITE_LANGS = { es: true, pt: true, id: true };
+
+// TBv3.2_Pass3.12d LocaleFix: /invite/?lang=es|pt|id serves the pre-rendered
+// static copy (scripts/build_invite_locales.py) so crawlers and unfurlers get
+// localized HTML without running the inline script. URL stays unchanged.
+export function inviteLocaleRewrite(urlString) {
+  var url = new URL(urlString);
+  if (normPath(url.pathname) !== "/invite") return null;
+  var lang = (url.searchParams.get("lang") || "").toLowerCase();
+  if (!INVITE_LANGS[lang]) return null;
+  return new URL("/invite/" + lang + "/" + url.search, url.origin).toString();
+}
+
 export default function middleware(request) {
   if (!prefersMarkdown(request.headers.get("accept"))) {
+    var localized = inviteLocaleRewrite(request.url);
+    if (localized) {
+      return new Response(null, {
+        headers: {
+          "x-middleware-rewrite": localized,
+          "Vary": "Accept",
+        },
+      });
+    }
     return new Response(null, {
       headers: {
         "x-middleware-next": "1",
