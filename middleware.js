@@ -1,7 +1,7 @@
 export const config = {
   runtime: "edge",
   matcher: [
-    "/((?!api/|assets/|audits/|bridge/|docs/|references/|scripts/|well-known/|\\.well-known/|skills/|favicon\\.|robots\\.txt|sitemap\\.xml|llms\\.txt|agents\\.md|SECURITY\\.md|README\\.md).*)",
+    "/((?!api/|assets/|audits/|bridge/|docs/|references/|scripts/|well-known/|\\.well-known/|skills/|favicon\\.|robots\\.txt|sitemap\\.xml|llms\\.txt|agents\\.md|auth\\.md|AUTH\\.md|pricing\\.md|SECURITY\\.md|README\\.md).*)",
   ],
 };
 
@@ -154,9 +154,12 @@ export default function middleware(request) {
       "- **Trust Console:** https://tandabill.world/trust/",
       "- **Chain Proofs:** https://tandabill.world/proofs/",
       "- **Protected QR Invite Hub:** https://tandabill.world/invite/",
-      "- **WhitePaper v1.0:** https://tandabill.world/whitepaper/",
+      "- **WhitePaper v1.1:** https://tandabill.world/whitepaper/",
       "- **Monograph Part 2:** https://tandabill.world/monograph/",
       "- **Agents Playbook (`agents.md`):** https://tandabill.world/agents.md",
+      "- **Auth Guide (`auth.md`):** https://tandabill.world/auth.md",
+      "- **Pricing (`pricing.md`):** https://tandabill.world/pricing.md",
+      "- **ARD v0.91 Manifest:** https://tandabill.world/.well-known/ard.json",
       "- **Streamable HTTP MCP:** https://fluxnimbusai.com/mcp",
     ].join("\n") + "\n",
     {
