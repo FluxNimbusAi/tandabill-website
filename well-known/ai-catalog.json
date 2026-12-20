@@ -1,0 +1,97 @@
+{
+  "schema_version": "ai-catalog/v1",
+  "specVersion": "0.9",
+  "publisher": "FluxNimbusAi",
+  "homepage": "https://tandabill.world/",
+  "host": {
+    "displayName": "TandaBill",
+    "documentationUrl": "https://tandabill.world/"
+  },
+  "mcp_servers": [
+    {
+      "name": "tandahbs-trust-bureau",
+      "server_card": "https://fluxnimbusai.com/.well-known/mcp/server-card.json",
+      "endpoint": "https://fluxnimbusai.com/mcp",
+      "transport": "streamable-http",
+      "authentication": "none"
+    }
+  ],
+  "agent_cards": [
+    "https://tandabill.world/.well-known/agent.json",
+    "https://app.tandabill.world/.well-known/agent.json",
+    "https://fluxnimbusai.com/.well-known/agent.json"
+  ],
+  "agents_md": [
+    "https://tandabill.world/agents.md",
+    "https://fluxnimbusai.com/agents.md"
+  ],
+  "comparison_matrix": "https://tandabill.world/trust/#protocol-comparison",
+  "skills_index": "https://tandabill.world/.well-known/agent-skills/index.json",
+  "openapi": "https://fluxnimbusai.com/openapi.json",
+  "llms_txt": "https://tandabill.world/llms.txt",
+  "auth_md": "https://tandabill.world/auth.md",
+  "pricing_md": "https://tandabill.world/pricing.md",
+  "ard": "https://tandabill.world/.well-known/ard.json",
+  "entries": [
+    {
+      "identifier": "urn:air:tandabill.world:site:home",
+      "displayName": "TandaBill Consumer Front Door",
+      "type": "text/html",
+      "url": "https://tandabill.world/",
+      "description": "Zero-paywall consumer entry point for non-custodial World Chain 480 group bill escrow ($0.00 fee) and 6-chain TandaHBS standing checks.",
+      "tags": ["escrow", "consumer", "worldchain", "zero-fee"],
+      "trustManifest": {
+        "identity": "https://tandabill.world",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:tandabill.world:site:trust",
+      "displayName": "TandaHBS On-Chain Behavioral Analytics Console",
+      "type": "text/html",
+      "url": "https://tandabill.world/trust/",
+      "description": "Keyless 6-chain wallet standing scanner, 8-axis radar explorer, protocol comparison matrix, and portable 380x88 SVG shield generator.",
+      "tags": ["trust", "analytics", "multichain", "badge"],
+      "trustManifest": {
+        "identity": "https://tandabill.world",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:tandabill.world:site:proofs",
+      "displayName": "World Chain 480 Non-Custodial Escrow Proofs",
+      "type": "text/html",
+      "url": "https://tandabill.world/proofs/",
+      "description": "Verified Chain-480 contract proofs, live bill ledger, and permissionless 72-hour self-rescue verification.",
+      "tags": ["proofs", "worldchain", "escrow", "non-custodial"],
+      "trustManifest": {
+        "identity": "https://tandabill.world",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:tandabill.world:docs:whitepaper",
+      "displayName": "$TANDA WhitePaper v1.1 and Four-Era Consensus Thesis",
+      "type": "text/html",
+      "url": "https://tandabill.world/whitepaper/",
+      "description": "Canonical specification uniting the Four-Era Consensus Thesis (PoW to PoS to PoH to PoC) with TandaNomics v3.1 (40% Kaizen, 35% Diverse Escrow, 25% TandaSave, 0% Founder).",
+      "tags": ["whitepaper", "poc", "tandanomics", "governance"],
+      "trustManifest": {
+        "identity": "https://tandabill.world",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:tandabill.world:mcp:tandahbs-v1",
+      "displayName": "TandaHBS Streamable HTTP MCP Server (1.1.0)",
+      "type": "application/mcp-server-card+json",
+      "url": "https://fluxnimbusai.com/.well-known/mcp/server-card.json",
+      "description": "Keyless Streamable HTTP MCP 1.1.0 server exposing 8 read-only analytics and split preparation tools.",
+      "tags": ["mcp", "trust", "escrow", "read-only"],
+      "trustManifest": {
+        "identity": "https://fluxnimbusai.com",
+        "identityType": "https"
+      }
+    }
+  ]
+}

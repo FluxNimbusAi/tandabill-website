@@ -33,8 +33,20 @@
       "destination": "/well-known/agent.json"
     },
     {
+      "source": "/.well-known/ard.json",
+      "destination": "/well-known/ard.json"
+    },
+    {
+      "source": "/.well-known/ai-catalog.json",
+      "destination": "/well-known/ai-catalog.json"
+    },
+    {
       "source": "/.well-known/agent-skills/index.json",
       "destination": "/well-known/agent-skills/index.json"
+    },
+    {
+      "source": "/AUTH.md",
+      "destination": "/auth.md"
     }
   ],
   "headers": [
@@ -77,6 +89,10 @@
         {
           "key": "Vary",
           "value": "Accept"
+        },
+        {
+          "key": "Link",
+          "value": "</.well-known/ard.json>; rel=\"ard\", </.well-known/agent.json>; rel=\"describedby\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </pricing.md>; rel=\"describedby\"; type=\"text/markdown\", </llms.txt>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\""
         }
       ]
     },
@@ -86,6 +102,24 @@
         {
           "key": "Access-Control-Allow-Origin",
           "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/ard.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/ai-catalog.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
         }
       ]
     },
@@ -104,6 +138,45 @@
     },
     {
       "source": "/agents.md",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/auth.md",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/AUTH.md",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/pricing.md",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",
