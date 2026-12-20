@@ -73,7 +73,7 @@ def main() -> int:
             violations.append(f"{rel}: REDACTED numeric band progression tuple (3/2, 10/4, 25/8, 60/15) exposed")
         if live_id in text:
             ids = set(re.findall(r"app_[a-f0-9]{32}", text))
-            bad_ids = ids - {live_id} - set(retired)
+            bad_ids = ids.difference({live_id}, SSOT.get("portal_anchor_ids", []), retired)
             for b in sorted(bad_ids):
                 violations.append(f"{rel}: unknown miniapp id {b[:12]}.. (SSOT single-value law)")
     if violations:

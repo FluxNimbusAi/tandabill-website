@@ -1,6 +1,6 @@
 :root {
   color-scheme: dark;
-  --nl-bg: #090b10;
+  --nl-bg: #070A10;
   --nl-surface: #111520;
   --nl-surface-raised: #171c2b;
   --nl-border: rgba(255, 255, 255, 0.12);
@@ -9,8 +9,8 @@
   --nl-blue: #3ec8ff;
   --nl-pink: #ff3e7f;
   --nl-mint: #34d399;
-  --nl-amber: #f59e0b;
-  --nl-cta-ink: #090b10;
+  --nl-amber: #F7931A;
+  --nl-cta-ink: #070A10;
   --bg: var(--nl-bg);
   --surface: var(--nl-surface);
   --surface-alt: rgba(255, 255, 255, 0.035);

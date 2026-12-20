@@ -11,20 +11,30 @@
   },
   "version": "1.1.0",
   "authentication": {
-    "schemes": ["none"]
+    "schemes": [
+      "none"
+    ]
   },
-  "defaultInputModes": ["text/plain", "application/json"],
-  "defaultOutputModes": ["text/html", "text/markdown", "application/json"],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/html",
+    "text/markdown",
+    "application/json"
+  ],
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
     "stateTransitionHistory": false,
     "extensions": [
       {
-        "uri": "https://fluxnimbusai.com/extensions/tandahbs-poc/v1",
+        "uri": "https://tandabill.world/.well-known/tandahbs-poc-v1.json",
         "description": "TandaHBS Proof of Contribution standing: bureau verified floor, EIP-712 TrustAttestationV2 leases, and recoverable auth-required handling.",
         "required": false,
         "params": {
+          "spec_url": "https://tandabill.world/.well-known/tandahbs-poc-v1.json",
           "bureau_url": "https://tandabill.world/trust/",
           "standing_endpoint": "https://fluxnimbusai.com/api/wallet-behavior",
           "verification_header": "X-TandaHBS-Verified-Floor",
@@ -66,21 +76,34 @@
     "mcp_streamable_http": "https://fluxnimbusai.com/mcp",
     "mcp_server_card": "https://fluxnimbusai.com/.well-known/mcp/server-card.json",
     "openapi": "https://fluxnimbusai.com/openapi.json",
-    "support_center": "mailto:tandabill-support@agentmail.to"
+    "support_center": "mailto:tandabill-support@agentmail.to",
+    "badge_api": "https://tandabill.world/api/badge"
   },
   "governance": {
     "chain_id": 480,
-    "world_miniapp_id": "app_d3f03e8bce15b7c4580069bf4ea882c2",
+    "world_miniapp_id": "app_e691f66620f3537878f639160a0e31f7",
     "world_id_version": "v4",
     "tandahbs_version": "v3.1",
     "protocol_fee_bps": 0,
     "founder_excluded": "0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",
-    "tokens": ["USDC", "WLD"],
-    "app_tabs": ["Home", "Save", "New", "Learn", "Profile"],
+    "tokens": [
+      "USDC",
+      "WLD"
+    ],
+    "app_tabs": [
+      "Home",
+      "Save",
+      "New",
+      "Learn",
+      "Profile"
+    ],
     "tandasave_morpho": {
       "non_custodial": true,
       "chain_id": 480,
-      "vaults": ["Re7 USDC", "Re7 WLD"],
+      "vaults": [
+        "Re7 USDC",
+        "Re7 WLD"
+      ],
       "principal_fee_bps": 0,
       "paid_boosts": false,
       "variable_apy_honesty": true
@@ -107,28 +130,93 @@
   },
   "skills": [
     {
-      "id": "tandabill_prepare_escrow_split",
-      "name": "Prepare Fair TandaBill Escrow Split",
-      "description": "Recommend single non-custodial World Chain 480 escrow or comfort-capped tranches at $0.00 protocol fee in USDC or WLD with 72h self-rescue.",
-      "tags": ["escrow", "usdc", "wld", "worldchain", "chain-480"]
-    },
-    {
       "id": "tandahbs_check_wallet",
       "name": "Check 6-Chain Wallet Trust Score and Fair Escrow Guideline",
       "description": "Evaluate any World @username or 0x address across 6 EVM chains with zero API keys, returning TandaHBS standing, wash-loop posture, and comfort limits.",
-      "tags": ["trust-score", "worldchain", "kyc-free", "behavioral-analytics"]
+      "tags": [
+        "trust-score",
+        "worldchain",
+        "kyc-free",
+        "behavioral-analytics"
+      ]
     },
     {
-      "id": "tandahbs_verify_trust_attestation",
-      "name": "Verify Cryptographic EIP-712 TrustAttestation Receipt",
-      "description": "Stateless pre-payment verification for signed TandaHBS EIP-712 TrustAttestationV2 (v4) receipts via POST https://app.tandabill.world/api/verify-receipt.",
-      "tags": ["eip-712", "x402", "attestation", "verification"]
+      "id": "tandahbs_compare_wallets",
+      "name": "Compare Two Wallets Side by Side",
+      "description": "Compare two counterparties before splitting bills or delegating an escrow.",
+      "tags": [
+        "comparison",
+        "counterparty",
+        "usdc",
+        "wld"
+      ]
+    },
+    {
+      "id": "tandabill_prepare_escrow_split",
+      "name": "Prepare Fair TandaBill Escrow Split",
+      "description": "Recommend single non-custodial World Chain 480 escrow or comfort-capped tranches at $0.00 protocol fee in USDC or WLD with 72h self-rescue.",
+      "tags": [
+        "escrow",
+        "usdc",
+        "wld",
+        "worldchain",
+        "chain-480"
+      ]
+    },
+    {
+      "id": "tandabill_code_is_code_facts",
+      "name": "Inspect Chain-480 Contracts and Founder Neutrality Facts",
+      "description": "Return immutable World Chain 480 contract addresses (Factory, Impl, Router, Permit2), FounderExcluded pin facts, and free quota limits.",
+      "tags": [
+        "contracts",
+        "worldchain",
+        "chain-480",
+        "founder-excluded"
+      ]
+    },
+    {
+      "id": "tandabill_cyoa_quest_invite",
+      "name": "Share Learn Hub Walkthrough and Feedback Schema",
+      "description": "Return the no-wallet walkthrough URL and zero-auth /api/ce-kaizen UX feedback contract for human or agent testers.",
+      "tags": [
+        "onboarding",
+        "testing",
+        "kaizen",
+        "no-wallet"
+      ]
     },
     {
       "id": "tandahbs_plan_standing_and_river_utility",
       "name": "Plan TandaHBS Standing and Community River Utility",
       "description": "Map 33M fixed-cap $TANDA TandaNomics v3.1 rules (40% Kaizen, 35% Diverse Escrow, 25% TandaSave, 0% Founder via FounderExcluded(), TRAIN-2 PAUSED_NO_GO) and $0.00 checkout separation.",
-      "tags": ["poc", "tanda-river", "anti-wash", "zero-fee"]
+      "tags": [
+        "poc",
+        "tanda-river",
+        "anti-wash",
+        "zero-fee"
+      ]
+    },
+    {
+      "id": "tandahbs_evaluate_circle_readiness",
+      "name": "Evaluate 2 to 8 Seat Circle Readiness",
+      "description": "Pre-check any 2 to 8 wallet TandaBill circle for weakest-link single-bill comfort, effective independent seats, and milestone split guidance.",
+      "tags": [
+        "circle-oracle",
+        "multi-seat",
+        "psti",
+        "escrow"
+      ]
+    },
+    {
+      "id": "tandahbs_verify_trust_attestation",
+      "name": "Verify Cryptographic EIP-712 TrustAttestation Receipt",
+      "description": "Stateless pre-payment verification for signed TandaHBS EIP-712 TrustAttestationV2 (v4) receipts via POST https://fluxnimbusai.com/api/verify-receipt or https://app.tandabill.world/api/verify-receipt.",
+      "tags": [
+        "eip-712",
+        "x402",
+        "attestation",
+        "verification"
+      ]
     }
   ]
 }
