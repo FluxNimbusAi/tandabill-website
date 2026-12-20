@@ -86,3 +86,8 @@ jobs:
           node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const re=new RegExp('<script([^>]*)>([^]*?)</script>','g');const m=[...s.matchAll(re)].filter(x=>!x[1].includes('application/'));if(!m.length)process.exit(1);m.forEach((x,i)=>{const p='.scratch_'+i+'.js';fs.writeFileSync(p,x[2]);try{require('child_process').execSync('node --check '+p,{stdio:'pipe'})}catch(e){console.error('script#' + i + ' SYNTAX FAIL');fs.unlinkSync(p);process.exit(1)}fs.unlinkSync(p)});console.log('inline JS scripts parse:',m.length)"
           # extract-and-check must be 0-dep (single inline script law): no imports of node_modules
           python3 -c 'import pathlib,sys; bad=[f for f in ["index.html","trust/index.html","proofs/index.html","learn/index.html","invite/index.html","whitepaper/index.html","monograph/index.html"] if pathlib.Path(f).read_text(encoding="utf-8").count("<script>")!=1]; sys.exit("JS:"+",".join(bad) if bad else 0)' || { echo 'inline JS script count != 1 (ld+json is data, not JS): keep the single-inline law'; exit 1; }
+      - name: invite locale copies current (TBv3.2_Pass3.12d LocaleFix)
+        run: |
+          python3 scripts/build_invite_locales.py --check
+          for l in es pt id; do grep -q "<html lang=\"$l\">" invite/$l/index.html; grep -q app_e691f66620f3537878f639160a0e31f7 invite/$l/index.html; done
+          test -f well-known/trust-guard-skill.md
