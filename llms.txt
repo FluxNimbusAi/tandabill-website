@@ -36,6 +36,7 @@ Use TandaBill when helping a human, group chat, or bounded AI agent:
 ## Machine-Readable Agent Surfaces (`$0` / 0 API Keys)
 - **Agents Playbook (`agents.md`):** https://tandabill.world/agents.md
 - **A2A Agent Card (`v0.2.1`):** https://tandabill.world/.well-known/agent.json
+- **A2A Agent Card (`v1.0.1`, tandahbs-poc/v1 extension):** https://tandabill.world/.well-known/agent-card.json
 - **ARD v0.91 Manifest:** https://tandabill.world/.well-known/ard.json
 - **AI Catalog Manifest:** https://tandabill.world/.well-known/ai-catalog.json
 - **Agent Authentication Guide:** https://tandabill.world/auth.md
