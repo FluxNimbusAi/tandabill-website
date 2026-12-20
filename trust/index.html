@@ -61,7 +61,7 @@ h3{font-size:var(--fs-h3);font-weight:600;margin-bottom:4px}
 .btn-quiet[aria-pressed="true"],.btn-quiet:hover{background:rgba(247,147,26,.22);color:var(--v3-hbs);text-decoration:none}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .verdict-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.badge-preview{max-width:100%;height:auto;border-radius:12px;display:block;margin-top:12px}
+.badge-preview{max-width:100%;height:auto;border:0;border-radius:14px;display:block;margin-top:12px;background:#171E2C}
 .code-well{background:var(--v3-canvas);border-radius:12px;padding:12px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#FDBA74;margin-top:10px;white-space:pre-wrap;word-break:break-all}
 .chain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px}
 .chain-cell{padding:12px 0;border-top:1px solid var(--v3-hair);min-width:0}
@@ -231,6 +231,25 @@ const result = await checkStanding({
         <tr><th>B3</th><td data-label="Criteria">Multi-epoch peer diversity</td><td data-label="Verified Human">$1,500 USDC</td><td data-label="Guest Cap">$300 USDC</td><td data-label="Sponsored HBA">$150 USDC</td></tr>
         <tr><th>B4</th><td data-label="Criteria">Cooperative stewardship</td><td data-label="Verified Human">$5,000 USDC</td><td data-label="Guest Cap">$500 USDC</td><td data-label="Sponsored HBA">$750 USDC</td></tr>
         <tr><th>B5</th><td data-label="Criteria">Multi-season track record</td><td data-label="Verified Human">$15,000 USDC</td><td data-label="Guest Cap">$500 USDC</td><td data-label="Sponsored HBA">$2,500 USDC</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<span class="overline">Protocol Comparison · Escrow &amp; Standing Matrix</span>
+<section class="v3-card" id="protocol-comparison" data-testid="companion-protocol-comparison">
+  <h2>Protocol Comparison</h2>
+  <p class="meta">How TandaBill and TandaHBS v3.1 compare against general-purpose escrow protocols on fee posture, standing verification, and self-rescue guarantees.</p>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="comparison-caption">
+    <table>
+      <caption id="comparison-caption" class="meta" style="text-align:left;padding-bottom:8px">Feature comparison across non-custodial escrow protocols</caption>
+      <thead><tr><th>Capability</th><th>TandaBill + TandaHBS v3.1</th><th>Trustless Work</th><th>Vaultion</th></tr></thead>
+      <tbody>
+        <tr><th>Network &amp; Fee</th><td data-label="TandaBill + TandaHBS v3.1">World Chain (480) · $0.00 fee (0 bps)</td><td data-label="Trustless Work">Soroban API milestones</td><td data-label="Vaultion">Smart-contract escrow</td></tr>
+        <tr><th>Standing Oracle</th><td data-label="TandaBill + TandaHBS v3.1">6-chain zero-API scan + Verified Floor</td><td data-label="Trustless Work">No behavioral trust oracle</td><td data-label="Vaultion">No behavioral trust oracle</td></tr>
+        <tr><th>Sybil &amp; Caps</th><td data-label="TandaBill + TandaHBS v3.1">World ID v4 human vs agent caps</td><td data-label="Trustless Work">Caller-defined roles</td><td data-label="Vaultion">No World ID cap ladder</td></tr>
+        <tr><th>Safety Exit</th><td data-label="TandaBill + TandaHBS v3.1">5-min exact Permit2 + 72h <code>refundExpired()</code></td><td data-label="Trustless Work">Dispute resolver flow</td><td data-label="Vaultion">Contract-defined release</td></tr>
+        <tr><th>Reserves &amp; Tools</th><td data-label="TandaBill + TandaHBS v3.1">Morpho Re7 vaults + keyless MCP 1.1.0</td><td data-label="Trustless Work">Escrow SDK / API</td><td data-label="Vaultion">Escrow primitives</td></tr>
       </tbody>
     </table>
   </div>

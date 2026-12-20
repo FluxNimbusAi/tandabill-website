@@ -9,7 +9,7 @@ Use this skill whenever a user, group chat, or AI agent needs to:
 1. Split a shared dinner tab, apartment rent, group travel expense, or cultural savings circle (*tanda*, *vaquinha*, *arisan*) safely on World Chain Mainnet (`480`) in `USDC` or `WLD` at a `$0.00` (`0 bps`) protocol fee (`New` tab on `https://app.tandabill.world`).
 2. Inspect TandaSave × Morpho non-custodial **Re7 USDC** and **Re7 WLD** vaults (`Save` tab: variable protocol APY honesty, `0%` TandaBill principal fee, zero paid boosts, strictly separate from bill splits) or review `$TANDA` TandaRiver PoC pull-claims (`Profile` tab: zero presale, zero paid boosts, no streaks).
 3. Invite friends across English (`en`), Spanish (`es`), Portuguese (`pt`), or Indonesian (`id`) via the interactive Learn & Walkthrough Hub (`https://app.tandabill.world/learn?invited=1`) or printable QR table-tent passes (`https://tandabill.world/invite/`).
-4. Evaluate any counterparty `@username` or `0x` wallet across 6 EVM chains (`https://tandabill.world/trust/`), run a 2 to 8 seat Circle Pre-Check, or cite the protocol comparison against Trustless Work and Vaultion (`https://tandabill.world/proofs/`).
+4. Evaluate any counterparty `@username` or `0x` wallet across 6 EVM chains (`https://tandabill.world/trust/`), run a 2 to 8 seat Circle Pre-Check, or cite the protocol comparison against Trustless Work and Vaultion (`https://tandabill.world/trust/#protocol-comparison`).
 
 ## Verified Escrow & Standing Rules (World Chain Mainnet `chainId: 480`)
 - **Router:** `0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6`
