@@ -1,0 +1,192 @@
+{
+  "version": "3.3",
+  "edition": "2027 Go-To-Market Cornerstone Edition",
+  "card": "KTP_WP2027_V33_GTM_Wave.12_LivingWhitepaperV33",
+  "wave": "WAVE_WP2027_V33_GTM",
+  "generated_utc": "2026-12-21T19:45:00Z",
+  "golden_source": "docs/TANDA_WHITEPAPER_2027_GOLDEN.md",
+  "sovereign_trinity": {
+    "founder_poh_og": {
+      "address": "0xb3d6c7745D84bCD845dbbc996994fE698Dd171F8",
+      "tanda_balance_forever": 0,
+      "standing_floor": "50.0",
+      "band": "B1",
+      "wld_commercial_beneficiary_chain_480": true
+    },
+    "flux_standby_canary": {
+      "address": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+      "tanda_balance_forever": 0,
+      "attester_status": "STANDBY"
+    },
+    "nimbus_active_attester": {
+      "address": "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1",
+      "tanda_balance_forever": 0,
+      "attester_status": "ACTIVE",
+      "role": "paradiso_evaluator"
+    }
+  },
+  "canon": {
+    "total_genesis_tanda": 33000000.0,
+    "vault_share_pct": 98.0,
+    "tanda_river_vault_tanda": 32340000.0,
+    "pol_vault_tanda": 660000.0,
+    "pol_epochs": 104,
+    "tau_weeks": 208,
+    "k_half": 5000,
+    "decay_rate_r": 0.996673108042,
+    "pool_shares_pct": [
+      40,
+      35,
+      25
+    ],
+    "pool1_valve_k1": 25,
+    "char_rcr_window_epochs": 26,
+    "char_rcr_relay_cap_multiple": 3.0,
+    "b2_plus_endorser_encumbrance_pct": {
+      "single": 15,
+      "aggregate_cap": 30
+    },
+    "train2_status": "PAUSED_NO_GO"
+  },
+  "theorems": {
+    "T1": {
+      "name": "Rail-Separated Dual-Engine Sustainability",
+      "rail_a": {
+        "p2p_split_fee_usd": 0.0,
+        "permit2_single_bill": true,
+        "refund_expired_hours": 72,
+        "refund_penalty": 0,
+        "forever": true
+      },
+      "rail_b": {
+        "onrail_capital_decay_epochs": 13,
+        "free_calls_per_hour_per_origin": 60,
+        "mcp_tools_count": 9,
+        "mcp_version": "1.1.0",
+        "rail_b_microfee": {
+          "sub_lease_wld": 0.002,
+          "triad_wld": 0.01,
+          "mix_weights": [
+            0.8,
+            0.2
+          ],
+          "weighted_mean_wld_per_call": 0.0036,
+          "monthly_infra_usd": 120.0,
+          "reference_wld_usd": 1.5,
+          "monthly_infra_wld": 80.0,
+          "days_per_month": 30,
+          "breakeven_paid_calls_per_day_80_20": 741,
+          "breakeven_paid_calls_per_day_sublease_only": 1334
+        },
+        "bilateral_margin_basis": "gross_job_micros",
+        "cold_floor_bp": 1200,
+        "cold_margin_pct": 100.0,
+        "trust_attestation_v2_fields": 10,
+        "issuer_verified": true,
+        "evaluator_velocity_microfees": true
+      }
+    },
+    "T2": {
+      "name": "Stake-Weighted Burn-Gated Beta-Binomial Youden J_hat",
+      "estimator": "stake_weighted_burn_gated_beta_binomial",
+      "tpr_formula": "(TP+1)/(TP+FN+2)",
+      "tnr_formula": "(TN+1)/(TN+FP+2)",
+      "youden_j_hat_min": 0.35,
+      "skilled_vector": {
+        "tp": 36,
+        "fn": 4,
+        "tn": 38,
+        "fp": 2,
+        "j_hat": 0.80952,
+        "verdict": "ALLOW"
+      },
+      "always_approve_vector": {
+        "tp": 40,
+        "fn": 0,
+        "tn": 0,
+        "fp": 40,
+        "j_hat": 0.0,
+        "verdict": "REVOKED"
+      },
+      "hodge_clusters": 4,
+      "triad_cancellation": true,
+      "paradiso_evaluator_floor_bp": 6000
+    },
+    "T3": {
+      "name": "Sleeper-Burst Scale-Jump Clamp & AV-SBCC Provenance",
+      "scale_jump_clamp": true,
+      "sponsor_shared_ctslp": true,
+      "cvar_window_hours": 168,
+      "cvar_alpha": 0.1,
+      "av_sbcc": {
+        "base_usd": 25.0,
+        "slope": 1.85,
+        "honest_12x120": {
+          "count": 12,
+          "unit_usd": 120.0,
+          "v_clean_usd": 1440.0,
+          "floor_pct": 47.4275,
+          "cap_usd": 1288.47
+        },
+        "dust_50x010": {
+          "count": 50,
+          "unit_usd": 0.1,
+          "v_clean_usd": 5.0,
+          "floor_pct": 13.0811,
+          "cap_usd": 26.21
+        }
+      }
+    },
+    "T4": {
+      "name": "Unified Pool 1 (Lane 1A Direct Build & Lane 1B Sealed-Epoch MDL Kaizen)",
+      "mdl_deductible": "sealed_epoch",
+      "pool1_share_pct": 40,
+      "saturation_valve_k1": 25,
+      "lane_1a_direct_build": {
+        "builder_pct": 70,
+        "evaluator_pct": 15,
+        "antibody_reserve_pct": 15,
+        "phi_b": 0.7,
+        "reciprocity_damping": "1/(1+kappa*r^2)",
+        "maturation_epochs_h": 4
+      },
+      "lane_1b_falsification_healing": {
+        "scout_healer_evaluator_weights": [
+          25,
+          60,
+          15
+        ],
+        "disjoint_lineage_required": true,
+        "open_sniper_window_hours": 24,
+        "self_heal_collapses_to": "lane_1a",
+        "sockpuppet_neg_ev_snipe_prob_gt": 0.25
+      },
+      "scout_healer_evaluator_weights": [
+        25,
+        60,
+        15
+      ],
+      "red_queen": {
+        "maturation_h": 4,
+        "tau_d": 0.5,
+        "p_escape_pct": 0.0335
+      },
+      "smt": {
+        "path_compressed": true,
+        "depth": 256,
+        "value_type": "uint128_wei",
+        "leaf_tag": "TSE-P1-LF",
+        "node_tag": "TSE-P1-N0"
+      },
+      "pot_now_active": true,
+      "poh_activated_phase2": false,
+      "tanda_bridge": true
+    },
+    "T5": {
+      "name": "3-Checkpoint Agentic Node Singularity Ratchet",
+      "checkpoints": 3,
+      "monotonic_ratchet": true,
+      "poh_nsmf_multiplier": 1.0
+    }
+  }
+}

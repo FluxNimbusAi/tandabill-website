@@ -2,7 +2,7 @@
 """SSOT parity check — single source scripts/ssot.json, fail-closed.
 Checks: banned terms (allowlist-aware incl. present-tense fee strings), retired miniapp ids, user-visible band-cap drift (enforced, was docstring-only).
 Runs in CI (ssot-parity.yml) and the live-copy cron. No network, no deps."""
-import json, os, re, sys, pathlib
+import json, os, re, sys, pathlib, unicodedata
 
 ROOT = pathlib.Path(os.environ.get("SSOT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 SSOT = json.loads((ROOT / "scripts" / "ssot.json").read_text(encoding="utf-8"))
@@ -76,11 +76,69 @@ def main() -> int:
             bad_ids = ids.difference({live_id}, SSOT.get("portal_anchor_ids", []), retired)
             for b in sorted(bad_ids):
                 violations.append(f"{rel}: unknown miniapp id {b[:12]}.. (SSOT single-value law)")
+    # Fail-closed Law S0 & zero-leak NFKC denylist (WP2027 v3.3 GTM gate)
+    zero_leak_targets = [
+        "whitepaper/verify_whitepaper_theorems.py",
+        "whitepaper/wp_golden_vectors.json",
+        "scripts/wp_golden_vectors.json",
+        "scripts/wp2027_canon_sections.json",
+        ".well-known/kaizen-challenges.json",
+        "well-known/kaizen-challenges.json",
+        ".well-known/tandapoc-epochs.json",
+        "llms-full.txt",
+        "docs/TANDA_WHITEPAPER_2027_GOLDEN.md",
+    ]
+    for hf in ROOT.rglob("*.html"):
+        rel = hf.relative_to(ROOT).as_posix()
+        if any(d in hf.parts for d in (".git", "node_modules", ".next", "build", "bridge", "v3-flagship")):
+            continue
+        if rel not in zero_leak_targets:
+            zero_leak_targets.append(rel)
+    denylist_patterns = [
+        ("unicode_dash", re.compile(r"[\u2013\u2014]")),
+        ("bot_handle", re.compile(r"@\w*Bot\b", re.I)),
+        ("personal_or_internal_handle", re.compile(r"(?:@?d3b0m3n|\b0m3n|\bAeye|\bQwen4Max|\bTufai|\bHarley|\bIHITL|\bValorCorp)\b")),
+        ("internal_infra_token", re.compile(r"(?:45u5AI|(?<!\w):8096\b|\bt_9d12[0-9a-f]*\b|\bDOC_RELAY_EXCEPTION\b|\bagent_armor_release\b|\bvpg_web3\b|\bVPG_Web3\b|\bcso_security\b|\bVPG_Visual_Design\b|\bVPG_Users\b)", re.I)),
+        ("internal_drive_path", re.compile(r"(?:My\s+Drive|\b0[123]_(?:Ledger|Ethos|Comms)\b|MAILBOX\.md)", re.I)),
+        ("retired_term", re.compile(r"(?:\bbistander\b|\bQuantile_0\.20\b|\bwld_x402_multiplier\b|\bPoH-unlocked\b|\bunlock(?:ed|s|ing)?\b|\bseamless(?:ly)?\b|\bdollar-WLD\b)", re.I)),
+        ("part1_private_noun", re.compile(r"\b(?:enclave|enclaves|spline|splines|knot|knots)\b", re.I)),
+    ]
+    prose_spaced_hyphen = re.compile(r" - ")
+    double_comma_rx = re.compile(r"(?:,,|,\s*;)")
+    for rel in sorted(set(zero_leak_targets)):
+        tf = ROOT / rel
+        if not tf.is_file():
+            continue
+        raw_t = tf.read_text(encoding="utf-8", errors="ignore")
+        # For Python verifier, avoid triggering self-referential regex strings in test_16
+        if rel == "whitepaper/verify_whitepaper_theorems.py":
+            if "\u2013" in raw_t or "\u2014" in raw_t:
+                violations.append(f"{rel}: Law S0 unicode_dash")
+            norm_check = unicodedata.normalize("NFKC", re.sub(r"for pat in \(.*?\):", "", raw_t, flags=re.S))
+            for label, rx in denylist_patterns[1:]:
+                m = rx.search(norm_check)
+                if m:
+                    violations.append(f"{rel}: zero-leak {label} '{m.group(0)}'")
+            continue
+        norm_t = unicodedata.normalize("NFKC", raw_t)
+        for label, rx in denylist_patterns:
+            m = rx.search(norm_t)
+            if m:
+                violations.append(f"{rel}: zero-leak {label} '{m.group(0)}'")
+        if rel.endswith(".html"):
+            stripped = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", norm_t, flags=re.S | re.I)
+            if prose_spaced_hyphen.search(stripped):
+                violations.append(f"{rel}: Law S0 prose spaced hyphen ' - '")
+            if double_comma_rx.search(stripped):
+                violations.append(f"{rel}: punctuation artifact (,, or , ;)")
+        elif rel.endswith((".md", ".txt")):
+            if prose_spaced_hyphen.search(norm_t):
+                violations.append(f"{rel}: Law S0 prose spaced hyphen ' - '")
     if violations:
         print("SSOT PARITY FAIL:")
         [print("  " + v) for v in violations]
         return 1
-    print("SSOT parity OK (banned terms allowlist-clean, ids single-valued)")
+    print("SSOT parity OK (banned terms allowlist-clean, ids single-valued, zero-leak v3.3 denylist OK)")
     return 0
 
 if __name__ == "__main__":

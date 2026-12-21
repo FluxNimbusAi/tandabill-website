@@ -1,0 +1,111 @@
+{
+  "schema": "tandapoc-epochs/v3.3",
+  "version": "3.3",
+  "epoch_id": 1,
+  "generated_utc": "2026-12-21T19:45:00Z",
+  "phase1_status": "ACTIVE_OFF_CHAIN_ATTRIBUTION",
+  "phase2_train2_status": "PAUSED_NO_GO",
+  "market_value_usd": 0,
+  "smt": {
+    "algorithm": "sha256_path_compressed_smt",
+    "path_compressed": true,
+    "depth": 256,
+    "value_type": "uint128_wei",
+    "leaf_tag": "TSE-P1-LF",
+    "node_tag": "TSE-P1-N0",
+    "leaf_preimage_bytes": 97,
+    "key_bit_order": "lsb_first",
+    "empty_root_depth_256": "0xd6ef9892e0ead2fcb7d403bd0a17e2394d7fa9a81a1d776055942836bd48cc80",
+    "epoch_root": "0x627161af539c190475c307f5ca16aa801bee4e31086bff84253819adef382a81"
+  },
+  "sovereign_trinity_exclusions": [
+    {
+      "role": "founder_poh_og",
+      "address": "0xb3d6c7745D84bCD845dbbc996994fE698Dd171F8",
+      "tanda_eligible": false,
+      "pool1_wei": "0",
+      "pool2_wei": "0",
+      "pool3_wei": "0",
+      "standing_floor": "50.0",
+      "band": "B1",
+      "wld_commercial_beneficiary_chain_480": true
+    },
+    {
+      "role": "flux_standby_canary",
+      "address": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+      "tanda_eligible": false,
+      "pool1_wei": "0",
+      "pool2_wei": "0",
+      "pool3_wei": "0",
+      "attester_status": "STANDBY"
+    },
+    {
+      "role": "nimbus_active_attester",
+      "address": "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1",
+      "tanda_eligible": false,
+      "pool1_wei": "0",
+      "pool2_wei": "0",
+      "pool3_wei": "0",
+      "attester_status": "ACTIVE"
+    }
+  ],
+  "note": "Deterministic Phase-1 off-chain sample manifest ($0 market value, non-transferable). Sovereign Trinity wallets carry 0 TANDA across all pools forever.",
+  "stewards": [
+    {
+      "label": "steward_alpha",
+      "epoch_id": 1,
+      "nullifier_commitment": "0x6e3baf61f849d115315e64332d17a677fc76adfb05ecccd805aeb55ad0543329",
+      "pool1_wei": "125000000000000000000",
+      "pool2_wei": "48000000000000000000",
+      "pool3_wei": "32000000000000000000",
+      "n_info": 12,
+      "leaf": "0xf478cb17fc036110180c32c434216c7503efd3c227dc8127a824a2d86b097086",
+      "siblings": [
+        {
+          "level": 254,
+          "hash": "0x8d0914685337e87a62fe696e69083256f3e1723c4c97031c17f2b4402ceb7f5a"
+        },
+        {
+          "level": 255,
+          "hash": "0xaec3d100947c29637f996342f29ca5912609e1a25bbec77c7f0ceb5bf624cb5f"
+        }
+      ]
+    },
+    {
+      "label": "steward_beta",
+      "epoch_id": 1,
+      "nullifier_commitment": "0xfa4bfbb3b13a8d9a80f335aa467fab58b075a9bb7dfc5f63a6e3316885320869",
+      "pool1_wei": "75000000000000000000",
+      "pool2_wei": "62000000000000000000",
+      "pool3_wei": "28000000000000000000",
+      "n_info": 9,
+      "leaf": "0x5e87d2a34a639334b87f084987418fbc3146c38a97d291bcbdbeb9e92bdf56be",
+      "siblings": [
+        {
+          "level": 255,
+          "hash": "0x09c23a53c75f6438d78f361d9c299513e745768574a6b3060811fe3169c85c54"
+        }
+      ]
+    },
+    {
+      "label": "steward_gamma",
+      "epoch_id": 1,
+      "nullifier_commitment": "0x16c29d03ee218f3c73667dbd178387ed5e3cbbe940d33389e5c4178fcc1794a0",
+      "pool1_wei": "0",
+      "pool2_wei": "91000000000000000000",
+      "pool3_wei": "44000000000000000000",
+      "n_info": 6,
+      "leaf": "0xb8c831e54a07762909bcd89b7eedfb7ca44e1db51bccc5177a2e4f4939834008",
+      "siblings": [
+        {
+          "level": 254,
+          "hash": "0xbb098e1d18e5d2b4dcd48ef12c45b8e5ec08ebaccd4138f8976242367918a2a7"
+        },
+        {
+          "level": 255,
+          "hash": "0xaec3d100947c29637f996342f29ca5912609e1a25bbec77c7f0ceb5bf624cb5f"
+        }
+      ]
+    }
+  ]
+}
