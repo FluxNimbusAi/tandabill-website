@@ -24,6 +24,8 @@ EMBEDDED_VECTORS_JSON = r'''
   "wave": "WAVE_WP2027_V33_GTM",
   "generated_utc": "2026-12-21T19:45:00Z",
   "golden_source": "docs/TANDA_WHITEPAPER_2027_GOLDEN.md",
+  "chamber1_policy_hash": "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992",
+  "gcf_state_root": "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679",
   "sovereign_trinity": {
     "founder_poh_og": {
       "address": "0xb3d6c7745D84bCD845dbbc996994fE698Dd171F8",
@@ -217,6 +219,8 @@ EMBEDDED_EPOCHS_JSON = r'''
   "version": "3.3",
   "epoch_id": 1,
   "generated_utc": "2026-12-21T19:45:00Z",
+  "chamber1_policy_hash": "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992",
+  "gcf_state_root": "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679",
   "phase1_status": "ACTIVE_OFF_CHAIN_ATTRIBUTION",
   "phase2_train2_status": "PAUSED_NO_GO",
   "market_value_usd": 0,
@@ -496,6 +500,8 @@ class TheoremProofs(unittest.TestCase):
         self.assertEqual(smt["value_type"], "uint128_wei")
         self.assertEqual(smt["leaf_tag"], "TSE-P1-LF")
         self.assertEqual(smt["node_tag"], "TSE-P1-N0")
+        self.assertEqual(self.e["chamber1_policy_hash"], "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992")
+        self.assertEqual(self.e["gcf_state_root"], "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679")
         for row in self.e["stewards"]:
             res = verifyStewardPocNInfo(self.e, row["nullifier_commitment"])
             self.assertTrue(res["ok"])
@@ -548,6 +554,8 @@ class TheoremProofs(unittest.TestCase):
 
     def test_16_schema_v33_and_law_s0_zero_leak(self):
         self.assertEqual(self.v["version"], "3.3")
+        self.assertEqual(self.v["chamber1_policy_hash"], "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992")
+        self.assertEqual(self.v["gcf_state_root"], "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679")
         self.assertEqual(sorted(self.t.keys()), ["T1", "T2", "T3", "T4", "T5"])
         blob = unicodedata.normalize("NFKC", json.dumps(self.v) + json.dumps(self.e))
         self.assertNotIn("\u2014", blob)

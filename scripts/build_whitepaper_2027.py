@@ -44,7 +44,8 @@ OUT_LLMS_FULL = ROOT / "llms-full.txt"
 
 TANDA_GIT_SHA = "6a3d8caef1ab2b7c2b9def95234033338e308038"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
-GCF_STATE_ROOT = "055686c19d6b1e7d52f8d9e68957b8ba1237b1b9efbc8cf1adae7f5c5bb229b0"
+GCF_STATE_ROOT = "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679"
+CHAMBER1_POLICY_HASH = "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992"
 VERIFY_CMD = "curl -fsSL https://tandabill.world/whitepaper/verify_whitepaper_theorems.py | python3"
 
 VERIFY_STEWARD_PY_SNIPPET = '''def verifyStewardPocNInfo(manifest, subject):
@@ -71,7 +72,7 @@ def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
 
-def compute_policy_hash(raw_vectors_bytes: bytes) -> str:
+def compute_golden_vectors_sha256(raw_vectors_bytes: bytes) -> str:
     return "0x" + hashlib.sha256(raw_vectors_bytes).hexdigest()
 
 
@@ -261,6 +262,8 @@ class TheoremProofs(unittest.TestCase):
         self.assertEqual(smt["value_type"], "uint128_wei")
         self.assertEqual(smt["leaf_tag"], "TSE-P1-LF")
         self.assertEqual(smt["node_tag"], "TSE-P1-N0")
+        self.assertEqual(self.e["chamber1_policy_hash"], "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992")
+        self.assertEqual(self.e["gcf_state_root"], "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679")
         for row in self.e["stewards"]:
             res = verifyStewardPocNInfo(self.e, row["nullifier_commitment"])
             self.assertTrue(res["ok"])
@@ -313,6 +316,8 @@ class TheoremProofs(unittest.TestCase):
 
     def test_16_schema_v33_and_law_s0_zero_leak(self):
         self.assertEqual(self.v["version"], "3.3")
+        self.assertEqual(self.v["chamber1_policy_hash"], "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992")
+        self.assertEqual(self.v["gcf_state_root"], "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679")
         self.assertEqual(sorted(self.t.keys()), ["T1", "T2", "T3", "T4", "T5"])
         blob = unicodedata.normalize("NFKC", json.dumps(self.v) + json.dumps(self.e))
         self.assertNotIn("\\u2014", blob)
@@ -405,12 +410,12 @@ def wp27_extra_css() -> str:
     )
 
 
-def build_quickstart_band(policy_hash: str) -> str:
+def build_quickstart_band(policy_hash: str, golden_vectors_sha256: str) -> str:
     short_gcf = f"{GCF_STATE_ROOT[:12]}...{GCF_STATE_ROOT[-8:]}"
     short_pol = f"{policy_hash[:14]}...{policy_hash[-8:]}"
     return (
-        '<section id="quickstart-band" class="wp27-band" data-testid="wp-quickstart-band" aria-labelledby="h-quick">'
-        '<span id="reproducibility-band" data-testid="wp-reproducibility-band" aria-hidden="true"></span>'
+        f'<section id="reproducibility-band" class="wp27-band" data-testid="wp-reproducibility-band" data-golden-vectors-sha256="{esc(golden_vectors_sha256)}" aria-labelledby="h-quick">'
+        '<span id="quickstart-band" data-testid="wp-quickstart-band" aria-hidden="true"></span>'
         '<span class="wp27-kicker">30-Second Dual-Audience Quickstart &amp; Verifier</span>'
         '<h2 id="h-quick">Verify Pre-Payment Trust in Under 200 ms</h2>'
         '<p class="wp27-sub">Public Canonical Specification <code>$Tanda_WhitePaper_v3.3</code> (2027 Go-To-Market Cornerstone Edition). Built deterministically from <code>FluxNimbusAi/tanda@'
@@ -605,7 +610,7 @@ def build_kaizen_challenge_section(vectors: dict, challenges_doc: dict) -> str:
     )
 
 
-def build_lab_js(policy_hash: str) -> str:
+def build_lab_js(policy_hash: str, golden_vectors_sha256: str) -> str:
     return (
         "function evaluateLabPreset(vectors,preset,s1,s2,s3){"
         "var t=vectors&&vectors.theorems||{};"
@@ -702,7 +707,7 @@ def build_lab_js(policy_hash: str) -> str:
         "honestText:'Ratchet preserves sealed tier '+b+' with zero regression',"
         "attackerPts:pts(adv5),honestPts:pts(hon5),floorPts:pts(fl5),metric:eff};"
         "}"
-        "if(typeof globalThis!=='undefined'){globalThis.__WP2027_LAB={evaluateLabPreset:evaluateLabPreset,gitSha:'" + TANDA_GIT_SHA + "',policyHash:'" + policy_hash + "'}}"
+        "if(typeof globalThis!=='undefined'){globalThis.__WP2027_LAB={evaluateLabPreset:evaluateLabPreset,gitSha:'" + TANDA_GIT_SHA + "',policyHash:'" + policy_hash + "',goldenVectorsSha256:'" + golden_vectors_sha256 + "'}}"
         "function initWp2027Lab(){"
         "var copyBtn=document.getElementById('wp27-copy-cmd'),copyOut=document.getElementById('wp27-copy-status'),cmdEl=document.getElementById('wp27-verify-cmd');"
         "if(copyBtn&&cmdEl){copyBtn.addEventListener('click',function(){var txt=cmdEl.textContent||'';if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){if(copyOut)copyOut.textContent='Copied 1-command verifier.'}).catch(function(){if(copyOut)copyOut.textContent='Select and copy the command above.'})}else if(copyOut){copyOut.textContent='Select and copy the command above.'}})}"
@@ -755,7 +760,10 @@ def build_lab_js(policy_hash: str) -> str:
 
 def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> str:
     vectors = json.loads(raw_vectors_bytes.decode("utf-8"))
-    policy_hash = compute_policy_hash(raw_vectors_bytes)
+    assert vectors.get("chamber1_policy_hash") == CHAMBER1_POLICY_HASH, "chamber1_policy_hash mismatch"
+    assert vectors.get("gcf_state_root") == GCF_STATE_ROOT, "gcf_state_root mismatch"
+    policy_hash = CHAMBER1_POLICY_HASH
+    golden_vectors_sha256 = compute_golden_vectors_sha256(raw_vectors_bytes)
     compact_vectors_json = json.dumps(vectors, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
 
     style_css = canon["style_css"] + wp27_extra_css()
@@ -787,7 +795,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> s
     ]
     chapters_html = "".join(f'<a href="{href}">{label}</a>' for href, label in chapter_items)
 
-    lab_js = build_lab_js(policy_hash)
+    lab_js = build_lab_js(policy_hash, golden_vectors_sha256)
     full_js = canon["base_js_body"] + lab_js + canon["init_calls"] + "initWp2027Lab();"
 
     page = (
@@ -797,11 +805,20 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> s
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         "<title>$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition) | tandabill.world</title>\n"
-        '<meta name="description" content="Canonical $TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition) with dual-audience quickstart, pinned theorems T1 to T5, 16-proof stdlib verifier, interactive Falsification Lab, and safe-harbor Kaizen River attribution on World Chain 480.">\n'
+        '<meta name="description" content="Canonical $TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition): $0.00 World Chain 480 bill splits in USDC and WLD, 9-tool MCP 1.1.0 pre-payment trust verification, 16-proof stdlib verifier, interactive Falsification Lab, and safe-harbor Kaizen River attribution.">\n'
+        '<meta property="og:type" content="article">\n'
         '<meta property="og:title" content="$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition) | tandabill.world">\n'
-        '<meta property="og:description" content="Verify 16/16 theorems locally in under 200 ms, stress-test T1 to T5 in the zero-backend Falsification Lab, and inspect depth-256 Sparse Merkle epoch roots.">\n'
+        '<meta property="og:description" content="Verify 16/16 theorems locally in under 200 ms, stress-test T1 to T5 in the zero-backend Falsification Lab, and inspect depth-256 Sparse Merkle epoch roots on World Chain 480.">\n'
         '<meta property="og:url" content="https://tandabill.world/whitepaper/">\n'
         '<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">\n'
+        '<meta property="og:image:width" content="1824">\n'
+        '<meta property="og:image:height" content="912">\n'
+        '<meta property="og:image:alt" content="$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition)">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<meta name="twitter:title" content="$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition) | tandabill.world">\n'
+        '<meta name="twitter:description" content="Verify 16/16 theorems locally in under 200 ms, stress-test T1 to T5 in the zero-backend Falsification Lab, and inspect depth-256 Sparse Merkle epoch roots on World Chain 480.">\n'
+        '<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">\n'
+        '<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition)","name":"$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition)","version":"3.3","dateModified":"2026-12-21","url":"https://tandabill.world/whitepaper/","image":"https://app.tandabill.world/brand/og-banner-1824x912.png","description":"Canonical $TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition) covering $0.00 World Chain 480 bill splits in USDC and WLD, 9-tool MCP 1.1.0 pre-payment trust verification, theorems T1 to T5, and Phase-1 off-chain safe-harbor attribution.","author":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"},"publisher":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"}}</script>\n'
         '<link rel="canonical" href="https://tandabill.world/whitepaper/">\n'
         '<link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">\n'
         '<link rel="alternate" type="text/plain" href="/llms-full.txt" title="Tanda WhitePaper v3.3 Full Corpus">\n'
@@ -827,7 +844,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> s
         f'  <details class="toc-drawer" data-testid="wp-chapters-drawer"><summary class="toc-summary">Chapters 0 to 10 Reference Index</summary><nav class="toc toc-chapters" aria-label="Chapters 0 to 10">{chapters_html}</nav></details>\n'
         "</section>\n"
         "<article>\n"
-        f"{build_quickstart_band(policy_hash)}\n"
+        f"{build_quickstart_band(policy_hash, golden_vectors_sha256)}\n"
         f"{build_cornerstone_section(vectors)}\n"
         f"{build_falsification_lab()}\n"
         f"{build_kaizen_challenge_section(vectors, challenges_doc)}\n"
@@ -901,12 +918,19 @@ def main() -> int:
     ]
     if not all(results):
         return 1
-    policy_hash = compute_policy_hash(raw_vectors_bytes)
+    vectors_chk = json.loads(raw_vectors_text)
+    epochs_chk = json.loads(raw_epochs_text)
+    assert vectors_chk.get("chamber1_policy_hash") == CHAMBER1_POLICY_HASH, "vectors chamber1_policy_hash drift"
+    assert epochs_chk.get("chamber1_policy_hash") == CHAMBER1_POLICY_HASH, "epochs chamber1_policy_hash drift"
+    assert vectors_chk.get("gcf_state_root") == GCF_STATE_ROOT, "vectors gcf_state_root drift"
+    assert epochs_chk.get("gcf_state_root") == GCF_STATE_ROOT, "epochs gcf_state_root drift"
+    golden_vectors_sha256 = compute_golden_vectors_sha256(raw_vectors_bytes)
     mode = "CHECK OK" if check_only else "BUILT"
     print(
         f"WP2027_V33 {mode}: whitepaper/index.html ({len(html_out)} bytes), "
         f"whitepaper/verify_whitepaper_theorems.py ({len(verifier_out)} bytes), "
-        f"llms-full.txt ({len(llms_out)} bytes), policyHash={policy_hash}"
+        f"llms-full.txt ({len(llms_out)} bytes), policyHash={CHAMBER1_POLICY_HASH}, "
+        f"golden_vectors_sha256={golden_vectors_sha256}"
     )
     return 0
 
