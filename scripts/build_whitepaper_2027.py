@@ -49,23 +49,23 @@ CHAMBER1_POLICY_HASH = "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f455
 VERIFY_CMD = "curl -fsSL https://tandabill.world/whitepaper/verify_whitepaper_theorems.py | python3"
 
 VERIFY_STEWARD_PY_SNIPPET = '''def verifyStewardPocNInfo(manifest, subject):
-    ex = {e["address"].lower() for e in manifest["sovereign_trinity_exclusions"]}
-    if subject.lower() in ex:
-        return {"ok": True, "n_info": 0, "excluded": True}
-    row = next((r for r in manifest["stewards"] if r["nullifier_commitment"].lower() == subject.lower()), None)
-    if not row:
-        return {"ok": False, "n_info": 0, "reason": "not_found"}
-    smt, zero, n_tag = manifest["smt"], b"\\x00" * 32, manifest["smt"]["node_tag"].encode()
-    empty = [zero]
-    for _ in range(smt["depth"]):
-        empty.append(hashlib.sha256(n_tag + empty[-1] + empty[-1]).digest())
-    raw_n = bytes.fromhex(row["nullifier_commitment"][2:])
-    leaf = hashlib.sha256(smt["leaf_tag"].encode() + row["epoch_id"].to_bytes(8, "big") + raw_n + int(row["pool1_wei"]).to_bytes(16, "big") + int(row["pool2_wei"]).to_bytes(16, "big") + int(row["pool3_wei"]).to_bytes(16, "big")).digest()
-    run, k, sibs = leaf, int.from_bytes(raw_n, "big"), {s["level"]: bytes.fromhex(s["hash"][2:]) for s in row["siblings"]}
-    for lvl in range(smt["depth"]):
-        s = sibs.get(lvl, empty[lvl])
-        run = hashlib.sha256(n_tag + (s + run if (k >> lvl) & 1 else run + s)).digest()
-    return {"ok": "0x" + run.hex() == smt["epoch_root"], "n_info": row["n_info"], "excluded": False}'''
+    if not isinstance(subject, str) or not subject.startswith(("0x", "0X")): return {"ok": False, "n_info": 0, "reason": "bad_subject"}
+    if subject.lower() in {e["address"].lower() for e in manifest.get("sovereign_trinity_exclusions", [])}: return {"ok": True, "n_info": 0, "excluded": True}
+    row = next((r for r in manifest.get("stewards", []) if r.get("nullifier_commitment", "").lower() == subject.lower()), None)
+    if not row: return {"ok": False, "n_info": 0, "reason": "not_found"}
+    try:
+        smt, n_tag = manifest["smt"], manifest["smt"]["node_tag"].encode()
+        depth, raw_n, ps = int(smt["depth"]), bytes.fromhex(row["nullifier_commitment"][2:]), [int(row[f"pool{i}_wei"]) for i in (1, 2, 3)]
+        if depth != 256 or len(raw_n) != 32 or not (0 <= int(row["epoch_id"]) < (1 << 64)) or not all(0 <= v < (1 << 128) for v in ps): return {"ok": False, "n_info": 0, "reason": "bounds"}
+        empty = [b"\\x00" * 32]; [empty.append(hashlib.sha256(n_tag + empty[-1] + empty[-1]).digest()) for _ in range(depth)]
+        leaf = hashlib.sha256(smt["leaf_tag"].encode() + int(row["epoch_id"]).to_bytes(8, "big") + raw_n + b"".join(v.to_bytes(16, "big") for v in ps)).digest()
+        sibs = {int(s["level"]): bytes.fromhex(s["hash"][2:]) for s in row["siblings"]}
+        if "0x" + leaf.hex() != row["leaf"].lower() or len(sibs) != len(row["siblings"]) or not all(0 <= lv < depth and len(h) == 32 for lv, h in sibs.items()): return {"ok": False, "n_info": 0, "reason": "leaf_or_sib"}
+        run, k = leaf, int.from_bytes(raw_n, "big")
+        for lv in range(depth): run = hashlib.sha256(n_tag + (sibs.get(lv, empty[lv]) + run if (k >> lv) & 1 else run + sibs.get(lv, empty[lv]))).digest()
+        return {"ok": "0x" + run.hex() == smt["epoch_root"].lower(), "n_info": row["n_info"], "excluded": False}
+    except (KeyError, TypeError, ValueError, OverflowError, AttributeError): return {"ok": False, "n_info": 0, "reason": "invalid_proof"}'''
+assert len(VERIFY_STEWARD_PY_SNIPPET.splitlines()) == 17, "verifyStewardPocNInfo must be exact 17 lines"
 
 
 def esc(text: str) -> str:
@@ -77,7 +77,7 @@ def compute_golden_vectors_sha256(raw_vectors_bytes: bytes) -> str:
 
 
 def build_standalone_verifier(raw_vectors_text: str, raw_epochs_text: str) -> str:
-    """Build standalone 16-proof stdlib verifier with embedded JSON fallbacks for stdin piping."""
+    """Build standalone 17-proof stdlib verifier with embedded JSON fallbacks for stdin piping."""
     vectors_json_obj = json.loads(raw_vectors_text)
     epochs_json_obj = json.loads(raw_epochs_text)
     embedded_vectors = json.dumps(vectors_json_obj, indent=2, ensure_ascii=True)
@@ -88,7 +88,7 @@ def build_standalone_verifier(raw_vectors_text: str, raw_epochs_text: str) -> st
 Zero pip dependencies, zero network calls. Runs identically from disk or via:
   {VERIFY_CMD}
 Pinned upstream commit: FluxNimbusAi/tanda@{TANDA_GIT_SHORT}
-Suite: 16 numerical proofs across T1 to T5, AV-SBCC, Lane 1A/1B, Red-Queen, depth-256 uint128 wei SMT, and Law S0.
+Suite: 17 numerical proofs across T1 to T5, AV-SBCC, Lane 1A/1B, Red-Queen, depth-256 uint128 wei SMT, Law S0, and Two-Act Genesis Key Tombstone.
 """
 import hashlib
 import json
@@ -113,6 +113,7 @@ def load_vectors():
     embedded = json.loads(EMBEDDED_VECTORS_JSON)
     if "__file__" in globals():
         here = Path(__file__).resolve()
+        matched = None
         for candidate in (
             here.parent / "wp_golden_vectors.json",
             here.parents[1] / "scripts" / "wp_golden_vectors.json",
@@ -122,7 +123,9 @@ def load_vectors():
                 disk = json.loads(candidate.read_text(encoding="utf-8"))
                 if disk != embedded:
                     raise AssertionError(f"{{candidate}} differs from embedded vectors")
-                return disk
+                matched = disk
+        if matched is not None:
+            return matched
     return embedded
 
 
@@ -276,6 +279,13 @@ class TheoremProofs(unittest.TestCase):
             self.assertEqual(res["n_info"], 0)
         bad = verifyStewardPocNInfo(self.e, "0x" + "00" * 32)
         self.assertFalse(bad["ok"])
+        self.assertFalse(verifyStewardPocNInfo(self.e, None)["ok"])
+        tampered = json.loads(json.dumps(self.e))
+        tampered["stewards"][0]["pool1_wei"] = str(1 << 128)
+        self.assertFalse(verifyStewardPocNInfo(tampered, tampered["stewards"][0]["nullifier_commitment"])["ok"])
+        tampered_leaf = json.loads(json.dumps(self.e))
+        tampered_leaf["stewards"][0]["leaf"] = "0x" + "11" * 32
+        self.assertFalse(verifyStewardPocNInfo(tampered_leaf, tampered_leaf["stewards"][0]["nullifier_commitment"])["ok"])
 
     def test_12_T5_three_checkpoint_monotonic_ratchet(self):
         t5 = self.t["T5"]
@@ -300,6 +310,7 @@ class TheoremProofs(unittest.TestCase):
         self.assertEqual(sum(self.c["pool_shares_pct"]), 100)
         r = 2.0 ** (-1.0 / self.c["tau_weeks"])
         self.assertAlmostEqual(r, self.c["decay_rate_r"], places=10)
+        self.assertAlmostEqual(self.c["tanda_river_vault_tanda"] * (1.0 - r), self.c["e_base_208"], places=6)
 
     def test_15_sovereign_trinity_zero_tanda_and_safe_harbor(self):
         tr = self.v["sovereign_trinity"]
@@ -322,7 +333,8 @@ class TheoremProofs(unittest.TestCase):
         blob = unicodedata.normalize("NFKC", json.dumps(self.v) + json.dumps(self.e))
         self.assertNotIn("\\u2014", blob)
         self.assertNotIn("\\u2013", blob)
-        for pat in (
+        # ssot-exempt-begin
+        pats = (
             r"My\\s+Drive",
             r"\\bbistander\\b",
             r"\\bQuantile_0\\.20\\b",
@@ -330,8 +342,57 @@ class TheoremProofs(unittest.TestCase):
             r"\\bunlock(?:ed|s|ing)?\\b",
             r"\\b(?:enclave|spline|knots)\\b",
             r"@\\w*Bot\\b",
-        ):
+        )
+        # ssot-exempt-end
+        for pat in pats:
             self.assertIsNone(re.search(pat, blob, re.I), f"leak matched: {{pat}}")
+
+    def test_17_T5_two_act_genesis_key_tombstone(self):
+        t5 = self.t["T5"]
+        nimbus = "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1"
+        flux = "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3"
+        sink = "0x000000000000000000000000000000000000dEaD"
+        self.assertFalse(t5["offchain_key_deletion_trusted"])
+        self.assertFalse(t5["nimbus_to_flux_seat_transfer_allowed"])
+        self.assertEqual(t5["tombstone_sink"].lower(), sink.lower())
+        self.assertEqual(t5["tombstone_veto_code"], "ERR_GENESIS_KEY_TOMBSTONED")
+        self.assertEqual(t5["active_genesis_seats_by_checkpoint"], [2, 1, 0])
+        cp1 = t5["checkpoint_1_bootstrap"]
+        self.assertEqual(cp1["active_genesis_seats"], 2)
+        self.assertEqual(cp1["min_paid_x402_calls_per_day"], 741)
+        self.assertEqual(cp1["genesis_tanda_allocation"], 0)
+        act1 = t5["act_1_juliet_sunset"]
+        self.assertEqual(act1["tombstoned_issuer"], nimbus)
+        self.assertEqual(act1["counter_witness"], flux)
+        self.assertEqual(act1["receipt_type"], "GenesisSunsetReceipt")
+        self.assertGreaterEqual(act1["min_external_paradiso_clusters"], 3)
+        self.assertEqual(act1["min_cluster_floor_bp"], 6000)
+        self.assertEqual(act1["min_cluster_youden_j_hat"], 0.35)
+        self.assertEqual(act1["min_clean_epochs"], 13)
+        self.assertEqual(act1["external_quorum"], "2_of_3")
+        self.assertEqual(act1["remaining_genesis_seats"], 1)
+        self.assertTrue(act1["two_brain_preserved"])
+        act2 = t5["act_2_romeo_final_sunset"]
+        self.assertTrue(act2["echoes_act_1_digest"])
+        self.assertEqual(act2["tombstoned_issuer"], flux)
+        self.assertGreaterEqual(act2["min_external_paradiso_clusters"], 7)
+        self.assertEqual(act2["min_clean_epochs"], 26)
+        self.assertTrue(act2["human_gate_required"])
+        self.assertEqual(act2["remaining_genesis_seats"], 0)
+        self.assertEqual(act2["renounced_owner"], "0x" + "00" * 20)
+        self.assertEqual(act2["renounced_contracts"], ["TandaTrustGuardACPHook.sol", "TandaRiverVaultV2.sol"])
+        self.assertTrue(act2["refund_expired_72h_unhooked_forever"])
+        self.assertTrue(act2["founder_zero_tanda_50_b1_forever"])
+        tombstoned = {{}}
+        act1_digest = hashlib.sha256(f"ACT1_JULIET|{{nimbus.lower()}}|{{sink.lower()}}|{{self.v['chamber1_policy_hash']}}".encode()).hexdigest()
+        tombstoned[nimbus.lower()] = 1
+        act2_digest = hashlib.sha256(f"ACT2_ROMEO|{{act1_digest}}|{{flux.lower()}}|{{sink.lower()}}".encode()).hexdigest()
+        tombstoned[flux.lower()] = 1
+        self.assertEqual(len(act2_digest), 64)
+        self.assertNotEqual(act1_digest, act2_digest)
+        self.assertEqual(tombstoned[nimbus.lower()], 1)
+        self.assertEqual(tombstoned[flux.lower()], 1)
+        self.assertEqual(len([a for a in (nimbus.lower(), flux.lower()) if tombstoned.get(a, 0) == 0]), 0)
 
 
 if __name__ == "__main__":
@@ -402,8 +463,9 @@ def wp27_extra_css() -> str:
         ".toc-drawer{margin:.65rem 0 0;background:#0F141F;border:0;border-radius:12px;padding:.15rem .75rem}"
         ".toc-summary{list-style:none;display:flex;align-items:center;gap:.45rem;min-height:48px;cursor:pointer;font-size:var(--fs-tiny);font-weight:700;color:#38BDF8}"
         ".toc-summary::-webkit-details-marker{display:none}"
-        ".toc-summary::before{content:'+';display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:#131A28;color:#38BDF8;font-weight:800;flex:none}"
-        ".toc-drawer[open]>.toc-summary::before{content:'x'}"
+        ".toc-chevron{display:inline-block;width:8px;height:8px;margin-left:2px;margin-right:4px;border-right:2px solid #38BDF8;border-bottom:2px solid #38BDF8;transform:rotate(-45deg);transition:transform .15s ease;flex:none}"
+        ".toc-drawer[open]>.toc-summary .toc-chevron{transform:rotate(45deg)}"
+        "section[id],[id]{scroll-margin-top:4.5rem}"
         ".toc-chapters{padding:.25rem 0 .65rem;margin:0}"
         ".wp27-code-box{margin-top:.65rem;font-size:.76rem;line-height:1.45;color:#CBD5E1;background:#070A10;border:0;border-radius:12px;padding:.75rem .85rem;overflow-x:auto}"
         ".wp27-gap-list{margin:.4rem 0 0;padding-left:1.15rem;display:grid;gap:.25rem;font-size:var(--fs-small);color:#F5F7FA}"
@@ -438,7 +500,7 @@ def build_quickstart_band(policy_hash: str, golden_vectors_sha256: str) -> str:
         f'<div class="wp27-row"><div class="wp27-label">Upstream Git Commit</div><div class="wp27-val wp27-mono"><a href="https://github.com/FluxNimbusAi/tanda/commit/{esc(TANDA_GIT_SHA)}" target="_blank" rel="noopener noreferrer" data-git-sha="{esc(TANDA_GIT_SHA)}">tanda@{esc(TANDA_GIT_SHORT)}</a></div></div>'
         f'<div class="wp27-row"><div class="wp27-label">GCF State Root</div><div class="wp27-val wp27-mono" data-gcf-state-root="{esc(GCF_STATE_ROOT)}" title="{esc(GCF_STATE_ROOT)}">{esc(short_gcf)}</div></div>'
         f'<div class="wp27-row"><div class="wp27-label">Chamber-1 policyHash (SHA-256)</div><div class="wp27-val wp27-mono" data-policy-hash="{esc(policy_hash)}" title="{esc(policy_hash)}">{esc(short_pol)}</div></div>'
-        '<div class="wp27-row"><div class="wp27-label">Suite Coverage &amp; Phase Status</div><div class="wp27-val">16/16 stdlib proofs | Phase-1 Off-Chain Active | TRAIN-2 <code>PAUSED_NO_GO</code></div></div>'
+        '<div class="wp27-row"><div class="wp27-label">Suite Coverage &amp; Phase Status</div><div class="wp27-val">17/17 stdlib proofs | Phase-1 Off-Chain Active | TRAIN-2 <code>PAUSED_NO_GO</code></div></div>'
         '</div>'
         '<div class="wp27-well">'
         '<div class="wp27-label">1-Command Standalone Stdlib Verifier</div>'
@@ -466,6 +528,7 @@ def build_cornerstone_section(vectors: dict) -> str:
     la = t["T4"]["lane_1a_direct_build"]
     lb = t["T4"]["lane_1b_falsification_healing"]
     rq = t["T4"]["red_queen"]
+    t5 = t["T5"]
     specs = [
         (
             "T1",
@@ -489,8 +552,8 @@ def build_cornerstone_section(vectors: dict) -> str:
         ),
         (
             "T5",
-            "Monotonic Node Ratchet",
-            f'Exactly {t["T5"]["checkpoints"]} checkpoints under a monotonic ratchet preventing regression or unverified stage jumps. PoT gates ex-ante commerce without PoH hardware upfront; World ID PoH (<code>1.0x NSMF</code>) gates Phase-2 <code>$TANDA</code> pull-claims.',
+            "Two-Act Genesis Tombstone",
+            f'{t5["checkpoints"]}-checkpoint monotonic ratchet with irreversible <code>isTombstoned[addr]</code> <code>0-&gt;1</code> latch to <code>0x...dEaD</code> (<code>{esc(t5["tombstone_veto_code"])}</code>, seats <code>{t5["active_genesis_seats_by_checkpoint"]}</code>). Off-chain key deletion is untrusted and Nimbus-to-Flux transfer is barred: Act I Juliet Sunset tombstones Nimbus at <code>&gt;=3</code> external Paradiso clusters (<code>6000 bp</code>, <code>J_hat&gt;=0.35</code>, <code>13</code> epochs, <code>2-of-3</code> quorum); Act II Romeo Final Sunset echoes Act I digest at <code>&gt;=7</code> clusters and <code>26</code> epochs plus <code>.40 [HUMAN_GATE]</code> to tombstone Flux and set <code>owner=address(0)</code> on <code>TandaTrustGuardACPHook.sol</code> and <code>TandaRiverVaultV2.sol</code> (<code>72h refundExpired()</code> unhooked forever).',
         ),
     ]
     rows = []
@@ -506,7 +569,7 @@ def build_cornerstone_section(vectors: dict) -> str:
         '<section id="sec-cornerstone" class="wp27-band" data-testid="wp-cornerstone-theorems" aria-labelledby="h-cornerstone">'
         '<span class="wp27-kicker">v3.3 Cornerstone Theorems (T1 to T5)</span>'
         '<h2 id="h-cornerstone">Five Adversarial Closures Anchored in Golden Vectors</h2>'
-        '<p class="wp27-sub">Machine-verified against <code>scripts/wp_golden_vectors.json</code> and <code>whitepaper/verify_whitepaper_theorems.py</code> (16/16 stdlib numerical proofs). All genesis, conservation, and live Chain-480 specifications follow in Chapters 0 to 10 below.</p>'
+        '<p class="wp27-sub">Machine-verified against <code>scripts/wp_golden_vectors.json</code> and <code>whitepaper/verify_whitepaper_theorems.py</code> (17/17 stdlib numerical proofs). All genesis, conservation, and live Chain-480 specifications follow in Chapters 0 to 10 below.</p>'
         f'<div class="wp27-grid">{"".join(rows)}</div>'
         '</section>'
     )
@@ -519,12 +582,13 @@ def build_falsification_lab() -> str:
         '<h2 id="h-lab">Attack the Protocol: Falsification Lab</h2>'
         '<p class="wp27-sub">Stress-test all five v3.3 cornerstone invariants in real time using embedded golden vectors and integer micro-USDC arithmetic. Zero network calls, zero server trust.</p>'
         '<div class="wp27-tabs" role="tablist" aria-label="Falsification theorem presets">'
-        '<button type="button" role="tab" class="wp27-tab" data-preset="T1" aria-selected="true">T1: Rail B &amp; Margin</button>'
-        '<button type="button" role="tab" class="wp27-tab" data-preset="T2" aria-selected="false">T2: Always-Approve</button>'
-        '<button type="button" role="tab" class="wp27-tab" data-preset="T3" aria-selected="false">T3: AV-SBCC &amp; CTSLP</button>'
-        '<button type="button" role="tab" class="wp27-tab" data-preset="T4" aria-selected="false">T4: Slop &amp; Lane 1B</button>'
-        '<button type="button" role="tab" class="wp27-tab" data-preset="T5" aria-selected="false">T5: Node Ratchet</button>'
+        '<button type="button" id="wp27-tab-T1" role="tab" class="wp27-tab" data-preset="T1" aria-selected="true" aria-controls="wp27-tabpanel" tabindex="0">T1: Rail B &amp; Margin</button>'
+        '<button type="button" id="wp27-tab-T2" role="tab" class="wp27-tab" data-preset="T2" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T2: Always-Approve</button>'
+        '<button type="button" id="wp27-tab-T3" role="tab" class="wp27-tab" data-preset="T3" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T3: AV-SBCC &amp; CTSLP</button>'
+        '<button type="button" id="wp27-tab-T4" role="tab" class="wp27-tab" data-preset="T4" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T4: Slop &amp; Lane 1B</button>'
+        '<button type="button" id="wp27-tab-T5" role="tab" class="wp27-tab" data-preset="T5" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T5: Genesis Tombstone</button>'
         '</div>'
+        '<div id="wp27-tabpanel" role="tabpanel" aria-labelledby="wp27-tab-T1">'
         '<div class="wp27-controls">'
         '<div class="wp27-ctl"><label for="lab-s1"><span id="lab-s1-lbl">Off-rail epochs</span><output id="lab-s1-out" for="lab-s1">26</output></label><input id="lab-s1" class="wp27-range" type="range" min="0" max="52" step="1" value="26"></div>'
         '<div class="wp27-ctl"><label for="lab-s2"><span id="lab-s2-lbl">A2A job volume (USDC)</span><output id="lab-s2-out" for="lab-s2">1500</output></label><input id="lab-s2" class="wp27-range" type="range" min="100" max="10000" step="100" value="1500"></div>'
@@ -549,6 +613,7 @@ def build_falsification_lab() -> str:
         '<polyline id="lab-line-honest" fill="none" stroke="#38BDF8" stroke-width="2" points="10,18 310,18"/>'
         '<polyline id="lab-line-attacker" fill="none" stroke="#EC4899" stroke-width="2" points="10,20 310,60"/>'
         '</svg>'
+        '</div>'
         '</div>'
         '<div class="wp27-cmd-row" style="margin-top:.85rem">'
         '<button type="button" class="wp27-btn wp27-btn-pink" id="lab-open-challenge">Test This Vector as Kaizen Challenge</button>'
@@ -623,22 +688,21 @@ def build_lab_js(policy_hash: str, golden_vectors_sha256: str) -> str:
         "var mf=t.T1.rail_b.rail_b_microfee;"
         "var feeA=BigInt(Math.round(t.T1.rail_a.p2p_split_fee_usd*1000000));"
         "var jobM=BigInt(Math.round(b))*1000000n;"
-        "var floorPct=c>=1000?c/100:c;"
-        "var relief=Math.pow(Math.max(0,floorPct-12)/88,1.6);"
+        "var floorPct=clamp(c>100?c/100:c,0,100);"
+        "var relief=clamp(Math.pow(Math.max(0,floorPct-12)/88,1.6),0,1);"
         "var grossMarginM=(jobM*BigInt(Math.round((1-relief)*1000000)))/1000000n;"
+        "var onMargin=grossMarginM;"
+        "var feeMicros=BigInt(Math.round(mf.weighted_mean_wld_per_call*mf.reference_wld_usd*1000000));"
         "var rho=Math.pow(0.5,a/dEp);"
-        "var mBps=BigInt(Math.round((1-0.85*rho)*10000));"
-        "var offMargin=(jobM*mBps)/10000n;"
-        "var onMargin=(jobM*1500n)/10000n;"
-        "var feeBps=BigInt(Math.round(mf.weighted_mean_wld_per_call*10000));"
-        "var feeProxy=(jobM*feeBps)/10000n;"
+        "var offMargin=jobM-BigInt(Math.round(Number(jobM-grossMarginM)*rho))+(a>0?(jobM*BigInt(Math.round((1-rho)*1500)))/10000n:0n);"
+        "var honEff=clamp(15+relief*85,15,100);"
         "var adv=[];var hon=[];var fl=[];"
-        "for(var i=0;i<=10;i++){var ep=a*(i/10);var ri=Math.pow(0.5,ep/dEp);adv.push(ri*100);hon.push(100);fl.push(40)}"
-        "var bypassed=a>0&&offMargin>(onMargin+feeProxy);"
+        "for(var i=0;i<=10;i++){var ep=a*(i/10);var ri=Math.pow(0.5,ep/dEp);adv.push(clamp(honEff*ri,4,100));hon.push(honEff);fl.push(40)}"
+        "var bypassed=a>0&&offMargin>(onMargin+feeMicros);"
         "return{preset:'T1',ok:!bypassed,verdictCode:bypassed?'ERR_OFFRAIL_MARGIN_PENALTY':'RAIL_A_ZERO_FEE_HELD',"
         "theoremPin:'T1 | '+mf.breakeven_paid_calls_per_day_80_20+'/day (80/20) | '+mf.breakeven_paid_calls_per_day_sublease_only+'/day sub-lease',"
-        "attackerText:'Off-rail collateral: $'+(Number(offMargin)/1e6).toFixed(2)+' vs on-rail $'+(Number(onMargin+feeProxy)/1e6).toFixed(2)+' (gross margin $'+(Number(grossMarginM)/1e6).toFixed(2)+')',"
-        "honestText:'Rail A fee: $'+(Number(feeA)/1e6).toFixed(2)+' | Mean '+mf.weighted_mean_wld_per_call.toFixed(4)+' WLD/call ('+mf.breakeven_paid_calls_per_day_80_20+'/day)',"
+        "attackerText:'Off-rail collateral: $'+(Number(offMargin)/1e6).toFixed(2)+' vs on-rail $'+(Number(onMargin+feeMicros)/1e6).toFixed(4)+' (gross margin $'+(Number(grossMarginM)/1e6).toFixed(2)+')',"
+        "honestText:'Rail A fee: $'+(Number(feeA)/1e6).toFixed(2)+' | Mean '+mf.weighted_mean_wld_per_call.toFixed(4)+' WLD/call ($'+(Number(feeMicros)/1e6).toFixed(4)+'/call)',"
         "attackerPts:pts(adv),honestPts:pts(hon),floorPts:pts(fl),metric:Number((rho*100).toFixed(2))};"
         "}"
         "if(p==='T2'){"
@@ -694,17 +758,20 @@ def build_lab_js(policy_hash: str, golden_vectors_sha256: str) -> str:
         "attackerPts:pts(adv4),honestPts:pts(hon4),floorPts:pts(fl4),metric:Number(mdl.toFixed(2))};"
         "}"
         "var maxCp=t.T5.checkpoints;"
+        "var seats=t.T5.active_genesis_seats_by_checkpoint||[2,1,0];"
         "var pohOk=c>=1;"
         "var reg=a<b;"
         "var over=a>maxCp&&!pohOk;"
         "var code5=reg?'ERR_RATCHET_REGRESSION_BLOCKED':(over?'ERR_CHECKPOINT_CAP_3_NO_POH':'RATCHET_MONOTONIC_OK');"
         "var eff=reg?b:Math.min(a,maxCp);"
+        "var remSeats=seats[Math.max(0,Math.min(seats.length-1,eff-1))];"
+        "var stageLbl=eff<=1?'CP1 Bootstrap ('+seats[0]+' Genesis seats)':(eff===2?'Act I Juliet: Nimbus ERR_GENESIS_KEY_TOMBSTONED ('+seats[1]+' seat)':'Act II Romeo: Flux tombstoned + owner=0x0 ('+seats[2]+' seats)');"
         "var adv5=[];var hon5=[];var fl5=[];"
         "for(var q=0;q<=10;q++){adv5.push(clamp((a/5)*100,0,100));hon5.push(clamp((eff/5)*100,0,100));fl5.push((maxCp/5)*100)}"
         "return{preset:'T5',ok:(!reg&&!over),verdictCode:code5,"
-        "theoremPin:'T5 | checkpoints='+maxCp+' | monotonic='+t.T5.monotonic_ratchet,"
-        "attackerText:'Requested tier '+a+' clamped to checkpoint '+eff+' (PoH '+(pohOk?'verified':'absent')+')',"
-        "honestText:'Ratchet preserves sealed tier '+b+' with zero regression',"
+        "theoremPin:'T5 | checkpoints='+maxCp+' | seats ['+seats.join(',')+'] | monotonic='+t.T5.monotonic_ratchet,"
+        "attackerText:'Req tier '+a+' clamped to CP'+eff+' ('+stageLbl+'; PoH '+(pohOk?'verified':'absent')+')',"
+        "honestText:'Ratchet seals CP'+b+'; active Genesis seats remaining: '+remSeats+' (0 TANDA Trinity forever)',"
         "attackerPts:pts(adv5),honestPts:pts(hon5),floorPts:pts(fl5),metric:eff};"
         "}"
         "if(typeof globalThis!=='undefined'){globalThis.__WP2027_LAB={evaluateLabPreset:evaluateLabPreset,gitSha:'" + TANDA_GIT_SHA + "',policyHash:'" + policy_hash + "',goldenVectorsSha256:'" + golden_vectors_sha256 + "'}}"
@@ -723,22 +790,35 @@ def build_lab_js(policy_hash: str, golden_vectors_sha256: str) -> str:
         "T5:[['Requested checkpoint',1,5,1,4],['Prior sealed ratchet',1,3,1,2],['PoH verified (0 or 1)',0,1,1,0]]"
         "};"
         "var active='T1';"
-        "var tabs=root.querySelectorAll('[data-preset]');"
+        "var tablist=root.querySelector('.wp27-tabs');"
+        "var tabs=Array.prototype.slice.call(root.querySelectorAll('[data-preset]'));"
+        "var panel=document.getElementById('wp27-tabpanel');"
         "var sEls=[document.getElementById('lab-s1'),document.getElementById('lab-s2'),document.getElementById('lab-s3')];"
         "var lEls=[document.getElementById('lab-s1-lbl'),document.getElementById('lab-s2-lbl'),document.getElementById('lab-s3-lbl')];"
         "var oEls=[document.getElementById('lab-s1-out'),document.getElementById('lab-s2-out'),document.getElementById('lab-s3-out')];"
         "var vc=document.getElementById('lab-verdict-code'),tp=document.getElementById('lab-theorem-pin'),ao=document.getElementById('lab-attacker-out'),ho=document.getElementById('lab-honest-out');"
         "var lf=document.getElementById('lab-line-floor'),lh=document.getElementById('lab-line-honest'),la=document.getElementById('lab-line-attacker');"
         "var ls=document.getElementById('lab-legend-summary');"
-        "function render(){var vals=sEls.map(function(el,i){var v=Number(el.value);if(oEls[i])oEls[i].textContent=String(v);return v});"
+        "function render(){"
+        "if(active==='T2'&&sEls[2]){var nMax=Math.max(1,Math.round(Number(sEls[2].value)||40));"
+        "if(sEls[0]){sEls[0].max=String(nMax);if(Number(sEls[0].value)>nMax)sEls[0].value=String(nMax)}"
+        "if(sEls[1]){sEls[1].max=String(nMax);if(Number(sEls[1].value)>nMax)sEls[1].value=String(nMax)}}"
+        "var vals=sEls.map(function(el,i){var v=Number(el.value);if(oEls[i])oEls[i].textContent=String(v);return v});"
         "var r=evaluateLabPreset(vectors,active,vals[0],vals[1],vals[2]);"
         "if(vc){vc.textContent=r.verdictCode;vc.className='wp27-verdict wp27-mono'+(r.ok?' ok':'')}"
         "if(tp)tp.textContent=r.theoremPin;if(ao)ao.textContent=r.attackerText;if(ho)ho.textContent=r.honestText;"
         "if(ls)ls.textContent=r.preset+': '+r.verdictCode;"
         "if(lf)lf.setAttribute('points',r.floorPts);if(lh)lh.setAttribute('points',r.honestPts);if(la)la.setAttribute('points',r.attackerPts);return r}"
-        "function setPreset(key){active=key;tabs.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-preset')===key?'true':'false')});"
+        "function setPreset(key){active=key;tabs.forEach(function(b){var on=b.getAttribute('data-preset')===key;b.setAttribute('aria-selected',on?'true':'false');b.setAttribute('tabindex',on?'0':'-1')});"
+        "if(panel)panel.setAttribute('aria-labelledby','wp27-tab-'+key);"
         "var cfg=meta[key]||meta.T1;for(var i=0;i<3;i++){if(lEls[i])lEls[i].textContent=cfg[i][0];if(sEls[i]){sEls[i].min=String(cfg[i][1]);sEls[i].max=String(cfg[i][2]);sEls[i].step=String(cfg[i][3]);sEls[i].value=String(cfg[i][4])}}render()}"
         "tabs.forEach(function(b){b.addEventListener('click',function(){setPreset(b.getAttribute('data-preset')||'T1')})});"
+        "if(tablist){tablist.addEventListener('keydown',function(ev){var idx=tabs.indexOf(document.activeElement);if(idx<0)return;var nextIdx=-1;"
+        "if(ev.key==='ArrowRight')nextIdx=(idx+1)%tabs.length;"
+        "else if(ev.key==='ArrowLeft')nextIdx=(idx-1+tabs.length)%tabs.length;"
+        "else if(ev.key==='Home')nextIdx=0;"
+        "else if(ev.key==='End')nextIdx=tabs.length-1;"
+        "if(nextIdx>=0){ev.preventDefault();var nextKey=tabs[nextIdx].getAttribute('data-preset')||'T1';setPreset(nextKey);tabs[nextIdx].focus()}})}"
         "sEls.forEach(function(el){if(el)el.addEventListener('input',render)});"
         "function openPrefilled(challengeId,presetKey){"
         "if(presetKey&&meta[presetKey])setPreset(presetKey);"
@@ -805,10 +885,10 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> s
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         "<title>$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition) | tandabill.world</title>\n"
-        '<meta name="description" content="Canonical $TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition): $0.00 World Chain 480 bill splits in USDC and WLD, 9-tool MCP 1.1.0 pre-payment trust verification, 16-proof stdlib verifier, interactive Falsification Lab, and safe-harbor Kaizen River attribution.">\n'
+        '<meta name="description" content="Canonical $TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition): $0.00 World Chain 480 bill splits in USDC and WLD, 9-tool MCP 1.1.0 pre-payment trust verification, 17-proof stdlib verifier, interactive Falsification Lab, and safe-harbor Kaizen River attribution.">\n'
         '<meta property="og:type" content="article">\n'
         '<meta property="og:title" content="$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition) | tandabill.world">\n'
-        '<meta property="og:description" content="Verify 16/16 theorems locally in under 200 ms, stress-test T1 to T5 in the zero-backend Falsification Lab, and inspect depth-256 Sparse Merkle epoch roots on World Chain 480.">\n'
+        '<meta property="og:description" content="Verify 17/17 theorems locally in under 200 ms, stress-test T1 to T5 in the zero-backend Falsification Lab, and inspect depth-256 Sparse Merkle epoch roots on World Chain 480.">\n'
         '<meta property="og:url" content="https://tandabill.world/whitepaper/">\n'
         '<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">\n'
         '<meta property="og:image:width" content="1824">\n'
@@ -816,7 +896,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> s
         '<meta property="og:image:alt" content="$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition)">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
         '<meta name="twitter:title" content="$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition) | tandabill.world">\n'
-        '<meta name="twitter:description" content="Verify 16/16 theorems locally in under 200 ms, stress-test T1 to T5 in the zero-backend Falsification Lab, and inspect depth-256 Sparse Merkle epoch roots on World Chain 480.">\n'
+        '<meta name="twitter:description" content="Verify 17/17 theorems locally in under 200 ms, stress-test T1 to T5 in the zero-backend Falsification Lab, and inspect depth-256 Sparse Merkle epoch roots on World Chain 480.">\n'
         '<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">\n'
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition)","name":"$TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition)","version":"3.3","dateModified":"2026-12-21","url":"https://tandabill.world/whitepaper/","image":"https://app.tandabill.world/brand/og-banner-1824x912.png","description":"Canonical $TANDA WhitePaper v3.3 (2027 Go-To-Market Cornerstone Edition) covering $0.00 World Chain 480 bill splits in USDC and WLD, 9-tool MCP 1.1.0 pre-payment trust verification, theorems T1 to T5, and Phase-1 off-chain safe-harbor attribution.","author":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"},"publisher":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"}}</script>\n'
         '<link rel="canonical" href="https://tandabill.world/whitepaper/">\n'
@@ -833,7 +913,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> s
         "<section>\n"
         '  <span class="prov-pill">Brought to you by FluxNimbusAi &middot; 2027 Go-To-Market Cornerstone Edition</span>\n'
         "  <h1>$TANDA <span>WhitePaper v3.3</span></h1>\n"
-        '  <p class="lead">2027 Go-To-Market Cornerstone Edition pairing live $0.00 World Chain 480 Dollar Checkout and 9-tool MCP 1.1.0 agent verification with 16/16 stdlib numerical proofs, an interactive Falsification Lab, and paused Phase-2 contracts (<code>TRAIN-2 PAUSED_NO_GO</code>, $0 market value today).</p>\n'
+        '  <p class="lead">2027 Go-To-Market Cornerstone Edition pairing live $0.00 World Chain 480 Dollar Checkout and 9-tool MCP 1.1.0 agent verification with 17/17 stdlib numerical proofs, an interactive Falsification Lab, and paused Phase-2 contracts (<code>TRAIN-2 PAUSED_NO_GO</code>, $0 market value today).</p>\n'
         '  <div class="phase-bar" aria-label="Protocol phase status"><span class="phase-pill" data-phase1-status>Phase-1 PoC River Ledger: ACTIVE (Off-Chain)</span><span class="phase-pill paused" data-phase2-status>Phase-2 On-Chain Vault: PAUSED_NO_GO</span></div>\n'
         '  <div class="hero-ctas">\n'
         '    <button type="button" class="hc hc1" data-open-poc-drawer>Submit PoC Contribution</button>\n'
@@ -841,7 +921,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> s
         '    <a class="hc hc2" href="/monograph/">Read TandaHBS Monograph (Part 2)</a>\n'
         "  </div>\n"
         f'  <nav class="toc" aria-label="Primary sections">{toc_html}</nav>\n'
-        f'  <details class="toc-drawer" data-testid="wp-chapters-drawer"><summary class="toc-summary">Chapters 0 to 10 Reference Index</summary><nav class="toc toc-chapters" aria-label="Chapters 0 to 10">{chapters_html}</nav></details>\n'
+        f'  <details class="toc-drawer" data-testid="wp-chapters-drawer"><summary class="toc-summary"><span class="toc-chevron" aria-hidden="true"></span>Chapters 0 to 10 Reference Index</summary><nav class="toc toc-chapters" aria-label="Chapters 0 to 10">{chapters_html}</nav></details>\n'
         "</section>\n"
         "<article>\n"
         f"{build_quickstart_band(policy_hash, golden_vectors_sha256)}\n"

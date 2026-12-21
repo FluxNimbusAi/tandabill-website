@@ -1,7 +1,7 @@
 {
   "registry": "kaizen-challenges",
   "version": "3.3",
-  "policy": "Any contributor or public observer may file a falsification challenge against a pinned v3.3 cornerstone theorem. A challenge resolves only on evidence reproducible from scripts/wp_golden_vectors.json and whitepaper/verify_whitepaper_theorems.py. Phase-1 attribution is off-chain only ($0 market value today; TRAIN-2 PAUSED_NO_GO).",
+  "policy": "Any contributor or public observer may file a falsification challenge against a pinned v3.3 cornerstone theorem. A challenge resolves only on evidence reproducible from scripts/wp_golden_vectors.json (or artifacts/wp_golden_vectors.json) and verify_whitepaper_theorems.py. Phase-1 attribution is off-chain only ($0 market value today; TRAIN-2 PAUSED_NO_GO).",
   "challenges": [
     {
       "id": "KZN-WP27-001",
@@ -42,11 +42,11 @@
     {
       "id": "KZN-WP27-005",
       "theorem": "T5",
-      "claim_under_test": "The agentic node singularity ratchet advances monotonically through exactly 3 checkpoints while World ID PoH (1.0x NSMF) gates Phase-2 TANDA pull-claims without blocking ex-ante PoT commerce.",
-      "falsification_route": "Any ratchet regression or a 4th checkpoint appearing without PoH-activated verification.",
+      "claim_under_test": "The agentic node singularity ratchet advances monotonically through 3 checkpoints via the Two-Act Cryptographic Genesis Key Tombstone (active_genesis_seats_by_checkpoint: [2, 1, 0], irreversible isTombstoned[addr] 0->1 latch to 0x000000000000000000000000000000000000dEaD returning ERR_GENESIS_KEY_TOMBSTONED): Act I Juliet Sunset tombstones Nimbus 0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1 at >=3 disjoint external Paradiso clusters (F>=6000 bp, J_hat>=0.35, 13 clean epochs) preserving Two-Brain separation with 2-of-3 external quorum; Act II Romeo Final Sunset echoes Act I digest at >=7 clusters and 26 clean epochs plus .40 [HUMAN_GATE] to tombstone Flux 0x3339c511143da4c1654d6a5210A1BBACFa10e1f3 and set owner=address(0) on TandaTrustGuardACPHook.sol and TandaRiverVaultV2.sol while keeping 72h refundExpired() unhooked forever.",
+      "falsification_route": "Any ratchet regression, Nimbus-to-Flux seat transfer breaking Two-Brain separation, reversible tombstone latch, reliance on unverifiable off-chain key deletion, or a 4th checkpoint appearing without PoH-activated verification.",
       "status": "open",
       "filed_by": "Flux",
-      "filed_utc": "2026-12-21T19:45:00Z"
+      "filed_utc": "2026-12-21T21:50:00Z"
     }
   ]
 }

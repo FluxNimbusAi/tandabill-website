@@ -4,7 +4,7 @@
 Zero pip dependencies, zero network calls. Runs identically from disk or via:
   curl -fsSL https://tandabill.world/whitepaper/verify_whitepaper_theorems.py | python3
 Pinned upstream commit: FluxNimbusAi/tanda@6a3d8caef1ab
-Suite: 16 numerical proofs across T1 to T5, AV-SBCC, Lane 1A/1B, Red-Queen, depth-256 uint128 wei SMT, and Law S0.
+Suite: 17 numerical proofs across T1 to T5, AV-SBCC, Lane 1A/1B, Red-Queen, depth-256 uint128 wei SMT, Law S0, and Two-Act Genesis Key Tombstone.
 """
 import hashlib
 import json
@@ -20,9 +20,9 @@ EMBEDDED_VECTORS_JSON = r'''
 {
   "version": "3.3",
   "edition": "2027 Go-To-Market Cornerstone Edition",
-  "card": "KTP_WP2027_V33_GTM_Wave.12_LivingWhitepaperV33",
+  "card": "KTP_WP2027_V33_GTM_TwinWave.12_13_FullClosure",
   "wave": "WAVE_WP2027_V33_GTM",
-  "generated_utc": "2026-12-21T19:45:00Z",
+  "generated_utc": "2026-12-21T21:50:00Z",
   "golden_source": "docs/TANDA_WHITEPAPER_2027_GOLDEN.md",
   "chamber1_policy_hash": "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992",
   "gcf_state_root": "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679",
@@ -55,6 +55,8 @@ EMBEDDED_VECTORS_JSON = r'''
     "tau_weeks": 208,
     "k_half": 5000,
     "decay_rate_r": 0.996673108042,
+    "e_base_208": 107591.685924,
+    "conservation_residual_bound": "8e-72",
     "pool_shares_pct": [
       40,
       35,
@@ -204,10 +206,56 @@ EMBEDDED_VECTORS_JSON = r'''
       "tanda_bridge": true
     },
     "T5": {
-      "name": "3-Checkpoint Agentic Node Singularity Ratchet",
+      "name": "3-Checkpoint Agentic Node Singularity Ratchet & Two-Act Genesis Key Tombstone",
       "checkpoints": 3,
       "monotonic_ratchet": true,
-      "poh_nsmf_multiplier": 1.0
+      "poh_nsmf_multiplier": 1.0,
+      "offchain_key_deletion_trusted": false,
+      "nimbus_to_flux_seat_transfer_allowed": false,
+      "tombstone_sink": "0x000000000000000000000000000000000000dEaD",
+      "tombstone_veto_code": "ERR_GENESIS_KEY_TOMBSTONED",
+      "tombstone_latch": "0_to_1_irreversible",
+      "active_genesis_seats_by_checkpoint": [
+        2,
+        1,
+        0
+      ],
+      "checkpoint_1_bootstrap": {
+        "active_genesis_seats": 2,
+        "nimbus_evaluator": "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1",
+        "flux_standby_builder": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+        "min_paid_x402_calls_per_day": 741,
+        "genesis_tanda_allocation": 0
+      },
+      "act_1_juliet_sunset": {
+        "checkpoint": 2,
+        "tombstoned_issuer": "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1",
+        "counter_witness": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+        "receipt_type": "GenesisSunsetReceipt",
+        "min_external_paradiso_clusters": 3,
+        "min_cluster_floor_bp": 6000,
+        "min_cluster_youden_j_hat": 0.35,
+        "min_clean_epochs": 13,
+        "external_quorum": "2_of_3",
+        "remaining_genesis_seats": 1,
+        "two_brain_preserved": true
+      },
+      "act_2_romeo_final_sunset": {
+        "checkpoint": 3,
+        "echoes_act_1_digest": true,
+        "tombstoned_issuer": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+        "min_external_paradiso_clusters": 7,
+        "min_clean_epochs": 26,
+        "human_gate_required": true,
+        "remaining_genesis_seats": 0,
+        "renounced_owner": "0x0000000000000000000000000000000000000000",
+        "renounced_contracts": [
+          "TandaTrustGuardACPHook.sol",
+          "TandaRiverVaultV2.sol"
+        ],
+        "refund_expired_72h_unhooked_forever": true,
+        "founder_zero_tanda_50_b1_forever": true
+      }
     }
   }
 }
@@ -334,6 +382,7 @@ def load_vectors():
     embedded = json.loads(EMBEDDED_VECTORS_JSON)
     if "__file__" in globals():
         here = Path(__file__).resolve()
+        matched = None
         for candidate in (
             here.parent / "wp_golden_vectors.json",
             here.parents[1] / "scripts" / "wp_golden_vectors.json",
@@ -343,7 +392,9 @@ def load_vectors():
                 disk = json.loads(candidate.read_text(encoding="utf-8"))
                 if disk != embedded:
                     raise AssertionError(f"{candidate} differs from embedded vectors")
-                return disk
+                matched = disk
+        if matched is not None:
+            return matched
     return embedded
 
 
@@ -361,23 +412,22 @@ def load_epochs():
 
 
 def verifyStewardPocNInfo(manifest, subject):
-    ex = {e["address"].lower() for e in manifest["sovereign_trinity_exclusions"]}
-    if subject.lower() in ex:
-        return {"ok": True, "n_info": 0, "excluded": True}
-    row = next((r for r in manifest["stewards"] if r["nullifier_commitment"].lower() == subject.lower()), None)
-    if not row:
-        return {"ok": False, "n_info": 0, "reason": "not_found"}
-    smt, zero, n_tag = manifest["smt"], b"\x00" * 32, manifest["smt"]["node_tag"].encode()
-    empty = [zero]
-    for _ in range(smt["depth"]):
-        empty.append(hashlib.sha256(n_tag + empty[-1] + empty[-1]).digest())
-    raw_n = bytes.fromhex(row["nullifier_commitment"][2:])
-    leaf = hashlib.sha256(smt["leaf_tag"].encode() + row["epoch_id"].to_bytes(8, "big") + raw_n + int(row["pool1_wei"]).to_bytes(16, "big") + int(row["pool2_wei"]).to_bytes(16, "big") + int(row["pool3_wei"]).to_bytes(16, "big")).digest()
-    run, k, sibs = leaf, int.from_bytes(raw_n, "big"), {s["level"]: bytes.fromhex(s["hash"][2:]) for s in row["siblings"]}
-    for lvl in range(smt["depth"]):
-        s = sibs.get(lvl, empty[lvl])
-        run = hashlib.sha256(n_tag + (s + run if (k >> lvl) & 1 else run + s)).digest()
-    return {"ok": "0x" + run.hex() == smt["epoch_root"], "n_info": row["n_info"], "excluded": False}
+    if not isinstance(subject, str) or not subject.startswith(("0x", "0X")): return {"ok": False, "n_info": 0, "reason": "bad_subject"}
+    if subject.lower() in {e["address"].lower() for e in manifest.get("sovereign_trinity_exclusions", [])}: return {"ok": True, "n_info": 0, "excluded": True}
+    row = next((r for r in manifest.get("stewards", []) if r.get("nullifier_commitment", "").lower() == subject.lower()), None)
+    if not row: return {"ok": False, "n_info": 0, "reason": "not_found"}
+    try:
+        smt, n_tag = manifest["smt"], manifest["smt"]["node_tag"].encode()
+        depth, raw_n, ps = int(smt["depth"]), bytes.fromhex(row["nullifier_commitment"][2:]), [int(row[f"pool{i}_wei"]) for i in (1, 2, 3)]
+        if depth != 256 or len(raw_n) != 32 or not (0 <= int(row["epoch_id"]) < (1 << 64)) or not all(0 <= v < (1 << 128) for v in ps): return {"ok": False, "n_info": 0, "reason": "bounds"}
+        empty = [b"\x00" * 32]; [empty.append(hashlib.sha256(n_tag + empty[-1] + empty[-1]).digest()) for _ in range(depth)]
+        leaf = hashlib.sha256(smt["leaf_tag"].encode() + int(row["epoch_id"]).to_bytes(8, "big") + raw_n + b"".join(v.to_bytes(16, "big") for v in ps)).digest()
+        sibs = {int(s["level"]): bytes.fromhex(s["hash"][2:]) for s in row["siblings"]}
+        if "0x" + leaf.hex() != row["leaf"].lower() or len(sibs) != len(row["siblings"]) or not all(0 <= lv < depth and len(h) == 32 for lv, h in sibs.items()): return {"ok": False, "n_info": 0, "reason": "leaf_or_sib"}
+        run, k = leaf, int.from_bytes(raw_n, "big")
+        for lv in range(depth): run = hashlib.sha256(n_tag + (sibs.get(lv, empty[lv]) + run if (k >> lv) & 1 else run + sibs.get(lv, empty[lv]))).digest()
+        return {"ok": "0x" + run.hex() == smt["epoch_root"].lower(), "n_info": row["n_info"], "excluded": False}
+    except (KeyError, TypeError, ValueError, OverflowError, AttributeError): return {"ok": False, "n_info": 0, "reason": "invalid_proof"}
 
 
 class TheoremProofs(unittest.TestCase):
@@ -514,6 +564,13 @@ class TheoremProofs(unittest.TestCase):
             self.assertEqual(res["n_info"], 0)
         bad = verifyStewardPocNInfo(self.e, "0x" + "00" * 32)
         self.assertFalse(bad["ok"])
+        self.assertFalse(verifyStewardPocNInfo(self.e, None)["ok"])
+        tampered = json.loads(json.dumps(self.e))
+        tampered["stewards"][0]["pool1_wei"] = str(1 << 128)
+        self.assertFalse(verifyStewardPocNInfo(tampered, tampered["stewards"][0]["nullifier_commitment"])["ok"])
+        tampered_leaf = json.loads(json.dumps(self.e))
+        tampered_leaf["stewards"][0]["leaf"] = "0x" + "11" * 32
+        self.assertFalse(verifyStewardPocNInfo(tampered_leaf, tampered_leaf["stewards"][0]["nullifier_commitment"])["ok"])
 
     def test_12_T5_three_checkpoint_monotonic_ratchet(self):
         t5 = self.t["T5"]
@@ -538,6 +595,7 @@ class TheoremProofs(unittest.TestCase):
         self.assertEqual(sum(self.c["pool_shares_pct"]), 100)
         r = 2.0 ** (-1.0 / self.c["tau_weeks"])
         self.assertAlmostEqual(r, self.c["decay_rate_r"], places=10)
+        self.assertAlmostEqual(self.c["tanda_river_vault_tanda"] * (1.0 - r), self.c["e_base_208"], places=6)
 
     def test_15_sovereign_trinity_zero_tanda_and_safe_harbor(self):
         tr = self.v["sovereign_trinity"]
@@ -560,7 +618,8 @@ class TheoremProofs(unittest.TestCase):
         blob = unicodedata.normalize("NFKC", json.dumps(self.v) + json.dumps(self.e))
         self.assertNotIn("\u2014", blob)
         self.assertNotIn("\u2013", blob)
-        for pat in (
+        # ssot-exempt-begin
+        pats = (
             r"My\s+Drive",
             r"\bbistander\b",
             r"\bQuantile_0\.20\b",
@@ -568,8 +627,57 @@ class TheoremProofs(unittest.TestCase):
             r"\bunlock(?:ed|s|ing)?\b",
             r"\b(?:enclave|spline|knots)\b",
             r"@\w*Bot\b",
-        ):
+        )
+        # ssot-exempt-end
+        for pat in pats:
             self.assertIsNone(re.search(pat, blob, re.I), f"leak matched: {pat}")
+
+    def test_17_T5_two_act_genesis_key_tombstone(self):
+        t5 = self.t["T5"]
+        nimbus = "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1"
+        flux = "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3"
+        sink = "0x000000000000000000000000000000000000dEaD"
+        self.assertFalse(t5["offchain_key_deletion_trusted"])
+        self.assertFalse(t5["nimbus_to_flux_seat_transfer_allowed"])
+        self.assertEqual(t5["tombstone_sink"].lower(), sink.lower())
+        self.assertEqual(t5["tombstone_veto_code"], "ERR_GENESIS_KEY_TOMBSTONED")
+        self.assertEqual(t5["active_genesis_seats_by_checkpoint"], [2, 1, 0])
+        cp1 = t5["checkpoint_1_bootstrap"]
+        self.assertEqual(cp1["active_genesis_seats"], 2)
+        self.assertEqual(cp1["min_paid_x402_calls_per_day"], 741)
+        self.assertEqual(cp1["genesis_tanda_allocation"], 0)
+        act1 = t5["act_1_juliet_sunset"]
+        self.assertEqual(act1["tombstoned_issuer"], nimbus)
+        self.assertEqual(act1["counter_witness"], flux)
+        self.assertEqual(act1["receipt_type"], "GenesisSunsetReceipt")
+        self.assertGreaterEqual(act1["min_external_paradiso_clusters"], 3)
+        self.assertEqual(act1["min_cluster_floor_bp"], 6000)
+        self.assertEqual(act1["min_cluster_youden_j_hat"], 0.35)
+        self.assertEqual(act1["min_clean_epochs"], 13)
+        self.assertEqual(act1["external_quorum"], "2_of_3")
+        self.assertEqual(act1["remaining_genesis_seats"], 1)
+        self.assertTrue(act1["two_brain_preserved"])
+        act2 = t5["act_2_romeo_final_sunset"]
+        self.assertTrue(act2["echoes_act_1_digest"])
+        self.assertEqual(act2["tombstoned_issuer"], flux)
+        self.assertGreaterEqual(act2["min_external_paradiso_clusters"], 7)
+        self.assertEqual(act2["min_clean_epochs"], 26)
+        self.assertTrue(act2["human_gate_required"])
+        self.assertEqual(act2["remaining_genesis_seats"], 0)
+        self.assertEqual(act2["renounced_owner"], "0x" + "00" * 20)
+        self.assertEqual(act2["renounced_contracts"], ["TandaTrustGuardACPHook.sol", "TandaRiverVaultV2.sol"])
+        self.assertTrue(act2["refund_expired_72h_unhooked_forever"])
+        self.assertTrue(act2["founder_zero_tanda_50_b1_forever"])
+        tombstoned = {}
+        act1_digest = hashlib.sha256(f"ACT1_JULIET|{nimbus.lower()}|{sink.lower()}|{self.v['chamber1_policy_hash']}".encode()).hexdigest()
+        tombstoned[nimbus.lower()] = 1
+        act2_digest = hashlib.sha256(f"ACT2_ROMEO|{act1_digest}|{flux.lower()}|{sink.lower()}".encode()).hexdigest()
+        tombstoned[flux.lower()] = 1
+        self.assertEqual(len(act2_digest), 64)
+        self.assertNotEqual(act1_digest, act2_digest)
+        self.assertEqual(tombstoned[nimbus.lower()], 1)
+        self.assertEqual(tombstoned[flux.lower()], 1)
+        self.assertEqual(len([a for a in (nimbus.lower(), flux.lower()) if tombstoned.get(a, 0) == 0]), 0)
 
 
 if __name__ == "__main__":

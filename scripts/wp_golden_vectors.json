@@ -1,9 +1,9 @@
 {
   "version": "3.3",
   "edition": "2027 Go-To-Market Cornerstone Edition",
-  "card": "KTP_WP2027_V33_GTM_Wave.12_LivingWhitepaperV33",
+  "card": "KTP_WP2027_V33_GTM_TwinWave.12_13_FullClosure",
   "wave": "WAVE_WP2027_V33_GTM",
-  "generated_utc": "2026-12-21T19:45:00Z",
+  "generated_utc": "2026-12-21T21:50:00Z",
   "golden_source": "docs/TANDA_WHITEPAPER_2027_GOLDEN.md",
   "chamber1_policy_hash": "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992",
   "gcf_state_root": "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679",
@@ -36,6 +36,8 @@
     "tau_weeks": 208,
     "k_half": 5000,
     "decay_rate_r": 0.996673108042,
+    "e_base_208": 107591.685924,
+    "conservation_residual_bound": "8e-72",
     "pool_shares_pct": [
       40,
       35,
@@ -185,10 +187,56 @@
       "tanda_bridge": true
     },
     "T5": {
-      "name": "3-Checkpoint Agentic Node Singularity Ratchet",
+      "name": "3-Checkpoint Agentic Node Singularity Ratchet & Two-Act Genesis Key Tombstone",
       "checkpoints": 3,
       "monotonic_ratchet": true,
-      "poh_nsmf_multiplier": 1.0
+      "poh_nsmf_multiplier": 1.0,
+      "offchain_key_deletion_trusted": false,
+      "nimbus_to_flux_seat_transfer_allowed": false,
+      "tombstone_sink": "0x000000000000000000000000000000000000dEaD",
+      "tombstone_veto_code": "ERR_GENESIS_KEY_TOMBSTONED",
+      "tombstone_latch": "0_to_1_irreversible",
+      "active_genesis_seats_by_checkpoint": [
+        2,
+        1,
+        0
+      ],
+      "checkpoint_1_bootstrap": {
+        "active_genesis_seats": 2,
+        "nimbus_evaluator": "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1",
+        "flux_standby_builder": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+        "min_paid_x402_calls_per_day": 741,
+        "genesis_tanda_allocation": 0
+      },
+      "act_1_juliet_sunset": {
+        "checkpoint": 2,
+        "tombstoned_issuer": "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1",
+        "counter_witness": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+        "receipt_type": "GenesisSunsetReceipt",
+        "min_external_paradiso_clusters": 3,
+        "min_cluster_floor_bp": 6000,
+        "min_cluster_youden_j_hat": 0.35,
+        "min_clean_epochs": 13,
+        "external_quorum": "2_of_3",
+        "remaining_genesis_seats": 1,
+        "two_brain_preserved": true
+      },
+      "act_2_romeo_final_sunset": {
+        "checkpoint": 3,
+        "echoes_act_1_digest": true,
+        "tombstoned_issuer": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+        "min_external_paradiso_clusters": 7,
+        "min_clean_epochs": 26,
+        "human_gate_required": true,
+        "remaining_genesis_seats": 0,
+        "renounced_owner": "0x0000000000000000000000000000000000000000",
+        "renounced_contracts": [
+          "TandaTrustGuardACPHook.sol",
+          "TandaRiverVaultV2.sol"
+        ],
+        "refund_expired_72h_unhooked_forever": true,
+        "founder_zero_tanda_50_b1_forever": true
+      }
     }
   }
 }

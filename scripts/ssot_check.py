@@ -94,10 +94,29 @@ def main() -> int:
             continue
         if rel not in zero_leak_targets:
             zero_leak_targets.append(rel)
+    def _scan_json_strings(obj, rx: re.Pattern, skip_keys: set[str]):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if k in skip_keys:
+                    continue
+                hit = _scan_json_strings(v, rx, skip_keys)
+                if hit is not None:
+                    return hit
+        elif isinstance(obj, list):
+            for item in obj:
+                hit = _scan_json_strings(item, rx, skip_keys)
+                if hit is not None:
+                    return hit
+        elif isinstance(obj, str):
+            m = rx.search(obj)
+            if m:
+                return m.group(0)
+        return None
+
     denylist_patterns = [
         ("unicode_dash", re.compile(r"[\u2013\u2014]")),
         ("bot_handle", re.compile(r"@\w*Bot\b", re.I)),
-        ("personal_or_internal_handle", re.compile(r"(?:@?d3b0m3n|\b0m3n|\bAeye|\bQwen4Max|\bTufai|\bHarley|\bIHITL|\bValorCorp)\b")),
+        ("personal_or_internal_handle", re.compile(r"(?:(?:@|\b)d3b0m3n|\b0m3n|\bAeye|\bQwen4Max|\bTufai|\bHarley|\bIHITL|\bValorCorp)\b")),
         ("internal_infra_token", re.compile(r"(?:45u5AI|(?<!\w):8096\b|\bt_9d12[0-9a-f]*\b|\bDOC_RELAY_EXCEPTION\b|\bagent_armor_release\b|\bvpg_web3\b|\bVPG_Web3\b|\bcso_security\b|\bVPG_Visual_Design\b|\bVPG_Users\b)", re.I)),
         ("internal_drive_path", re.compile(r"(?:My\s+Drive|\b0[123]_(?:Ledger|Ethos|Comms)\b|MAILBOX\.md)", re.I)),
         ("retired_term", re.compile(r"(?:\bbistander\b|\bQuantile_0\.20\b|\bwld_x402_multiplier\b|\bPoH-unlocked\b|\bunlock(?:ed|s|ing)?\b|\bseamless(?:ly)?\b|\bdollar-WLD\b)", re.I)),
@@ -105,16 +124,18 @@ def main() -> int:
     ]
     prose_spaced_hyphen = re.compile(r" - ")
     double_comma_rx = re.compile(r"(?:,,|,\s*;)")
+    leaked_md_emphasis_rx = re.compile(r"(?:\*<em>|</em>\*)")
     for rel in sorted(set(zero_leak_targets)):
         tf = ROOT / rel
         if not tf.is_file():
             continue
         raw_t = tf.read_text(encoding="utf-8", errors="ignore")
-        # For Python verifier, avoid triggering self-referential regex strings in test_16
+        # For Python verifier, strip explicit # ssot-exempt-begin..# ssot-exempt-end blocks
         if rel == "whitepaper/verify_whitepaper_theorems.py":
             if "\u2013" in raw_t or "\u2014" in raw_t:
                 violations.append(f"{rel}: Law S0 unicode_dash")
-            norm_check = unicodedata.normalize("NFKC", re.sub(r"for pat in \(.*?\):", "", raw_t, flags=re.S))
+            scrubbed = re.sub(r"# ssot-exempt-begin.*?# ssot-exempt-end", "", raw_t, flags=re.S)
+            norm_check = unicodedata.normalize("NFKC", scrubbed)
             for label, rx in denylist_patterns[1:]:
                 m = rx.search(norm_check)
                 if m:
@@ -131,9 +152,21 @@ def main() -> int:
                 violations.append(f"{rel}: Law S0 prose spaced hyphen ' - '")
             if double_comma_rx.search(stripped):
                 violations.append(f"{rel}: punctuation artifact (,, or , ;)")
+            if leaked_md_emphasis_rx.search(stripped):
+                violations.append(f"{rel}: leaked Markdown emphasis (*<em> or </em>*)")
+        elif rel.endswith(".json"):
+            try:
+                parsed = json.loads(norm_t)
+                hit = _scan_json_strings(parsed, double_comma_rx, {"base_js_body", "style_css"})
+                if hit is not None:
+                    violations.append(f"{rel}: JSON prose punctuation artifact '{hit}'")
+            except json.JSONDecodeError as exc:
+                violations.append(f"{rel}: invalid JSON ({exc})")
         elif rel.endswith((".md", ".txt")):
             if prose_spaced_hyphen.search(norm_t):
                 violations.append(f"{rel}: Law S0 prose spaced hyphen ' - '")
+            if double_comma_rx.search(norm_t):
+                violations.append(f"{rel}: punctuation artifact (,, or , ;)")
     if violations:
         print("SSOT PARITY FAIL:")
         [print("  " + v) for v in violations]
