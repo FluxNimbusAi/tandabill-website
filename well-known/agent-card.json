@@ -40,7 +40,7 @@
         "params": {
           "spec_url": "https://tandabill.world/.well-known/tandahbs-poc-v1.json",
           "bureau_url": "https://tandabill.world/trust/",
-          "standing_endpoint": "https://fluxnimbusai.com/api/wallet-behavior",
+          "standing_endpoint": "https://app.tandabill.world/api/hbs-standing",
           "verification_header": "X-TandaHBS-Verified-Floor",
           "attestation_scheme": "EIP-712 TrustAttestationV2",
           "attestation_chain_id": 480,
@@ -48,7 +48,9 @@
           "on_missing_attestation": {
             "task_state": "auth-required",
             "recoverable": true
-          }
+          },
+          "standingEndpoint": "https://app.tandabill.world/api/hbs-standing",
+          "issuer_keys_uri": "https://tandabill.world/.well-known/tandahbs-issuer-keys.json"
         }
       }
     ]
@@ -81,15 +83,17 @@
     "mcp_server_card": "https://fluxnimbusai.com/.well-known/mcp/server-card.json",
     "openapi": "https://fluxnimbusai.com/openapi.json",
     "support_center": "mailto:tandabill-support@agentmail.to",
-    "badge_api": "https://tandabill.world/api/badge"
+    "badge_api": "https://tandabill.world/api/badge",
+    "issuer_keys": "https://tandabill.world/.well-known/tandahbs-issuer-keys.json",
+    "poc_spec_alias": "https://tandabill.world/tandahbs-poc-v1.json"
   },
   "governance": {
     "chain_id": 480,
     "world_miniapp_id": "app_e691f66620f3537878f639160a0e31f7",
     "world_id_version": "v4",
-    "tandahbs_version": "v3.1",
+    "tandahbs_version": "v5.2",
     "protocol_fee_bps": 0,
-    "founder_excluded": "0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",
+    "founder_excluded": "0xb3d6c7745D84bCD845dbbc996994fE698Dd171F8",
     "tokens": [
       "USDC",
       "WLD"
@@ -221,6 +225,19 @@
         "attestation",
         "verification"
       ]
+    },
+    {
+      "id": "evaluate_erc8183_triad",
+      "name": "Evaluate ERC-8183 Three-Seat Triad",
+      "description": "Evaluate a 3 seat ERC-8183 work triad (client, provider, evaluator) for clusters.size === 3 sponsor independence, 6000 bp Paradiso evaluator floor, audience-committed taskNonce binding, and bilateral actuarial margin.",
+      "tags": [
+        "erc-8183",
+        "a2a",
+        "x402",
+        "triad",
+        "independence"
+      ]
     }
-  ]
+  ],
+  "standingEndpoint": "https://app.tandabill.world/api/hbs-standing"
 }
