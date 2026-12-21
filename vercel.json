@@ -145,6 +145,14 @@
     {
       "source": "/tandahbs-poc-v1.json",
       "destination": "/well-known/tandahbs-poc-v1.json"
+    },
+    {
+      "source": "/.well-known/kaizen-challenges.json",
+      "destination": "/well-known/kaizen-challenges.json"
+    },
+    {
+      "source": "/kaizen-challenges.json",
+      "destination": "/well-known/kaizen-challenges.json"
     }
   ],
   "headers": [
@@ -449,6 +457,49 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/(.well-known/kaizen-challenges.json|well-known/kaizen-challenges.json|kaizen-challenges.json)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/whitepaper/verify_whitepaper_theorems.py",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/x-python; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
         }
       ]
     }

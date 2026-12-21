@@ -91,3 +91,11 @@ jobs:
           python3 scripts/build_invite_locales.py --check
           for l in es pt id; do grep -q "<html lang=\"$l\">" invite/$l/index.html; grep -q app_e691f66620f3537878f639160a0e31f7 invite/$l/index.html; done
           test -f well-known/trust-guard-skill.md
+      - name: whitepaper v2.0 deterministic build and theorem checks
+        run: |
+          python3 scripts/build_whitepaper_2027.py check
+          python3 whitepaper/verify_whitepaper_theorems.py
+          test -f well-known/kaizen-challenges.json
+          test -f llms-full.txt
+          node -e "const fs=require('fs'),vm=require('vm');const html=fs.readFileSync('whitepaper/index.html','utf8');const vecM=html.match(/<script type=\"application\/json\" id=\"wp-golden-vectors\">([\s\S]*?)<\/script>/);if(!vecM)throw new Error('missing wp-golden-vectors');const vec=JSON.parse(vecM[1]);const disk=JSON.parse(fs.readFileSync('whitepaper/wp_golden_vectors.json','utf8'));if(JSON.stringify(vec)!==JSON.stringify(disk))throw new Error('embedded vectors drift');const jsM=html.match(/<script>([\s\S]*?)<\/script>/);if(!jsM)throw new Error('missing inline script');new vm.Script(jsM[1]);const ctx={console,URLSearchParams,document:{getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{},createElement:()=>({setAttribute:()=>{},className:'',textContent:'',appendChild:()=>{}}),body:{appendChild:()=>{}}},window:{addEventListener:()=>{},matchMedia:()=>({matches:false,addEventListener:()=>{}})},location:{search:''},navigator:{},CSS:{supports:()=>true},HTMLDialogElement:function(){},fetch:()=>Promise.resolve({status:200,ok:true,json:()=>Promise.resolve({})}),globalThis:{}};ctx.globalThis=ctx;vm.runInNewContext(jsM[1],ctx);const lab=ctx.globalThis.__WP2027_LAB;if(!lab)throw new Error('missing __WP2027_LAB');const checks=[['T1',26,1500,120,'ERR_OFFRAIL_MARGIN_PENALTY'],['T2',3,1000,20,'ERR_EVALUATOR_BELOW_PARADISO_6000BP'],['T3',20,25,250,'ERR_SLICE_EXCEEDED'],['T4',50,8,10,'ERR_MDL_DEDUCTIBLE_UNMET'],['T5',4,2,0,'ERR_CHECKPOINT_CAP_3_NO_POH']];for(const [p,a,b,c,code] of checks){const r=lab.evaluateLabPreset(vec,p,a,b,c);if(r.verdictCode!==code)throw new Error(p+': '+r.verdictCode+' != '+code);}console.log('WP2027_PARITY_OK 5/5');"
+
