@@ -3,7 +3,7 @@
 
 Zero pip dependencies, zero network calls. Runs identically from disk or via:
   curl -fsSL https://tandabill.world/whitepaper/verify_whitepaper_theorems.py | python3
-Pinned upstream commit: FluxNimbusAi/tanda@563b35fc04d6
+Pinned upstream commit: FluxNimbusAi/tanda@a67efc2864e5
 Suite: 20 numerical proofs across T1 to T5, AV-SBCC, Lane 1A/1B, Red-Queen, depth-256 uint128 wei SMT, Law S0, Two-Act Genesis Key Tombstone, Origin Ideator WLD Covenant, Wave-2 forgetting/canary, and sliding straddle + concave AV-SBCC.
 """
 import hashlib

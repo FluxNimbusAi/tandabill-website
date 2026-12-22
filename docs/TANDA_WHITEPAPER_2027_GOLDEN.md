@@ -3,7 +3,7 @@
 Document Class: Public Canonical Specification (`$Tanda_WhitePaper_v3.3`).
 Edition: 2027 Go-To-Market Cornerstone Edition.
 Release Date: 2026-12-21.
-Upstream Git Anchor: `FluxNimbusAi/tanda@563b35fc04d6` (`563b35fc04d658fb88063c491e71c06475f5d3a0`).
+Upstream Git Anchor: `FluxNimbusAi/tanda@a67efc2864e5` (`a67efc2864e56dc0d8901ff620cac820cd860217`).
 Chamber-1 policyHash: `0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992`.
 GCF State Root: `61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679`.
 Machine-Readable Artifacts: `scripts/wp_golden_vectors.json` / `artifacts/wp_golden_vectors.json`, `whitepaper/verify_whitepaper_theorems.py` / `scripts/verify_whitepaper_theorems.py` (20 stdlib numerical proofs, stdin fallback), `.well-known/kaizen-challenges.json`, `.well-known/tandapoc-epochs.json`, and `llms-full.txt`.
