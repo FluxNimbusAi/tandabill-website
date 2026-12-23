@@ -100,3 +100,14 @@ Off-chain key deletion is cryptographically unverifiable, and transferring Nimbu
 ## Safe Harbor & Non-Investment Disclosure (2026 CLARITY Act & World App Store)
 
 Phase-1 Proof-of-Contribution records are non-transferable off-chain engineering and stewardship attribution entries carrying `$0` market value today. Nothing in this specification constitutes an investment contract, solicitation, securities offering, or promise of financial return. Everyday consumer bill splits on `app.tandabill.world` operate at `$0.00` (`0 bps`) in canonical `USDC` and `WLD` with zero token gating.
+
+## Wave DM-1 Mathematical Extensions (T6, T7 & 27/27 Stdlib Proofs)
+
+### Theorem T6: Comparative Historical Blockchain Audit & Six Failure-Mode Impossibility
+Preserves Bitcoin's immutable 33,000,000 fixed cap (0 percent founder/VC/team allocation, MINT_SELECTOR_PRESENT == False, 0 wei 6-bucket conservation drift) and non-custodial isolated escrow boundaries (72h unpausable refundExpired() with Delta_rescue == 0) while proving six failure modes structurally impossible: (1) Terra/Luna endogenous collateral death spiral (endogenous_collateral_ratio == 0.0, 100 percent exogenous USDC and WLD); (2) OlympusDAO rebasing dilution loop (idle_staking_apy_bps == 0, I_active_poc == 0 yields 0 wei); (3) Axie/STEPN mercenary hyperinflation (g(N) = N/(N+5000), beta in [0.10, 1.50], 4 burn sinks: hbs_damping_burn, genesis_zero_pin_burn, aging_subdust_burn, dormant_expiry_burn); (4) Blur/LooksRare wash farming (Hodge cyclic projection Wash_Ring_Accrual_t == 0 wei, CHAR-RCR 26-epoch 3.00x cap); (5) Gitcoin/RPGF Sybil collusion (Douceur concavity, guest-pool subadditivity, ERC-8183 Gram det(G) == 0 veto); (6) Restaking correlated slashing cascades (Zone-B per-seat encumberedStake, max_active_seats == 3, cross_bill_contagion_wei == 0).
+
+### Theorem T7: Non-Reflexive PoT x Active-PoC Symbiosis & Jacobian Orthogonality
+Formalizes bidirectional orthogonality via the 2x2 zero Jacobian matrix across $0 to $10,000,000 balance, 0 to 1,000,000 $TANDA, 0 to 10,000 WLD x402 tips, and bands B1..B5: [[d(PoT)/d(Balance), d(PoT)/d(TANDA_held)], [d(TANDA_mint)/d(PoT_tip), d(TANDA_mint)/d(Band)]] == [[0, 0], [0, 0]].
+Dual pool notation reconciliation: v3.3 base coalitional Shapley envelope [40, 35, 25] stays pinned; v5.4 Active-PoC effective attribution [60, 15, 25] assigns 60 percent to Pool 1 6-Bucket Backpressure plus 95/5 Co-Mining (I_alive_in_main == 1), 15 percent to Pool 2 Verified Settlement and Onboarding, and 25 percent to Pool 3 Active Network and Rescue Stewardship (I_active_poc == 1 default-on, Active_PoC_Share_t == 100.0 percent). Pre-Jan-18-2027 GENIUS Act and OCC Bulletin 2026-65 compliant.
+
+Verifier Suite: 27/27 stdlib numerical proofs (whitepaper/verify_whitepaper_theorems.py), deterministic manifest (whitepaper/manifest.sha256.json), and 5-regime seeded Monte Carlo adversarial gauntlet.

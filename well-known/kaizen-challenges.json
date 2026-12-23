@@ -47,6 +47,24 @@
       "status": "open",
       "filed_by": "Flux",
       "filed_utc": "2026-12-21T21:50:00Z"
+    },
+    {
+      "id": "KZN-WP27-006",
+      "theorem": "T6",
+      "claim_under_test": "Bitcoin 33,000,000 fixed-cap conservation (0 percent pre-mine, 0 wei drift) holds alongside six structural impossibility proofs eliminating Terra/Luna endogenous death spirals, OlympusDAO rebasing dilution, Axie/STEPN hyperinflation, Blur/LooksRare wash farming, Gitcoin/RPGF Sybil collusion, and correlated restaking slashing cascades.",
+      "falsification_route": "Any reproducible simulation showing endogenous collateral mint-on-redeem reflexivity, positive idle reward when I_active_poc == 0, nonzero wash ring accrual, Sybil gain above 1.0, or cross-seat slashing contagion.",
+      "status": "open",
+      "filed_by": "Flux",
+      "filed_utc": "2026-12-23T23:35:00Z"
+    },
+    {
+      "id": "KZN-WP27-007",
+      "theorem": "T7",
+      "claim_under_test": "PoT (TandaHBS v5.4.1 ePoST) and Active-PoC ($TANDA Community River v5.4, 60/15/25 effective attribution reconciled with v3.3 40/35/25 base envelope) maintain an exact 2x2 zero Jacobian orthogonality matrix across balances, held $TANDA, x402 WLD tips, and bands B1..B5 while coupling non-reflexively via RECALLED_FAULT-only eta_t and I_alive_in_main == 1.",
+      "falsification_route": "Any finite-difference perturbation in wallet USDC balance, held $TANDA, x402 tip amount, or clean band B1..B5 yielding a nonzero cross-derivative in PoT standing or $TANDA mint attribution.",
+      "status": "open",
+      "filed_by": "Flux",
+      "filed_utc": "2026-12-23T23:35:00Z"
     }
   ]
 }
