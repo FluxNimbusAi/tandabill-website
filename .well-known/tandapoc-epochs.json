@@ -109,5 +109,39 @@
         }
       ]
     }
-  ]
+  ],
+  "v53_pipeline_memory": {
+    "schema": "tandapoc-v53-pipeline/v1",
+    "domain_tag": "TSE-P2-RT",
+    "readyQueueSmtRoot": "0x1c493b430414794ca6c70e384a6962307e964b9f790a1b2b715f397a667dcec8",
+    "pipeline6BucketSmtRoot": "0x019d0847487e5446e10f1f78d0d6f45a0960841661e34e6579b94ee0dab6b0ca",
+    "deltaVNetMicros": 0,
+    "epochPipelineRoot": "0x2ed88254aee32d82f0661d743cbc0275bb9f64facf7f83ccf3f8dce8e2a674e4",
+    "infra_cost_cap_ratio": 0.05,
+    "covenant_stage": 2,
+    "stage2_signers": [
+      "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+      "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1"
+    ],
+    "pool1_6stage_w0": [
+      0.06,
+      0.08,
+      0.38,
+      0.14,
+      0.12,
+      0.22
+    ],
+    "stage_counts": {
+      "proposals": 4,
+      "votes": 3,
+      "solutions": 9,
+      "actions": 5,
+      "approvals": 6,
+      "remediations": 4
+    },
+    "bottlenecks": [
+      "solutions",
+      "approvals"
+    ]
+  }
 }

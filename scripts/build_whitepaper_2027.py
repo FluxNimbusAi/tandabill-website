@@ -984,7 +984,24 @@ def build_lab_js(policy_hash: str, golden_vectors_sha256: str) -> str:
     )
 
 
-def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> str:
+def build_v53_appendix_section(epochs_doc: dict) -> str:
+    pm = epochs_doc.get("v53_pipeline_memory") or {}
+    root = esc(pm.get("epochPipelineRoot", "pending"))
+    return (
+        '<section id="sec-v53-appendix" data-testid="wp-v53-appendix">'
+        '<span class="wp27-kicker">Appendix v5.3 &middot; Active Extension (Wave CEO-3E / v3.3.3)</span>'
+        '<h2>v5.3 Mechanism Extension: Cluster Quorum, 6-Stage Backpressure &amp; PoT/ePoST Split</h2>'
+        '<div class="wp27-card">'
+        '<div class="wp27-row"><div class="wp27-label">Integer Bitwise Quorum</div><div class="wp27-val">Opt-in 15-min (<code>slot900s</code>) signed <code>ReadyHeartbeatV1</code> leases counted per distinct sponsor cluster (<code>F_t &gt;= 6000 bp</code>). If <code>M_ready &lt; 5</code> then <code>K = 0</code>; else <code>K(M_ready) = odd_min(15, 3 + 2 * floor_log2(max(1, M_ready // 6)), M_ready-2)</code> with <code>+2</code> commit-reveal standbys, <code>ceil(2K/3)</code> supermajority, and 1 Apprentice seat (<code>[4500..5999 bp]</code>) for <code>K &gt;= 5</code>.</div></div>'
+        '<div class="wp27-row"><div class="wp27-label">Pool-1 6-Stage Controller</div><div class="wp27-val">Base weights <code>w_0 = [0.06, 0.08, 0.38, 0.14, 0.12, 0.22]</code> (Proposals, Votes, Solutions, Actions, Approvals, Remediations), <code>gamma = 0.35</code>, <code>Q_target = 25</code>, <code>|Delta w_b| &lt;= 0.05</code> slew cap, <code>80%</code> Stage 1/2 vest on Stage-5 Approval, <code>50%</code> 4-epoch defect escrow, and <code>1e-8</code> TANDA / <code>uint128</code> wei largest-remainder atoms (<code>0</code> drift across 2,600 epochs).</div></div>'
+        '<div class="wp27-row"><div class="wp27-label">PoT vs. ePoST</div><div class="wp27-val">Strict zero balance gradient <code>d(PoT)/d(Balance) == 0</code>; uncertainty compresses only via Youden&rsquo;s <code>J = TPR+TNR-1 &gt;= 0.35</code> on <code>10%</code> defect canaries. Non-buyable <code>E_net(w) = max(0, earned-slashed)</code> applies only at post-<code>TRAIN-2</code> Pool-1 Quorum Draft (<code>activeSeats &lt;= 3</code>).</div></div>'
+        f'<div class="wp27-row"><div class="wp27-label">5% Anti-Ouroboros Root</div><div class="wp27-val"><code>epochPipelineRoot = sha256(&quot;TSE-P2-RT&quot; || readyQueueSmtRoot || pipeline6BucketSmtRoot || uint64(deltaVNetMicros))</code> = <code>{root}</code> (<code>C_infra &lt;= 0.05 * Delta_V_net</code>).</div></div>'
+        '</div>'
+        '</section>'
+    )
+
+
+def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epochs_doc: dict) -> str:
     vectors = json.loads(raw_vectors_bytes.decode("utf-8"))
     assert vectors.get("chamber1_policy_hash") == CHAMBER1_POLICY_HASH, "chamber1_policy_hash mismatch"
     assert vectors.get("gcf_state_root") == GCF_STATE_ROOT, "gcf_state_root mismatch"
@@ -1018,6 +1035,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> s
         ("#sec-9", "8. Review Matrix"),
         ("#sec-10", "9. Active PoC Intake"),
         ("#sec-11", "10. PoT V5.1 &amp; v3.3 Stack"),
+        ("#sec-v53-appendix", "Appendix: v5.3 Extension"),
     ]
     chapters_html = "".join(f'<a href="{href}">{label}</a>' for href, label in chapter_items)
 
@@ -1075,6 +1093,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict) -> s
         f"{build_falsification_lab()}\n"
         f"{build_kaizen_challenge_section(vectors, challenges_doc)}\n"
         f"{sections_html}\n"
+        f"{build_v53_appendix_section(epochs_doc)}\n"
         "</article>\n"
         f'{canon["footer_html"]}\n'
         f'{canon["qr_dialog_html"]}\n'
@@ -1132,7 +1151,8 @@ def main() -> int:
     canon = json.loads(CANON_SECTIONS_PATH.read_text(encoding="utf-8"))
 
     verifier_out = build_standalone_verifier(raw_vectors_text, raw_epochs_text)
-    html_out = build_html(raw_vectors_bytes, challenges_doc, canon)
+    epochs_doc = json.loads(raw_epochs_text)
+    html_out = build_html(raw_vectors_bytes, challenges_doc, canon, epochs_doc)
     llms_out = build_llms_full(golden_md, raw_vectors_text, raw_challenges_text, raw_epochs_text)
 
     results = [
