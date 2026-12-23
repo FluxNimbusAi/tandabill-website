@@ -242,7 +242,7 @@
       "quorum_n": 2,
       "heartbeat_type": "ReadyHeartbeatV1",
       "slot_seconds": 900,
-      "shared_vectors_sha256": "9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69",
+      "shared_vectors_sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37",
       "stages_covered": [
         "Proposals",
         "Votes",

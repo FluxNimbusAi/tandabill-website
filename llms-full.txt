@@ -1,5 +1,5 @@
 TANDA WHITEPAPER v3.3 2027 GO-TO-MARKET CORNERSTONE EDITION: FULL MACHINE-READABLE CORPUS
-Pinned upstream commit: FluxNimbusAi/tanda@0f9fe2b1c27f
+Pinned upstream commit: FluxNimbusAi/tanda@46cb41729e58
 Sections: [1] golden markdown, [2] golden vectors JSON, [3] kaizen challenge registry JSON, [4] tandapoc epochs SMT JSON.
 
 ===== SECTION 1: docs/TANDA_WHITEPAPER_2027_GOLDEN.md =====
@@ -98,7 +98,9 @@ Off-chain key deletion is cryptographically unverifiable, and transferring Nimbu
 * **Pool-1 95/5 Generational Co-Mining & Pure uint256 6-Bucket Conservation:** Strictly inside Pool 1 (`40%` Kaizen = `38%` current 6-stage frontier miners plus `2%` surviving `main` heritage; `E_act = (95*E_p1)//100`, `E_leg = E_p1-E_act`, never additive `105%`, never Pool 2 escrow or Pool 3 TandaSave). Pure integer fixed-point `(budget_wei*weight_micros)//total_weight_micros` with largest-remainder routing conserves all 6 asset buckets (`vault+pol_unseeded+claim_queue+fp_reserve+circulating+burned == 33000000*10**18` wei, `0` wei drift). Heritage decay `delta = 9867/10000` (`52`-epoch half-life) is gated by `S_leg = W_leg/(W_leg+150)`, keeping unreleased slack `(1-S_leg)*E_leg` sealed inside `TandaRiverVault`. Sub-dust floor `eps_dust = 10**16` wei (`0.01` TANDA) stacks per active `authorNullifierCommit` for `<= 26` epochs before unstacked/aging dust and `T5` dropped pairs burn into `aging_subdust_burn`.
 * **HBS-Only Recall Accountability, Anti-Hit-and-Run Cap & 15% Ancestor Residual:** Claimed TANDA is final (`0` wallet clawbacks). Clean `B1..B5` wallets hold `eta_t = 1.00`; only `RECALLED_FAULT` steps `HbsRiverSignal` `eta_t` across `{0.75, 0.50, 0.25, 0.00}` on future shares, burning `max(1, gross_wei-net_wei)` into `hbs_damping_burn`. Single-task `95%`-pool weight caps at `W_art_max(F_t, n_eff) = W_base*(((max(0, F_t-6000)/4000)^1.6)+0.15)*(n_eff/(n_eff+8))` (`<1.7%` at fresh `6000 bp, n_eff = 1`), streaming above `0.25*W_base` over `4` healthy epochs. Canonical AST and Theorem T4 MDL gates transfer `0%` on comment/rename-only isomorphic refactors or `Delta_MDL <= 0`; `SUPERSEDED_CLEAN` merges (`merge_commit_sha` plus live-deployed probe) carve a `15%` 1-hop (`3%` 2-hop max) ancestor residual inside the `5%` heritage pool (`0%` on same-sponsor self-citation).
 * **Additive v3.4 Manifest, Lineage Hook & O(1) Dormant Sweep:** `.well-known/tandapoc-epochs.json` preserves all v3.3 fields and adds `co_mining` (`frontier_leaves`, `heritage_leaves`, `h_claims`, `active_heritage_root`, `shadow_attributed_wei`, and 4 `burn_counters_wei`) synced with `EMBEDDED_EPOCHS_JSON`. `provgate.py lineage` extracts DAG edges from squash trailers, changed-file `sha256`, and canonical AST digests. `TandaRiverVaultV2` sets `H_claim = 26` healthy finalized Chain-480 epochs (`182d`), extended by `cumulativeClaimPausedSec` and held `+90d` (`in_recovery = HOLD`, fail-closed) during World ID 4.0 recovery, with permissionless `claimToBeneficiary(proof)` and `O(1)` `sweepExpiredEpoch(e)` burning `epochNetMinted[e]-totalClaimedAtoms[e]` into `dormant_expiry_burn`.
-* **Unified PoT x PoC End-to-End Proof Chain (Proof 21, Shared SHA-256 `9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69`):** Binds the TandaHBS scoring engine and `$TANDA v5.4` emission mechanics into one deterministic 8-link proof chain verified identically in `FluxNimbusAi/tanda`, `fluxnimbusai.com/mcp`, and `whitepaper/verify_whitepaper_theorems.py`: (1) Balance Orthogonality (`d(PoT)/d(Balance) == 0`, `economicScore = 50.0` clean / `0.0` quarantined); (2) Hodge-Helmholtz cyclic wash projection (`0.0` ring residual, `120.0` anchored acyclic flow); (3) Screened Helmholtz-Dirichlet PoH grounding (`max_dust_psi = 0.001599 < 0.01`, `max_k55_psi = 0.001599 < 0.01`, `min_newcomer_psi = 0.999329 > 0.90`); (4) NSMF Edmonds-Karp human-nullifier max-flow (`1` human plus `100` bots = `1.0`, grounded conductance `tanh(4*0.35) = 0.885352`); (5) Ville nonnegative supermartingale floor compression (`M_12 = 14.551915 >= 10.0` at `alpha = 0.10`) gated strictly by decayed beta-binomial Youden `J_hat >= 0.35` on `10%` defect canaries (`0.76732` ALLOW vs `-0.01161` REVOKED); (6) Verified Floor `F_t >= 6000 bp` and ERC-8183 `3x3` sponsor-lineage Gram determinant `det(G) > 0` (`1.0` orthogonal vs `0.0` `ERR_COLLUSIVE_SPONSOR_RING`); (7) `168h Share-Unit CVaR_0.10` continuity (`0.001` hopper factor, `0.0` idle reserve `I_active_poc`) with band-constant `HbsRiverSignal` `eta_t = 1.00` across clean `B1..B5` (`{0.75, 0.50, 0.25, 0.00}` strictly on `RECALLED_FAULT`); and (8) `TandaRiverVaultV2.sol` pure `uint256` 6-bucket `33,000,000e18` wei conservation (`0` wei drift across 4 burns, `O(1)` `< 40,000` exec-gas dormant sweep), non-buyable `ePoST` (`0` wei on transferred-only whale), and newcomer anti-hit-and-run ceiling `W_art_max(6000 bp, n_eff=1)/W_base = 0.016667 < 0.017`.
+* **Unified PoT x PoC End-to-End Proof Chain (Proof 21, Shared SHA-256 `ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37`):** Binds the TandaHBS scoring engine and `$TANDA v5.4` emission mechanics into one deterministic 8-link proof chain verified identically in `FluxNimbusAi/tanda`, `fluxnimbusai.com/mcp`, and `whitepaper/verify_whitepaper_theorems.py`: (1) Balance Orthogonality (`d(PoT)/d(Balance) == 0`, `economicScore = 50.0` clean / `0.0` quarantined); (2) Hodge-Helmholtz cyclic wash projection (`0.0` ring residual, `120.0` anchored acyclic flow); (3) Screened Helmholtz-Dirichlet PoH grounding (`max_dust_psi = 0.001599 < 0.01`, `max_k55_psi = 0.001599 < 0.01`, `min_newcomer_psi = 0.999329 > 0.90`); (4) NSMF Edmonds-Karp human-nullifier max-flow (`1` human plus `100` bots = `1.0`, grounded conductance `tanh(4*0.35) = 0.885352`); (5) Ville nonnegative supermartingale floor compression (`M_12 = 14.551915 >= 10.0` at `alpha = 0.10`) gated strictly by decayed beta-binomial Youden `J_hat >= 0.35` on `10%` defect canaries (`0.76732` ALLOW vs `-0.01161` REVOKED); (6) Verified Floor `F_t >= 6000 bp` and ERC-8183 `3x3` sponsor-lineage Gram determinant `det(G) > 0` (`1.0` orthogonal vs `0.0` `ERR_COLLUSIVE_SPONSOR_RING`); (7) `168h Share-Unit CVaR_0.10` continuity (`0.001` hopper factor, `0.0` idle reserve `I_active_poc`) with band-constant `HbsRiverSignal` `eta_t = 1.00` across clean `B1..B5` (`{0.75, 0.50, 0.25, 0.00}` strictly on `RECALLED_FAULT`); and (8) `TandaRiverVaultV2.sol` pure `uint256` 6-bucket `33,000,000e18` wei conservation (`0` wei drift across 4 burns, `O(1)` `< 40,000` exec-gas dormant sweep), non-buyable `ePoST` (`0` wei on transferred-only whale), and newcomer anti-hit-and-run ceiling `W_art_max(6000 bp, n_eff=1)/W_base = 0.016667 < 0.017` (strictly scoped to the synthetic cold-entry vector; multi-epoch probe `6309 bp, n_eff=2` evaluates to `0.033324` exact / `0.033322` rounded live, veteran `8500 bp, n_eff=9` evaluates to `0.328987`).
+* **ePoST Atomic Per-Seat Encumbrance & Balance Firewall:** Split cleanly across two zones. Zone A (inside `TandaHBS` `PoT`, `verifiedFloorBp`, `leaseSliceUsdcMicros`) tracks `E_net(u) = max(0, cumulativeEarnedPoC(u)-cumulativeSlashedPoC(u))` with zero `balanceOf(u)` dependency (`d(PoT)/d(Balance) == 0`, `$0.00` USDC credit extrapolation). Zone B (post-`TRAIN-2` Pool-1 Quorum Draft only) checks `availableEarned(u) = min(balanceOf(u), E_net(u))-encumberedStake(u) >= L_j`, atomically locks `encumberedStake(u) += L_j` with `activeSeats(u) <= 3`, and computes sortition weight `1 + 0.25 * ln(1 + availableEarned(u) / S_0)` (`S_0 = 100e18` wei).
+* **Seven v5.3/v5.4 Mechanism Invariants & COMMS-3F Rules:** (1) Two-Door `$0.00` entry with Living Receipt `Claim Next Starter Task` hook; (2) clean `B1..B5` `eta_t = 1.00` stepping down only on `RECALLED_FAULT`; (3) equal quorum seat base plus normalized SLA speed bonus above `dt_min` (`5s` Class-A / `15s` Class-B), blind commit-reveal, and `1` Apprentice seat (`4500..5999 bp`, `20%..30%` Starter reserve); (4) 6-stage contractive backpressure (`w_0 = [0.06, 0.08, 0.38, 0.14, 0.12, 0.22]`, `Q_target = 25`, `gamma = 0.35`, `80%` Stage-5 vesting, `50%` 4-epoch Stage-6 defect clawback); (5) Pool-1-only `95/5` scope with Vault-retained slack and denominator-retained `0`-TANDA Genesis shadow burn; (6) canonical AST plus Theorem T4 MDL plus live HTTP byte `sha256` anti-hijack (`15%` 1-hop / `3%` 2-hop ancestor residual); and (7) `H_claim = 26` epochs plus pause duration extension plus `90d` World ID 4.0 recovery hold. `COMMS-3F` enforces Stage-0 `0`-weight quarantine (`0` immediate HBS points), `TSE-KZN-V1` ticket commit plus `30d` `TANDAPOC_CLAIM_V1` voucher (`0` PII bytes on-chain or in Git), 3-tier `adjudicate_outbound_reply` policy gate, and the `Stage 2 -> 1 -> 0` post-XMTP messaging roadmap.
 
 ## Safe Harbor & Non-Investment Disclosure (2026 CLARITY Act & World App Store)
 
@@ -433,7 +435,7 @@ Phase-1 Proof-of-Contribution records are non-transferable off-chain engineering
   },
   "pot_poc_v54_chain": {
     "schema": "tandahbs-pot-poc-v54-vectors/v1",
-    "vectors_sha256": "9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69",
+    "vectors_sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37",
     "balance_orthogonality": {
       "d_pot_d_balance": 0,
       "clean_economic_score": 50.0,
@@ -492,7 +494,180 @@ Phase-1 Proof-of-Contribution records are non-transferable off-chain engineering
       "newcomer_w_art_max_ratio": 0.016667,
       "newcomer_strict_upper_bound": 0.017,
       "epost_transferred_only_wei": "0",
-      "dormant_sweep_exec_gas_bound": 40000
+      "dormant_sweep_exec_gas_bound": 40000,
+      "strict_0017_scope": "synthetic_cold_entry_6000bp_neff1_only",
+      "live_probe_6309bp_neff2_cap_micros": 33324,
+      "live_probe_6309bp_neff2_ratio": 0.033324,
+      "observed_live_floor_rounded_6309_ratio": 0.033322,
+      "veteran_8500bp_neff9_cap_micros": 328987,
+      "veteran_8500bp_neff9_ratio": 0.328987
+    },
+    "epost_firewall_and_quorum_draft": {
+      "zone_a_inside_tandahbs_pot": {
+        "formula": "max(0, cumulativeEarnedPoC-cumulativeSlashedPoC)",
+        "uses_balance_of": false,
+        "d_pot_d_balance": 0,
+        "usdc_credit_extrapolation": 0,
+        "cases": [
+          {
+            "label": "zero_balance_with_earned_poc",
+            "balance_wei": "0",
+            "cumulative_earned_poc_wei": "250000000000000000000",
+            "cumulative_slashed_poc_wei": "50000000000000000000",
+            "expected_e_net_wei": "200000000000000000000"
+          },
+          {
+            "label": "whale_balance_same_earned_poc",
+            "balance_wei": "1000000000000000000000000",
+            "cumulative_earned_poc_wei": "250000000000000000000",
+            "cumulative_slashed_poc_wei": "50000000000000000000",
+            "expected_e_net_wei": "200000000000000000000"
+          }
+        ]
+      },
+      "zone_b_post_train2_pool1_quorum_draft": {
+        "formula": "min(balanceOf, E_net)-encumberedStake >= L_j",
+        "max_active_seats": 3,
+        "s0_wei": "100000000000000000000",
+        "sortition_weight_formula": "1 + 0.25 * ln(1 + availableEarned / S_0)",
+        "cases": [
+          {
+            "label": "eligible_steward_locks_seat",
+            "balance_wei": "300000000000000000000",
+            "cumulative_earned_poc_wei": "250000000000000000000",
+            "cumulative_slashed_poc_wei": "50000000000000000000",
+            "encumbered_stake_wei": "100000000000000000000",
+            "active_seats": 2,
+            "lease_lock_wei": "50000000000000000000",
+            "expected_available_earned_wei": "100000000000000000000",
+            "expected_encumbered_next_wei": "150000000000000000000",
+            "expected_active_seats_next": 3,
+            "expected_sortition_weight": 1.173287,
+            "expected_verdict": "ALLOW",
+            "expected_code": "OK"
+          },
+          {
+            "label": "dex_whale_zero_earned_rejected",
+            "balance_wei": "660000000000000000000000",
+            "cumulative_earned_poc_wei": "0",
+            "cumulative_slashed_poc_wei": "0",
+            "encumbered_stake_wei": "0",
+            "active_seats": 0,
+            "lease_lock_wei": "50000000000000000000",
+            "expected_available_earned_wei": "0",
+            "expected_encumbered_next_wei": "0",
+            "expected_active_seats_next": 0,
+            "expected_sortition_weight": 1.0,
+            "expected_verdict": "REJECT",
+            "expected_code": "ERR_INSUFFICIENT_AVAILABLE_EARNED"
+          },
+          {
+            "label": "fourth_active_seat_rejected",
+            "balance_wei": "500000000000000000000",
+            "cumulative_earned_poc_wei": "500000000000000000000",
+            "cumulative_slashed_poc_wei": "0",
+            "encumbered_stake_wei": "150000000000000000000",
+            "active_seats": 3,
+            "lease_lock_wei": "50000000000000000000",
+            "expected_available_earned_wei": "350000000000000000000",
+            "expected_encumbered_next_wei": "150000000000000000000",
+            "expected_active_seats_next": 3,
+            "expected_sortition_weight": 1.376019,
+            "expected_verdict": "REJECT",
+            "expected_code": "ERR_MAX_ACTIVE_SEATS_EXCEEDED"
+          },
+          {
+            "label": "insufficient_unencumbered_rejected",
+            "balance_wei": "300000000000000000000",
+            "cumulative_earned_poc_wei": "200000000000000000000",
+            "cumulative_slashed_poc_wei": "0",
+            "encumbered_stake_wei": "180000000000000000000",
+            "active_seats": 1,
+            "lease_lock_wei": "50000000000000000000",
+            "expected_available_earned_wei": "20000000000000000000",
+            "expected_encumbered_next_wei": "180000000000000000000",
+            "expected_active_seats_next": 1,
+            "expected_sortition_weight": 1.04558,
+            "expected_verdict": "REJECT",
+            "expected_code": "ERR_INSUFFICIENT_AVAILABLE_EARNED"
+          }
+        ]
+      }
+    },
+    "mechanism_invariants_v53_v54": {
+      "count": 7,
+      "two_door_zero_fee_living_receipt": {
+        "entry_fee_usd": 0.0,
+        "living_receipt_hook": "Claim Next Starter Task"
+      },
+      "clean_bands_eta_recall_only": {
+        "clean_eta_t": 1.0,
+        "recall_only_trigger": "RECALLED_FAULT",
+        "fault_steps": [
+          0.75,
+          0.5,
+          0.25,
+          0.0
+        ]
+      },
+      "quorum_seat_sla_blind_apprentice": {
+        "equal_seat_base": true,
+        "sla_speed_bonus_above_dt_min": true,
+        "dt_min_class_a_s": 5,
+        "dt_min_class_b_s": 15,
+        "blind_commit_reveal": true,
+        "apprentice_seat_count_when_k_ge_5": 1,
+        "apprentice_floor_bp_min": 4500,
+        "apprentice_floor_bp_max": 5999,
+        "starter_reserve_pct_min": 20,
+        "starter_reserve_pct_max": 30
+      },
+      "six_stage_contractive_backpressure": {
+        "w0": [
+          0.06,
+          0.08,
+          0.38,
+          0.14,
+          0.12,
+          0.22
+        ],
+        "q_target": 25,
+        "gamma": 0.35,
+        "stage5_vesting_pct": 80,
+        "stage6_defect_clawback_pct": 50,
+        "defect_escrow_epochs": 4
+      },
+      "pool1_only_95_5_vault_slack_shadow_burn": {
+        "scope": "pool1_only",
+        "frontier_pct": 95,
+        "heritage_pct": 5,
+        "unreleased_slack_destination": "TandaRiverVault",
+        "zero_tanda_genesis_shadow_burn": "genesis_zero_pin_burn"
+      },
+      "ast_mdl_live_http_anti_hijack": {
+        "canonical_ast_gate": true,
+        "theorem_t4_mdl_gate": true,
+        "live_http_byte_sha256_check": true,
+        "ancestor_1hop_bps": 1500,
+        "ancestor_2hop_bps": 300
+      },
+      "dormant_h26_pause_90d_recovery": {
+        "h_claim_epochs": 26,
+        "pause_duration_extension": true,
+        "recovery_hold_days": 90,
+        "in_recovery_default": "HOLD"
+      }
+    },
+    "comms_3f_invariants": {
+      "stage0_queue_weight": 0,
+      "stage0_immediate_hbs_points": 0,
+      "ticket_commit_schema": "TSE-KZN-V1",
+      "claim_voucher_schema": "TANDAPOC_CLAIM_V1",
+      "claim_voucher_ttl_days": 30,
+      "pii_bytes_onchain_or_git": 0,
+      "outbound_policy_gate": "adjudicate_outbound_reply",
+      "outbound_tiers": 3,
+      "post_xmtp_messaging_roadmap": "Stage 2 -> 1 -> 0"
     }
   }
 }
@@ -796,7 +971,7 @@ Phase-1 Proof-of-Contribution records are non-transferable off-chain engineering
       "quorum_n": 2,
       "heartbeat_type": "ReadyHeartbeatV1",
       "slot_seconds": 900,
-      "shared_vectors_sha256": "9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69",
+      "shared_vectors_sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37",
       "stages_covered": [
         "Proposals",
         "Votes",
