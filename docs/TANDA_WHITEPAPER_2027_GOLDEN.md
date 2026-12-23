@@ -71,7 +71,7 @@ Off-chain key deletion is cryptographically unverifiable, and transferring Nimbu
 * Section 5: Effort-Fair 3-Pool Coalitional Shapley PoC (`40% / 35% / 25%`):
   * 5.1 Unified Pool 1 (`40%`, `K_1 = 25`, Lane 1A `70/15/15`, Lane 1B `25/60/15`, Red-Queen `0.0335%`, `depth = 256` `uint128` wei SMT).
   * 5.2 Pool 2 (`35%`, `0.5*w_amt` bilateral credit, sink fan-in divisor, CCQC `ln(1+v/50.0)`, and CHAR-RCR `26`-epoch rolling high-water mark with `3.00x` relay cap).
-  * 5.3 Pool 3 (`25%`, `168h Share-Unit CVaR_0.10 * sqrt(s_min/max(TWAB, eps))` plus CCQC `sqrt`).
+  * 5.3 Pool 3 (`25%`, Active Network & Rescue Stewardship requiring `I_active_poc(w,t) > 0`, idle balances earn `0.000000 TANDA`, `168h Share-Unit CVaR_0.10` plus CCQC `sqrt`).
   * 5.4 UX Spend Comfort Ladder (`B1 to B5`, Human `50/250/1500/5000/15000`, Guest / `BYSTANDER` `25/100/300/500/500`).
 * Section 6: Dimensionless Oracle-Free Burn Controller (`beta_t in [0.10, 1.50]`), Nullifier Pull-Claims (`50% / 50%` expiry split), and `5.0%/epoch` FIFO FP Appeal Remediation Buffer.
 * Section 7: Live Chain-`480` Escrow Stack (`SC1 to SC10`), unpausable `72h` `0-penalty` `refundExpired()`, and Scientific HCI (`48px` interactive targets, Cowan `4+-1` navigation, AAA `#070A10` contrast).

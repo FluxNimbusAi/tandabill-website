@@ -872,6 +872,16 @@ EMBEDDED_EPOCHS_JSON = r'''
         }
       }
     }
+  },
+  "apbr_t": {
+    "schema": "tandapoc-apbr/v1",
+    "active_poc_share_t_pct": 100.0,
+    "apbr_t_pct": 100.0,
+    "passive_balance_wei": "0",
+    "wash_ring_accrual_wei": "0",
+    "cluster_farm_ev_ratio_max": 0.0,
+    "pool3_require_active_poc": true,
+    "fail_closed_gate": "PASS_100PCT_ACTIVE_POC"
   }
 }
 '''
