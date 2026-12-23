@@ -583,7 +583,9 @@ EMBEDDED_EPOCHS_JSON = r'''
       "genesis_zero_pin_burn": "7600000000000000000",
       "aging_subdust_burn": "0",
       "dormant_expiry_burn": "0"
-    }
+    },
+    "ticket_commits_schema": "TSE-KZN-V1",
+    "claim_voucher_schema": "TANDAPOC_CLAIM_V1"
   }
 }
 '''
