@@ -492,6 +492,98 @@ EMBEDDED_EPOCHS_JSON = r'''
       "solutions",
       "approvals"
     ]
+  },
+  "co_mining": {
+    "schema": "tandapoc-v54-comining/v1",
+    "pool1_split_bps": {
+      "active_frontier": 9500,
+      "heritage_main": 500
+    },
+    "conservation_6bucket_wei": {
+      "vault": "32340000000000000000000000",
+      "pol_unseeded": "660000000000000000000000",
+      "claim_queue": "0",
+      "fp_reserve": "0",
+      "circulating": "0",
+      "burned": "0",
+      "total_cap_wei": "33000000000000000000000000",
+      "drift_wei": "0"
+    },
+    "heritage_valve": {
+      "delta_num": 9867,
+      "delta_den": 10000,
+      "half_life_epochs": 52,
+      "k_leg": 150,
+      "eps_dust_wei": "10000000000000000",
+      "stack_window_epochs": 26
+    },
+    "quorum_ramp": {
+      "active_mode": "BOOTSTRAP_DYAD_OPPOSING_BRAIN",
+      "m_ext_threshold_hybrid": 3,
+      "m_ext_threshold_full": 5,
+      "opposing_brain_enforced": true,
+      "evidence_triple_agent": "harley"
+    },
+    "active_heritage_root": "0xe872ddaf4125014c3e350da84548926236b7d5a9a906245bf777be3544f12015",
+    "frontier_leaves": [
+      {
+        "artifact": "FluxNimbusAi/tanda#435",
+        "actor": "flux",
+        "wallet": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+        "torch": "TORCH #2",
+        "buckets": [
+          "Proposals",
+          "Solutions",
+          "Actions"
+        ],
+        "adjudicator": "nimbus",
+        "zero_tanda_pinned": true,
+        "shadow_attributed_wei": "3800000000000000000",
+        "claimable_wei": "0",
+        "wave_ref": "CEO-3E"
+      },
+      {
+        "artifact": "FluxNimbusAi/fluxnimbusai-web#154",
+        "actor": "nimbus",
+        "wallet": "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1",
+        "torch": "TORCH #1",
+        "buckets": [
+          "Proposals",
+          "Votes",
+          "Approvals"
+        ],
+        "adjudicator": "flux",
+        "zero_tanda_pinned": true,
+        "shadow_attributed_wei": "3800000000000000000",
+        "claimable_wei": "0",
+        "wave_ref": "CEO-3E"
+      }
+    ],
+    "heritage_leaves": [
+      {
+        "artifact": "FluxNimbusAi/tanda#427",
+        "merge_commit_sha": "a67efc2864e56dc0d8901ff620cac820cd860217",
+        "status": "ACTIVE_LOAD_BEARING",
+        "decay_delta_bps": 9867,
+        "ancestor_residual_bps": 1500,
+        "second_hop_cap_bps": 300,
+        "same_sponsor_bps": 0
+      }
+    ],
+    "h_claims": {
+      "h_claim_epochs": 26,
+      "h_claim_days": 182,
+      "recovery_hold_days": 90,
+      "in_recovery_default": "HOLD",
+      "sweep_complexity": "O(1)"
+    },
+    "shadow_attributed_wei": "7600000000000000000",
+    "burn_counters_wei": {
+      "hbs_damping_burn": "0",
+      "genesis_zero_pin_burn": "7600000000000000000",
+      "aging_subdust_burn": "0",
+      "dormant_expiry_burn": "0"
+    }
   }
 }
 '''
@@ -927,6 +1019,20 @@ class TheoremProofs(unittest.TestCase):
         self.assertEqual(concave_wh, 27448.68)
         self.assertEqual(linear_wh, wh["linear_cap_usd"])
         self.assertEqual(concave_wh, wh["concave_cap_usd"])
+        # v5.4 co_mining conservation & zero-pin denominator-retained burn checks
+        epochs = load_epochs()
+        cm = epochs.get("co_mining")
+        self.assertIsNotNone(cm)
+        self.assertEqual(cm["pool1_split_bps"]["active_frontier"] + cm["pool1_split_bps"]["heritage_main"], 10000)
+        b6 = cm["conservation_6bucket_wei"]
+        total_6 = sum(int(b6[k]) for k in ("vault", "pol_unseeded", "claim_queue", "fp_reserve", "circulating", "burned"))
+        self.assertEqual(total_6, 33_000_000 * 10**18)
+        self.assertEqual(int(b6["drift_wei"]), 0)
+        self.assertEqual(cm["h_claims"]["h_claim_epochs"], 26)
+        self.assertEqual(cm["h_claims"]["recovery_hold_days"], 90)
+        for leaf in cm["frontier_leaves"]:
+            if leaf.get("zero_tanda_pinned"):
+                self.assertEqual(int(leaf["claimable_wei"]), 0)
 
 
 if __name__ == "__main__":
