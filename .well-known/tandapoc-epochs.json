@@ -266,7 +266,7 @@
           "floor_bp": 6800,
           "zero_tanda_pinned": true,
           "claimable_wei": "0",
-          "ready_heartbeat_digest": "0x9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69"
+          "ready_heartbeat_digest": "0x239ff175dfe73e163c788f41aafff6f8668bce8f94bc648166272700d29f39c0"
         },
         "nimbus": {
           "actor": "nimbus",
