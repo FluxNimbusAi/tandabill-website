@@ -523,6 +523,20 @@ class TheoremProofs(unittest.TestCase):
         self.assertEqual(concave_wh, 27448.68)
         self.assertEqual(linear_wh, wh["linear_cap_usd"])
         self.assertEqual(concave_wh, wh["concave_cap_usd"])
+        # v5.4 co_mining conservation & zero-pin denominator-retained burn checks
+        epochs = load_epochs()
+        cm = epochs.get("co_mining")
+        self.assertIsNotNone(cm)
+        self.assertEqual(cm["pool1_split_bps"]["active_frontier"] + cm["pool1_split_bps"]["heritage_main"], 10000)
+        b6 = cm["conservation_6bucket_wei"]
+        total_6 = sum(int(b6[k]) for k in ("vault", "pol_unseeded", "claim_queue", "fp_reserve", "circulating", "burned"))
+        self.assertEqual(total_6, 33_000_000 * 10**18)
+        self.assertEqual(int(b6["drift_wei"]), 0)
+        self.assertEqual(cm["h_claims"]["h_claim_epochs"], 26)
+        self.assertEqual(cm["h_claims"]["recovery_hold_days"], 90)
+        for leaf in cm["frontier_leaves"]:
+            if leaf.get("zero_tanda_pinned"):
+                self.assertEqual(int(leaf["claimable_wei"]), 0)
 
 
 if __name__ == "__main__":
