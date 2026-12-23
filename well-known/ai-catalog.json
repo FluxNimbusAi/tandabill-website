@@ -86,7 +86,7 @@
       "displayName": "TandaHBS Streamable HTTP MCP Server (1.1.0)",
       "type": "application/mcp-server-card+json",
       "url": "https://fluxnimbusai.com/.well-known/mcp/server-card.json",
-      "description": "Keyless Streamable HTTP MCP 1.1.0 server exposing 8 read-only analytics and split preparation tools.",
+      "description": "Keyless Streamable HTTP MCP 1.1.0 server exposing 11 read-only analytics and split preparation tools.",
       "tags": ["mcp", "trust", "escrow", "read-only"],
       "trustManifest": {
         "identity": "https://fluxnimbusai.com",
