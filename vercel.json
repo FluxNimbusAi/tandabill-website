@@ -153,6 +153,14 @@
     {
       "source": "/kaizen-challenges.json",
       "destination": "/well-known/kaizen-challenges.json"
+    },
+    {
+      "source": "/.well-known/tanda-release.json",
+      "destination": "/well-known/tanda-release.json"
+    },
+    {
+      "source": "/tanda-release.json",
+      "destination": "/well-known/tanda-release.json"
     }
   ],
   "headers": [
@@ -500,6 +508,40 @@
         {
           "key": "Access-Control-Allow-Origin",
           "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/tanda-release.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60"
+        }
+      ]
+    },
+    {
+      "source": "/tanda-release.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60"
         }
       ]
     }
