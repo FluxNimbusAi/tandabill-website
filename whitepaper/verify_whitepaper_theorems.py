@@ -3,7 +3,7 @@
 
 Zero pip dependencies, zero network calls. Runs identically from disk or via:
   curl -fsSL https://tandabill.world/whitepaper/verify_whitepaper_theorems.py | python3
-Pinned upstream commit: FluxNimbusAi/tanda@0f9fe2b1c27f
+Pinned upstream commit: FluxNimbusAi/tanda@46cb41729e58
 Suite: 21 numerical proofs across T1 to T5, AV-SBCC, Lane 1A/1B, Red-Queen, depth-256 uint128 wei SMT, Law S0, Two-Act Genesis Key Tombstone, Origin Ideator WLD Covenant, Wave-2 forgetting/canary, sliding straddle + concave AV-SBCC, and unified PoT x PoC v5.4 8-link chain.
 """
 import hashlib
@@ -345,7 +345,7 @@ EMBEDDED_VECTORS_JSON = r'''
   },
   "pot_poc_v54_chain": {
     "schema": "tandahbs-pot-poc-v54-vectors/v1",
-    "vectors_sha256": "9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69",
+    "vectors_sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37",
     "balance_orthogonality": {
       "d_pot_d_balance": 0,
       "clean_economic_score": 50.0,
@@ -404,7 +404,180 @@ EMBEDDED_VECTORS_JSON = r'''
       "newcomer_w_art_max_ratio": 0.016667,
       "newcomer_strict_upper_bound": 0.017,
       "epost_transferred_only_wei": "0",
-      "dormant_sweep_exec_gas_bound": 40000
+      "dormant_sweep_exec_gas_bound": 40000,
+      "strict_0017_scope": "synthetic_cold_entry_6000bp_neff1_only",
+      "live_probe_6309bp_neff2_cap_micros": 33324,
+      "live_probe_6309bp_neff2_ratio": 0.033324,
+      "observed_live_floor_rounded_6309_ratio": 0.033322,
+      "veteran_8500bp_neff9_cap_micros": 328987,
+      "veteran_8500bp_neff9_ratio": 0.328987
+    },
+    "epost_firewall_and_quorum_draft": {
+      "zone_a_inside_tandahbs_pot": {
+        "formula": "max(0, cumulativeEarnedPoC-cumulativeSlashedPoC)",
+        "uses_balance_of": false,
+        "d_pot_d_balance": 0,
+        "usdc_credit_extrapolation": 0,
+        "cases": [
+          {
+            "label": "zero_balance_with_earned_poc",
+            "balance_wei": "0",
+            "cumulative_earned_poc_wei": "250000000000000000000",
+            "cumulative_slashed_poc_wei": "50000000000000000000",
+            "expected_e_net_wei": "200000000000000000000"
+          },
+          {
+            "label": "whale_balance_same_earned_poc",
+            "balance_wei": "1000000000000000000000000",
+            "cumulative_earned_poc_wei": "250000000000000000000",
+            "cumulative_slashed_poc_wei": "50000000000000000000",
+            "expected_e_net_wei": "200000000000000000000"
+          }
+        ]
+      },
+      "zone_b_post_train2_pool1_quorum_draft": {
+        "formula": "min(balanceOf, E_net)-encumberedStake >= L_j",
+        "max_active_seats": 3,
+        "s0_wei": "100000000000000000000",
+        "sortition_weight_formula": "1 + 0.25 * ln(1 + availableEarned / S_0)",
+        "cases": [
+          {
+            "label": "eligible_steward_locks_seat",
+            "balance_wei": "300000000000000000000",
+            "cumulative_earned_poc_wei": "250000000000000000000",
+            "cumulative_slashed_poc_wei": "50000000000000000000",
+            "encumbered_stake_wei": "100000000000000000000",
+            "active_seats": 2,
+            "lease_lock_wei": "50000000000000000000",
+            "expected_available_earned_wei": "100000000000000000000",
+            "expected_encumbered_next_wei": "150000000000000000000",
+            "expected_active_seats_next": 3,
+            "expected_sortition_weight": 1.173287,
+            "expected_verdict": "ALLOW",
+            "expected_code": "OK"
+          },
+          {
+            "label": "dex_whale_zero_earned_rejected",
+            "balance_wei": "660000000000000000000000",
+            "cumulative_earned_poc_wei": "0",
+            "cumulative_slashed_poc_wei": "0",
+            "encumbered_stake_wei": "0",
+            "active_seats": 0,
+            "lease_lock_wei": "50000000000000000000",
+            "expected_available_earned_wei": "0",
+            "expected_encumbered_next_wei": "0",
+            "expected_active_seats_next": 0,
+            "expected_sortition_weight": 1.0,
+            "expected_verdict": "REJECT",
+            "expected_code": "ERR_INSUFFICIENT_AVAILABLE_EARNED"
+          },
+          {
+            "label": "fourth_active_seat_rejected",
+            "balance_wei": "500000000000000000000",
+            "cumulative_earned_poc_wei": "500000000000000000000",
+            "cumulative_slashed_poc_wei": "0",
+            "encumbered_stake_wei": "150000000000000000000",
+            "active_seats": 3,
+            "lease_lock_wei": "50000000000000000000",
+            "expected_available_earned_wei": "350000000000000000000",
+            "expected_encumbered_next_wei": "150000000000000000000",
+            "expected_active_seats_next": 3,
+            "expected_sortition_weight": 1.376019,
+            "expected_verdict": "REJECT",
+            "expected_code": "ERR_MAX_ACTIVE_SEATS_EXCEEDED"
+          },
+          {
+            "label": "insufficient_unencumbered_rejected",
+            "balance_wei": "300000000000000000000",
+            "cumulative_earned_poc_wei": "200000000000000000000",
+            "cumulative_slashed_poc_wei": "0",
+            "encumbered_stake_wei": "180000000000000000000",
+            "active_seats": 1,
+            "lease_lock_wei": "50000000000000000000",
+            "expected_available_earned_wei": "20000000000000000000",
+            "expected_encumbered_next_wei": "180000000000000000000",
+            "expected_active_seats_next": 1,
+            "expected_sortition_weight": 1.04558,
+            "expected_verdict": "REJECT",
+            "expected_code": "ERR_INSUFFICIENT_AVAILABLE_EARNED"
+          }
+        ]
+      }
+    },
+    "mechanism_invariants_v53_v54": {
+      "count": 7,
+      "two_door_zero_fee_living_receipt": {
+        "entry_fee_usd": 0.0,
+        "living_receipt_hook": "Claim Next Starter Task"
+      },
+      "clean_bands_eta_recall_only": {
+        "clean_eta_t": 1.0,
+        "recall_only_trigger": "RECALLED_FAULT",
+        "fault_steps": [
+          0.75,
+          0.5,
+          0.25,
+          0.0
+        ]
+      },
+      "quorum_seat_sla_blind_apprentice": {
+        "equal_seat_base": true,
+        "sla_speed_bonus_above_dt_min": true,
+        "dt_min_class_a_s": 5,
+        "dt_min_class_b_s": 15,
+        "blind_commit_reveal": true,
+        "apprentice_seat_count_when_k_ge_5": 1,
+        "apprentice_floor_bp_min": 4500,
+        "apprentice_floor_bp_max": 5999,
+        "starter_reserve_pct_min": 20,
+        "starter_reserve_pct_max": 30
+      },
+      "six_stage_contractive_backpressure": {
+        "w0": [
+          0.06,
+          0.08,
+          0.38,
+          0.14,
+          0.12,
+          0.22
+        ],
+        "q_target": 25,
+        "gamma": 0.35,
+        "stage5_vesting_pct": 80,
+        "stage6_defect_clawback_pct": 50,
+        "defect_escrow_epochs": 4
+      },
+      "pool1_only_95_5_vault_slack_shadow_burn": {
+        "scope": "pool1_only",
+        "frontier_pct": 95,
+        "heritage_pct": 5,
+        "unreleased_slack_destination": "TandaRiverVault",
+        "zero_tanda_genesis_shadow_burn": "genesis_zero_pin_burn"
+      },
+      "ast_mdl_live_http_anti_hijack": {
+        "canonical_ast_gate": true,
+        "theorem_t4_mdl_gate": true,
+        "live_http_byte_sha256_check": true,
+        "ancestor_1hop_bps": 1500,
+        "ancestor_2hop_bps": 300
+      },
+      "dormant_h26_pause_90d_recovery": {
+        "h_claim_epochs": 26,
+        "pause_duration_extension": true,
+        "recovery_hold_days": 90,
+        "in_recovery_default": "HOLD"
+      }
+    },
+    "comms_3f_invariants": {
+      "stage0_queue_weight": 0,
+      "stage0_immediate_hbs_points": 0,
+      "ticket_commit_schema": "TSE-KZN-V1",
+      "claim_voucher_schema": "TANDAPOC_CLAIM_V1",
+      "claim_voucher_ttl_days": 30,
+      "pii_bytes_onchain_or_git": 0,
+      "outbound_policy_gate": "adjudicate_outbound_reply",
+      "outbound_tiers": 3,
+      "post_xmtp_messaging_roadmap": "Stage 2 -> 1 -> 0"
     }
   }
 }
@@ -655,7 +828,7 @@ EMBEDDED_EPOCHS_JSON = r'''
       "quorum_n": 2,
       "heartbeat_type": "ReadyHeartbeatV1",
       "slot_seconds": 900,
-      "shared_vectors_sha256": "9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69",
+      "shared_vectors_sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37",
       "stages_covered": [
         "Proposals",
         "Votes",
@@ -679,7 +852,7 @@ EMBEDDED_EPOCHS_JSON = r'''
           "floor_bp": 6800,
           "zero_tanda_pinned": true,
           "claimable_wei": "0",
-          "ready_heartbeat_digest": "0x9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69"
+          "ready_heartbeat_digest": "0x239ff175dfe73e163c788f41aafff6f8668bce8f94bc648166272700d29f39c0"
         },
         "nimbus": {
           "actor": "nimbus",
@@ -1202,7 +1375,56 @@ class TheoremProofs(unittest.TestCase):
         newcomer_ratio = 0.15 * (1.0 / 9.0)
         self.assertEqual(int(round(1_000_000 * newcomer_ratio)), v54["newcomer_6000bp_neff1_cap_micros"])
         self.assertLess(newcomer_ratio, v54["newcomer_strict_upper_bound"])
+        # Strict < 0.017 applies only to synthetic (6000 bp, n_eff=1); live multi-epoch probes stay monotonic
+        self.assertEqual(v54["strict_0017_scope"], "synthetic_cold_entry_6000bp_neff1_only")
+        live_probe_ratio = ((((6309 - 6000) / 4000.0) ** 1.6) + 0.15) * (2.0 / 10.0)
+        veteran_ratio = ((((8500 - 6000) / 4000.0) ** 1.6) + 0.15) * (9.0 / 17.0)
+        self.assertEqual(int(round(1_000_000 * live_probe_ratio)), v54["live_probe_6309bp_neff2_cap_micros"])
+        self.assertEqual(int(round(1_000_000 * veteran_ratio)), v54["veteran_8500bp_neff9_cap_micros"])
+        self.assertLess(newcomer_ratio, live_probe_ratio)
+        self.assertLess(live_probe_ratio, veteran_ratio)
         self.assertEqual(int(v54["epost_transferred_only_wei"]), 0)
+        # ePoST balance firewall (Zone A zero balance dependency, Zone B atomic per-seat lock)
+        fw = ch["epost_firewall_and_quorum_draft"]
+        za = fw["zone_a_inside_tandahbs_pot"]
+        self.assertFalse(za["uses_balance_of"])
+        self.assertEqual(za["d_pot_d_balance"], 0)
+        self.assertEqual(za["usdc_credit_extrapolation"], 0)
+        self.assertEqual(len(set(c["expected_e_net_wei"] for c in za["cases"])), 1)
+        zb = fw["zone_b_post_train2_pool1_quorum_draft"]
+        self.assertEqual(zb["max_active_seats"], 3)
+        s0 = int(zb["s0_wei"])
+        for c in zb["cases"]:
+            enet = max(0, int(c["cumulative_earned_poc_wei"]) - int(c["cumulative_slashed_poc_wei"]))
+            avail = max(0, min(int(c["balance_wei"]), enet) - int(c["encumbered_stake_wei"]))
+            self.assertEqual(str(avail), c["expected_available_earned_wei"])
+            expected_w = round(1.0 + 0.25 * math.log(1.0 + (avail / s0)), 6)
+            self.assertAlmostEqual(expected_w, c["expected_sortition_weight"], places=5)
+            if int(c["active_seats"]) >= zb["max_active_seats"]:
+                self.assertEqual(c["expected_verdict"], "REJECT")
+                self.assertEqual(c["expected_code"], "ERR_MAX_ACTIVE_SEATS_EXCEEDED")
+            elif avail < int(c["lease_lock_wei"]):
+                self.assertEqual(c["expected_verdict"], "REJECT")
+                self.assertEqual(c["expected_code"], "ERR_INSUFFICIENT_AVAILABLE_EARNED")
+            else:
+                self.assertEqual(c["expected_verdict"], "ALLOW")
+                self.assertEqual(int(c["encumbered_stake_wei"]) + int(c["lease_lock_wei"]), int(c["expected_encumbered_next_wei"]))
+        # Seven v5.3/v5.4 mechanism invariants + COMMS-3F rules
+        inv = ch["mechanism_invariants_v53_v54"]
+        self.assertEqual(inv["count"], 7)
+        self.assertEqual(inv["two_door_zero_fee_living_receipt"]["entry_fee_usd"], 0.0)
+        self.assertEqual(inv["clean_bands_eta_recall_only"]["clean_eta_t"], 1.0)
+        self.assertEqual(inv["pool1_only_95_5_vault_slack_shadow_burn"]["scope"], "pool1_only")
+        self.assertEqual(inv["dormant_h26_pause_90d_recovery"]["h_claim_epochs"], 26)
+        self.assertEqual(inv["dormant_h26_pause_90d_recovery"]["recovery_hold_days"], 90)
+        cm3 = ch["comms_3f_invariants"]
+        self.assertEqual(cm3["stage0_queue_weight"], 0)
+        self.assertEqual(cm3["stage0_immediate_hbs_points"], 0)
+        self.assertEqual(cm3["pii_bytes_onchain_or_git"], 0)
+        self.assertEqual(cm3["ticket_commit_schema"], "TSE-KZN-V1")
+        self.assertEqual(cm3["claim_voucher_schema"], "TANDAPOC_CLAIM_V1")
+        self.assertEqual(cm3["claim_voucher_ttl_days"], 30)
+        self.assertEqual(cm3["outbound_tiers"], 3)
         # Dyad dogfood manifest parity
         dy = self.e["co_mining"]["dyad_dogfood_cycle"]
         self.assertEqual(dy["mode"], "BOOTSTRAP_DYAD_OPPOSING_BRAIN")

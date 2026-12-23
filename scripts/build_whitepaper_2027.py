@@ -44,7 +44,7 @@ OUT_VERIFIER = ROOT / "whitepaper" / "verify_whitepaper_theorems.py"
 OUT_HTML = ROOT / "whitepaper" / "index.html"
 OUT_LLMS_FULL = ROOT / "llms-full.txt"
 
-TANDA_GIT_SHA = "0f9fe2b1c27fd5dc5e45e1271f7f377227136ddf"
+TANDA_GIT_SHA = "46cb41729e585849963abbb487888feb719fd7a0"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
 GCF_STATE_ROOT = "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679"
 CHAMBER1_POLICY_HASH = "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992"
@@ -593,7 +593,56 @@ class TheoremProofs(unittest.TestCase):
         newcomer_ratio = 0.15 * (1.0 / 9.0)
         self.assertEqual(int(round(1_000_000 * newcomer_ratio)), v54["newcomer_6000bp_neff1_cap_micros"])
         self.assertLess(newcomer_ratio, v54["newcomer_strict_upper_bound"])
+        # Strict < 0.017 applies only to synthetic (6000 bp, n_eff=1); live multi-epoch probes stay monotonic
+        self.assertEqual(v54["strict_0017_scope"], "synthetic_cold_entry_6000bp_neff1_only")
+        live_probe_ratio = ((((6309 - 6000) / 4000.0) ** 1.6) + 0.15) * (2.0 / 10.0)
+        veteran_ratio = ((((8500 - 6000) / 4000.0) ** 1.6) + 0.15) * (9.0 / 17.0)
+        self.assertEqual(int(round(1_000_000 * live_probe_ratio)), v54["live_probe_6309bp_neff2_cap_micros"])
+        self.assertEqual(int(round(1_000_000 * veteran_ratio)), v54["veteran_8500bp_neff9_cap_micros"])
+        self.assertLess(newcomer_ratio, live_probe_ratio)
+        self.assertLess(live_probe_ratio, veteran_ratio)
         self.assertEqual(int(v54["epost_transferred_only_wei"]), 0)
+        # ePoST balance firewall (Zone A zero balance dependency, Zone B atomic per-seat lock)
+        fw = ch["epost_firewall_and_quorum_draft"]
+        za = fw["zone_a_inside_tandahbs_pot"]
+        self.assertFalse(za["uses_balance_of"])
+        self.assertEqual(za["d_pot_d_balance"], 0)
+        self.assertEqual(za["usdc_credit_extrapolation"], 0)
+        self.assertEqual(len(set(c["expected_e_net_wei"] for c in za["cases"])), 1)
+        zb = fw["zone_b_post_train2_pool1_quorum_draft"]
+        self.assertEqual(zb["max_active_seats"], 3)
+        s0 = int(zb["s0_wei"])
+        for c in zb["cases"]:
+            enet = max(0, int(c["cumulative_earned_poc_wei"]) - int(c["cumulative_slashed_poc_wei"]))
+            avail = max(0, min(int(c["balance_wei"]), enet) - int(c["encumbered_stake_wei"]))
+            self.assertEqual(str(avail), c["expected_available_earned_wei"])
+            expected_w = round(1.0 + 0.25 * math.log(1.0 + (avail / s0)), 6)
+            self.assertAlmostEqual(expected_w, c["expected_sortition_weight"], places=5)
+            if int(c["active_seats"]) >= zb["max_active_seats"]:
+                self.assertEqual(c["expected_verdict"], "REJECT")
+                self.assertEqual(c["expected_code"], "ERR_MAX_ACTIVE_SEATS_EXCEEDED")
+            elif avail < int(c["lease_lock_wei"]):
+                self.assertEqual(c["expected_verdict"], "REJECT")
+                self.assertEqual(c["expected_code"], "ERR_INSUFFICIENT_AVAILABLE_EARNED")
+            else:
+                self.assertEqual(c["expected_verdict"], "ALLOW")
+                self.assertEqual(int(c["encumbered_stake_wei"]) + int(c["lease_lock_wei"]), int(c["expected_encumbered_next_wei"]))
+        # Seven v5.3/v5.4 mechanism invariants + COMMS-3F rules
+        inv = ch["mechanism_invariants_v53_v54"]
+        self.assertEqual(inv["count"], 7)
+        self.assertEqual(inv["two_door_zero_fee_living_receipt"]["entry_fee_usd"], 0.0)
+        self.assertEqual(inv["clean_bands_eta_recall_only"]["clean_eta_t"], 1.0)
+        self.assertEqual(inv["pool1_only_95_5_vault_slack_shadow_burn"]["scope"], "pool1_only")
+        self.assertEqual(inv["dormant_h26_pause_90d_recovery"]["h_claim_epochs"], 26)
+        self.assertEqual(inv["dormant_h26_pause_90d_recovery"]["recovery_hold_days"], 90)
+        cm3 = ch["comms_3f_invariants"]
+        self.assertEqual(cm3["stage0_queue_weight"], 0)
+        self.assertEqual(cm3["stage0_immediate_hbs_points"], 0)
+        self.assertEqual(cm3["pii_bytes_onchain_or_git"], 0)
+        self.assertEqual(cm3["ticket_commit_schema"], "TSE-KZN-V1")
+        self.assertEqual(cm3["claim_voucher_schema"], "TANDAPOC_CLAIM_V1")
+        self.assertEqual(cm3["claim_voucher_ttl_days"], 30)
+        self.assertEqual(cm3["outbound_tiers"], 3)
         # Dyad dogfood manifest parity
         dy = self.e["co_mining"]["dyad_dogfood_cycle"]
         self.assertEqual(dy["mode"], "BOOTSTRAP_DYAD_OPPOSING_BRAIN")
@@ -1068,7 +1117,7 @@ def build_v53_appendix_section(epochs_doc: dict) -> str:
     root = esc(pm.get("epochPipelineRoot", "pending"))
     cm = epochs_doc.get("co_mining") or {}
     dy = cm.get("dyad_dogfood_cycle") or {}
-    vec_sha = esc(dy.get("shared_vectors_sha256", "9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69"))
+    vec_sha = esc(dy.get("shared_vectors_sha256", "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37"))
     return (
         '<section id="sec-v53-appendix" data-testid="wp-v53-appendix">'
         '<span class="wp27-kicker">Appendix v5.3 &middot; Active Extension (Wave CEO-3E / v3.3.3)</span>'
@@ -1076,15 +1125,16 @@ def build_v53_appendix_section(epochs_doc: dict) -> str:
         '<div class="wp27-card">'
         '<div class="wp27-row"><div class="wp27-label">Integer Bitwise Quorum</div><div class="wp27-val">Opt-in 15-min (<code>slot900s</code>) signed <code>ReadyHeartbeatV1</code> leases counted per distinct sponsor cluster (<code>F_t &gt;= 6000 bp</code>). If <code>M_ready &lt; 5</code> then <code>K = 0</code>; else <code>K(M_ready) = odd_min(15, 3 + 2 * floor_log2(max(1, M_ready // 6)), M_ready-2)</code> with <code>+2</code> commit-reveal standbys, <code>ceil(2K/3)</code> supermajority, and 1 Apprentice seat (<code>[4500..5999 bp]</code>) for <code>K &gt;= 5</code>.</div></div>'
         '<div class="wp27-row"><div class="wp27-label">Pool-1 6-Stage Controller</div><div class="wp27-val">Base weights <code>w_0 = [0.06, 0.08, 0.38, 0.14, 0.12, 0.22]</code> (Proposals, Votes, Solutions, Actions, Approvals, Remediations), <code>gamma = 0.35</code>, <code>Q_target = 25</code>, <code>|Delta w_b| &lt;= 0.05</code> slew cap, <code>80%</code> Stage 1/2 vest on Stage-5 Approval, <code>50%</code> 4-epoch defect escrow, and <code>1e-8</code> TANDA / <code>uint128</code> wei largest-remainder atoms (<code>0</code> drift across 2,600 epochs).</div></div>'
-        '<div class="wp27-row"><div class="wp27-label">PoT vs. ePoST</div><div class="wp27-val">Strict zero balance gradient <code>d(PoT)/d(Balance) == 0</code>; uncertainty compresses only via Youden&rsquo;s <code>J = TPR+TNR-1 &gt;= 0.35</code> on <code>10%</code> defect canaries. Non-buyable <code>E_net(w) = max(0, earned-slashed)</code> applies only at post-<code>TRAIN-2</code> Pool-1 Quorum Draft (<code>activeSeats &lt;= 3</code>).</div></div>'
+        '<div class="wp27-row"><div class="wp27-label">PoT vs. ePoST Firewall</div><div class="wp27-val"><strong>Zone A (Inside TandaHBS):</strong> <code>E_net(u) = max(0, cumulativeEarnedPoC(u)-cumulativeSlashedPoC(u))</code> with zero <code>balanceOf(u)</code> dependency (<code>d(PoT)/d(Balance) == 0</code>, <code>$0.00</code> USDC credit extrapolation). Uncertainty compresses only via Youden&rsquo;s <code>J = TPR+TNR-1 &gt;= 0.35</code> on <code>10%</code> defect canaries. <strong>Zone B (Post-<code>TRAIN-2</code> Pool-1 Quorum Draft only):</strong> <code>availableEarned(u) = min(balanceOf(u), E_net(u))-encumberedStake(u) &gt;= L_j</code>, atomically locking <code>encumberedStake(u) += L_j</code> with <code>activeSeats(u) &lt;= 3</code> and sortition weight <code>1 + 0.25 * ln(1 + availableEarned(u) / S_0)</code> (<code>S_0 = 100e18</code> wei).</div></div>'
         f'<div class="wp27-row"><div class="wp27-label">5% Anti-Ouroboros Root</div><div class="wp27-val"><code>epochPipelineRoot = sha256(&quot;TSE-P2-RT&quot; || readyQueueSmtRoot || pipeline6BucketSmtRoot || uint64(deltaVNetMicros))</code> = <code>{root}</code> (<code>C_infra &lt;= 0.05 * Delta_V_net</code>).</div></div>'
         '</div>'
-        '<span class="wp27-kicker" id="sec-v54-pot-poc-bridge" style="margin-top:1.15rem">Section 10.11 &middot; Unified PoT x PoC v5.4 Proof Chain (Wave CEO-4A / v3.3.4)</span>'
+        '<span class="wp27-kicker" id="sec-v54-pot-poc-bridge" style="margin-top:1.15rem">Section 10.11 &middot; Unified PoT x PoC v5.4 Proof Chain (Wave CEO-4A.1 / v3.3.4)</span>'
         '<h2>Unified PoT x PoC 8-Link Proof Chain &amp; TandaRiverVaultV2 Conservation</h2>'
         '<div class="wp27-card" data-testid="wp-v54-pot-poc-bridge">'
         '<div class="wp27-row"><div class="wp27-label">Links 1 to 4 &middot; Signal Grounding</div><div class="wp27-val"><strong>Balance Orthogonality:</strong> <code>d(PoT)/d(Balance) == 0</code>, clean <code>economicScore = 50.0</code> (<code>0.0</code> quarantined). <strong>Hodge-Helmholtz:</strong> cyclic wash loops cancel to <code>0.0</code> net flow while anchored settlement preserves <code>120.0</code>. <strong>Screened Helmholtz-Dirichlet:</strong> dust ring and <code>K_5,5</code> collapse to <code>0.001599 &lt; 0.01</code> while newcomers retain <code>0.999329 &gt; 0.90</code>. <strong>NSMF Conductance:</strong> <code>1</code> human plus <code>100</code> bots = <code>1.0</code> max-flow; grounded cut <code>tanh(4 * 0.35) = 0.885352</code>.</div></div>'
         '<div class="wp27-row"><div class="wp27-label">Links 5 to 6 &middot; Ville, Youden &amp; Gram</div><div class="wp27-val"><strong>Ville Supermartingale:</strong> <code>M_12 = 14.551915 &gt;= 10.0</code> (<code>alpha = 0.10</code>) compresses <code>F_t</code> strictly when decayed beta-binomial Youden <code>J_hat &gt;= 0.35</code> on <code>10%</code> defect canaries (<code>gamma = 2^(-0.25)</code>, <code>psi_fp = 2.0</code>; skilled <code>0.76732</code> ALLOW vs. rubber-stamp <code>-0.01161</code> REVOKED). <strong>ERC-8183 Gram Determinant:</strong> <code>det(G) = 1.0</code> orthogonal triad ALLOW (<code>F_t &gt;= 6000 bp</code>) vs. <code>det(G) = 0.0</code> veto <code>ERR_COLLUSIVE_SPONSOR_RING</code>.</div></div>'
-        '<div class="wp27-row"><div class="wp27-label">Links 7 to 8 &middot; Quorum, CVaR &amp; 4 Burns</div><div class="wp27-val"><strong>Quorum &amp; Cap:</strong> <code>N=2</code> <code>BOOTSTRAP_DYAD_OPPOSING_BRAIN</code> ramps to <code>HYBRID_COMPASS_TRIAD</code> (<code>3..4</code>) and bitwise <code>K(M_ready)</code> (<code>&gt;= 5</code>); newcomer single-task cap <code>W_art_max(6000 bp, 1)/W_base = 0.016667 &lt; 0.017</code>. <strong>CVaR &amp; HbsRiverSignal:</strong> <code>168h Share-Unit CVaR_0.10</code> hopper factor <code>0.001</code>, idle reserve <code>I_active_poc = 0.0</code>, clean <code>B1..B5</code> <code>eta_t = 1.00</code> (<code>{0.75, 0.50, 0.25, 0.00}</code> strictly on <code>RECALLED_FAULT</code>). <strong>TandaRiverVaultV2:</strong> <code>33,000,000e18</code> wei 6-bucket conservation (<code>0</code> wei drift) across <code>hbs_damping_burn</code>, <code>genesis_zero_pin_burn</code>, <code>aging_subdust_burn</code>, and <code>O(1)</code> <code>&lt; 40k</code> exec-gas <code>dormant_expiry_burn</code>; non-buyable <code>ePoST</code> = <code>0</code> wei on transferred-only whales.</div></div>'
+        '<div class="wp27-row"><div class="wp27-label">Links 7 to 8 &middot; Quorum, CVaR &amp; 4 Burns</div><div class="wp27-val"><strong>Quorum &amp; Cap:</strong> <code>N=2</code> <code>BOOTSTRAP_DYAD_OPPOSING_BRAIN</code> ramps to <code>HYBRID_COMPASS_TRIAD</code> (<code>3..4</code>) and bitwise <code>K(M_ready)</code> (<code>&gt;= 5</code>); synthetic cold-entry cap <code>W_art_max(6000 bp, 1)/W_base = 0.016667 &lt; 0.017</code> (strictly scoped to cold entry; live multi-epoch probe <code>6309 bp, 2</code> = <code>0.033324</code> exact / <code>0.033322</code> rounded live; veteran <code>8500 bp, 9</code> = <code>0.328987</code>). <strong>CVaR &amp; HbsRiverSignal:</strong> <code>168h Share-Unit CVaR_0.10</code> hopper factor <code>0.001</code>, idle reserve <code>I_active_poc = 0.0</code>, clean <code>B1..B5</code> <code>eta_t = 1.00</code> (<code>{0.75, 0.50, 0.25, 0.00}</code> strictly on <code>RECALLED_FAULT</code>). <strong>TandaRiverVaultV2:</strong> <code>33,000,000e18</code> wei 6-bucket conservation (<code>0</code> wei drift) across <code>hbs_damping_burn</code>, <code>genesis_zero_pin_burn</code>, <code>aging_subdust_burn</code>, and <code>O(1)</code> <code>&lt; 40k</code> exec-gas <code>dormant_expiry_burn</code>; non-buyable <code>ePoST</code> = <code>0</code> wei on transferred-only whales.</div></div>'
+        '<div class="wp27-row"><div class="wp27-label">7 Invariants &amp; COMMS-3F</div><div class="wp27-val"><strong>Mechanism Invariants (7/7):</strong> Two-Door <code>$0.00</code> entry + Living Receipt <code>Claim Next Starter Task</code> hook; clean <code>eta_t = 1.00</code> recall-only step-down; equal seat base + SLA speed bonus above <code>dt_min</code> (<code>5s</code> A / <code>15s</code> B) + blind commit-reveal + 1 Apprentice seat (<code>4500..5999 bp</code>, <code>20%..30%</code> Starter reserve); 6-stage contractive backpressure (<code>w_0</code>, <code>Q_target=25</code>, <code>gamma=0.35</code>, <code>80%</code> Stage-5 vest, <code>50%</code> 4-epoch defect clawback); Pool-1-only <code>95/5</code> with Vault-retained slack + denominator-retained shadow burn; canonical AST + Theorem T4 MDL + live HTTP byte <code>sha256</code> anti-hijack (<code>15%</code>/<code>3%</code> ancestor residual); <code>H_claim = 26</code> + pause extension + <code>90d</code> World ID 4.0 recovery hold. <strong>COMMS-3F:</strong> Stage-0 <code>0</code>-weight quarantine (<code>0</code> immediate HBS points), <code>TSE-KZN-V1</code> commit + <code>30d</code> <code>TANDAPOC_CLAIM_V1</code> voucher (<code>0</code> PII bytes on-chain/Git), 3-tier <code>adjudicate_outbound_reply</code> gate, and <code>Stage 2 &rarr; 1 &rarr; 0</code> post-XMTP messaging roadmap.</div></div>'
         f'<div class="wp27-row"><div class="wp27-label">Shared Cross-Repo Vector SHA-256</div><div class="wp27-val wp27-mono"><a href="/whitepaper/pot_poc_v54_vectors.json">{vec_sha}</a> (identical in <code>tanda</code>, <code>fluxnimbusai.com/mcp</code>, and <code>verify_whitepaper_theorems.py</code> Proof 21)</div></div>'
         '</div>'
         '</section>'
