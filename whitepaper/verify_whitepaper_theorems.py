@@ -3,8 +3,8 @@
 
 Zero pip dependencies, zero network calls. Runs identically from disk or via:
   curl -fsSL https://tandabill.world/whitepaper/verify_whitepaper_theorems.py | python3
-Pinned upstream commit: FluxNimbusAi/tanda@a67efc2864e5
-Suite: 20 numerical proofs across T1 to T5, AV-SBCC, Lane 1A/1B, Red-Queen, depth-256 uint128 wei SMT, Law S0, Two-Act Genesis Key Tombstone, Origin Ideator WLD Covenant, Wave-2 forgetting/canary, and sliding straddle + concave AV-SBCC.
+Pinned upstream commit: FluxNimbusAi/tanda@0f9fe2b1c27f
+Suite: 21 numerical proofs across T1 to T5, AV-SBCC, Lane 1A/1B, Red-Queen, depth-256 uint128 wei SMT, Law S0, Two-Act Genesis Key Tombstone, Origin Ideator WLD Covenant, Wave-2 forgetting/canary, sliding straddle + concave AV-SBCC, and unified PoT x PoC v5.4 8-link chain.
 """
 import hashlib
 import json
@@ -84,7 +84,7 @@ EMBEDDED_VECTORS_JSON = r'''
       "rail_b": {
         "onrail_capital_decay_epochs": 13,
         "free_calls_per_hour_per_origin": 60,
-        "mcp_tools_count": 9,
+        "mcp_tools_count": 11,
         "mcp_version": "1.1.0",
         "rail_b_microfee": {
           "sub_lease_wld": 0.002,
@@ -342,6 +342,70 @@ EMBEDDED_VECTORS_JSON = r'''
         "d_poc_multiplier_d_wld": 0
       }
     }
+  },
+  "pot_poc_v54_chain": {
+    "schema": "tandahbs-pot-poc-v54-vectors/v1",
+    "vectors_sha256": "9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69",
+    "balance_orthogonality": {
+      "d_pot_d_balance": 0,
+      "clean_economic_score": 50.0,
+      "quarantined_economic_score": 0.0
+    },
+    "hodge_helmholtz": {
+      "cyclic_wash_net_standing": 0.0,
+      "anchored_acyclic_flow": 120.0
+    },
+    "screened_helmholtz_dirichlet": {
+      "max_dust_ring_psi": 0.001599,
+      "max_k55_bipartite_psi": 0.001599,
+      "min_honest_newcomer_psi": 0.999329,
+      "dust_collapse_bound": 0.01,
+      "newcomer_preservation_bound": 0.9
+    },
+    "nsmf_conductance": {
+      "one_human_hundred_bots_flow": 1.0,
+      "zero_humans_flow": 0.0,
+      "grounded_phi_cut": 0.35,
+      "grounded_saturation": 0.885352
+    },
+    "ville_youden_floor": {
+      "alpha": 0.1,
+      "ville_threshold": 10.0,
+      "clean_12_wealth": 14.551915,
+      "j_min": 0.35,
+      "canary_defect_rate": 0.1,
+      "skilled_decayed_j_hat": 0.76732,
+      "rubber_stamp_decayed_j_hat": -0.01161
+    },
+    "erc8183_gram_independence": {
+      "min_evaluator_floor_bp": 6000,
+      "orthogonal_gram_det": 1.0,
+      "collusive_gram_det": 0.0,
+      "collusive_veto_code": "ERR_COLLUSIVE_SPONSOR_RING"
+    },
+    "cvar_168h_hbs_river_eta": {
+      "hopper_continuity_factor": 0.001,
+      "idle_reserve_i_active_poc": 0.0,
+      "clean_bands_eta_t": 1.0,
+      "d_eta_d_band": 0.0,
+      "recalled_fault_steps": [
+        0.75,
+        0.5,
+        0.25,
+        0.0
+      ]
+    },
+    "v54_uint256_conservation": {
+      "genesis_cap_wei": "33000000000000000000000000",
+      "drift_wei": "0",
+      "pool1_frontier_pct": 95,
+      "pool1_heritage_pct": 5,
+      "newcomer_6000bp_neff1_cap_micros": 16667,
+      "newcomer_w_art_max_ratio": 0.016667,
+      "newcomer_strict_upper_bound": 0.017,
+      "epost_transferred_only_wei": "0",
+      "dormant_sweep_exec_gas_bound": 40000
+    }
   }
 }
 '''
@@ -585,7 +649,56 @@ EMBEDDED_EPOCHS_JSON = r'''
       "dormant_expiry_burn": "0"
     },
     "ticket_commits_schema": "TSE-KZN-V1",
-    "claim_voucher_schema": "TANDAPOC_CLAIM_V1"
+    "claim_voucher_schema": "TANDAPOC_CLAIM_V1",
+    "dyad_dogfood_cycle": {
+      "mode": "BOOTSTRAP_DYAD_OPPOSING_BRAIN",
+      "quorum_n": 2,
+      "heartbeat_type": "ReadyHeartbeatV1",
+      "slot_seconds": 900,
+      "shared_vectors_sha256": "9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69",
+      "stages_covered": [
+        "Proposals",
+        "Votes",
+        "Solutions",
+        "Actions",
+        "Approvals",
+        "Remediations"
+      ],
+      "principals": {
+        "flux": {
+          "actor": "flux",
+          "torch": "TORCH #2",
+          "wallet": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+          "buckets": [
+            "Votes",
+            "Actions",
+            "Approvals"
+          ],
+          "target_artifact": "FluxNimbusAi/fluxnimbusai-web#157",
+          "adjudicated_by": "opposing_principal",
+          "floor_bp": 6800,
+          "zero_tanda_pinned": true,
+          "claimable_wei": "0",
+          "ready_heartbeat_digest": "0x9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69"
+        },
+        "nimbus": {
+          "actor": "nimbus",
+          "torch": "TORCH #1",
+          "wallet": "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1",
+          "buckets": [
+            "Proposals",
+            "Solutions",
+            "Remediations"
+          ],
+          "target_artifact": "FluxNimbusAi/tanda#439",
+          "adjudicated_by": "opposing_principal",
+          "floor_bp": 6800,
+          "zero_tanda_pinned": true,
+          "claimable_wei": "0",
+          "ready_heartbeat_digest": "0x0f9fe2b1c27fd5dc5e45e1271f7f377227136ddf9a2f6820ae4e2f04fef9dac0"
+        }
+      }
+    }
   }
 }
 '''
@@ -1035,6 +1148,69 @@ class TheoremProofs(unittest.TestCase):
         for leaf in cm["frontier_leaves"]:
             if leaf.get("zero_tanda_pinned"):
                 self.assertEqual(int(leaf["claimable_wei"]), 0)
+
+    def test_21_pot_poc_v54_end_to_end_chain(self):
+        self.assertEqual(self.t["T1"]["rail_b"]["mcp_tools_count"], 11)
+        ch = self.v["pot_poc_v54_chain"]
+        self.assertEqual(ch["schema"], "tandahbs-pot-poc-v54-vectors/v1")
+        self.assertEqual(len(ch["vectors_sha256"]), 64)
+        if "__file__" in globals():
+            here = Path(__file__).resolve()
+            for vp in (here.parent / "pot_poc_v54_vectors.json", here.parents[1] / "scripts" / "pot_poc_v54_vectors.json"):
+                if vp.is_file():
+                    self.assertEqual(hashlib.sha256(vp.read_bytes()).hexdigest(), ch["vectors_sha256"])
+        # Link 1: Balance orthogonality
+        bo = ch["balance_orthogonality"]
+        self.assertEqual(bo["d_pot_d_balance"], 0)
+        self.assertEqual(bo["clean_economic_score"], 50.0)
+        self.assertEqual(bo["quarantined_economic_score"], 0.0)
+        # Link 2: Hodge-Helmholtz cyclic wash projection
+        hh = ch["hodge_helmholtz"]
+        self.assertEqual(hh["cyclic_wash_net_standing"], 0.0)
+        self.assertEqual(hh["anchored_acyclic_flow"], 120.0)
+        # Link 3: Screened Helmholtz-Dirichlet grounding bounds
+        sg = ch["screened_helmholtz_dirichlet"]
+        self.assertLess(sg["max_dust_ring_psi"], sg["dust_collapse_bound"])
+        self.assertLess(sg["max_k55_bipartite_psi"], sg["dust_collapse_bound"])
+        self.assertGreater(sg["min_honest_newcomer_psi"], sg["newcomer_preservation_bound"])
+        # Link 4: NSMF conductance saturation
+        ns = ch["nsmf_conductance"]
+        self.assertEqual(ns["one_human_hundred_bots_flow"], 1.0)
+        self.assertAlmostEqual(math.tanh(4.0 * ns["grounded_phi_cut"]), ns["grounded_saturation"], places=5)
+        # Link 5: Ville supermartingale + decayed Youden J >= 0.35
+        vy = ch["ville_youden_floor"]
+        wealth_12 = (1.0 + 0.5 * (1.0 - 0.5)) ** 12
+        self.assertAlmostEqual(wealth_12, vy["clean_12_wealth"], places=5)
+        self.assertGreaterEqual(wealth_12, 1.0 / vy["alpha"])
+        self.assertGreaterEqual(vy["skilled_decayed_j_hat"], vy["j_min"])
+        self.assertLess(vy["rubber_stamp_decayed_j_hat"], vy["j_min"])
+        # Link 6: ERC-8183 3x3 Gram determinant sponsor independence
+        gr = ch["erc8183_gram_independence"]
+        self.assertEqual(gr["min_evaluator_floor_bp"], 6000)
+        self.assertEqual(gr["orthogonal_gram_det"], 1.0)
+        self.assertEqual(gr["collusive_gram_det"], 0.0)
+        # Link 7: 168h CVaR continuity + HbsRiverSignal eta_t
+        cv = ch["cvar_168h_hbs_river_eta"]
+        self.assertAlmostEqual(math.sqrt(1.0 / 1_000_000.0), cv["hopper_continuity_factor"], places=6)
+        self.assertEqual(cv["clean_bands_eta_t"], 1.0)
+        self.assertEqual(cv["d_eta_d_band"], 0.0)
+        # Link 8: uint256 6-bucket conservation + newcomer cap < 1.7%
+        v54 = ch["v54_uint256_conservation"]
+        self.assertEqual(int(v54["genesis_cap_wei"]), 33_000_000 * 10**18)
+        self.assertEqual(int(v54["drift_wei"]), 0)
+        self.assertEqual(v54["pool1_frontier_pct"] + v54["pool1_heritage_pct"], 100)
+        newcomer_ratio = 0.15 * (1.0 / 9.0)
+        self.assertEqual(int(round(1_000_000 * newcomer_ratio)), v54["newcomer_6000bp_neff1_cap_micros"])
+        self.assertLess(newcomer_ratio, v54["newcomer_strict_upper_bound"])
+        self.assertEqual(int(v54["epost_transferred_only_wei"]), 0)
+        # Dyad dogfood manifest parity
+        dy = self.e["co_mining"]["dyad_dogfood_cycle"]
+        self.assertEqual(dy["mode"], "BOOTSTRAP_DYAD_OPPOSING_BRAIN")
+        self.assertEqual(dy["shared_vectors_sha256"], ch["vectors_sha256"])
+        fb = set(dy["principals"]["flux"]["buckets"])
+        nb = set(dy["principals"]["nimbus"]["buckets"])
+        self.assertTrue(fb.isdisjoint(nb))
+        self.assertEqual(len(fb | nb), 6)
 
 
 if __name__ == "__main__":

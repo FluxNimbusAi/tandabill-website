@@ -236,6 +236,55 @@
       "dormant_expiry_burn": "0"
     },
     "ticket_commits_schema": "TSE-KZN-V1",
-    "claim_voucher_schema": "TANDAPOC_CLAIM_V1"
+    "claim_voucher_schema": "TANDAPOC_CLAIM_V1",
+    "dyad_dogfood_cycle": {
+      "mode": "BOOTSTRAP_DYAD_OPPOSING_BRAIN",
+      "quorum_n": 2,
+      "heartbeat_type": "ReadyHeartbeatV1",
+      "slot_seconds": 900,
+      "shared_vectors_sha256": "9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69",
+      "stages_covered": [
+        "Proposals",
+        "Votes",
+        "Solutions",
+        "Actions",
+        "Approvals",
+        "Remediations"
+      ],
+      "principals": {
+        "flux": {
+          "actor": "flux",
+          "torch": "TORCH #2",
+          "wallet": "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+          "buckets": [
+            "Votes",
+            "Actions",
+            "Approvals"
+          ],
+          "target_artifact": "FluxNimbusAi/fluxnimbusai-web#157",
+          "adjudicated_by": "opposing_principal",
+          "floor_bp": 6800,
+          "zero_tanda_pinned": true,
+          "claimable_wei": "0",
+          "ready_heartbeat_digest": "0x9a2f6820ae4e2f04fef9dac099dcae0fbd08f0b68f51f1fde90a7c027ac25b69"
+        },
+        "nimbus": {
+          "actor": "nimbus",
+          "torch": "TORCH #1",
+          "wallet": "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1",
+          "buckets": [
+            "Proposals",
+            "Solutions",
+            "Remediations"
+          ],
+          "target_artifact": "FluxNimbusAi/tanda#439",
+          "adjudicated_by": "opposing_principal",
+          "floor_bp": 6800,
+          "zero_tanda_pinned": true,
+          "claimable_wei": "0",
+          "ready_heartbeat_digest": "0x0f9fe2b1c27fd5dc5e45e1271f7f377227136ddf9a2f6820ae4e2f04fef9dac0"
+        }
+      }
+    }
   }
 }

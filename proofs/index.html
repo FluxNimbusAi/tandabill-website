@@ -281,6 +281,7 @@ footer.sig a{color:var(--v3-zima)}
       </div>
     </div>
     <small class="num" id="cm-root-meta" style="margin-top:8px">Active Heritage Root (TSE-P2-HT): syncing from /.well-known/tandapoc-epochs.json</small>
+    <small class="num" id="cm-dyad-digest" style="margin-top:4px;display:block">Bootstrap Dyad Cycle (ReadyHeartbeatV1 · 6/6 stages): syncing from /.well-known/tandapoc-epochs.json</small>
   </div>
 </section>
 
@@ -414,6 +415,14 @@ var map={hbs:"hbs_damping_burn",gen:"genesis_zero_pin_burn",dust:"aging_subdust_
 Object.keys(map).forEach(function(k){var el=document.getElementById("cm-burn-"+k);if(el&&bc[map[k]]!=null)el.textContent=fmtWei(bc[map[k]])});
 var hr=document.getElementById("cm-root-meta");
 if(hr&&typeof cm.active_heritage_root==="string")hr.textContent="Active Heritage Root (TSE-P2-HT): "+cm.active_heritage_root.slice(0,14)+"..."+cm.active_heritage_root.slice(-8)+" · 0 wei drift";
+var dy=cm.dyad_dogfood_cycle;
+if(dy&&dy.principals){
+  var fp=dy.principals.flux,np=dy.principals.nimbus;
+  var fl=document.getElementById("cm-flux-leaf"),nl=document.getElementById("cm-nimbus-leaf"),dd=document.getElementById("cm-dyad-digest");
+  if(fl&&fp)fl.textContent=(fp.target_artifact||"flux")+" · "+(fp.buckets||[]).join("/")+" · claimable "+String(fp.claimable_wei||"0");
+  if(nl&&np)nl.textContent=(np.target_artifact||"nimbus")+" · "+(np.buckets||[]).join("/")+" · claimable "+String(np.claimable_wei||"0");
+  if(dd){var stCnt=Array.isArray(dy.stages_covered)?dy.stages_covered.length:0;var fd=fp&&fp.ready_heartbeat_digest?String(fp.ready_heartbeat_digest).slice(0,12):"pending";var nd=np&&np.ready_heartbeat_digest?String(np.ready_heartbeat_digest).slice(0,12):"pending";dd.textContent="Bootstrap Dyad ("+String(dy.heartbeat_type||"ReadyHeartbeatV1")+" · "+stCnt+"/6 stages): Flux "+fd+" · Nimbus "+nd+" · vectors "+String(dy.shared_vectors_sha256||"").slice(0,12);}
+}
 }).catch(function(){});
 })();</script>
 </body>
