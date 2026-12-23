@@ -87,6 +87,12 @@ Off-chain key deletion is cryptographically unverifiable, and transferring Nimbu
   * 10.2 B2+ endorser encumbrance reconciled at `15%` single-endorsement / `30%` aggregate comfort-cap headroom.
   * 10.9 Theorem T5 Two-Act Cryptographic Genesis Key Tombstone (`isTombstoned[addr]` `0->1` latch to `0x000000000000000000000000000000000000dEaD`, `[2, 1, 0]` active Genesis seats, Act I Juliet Sunset, Act II Romeo Final Sunset with `91`-day soak, and immortal Origin Ideator `TANDA-TORCH #0` `9500/500 bps` WLD covenant).
 
+### Section 10.10: v5.3 Mechanism Extension (Opt-In Cluster Quorum, 6-Stage Backpressure, PoT/ePoST Orthogonality & 5% Anti-Ouroboros Root)
+* **Opt-In Ready Queue & Integer Bitwise Cluster Quorum:** Passive wallets are never drafted and raw Sybil EOAs are never counted. Only active 15-minute (`slot900s`) signed `ReadyHeartbeatV1(agent, sponsorCommit, bucketMask, slot900s, headCid, floorBp)` leases (`0` L2 gas) aggregated per distinct sponsor cluster (`F_t >= 6000 bp`) contribute to `M_ready(t)`. When `M_ready < 5`, `K = 0` (fail-closed to Stage-2 Compass or batch hold). For `M_ready >= 5`, EVM/Python-identical integer bitwise scaling sets `K(M_ready) = odd_min(15, 3 + 2 * floor_log2(max(1, M_ready // 6)), M_ready-2)` (`5..11->3`, `12..23->5`, `24..47->7`, `48..95->9`, `96..191->11`, `192..383->13`, `>=384->15`), with `+2` pre-ranked commit-reveal standbys (`seed = keccak256(blockhash(b + 2), taskCid, readyQueueSmtRoot[slot])`), `ceil(2K/3)` supermajority, and `1` distinct-nullifier Apprentice seat (`[4500..5999 bp]`) whenever `K >= 5`. Conserved seat payouts apply `seat_c = (1 + 0.35 * s_hat_c) / sum_j(1 + 0.35 * s_hat_j)` with anti-bot inspection floors `dt_min` (`5s` Class-A / `15s` Class-B) and blinded commit-reveal.
+* **Pool-1 6-Stage Contractive Backpressure (Integer-Atom Conservation):** Pool 1 (`Kaizen`, `40%`) routes 6 work stages (`Proposals`, `Votes`, `Solutions`, `Actions`, `Approvals`, `Remediations`) through `1e-8` TANDA / `uint128` wei largest-remainder atoms (`0` atom drift across 2,600 epochs). Base weights `w_0 = [0.06, 0.08, 0.38, 0.14, 0.12, 0.22]` (`gamma = 0.35`, `Q_target = 25`, `tau_b = 25`) damp Stage-1 intake (`P_1(t) = max(0.40 * w_0[0], w_0[0] / (1 + Q_downstream / 25))`), surge bottlenecked Stages 2..6 (`P_b(t) = max(0.40 * w_0[b], w_0[b] * (1 + 0.35 * ln(1 + (Q_b_ema * Age_b) / 25)))`), clamp slew to `|w_b(t)-w_b(t-1)| <= 0.05/epoch`, vest `80%` of Stages 1 and 2 on Stage-5 Approval, price `W_art` on parent root-cause digest via Theorem T4 MDL deductibles, and hold `50%` of Solutions/Approvals PoC in a 4-epoch defect escrow subject to Stage-6 Evidence Triple clawback.
+* **Strict PoT vs. ePoST Orthogonality:** Zero balance gradient inside `TandaHBS` (`d(PoT)/d(Balance) == 0`). Uncertainty `h_t` compresses strictly via surprise-weighted Youden's `J = TPR+TNR-1 >= 0.35` on `10%` seeded synthetic defect canaries (`3x` slash + 7d cooldown on rubber-stamped canaries). Non-buyable provenance `E_net(w) = max(0, cumulativeEarnedPoC[w]-cumulativeSlashedPoC[w])` (`0` DEX buy-in credit) governs post-`TRAIN-2` draft encumbrance `availableEarned(w) = min(balanceOf(w), E_net(w))-encumberedStake(w)` (`activeSeats(w) <= 3`) only at Pool-1 Quorum Draft.
+* **5% Anti-Ouroboros Root:** Signed heartbeats, verdicts, and execution proofs bundle into `<100 KiB` `$0.00` `/.well-known/tandapoc-epochs.json` manifests anchored by `epochPipelineRoot = sha256("TSE-P2-RT" || readyQueueSmtRoot || pipeline6BucketSmtRoot || uint64(deltaVNetMicros))`. Whenever `C_infra > 0.05 * Delta_V_net`, quiet epochs roll off-chain at `$0.00`.
+
 ## Safe Harbor & Non-Investment Disclosure (2026 CLARITY Act & World App Store)
 
 Phase-1 Proof-of-Contribution records are non-transferable off-chain engineering and stewardship attribution entries carrying `$0` market value today. Nothing in this specification constitutes an investment contract, solicitation, securities offering, or promise of financial return. Everyday consumer bill splits on `app.tandabill.world` operate at `$0.00` (`0 bps`) in canonical `USDC` and `WLD` with zero token gating.
@@ -586,5 +592,39 @@ Phase-1 Proof-of-Contribution records are non-transferable off-chain engineering
         }
       ]
     }
-  ]
+  ],
+  "v53_pipeline_memory": {
+    "schema": "tandapoc-v53-pipeline/v1",
+    "domain_tag": "TSE-P2-RT",
+    "readyQueueSmtRoot": "0x1c493b430414794ca6c70e384a6962307e964b9f790a1b2b715f397a667dcec8",
+    "pipeline6BucketSmtRoot": "0x019d0847487e5446e10f1f78d0d6f45a0960841661e34e6579b94ee0dab6b0ca",
+    "deltaVNetMicros": 0,
+    "epochPipelineRoot": "0x2ed88254aee32d82f0661d743cbc0275bb9f64facf7f83ccf3f8dce8e2a674e4",
+    "infra_cost_cap_ratio": 0.05,
+    "covenant_stage": 2,
+    "stage2_signers": [
+      "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+      "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1"
+    ],
+    "pool1_6stage_w0": [
+      0.06,
+      0.08,
+      0.38,
+      0.14,
+      0.12,
+      0.22
+    ],
+    "stage_counts": {
+      "proposals": 4,
+      "votes": 3,
+      "solutions": 9,
+      "actions": 5,
+      "approvals": 6,
+      "remediations": 4
+    },
+    "bottlenecks": [
+      "solutions",
+      "approvals"
+    ]
+  }
 }
