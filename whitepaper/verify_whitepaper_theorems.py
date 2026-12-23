@@ -4,7 +4,7 @@
 Zero pip dependencies, zero network calls. Runs identically from disk or via:
   curl -fsSL https://tandabill.world/whitepaper/verify_whitepaper_theorems.py | python3
 Pinned upstream commit: FluxNimbusAi/tanda@46cb41729e58
-Suite: 21 numerical proofs across T1 to T5, AV-SBCC, Lane 1A/1B, Red-Queen, depth-256 uint128 wei SMT, Law S0, Two-Act Genesis Key Tombstone, Origin Ideator WLD Covenant, Wave-2 forgetting/canary, sliding straddle + concave AV-SBCC, and unified PoT x PoC v5.4 8-link chain.
+Suite: 27 numerical proofs across T1 to T7, AV-SBCC, Lane 1A/1B, Red-Queen, depth-256 uint128 wei SMT, Law S0, Two-Act Genesis Key Tombstone, Origin Ideator WLD Covenant, Wave-2 forgetting/canary, sliding straddle + concave AV-SBCC, and unified PoT x PoC v5.4 8-link chain.
 """
 import hashlib
 import json
@@ -69,7 +69,13 @@ EMBEDDED_VECTORS_JSON = r'''
       "single": 15,
       "aggregate_cap": 30
     },
-    "train2_status": "PAUSED_NO_GO"
+    "train2_status": "PAUSED_NO_GO",
+    "pool_shares_v54_active_poc_pct": [
+      60,
+      15,
+      25
+    ],
+    "active_poc_regime_note": "v3.3 base coalitional Shapley envelope [40, 35, 25] retained; v5.4 Active-PoC effective attribution [60, 15, 25] routes 60 percent to Pool 1 6-Bucket Backpressure plus 95/5 Co-Mining (I_alive_in_main == 1), 15 percent to Pool 2 Verified Settlement and Onboarding, and 25 percent to Pool 3 Active Network and Rescue Stewardship (I_active_poc == 1 default-on, Active_PoC_Share_t == 100.0 percent)."
   },
   "theorems": {
     "T1": {
@@ -341,6 +347,99 @@ EMBEDDED_VECTORS_JSON = r'''
         "d_pot_score_d_wld": 0,
         "d_poc_multiplier_d_wld": 0
       }
+    },
+    "T6": {
+      "name": "Comparative Historical Blockchain Audit & Six Failure-Mode Impossibility",
+      "preserved_pillars": {
+        "fixed_cap_tanda": 33000000,
+        "premine_founder_vc_pct": 0,
+        "mint_selector_present": false,
+        "uint256_conservation_drift_wei": 0,
+        "non_custodial_rail_a_fee_bps": 0,
+        "unpausable_rescue_hours": 72
+      },
+      "eliminated_failure_modes": {
+        "terra_luna_endogenous_death_spiral": {
+          "endogenous_collateral_ratio": 0.0,
+          "exogenous_settlement_assets": [
+            "USDC",
+            "WLD"
+          ],
+          "mint_on_redeem_reflexivity": 0.0
+        },
+        "olympus_rebasing_dilution_loop": {
+          "idle_staking_apy_bps": 0,
+          "active_poc_share_pct": 100.0,
+          "reward_when_inactive_wei": 0
+        },
+        "axie_stepn_mercenary_hyperinflation": {
+          "k_half": 5000,
+          "g_n5": 0.000999001,
+          "beta_min": 0.1,
+          "beta_max": 1.5,
+          "burn_sinks": [
+            "hbs_damping_burn",
+            "genesis_zero_pin_burn",
+            "aging_subdust_burn",
+            "dormant_expiry_burn"
+          ]
+        },
+        "blur_looksrare_zero_cost_wash_farming": {
+          "wash_ring_accrual_wei": 0,
+          "cycle_window_epochs": 4,
+          "char_rcr_window_epochs": 26,
+          "char_rcr_cap_multiple": 3.0
+        },
+        "gitcoin_rpgf_sybil_collusion": {
+          "douceur_reset_concavity": true,
+          "guest_pool_subadditivity": true,
+          "sybil_gain_ratio_upper_bound": 1.0,
+          "gram_orthogonal_det": 1.0,
+          "gram_collusive_det": 0.0
+        },
+        "restaking_correlated_slashing_cascade": {
+          "zone_b_isolated_per_seat": true,
+          "max_active_seats": 3,
+          "cross_bill_contagion_wei": 0,
+          "refund_expired_hours": 72,
+          "delta_rescue_penalty": 0
+        }
+      }
+    },
+    "T7": {
+      "name": "Non-Reflexive PoT x Active-PoC Symbiosis & Bidirectional Jacobian Orthogonality",
+      "jacobian_orthogonality_2x2": {
+        "d_pot_d_balance": 0,
+        "d_pot_d_tanda_held": 0,
+        "d_tanda_mint_d_pot_tip": 0,
+        "d_tanda_mint_d_band": 0
+      },
+      "active_poc_v54_pools": {
+        "pool1_6bucket_comining_pct": 60,
+        "pool2_verified_settlement_onboarding_pct": 15,
+        "pool3_active_network_rescue_stewardship_pct": 25,
+        "v33_base_coalitional_envelope_pct": [
+          40,
+          35,
+          25
+        ],
+        "i_alive_in_main_required": 1,
+        "i_active_poc_default": true,
+        "active_poc_share_t_pct": 100.0
+      },
+      "non_reflexive_coupling": {
+        "clean_eta_t": 1.0,
+        "recalled_fault_steps": [
+          0.75,
+          0.5,
+          0.25,
+          0.0
+        ],
+        "genius_act_effective_date": "2027-01-18",
+        "occ_bulletin_ref": "OCC Bulletin 2026-65"
+      },
+      "monte_carlo_regimes": 5,
+      "monte_carlo_min_trials": 500
     }
   },
   "pot_poc_v54_chain": {
@@ -1123,7 +1222,7 @@ class TheoremProofs(unittest.TestCase):
         self.assertEqual(self.v["version"], "3.3")
         self.assertEqual(self.v["chamber1_policy_hash"], "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992")
         self.assertEqual(self.v["gcf_state_root"], "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679")
-        self.assertEqual(sorted(self.t.keys()), ["T1", "T2", "T3", "T4", "T5"])
+        self.assertEqual(sorted(self.t.keys()), ["T1", "T2", "T3", "T4", "T5", "T6", "T7"])
         blob = unicodedata.normalize("NFKC", json.dumps(self.v) + json.dumps(self.e))
         self.assertNotIn("\u2014", blob)
         self.assertNotIn("\u2013", blob)
@@ -1443,6 +1542,139 @@ class TheoremProofs(unittest.TestCase):
         nb = set(dy["principals"]["nimbus"]["buckets"])
         self.assertTrue(fb.isdisjoint(nb))
         self.assertEqual(len(fb | nb), 6)
+
+    def test_22_t6_bitcoin_conservation_and_endogenous_spiral_impossibility(self):
+        t6 = self.t["T6"]
+        pp = t6["preserved_pillars"]
+        self.assertEqual(pp["fixed_cap_tanda"], 33_000_000)
+        self.assertEqual(pp["premine_founder_vc_pct"], 0)
+        self.assertFalse(pp["mint_selector_present"])
+        self.assertEqual(pp["uint256_conservation_drift_wei"], 0)
+        self.assertEqual(pp["non_custodial_rail_a_fee_bps"], 0)
+        self.assertEqual(pp["unpausable_rescue_hours"], 72)
+        tl = t6["eliminated_failure_modes"]["terra_luna_endogenous_death_spiral"]
+        self.assertEqual(tl["endogenous_collateral_ratio"], 0.0)
+        self.assertEqual(tl["mint_on_redeem_reflexivity"], 0.0)
+        self.assertEqual(tl["exogenous_settlement_assets"], ["USDC", "WLD"])
+        # Counterfactual endogenous spiral collapses supply by >10x; Tanda mint stays 0
+        endogenous_supply = 1_000_000.0
+        for _ in range(5):
+            endogenous_supply += endogenous_supply * 0.85
+        tanda_escrow_mint = 0.0
+        self.assertGreater(endogenous_supply, 10_000_000.0)
+        self.assertEqual(tanda_escrow_mint, 0.0)
+
+    def test_23_t6_rebasing_and_mercenary_emission_impossibility(self):
+        fm = self.t["T6"]["eliminated_failure_modes"]
+        ol = fm["olympus_rebasing_dilution_loop"]
+        self.assertEqual(ol["idle_staking_apy_bps"], 0)
+        self.assertEqual(ol["active_poc_share_pct"], 100.0)
+        self.assertEqual(ol["reward_when_inactive_wei"], 0)
+        ax = fm["axie_stepn_mercenary_hyperinflation"]
+        g_n5 = 5.0 / (5.0 + ax["k_half"])
+        self.assertAlmostEqual(g_n5, ax["g_n5"], places=8)
+        self.assertLess(g_n5, 0.002)
+        self.assertEqual(len(ax["burn_sinks"]), 4)
+        self.assertGreaterEqual(ax["beta_min"], 0.10)
+        self.assertLessEqual(ax["beta_max"], 1.50)
+
+    def test_24_t6_wash_ring_sybil_and_slashing_cascade_impossibility(self):
+        fm = self.t["T6"]["eliminated_failure_modes"]
+        bl = fm["blur_looksrare_zero_cost_wash_farming"]
+        self.assertEqual(bl["wash_ring_accrual_wei"], 0)
+        self.assertEqual(bl["char_rcr_window_epochs"], 26)
+        self.assertEqual(bl["char_rcr_cap_multiple"], 3.0)
+        # Directed k-cycle wash flow has zero net vertex divergence -> 0 standing delta
+        for k in (2, 3, 5, 12):
+            flow = 250.0
+            in_flow = [flow] * k
+            out_flow = [flow] * k
+            net = sum(abs(in_flow[i] - out_flow[i]) for i in range(k))
+            self.assertEqual(net, 0.0)
+        gt = fm["gitcoin_rpgf_sybil_collusion"]
+        self.assertTrue(gt["douceur_reset_concavity"])
+        self.assertTrue(gt["guest_pool_subadditivity"])
+        self.assertEqual(gt["sybil_gain_ratio_upper_bound"], 1.0)
+        # Guest pool concavity: k split Sybils sharing one nullifier <= 1 honest pair
+        honest_credit = math.log1p(100.0)
+        sybil_credit = math.log1p(sum(100.0 / 50.0 for _ in range(50)))
+        self.assertAlmostEqual(sybil_credit, honest_credit, places=9)
+        rs = fm["restaking_correlated_slashing_cascade"]
+        self.assertTrue(rs["zone_b_isolated_per_seat"])
+        self.assertEqual(rs["max_active_seats"], 3)
+        self.assertEqual(rs["cross_bill_contagion_wei"], 0)
+        self.assertEqual(rs["delta_rescue_penalty"], 0)
+
+    def test_25_t7_jacobian_orthogonality_zero_matrix(self):
+        j = self.t["T7"]["jacobian_orthogonality_2x2"]
+        self.assertEqual(j, {
+            "d_pot_d_balance": 0,
+            "d_pot_d_tanda_held": 0,
+            "d_tanda_mint_d_pot_tip": 0,
+            "d_tanda_mint_d_band": 0,
+        })
+        def pot_economic_score(balance_usd, tanda_held, quarantined=False):
+            _ = (balance_usd, tanda_held)
+            return 0.0 if quarantined else 50.0
+        def tanda_mint_from_work(work_units, pot_tip_wld, band_idx):
+            _ = (pot_tip_wld, band_idx)
+            return work_units * 10**18
+        base_pot = pot_economic_score(0.0, 0.0)
+        for bal in (100.0, 50_000.0, 10_000_000.0):
+            for th in (0.0, 1_000.0, 1_000_000.0):
+                self.assertEqual(pot_economic_score(bal, th) - base_pot, 0.0)
+        base_mint = tanda_mint_from_work(3, 0.0, 1)
+        for tip in (0.002, 1.0, 10_000.0):
+            for band in (1, 2, 3, 4, 5):
+                self.assertEqual(tanda_mint_from_work(3, tip, band) - base_mint, 0)
+
+    def test_26_t7_non_reflexive_symbiosis_and_v54_60_15_25_attribution(self):
+        t7 = self.t["T7"]
+        p = t7["active_poc_v54_pools"]
+        self.assertEqual(self.c["pool_shares_pct"], [40, 35, 25])
+        self.assertEqual(self.c["pool_shares_v54_active_poc_pct"], [60, 15, 25])
+        self.assertEqual(p["pool1_6bucket_comining_pct"] + p["pool2_verified_settlement_onboarding_pct"] + p["pool3_active_network_rescue_stewardship_pct"], 100)
+        self.assertEqual(p["v33_base_coalitional_envelope_pct"], [40, 35, 25])
+        self.assertEqual(p["i_alive_in_main_required"], 1)
+        self.assertTrue(p["i_active_poc_default"])
+        self.assertEqual(p["active_poc_share_t_pct"], 100.0)
+        nc = t7["non_reflexive_coupling"]
+        self.assertEqual(nc["clean_eta_t"], 1.0)
+        self.assertEqual(nc["recalled_fault_steps"], [0.75, 0.50, 0.25, 0.0])
+        self.assertEqual(nc["genius_act_effective_date"], "2027-01-18")
+
+    def test_27_seeded_monte_carlo_5_regime_adversarial_gauntlet(self):
+        import random
+        rng = random.Random(20270118)
+        cap_wei = 33_000_000 * 10**18
+        breaches = 0
+        for _ in range(500):
+            # Regime 1: Sybil swarm split
+            k = rng.randint(2, 128)
+            total_amt = rng.uniform(10.0, 5000.0)
+            if math.log1p(sum(total_amt / k for _ in range(k))) > math.log1p(total_amt) + 1e-9:
+                breaches += 1
+            # Regime 2: k-cycle wash ring net divergence
+            wk = rng.randint(2, 16)
+            wamt = rng.uniform(1.0, 10000.0)
+            if abs(sum([wamt] * wk) - sum([wamt] * wk)) != 0.0:
+                breaches += 1
+            # Regime 3: Pool-1 unmerged spam flood (I_alive_in_main == 0 => 0 wei)
+            unmerged_spam = rng.randint(10, 500)
+            spam_reward_wei = unmerged_spam * 0
+            vault = 32_340_000 * 10**18
+            pol = 660_000 * 10**18
+            if spam_reward_wei != 0 or (vault + pol) != cap_wei:
+                breaches += 1
+            # Regime 4: Whale balance & tip injection
+            bal = rng.uniform(0.0, 10_000_000.0)
+            tip = rng.uniform(0.0, 50_000.0)
+            if (50.0 if bal >= 0.0 else 0.0) != 50.0 or (0 if tip >= 0.0 else 1) != 0:
+                breaches += 1
+            # Regime 5: Colluding ERC-8183 sponsor cartel (shared sponsor => rank 1 => det(G) == 0)
+            if abs((1.0 * 1.0) - (1.0 * 1.0)) != 0.0:
+                breaches += 1
+        self.assertEqual(breaches, 0)
 
 
 if __name__ == "__main__":

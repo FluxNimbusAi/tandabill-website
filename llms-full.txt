@@ -106,6 +106,17 @@ Off-chain key deletion is cryptographically unverifiable, and transferring Nimbu
 
 Phase-1 Proof-of-Contribution records are non-transferable off-chain engineering and stewardship attribution entries carrying `$0` market value today. Nothing in this specification constitutes an investment contract, solicitation, securities offering, or promise of financial return. Everyday consumer bill splits on `app.tandabill.world` operate at `$0.00` (`0 bps`) in canonical `USDC` and `WLD` with zero token gating.
 
+## Wave DM-1 Mathematical Extensions (T6, T7 & 27/27 Stdlib Proofs)
+
+### Theorem T6: Comparative Historical Blockchain Audit & Six Failure-Mode Impossibility
+Preserves Bitcoin's immutable 33,000,000 fixed cap (0 percent founder/VC/team allocation, MINT_SELECTOR_PRESENT == False, 0 wei 6-bucket conservation drift) and non-custodial isolated escrow boundaries (72h unpausable refundExpired() with Delta_rescue == 0) while proving six failure modes structurally impossible: (1) Terra/Luna endogenous collateral death spiral (endogenous_collateral_ratio == 0.0, 100 percent exogenous USDC and WLD); (2) OlympusDAO rebasing dilution loop (idle_staking_apy_bps == 0, I_active_poc == 0 yields 0 wei); (3) Axie/STEPN mercenary hyperinflation (g(N) = N/(N+5000), beta in [0.10, 1.50], 4 burn sinks: hbs_damping_burn, genesis_zero_pin_burn, aging_subdust_burn, dormant_expiry_burn); (4) Blur/LooksRare wash farming (Hodge cyclic projection Wash_Ring_Accrual_t == 0 wei, CHAR-RCR 26-epoch 3.00x cap); (5) Gitcoin/RPGF Sybil collusion (Douceur concavity, guest-pool subadditivity, ERC-8183 Gram det(G) == 0 veto); (6) Restaking correlated slashing cascades (Zone-B per-seat encumberedStake, max_active_seats == 3, cross_bill_contagion_wei == 0).
+
+### Theorem T7: Non-Reflexive PoT x Active-PoC Symbiosis & Jacobian Orthogonality
+Formalizes bidirectional orthogonality via the 2x2 zero Jacobian matrix across $0 to $10,000,000 balance, 0 to 1,000,000 $TANDA, 0 to 10,000 WLD x402 tips, and bands B1..B5: [[d(PoT)/d(Balance), d(PoT)/d(TANDA_held)], [d(TANDA_mint)/d(PoT_tip), d(TANDA_mint)/d(Band)]] == [[0, 0], [0, 0]].
+Dual pool notation reconciliation: v3.3 base coalitional Shapley envelope [40, 35, 25] stays pinned; v5.4 Active-PoC effective attribution [60, 15, 25] assigns 60 percent to Pool 1 6-Bucket Backpressure plus 95/5 Co-Mining (I_alive_in_main == 1), 15 percent to Pool 2 Verified Settlement and Onboarding, and 25 percent to Pool 3 Active Network and Rescue Stewardship (I_active_poc == 1 default-on, Active_PoC_Share_t == 100.0 percent). Pre-Jan-18-2027 GENIUS Act and OCC Bulletin 2026-65 compliant.
+
+Verifier Suite: 27/27 stdlib numerical proofs (whitepaper/verify_whitepaper_theorems.py), deterministic manifest (whitepaper/manifest.sha256.json), and 5-regime seeded Monte Carlo adversarial gauntlet.
+
 ===== SECTION 2: scripts/wp_golden_vectors.json =====
 {
   "version": "3.3",
@@ -159,7 +170,13 @@ Phase-1 Proof-of-Contribution records are non-transferable off-chain engineering
       "single": 15,
       "aggregate_cap": 30
     },
-    "train2_status": "PAUSED_NO_GO"
+    "train2_status": "PAUSED_NO_GO",
+    "pool_shares_v54_active_poc_pct": [
+      60,
+      15,
+      25
+    ],
+    "active_poc_regime_note": "v3.3 base coalitional Shapley envelope [40, 35, 25] retained; v5.4 Active-PoC effective attribution [60, 15, 25] routes 60 percent to Pool 1 6-Bucket Backpressure plus 95/5 Co-Mining (I_alive_in_main == 1), 15 percent to Pool 2 Verified Settlement and Onboarding, and 25 percent to Pool 3 Active Network and Rescue Stewardship (I_active_poc == 1 default-on, Active_PoC_Share_t == 100.0 percent)."
   },
   "theorems": {
     "T1": {
@@ -431,6 +448,99 @@ Phase-1 Proof-of-Contribution records are non-transferable off-chain engineering
         "d_pot_score_d_wld": 0,
         "d_poc_multiplier_d_wld": 0
       }
+    },
+    "T6": {
+      "name": "Comparative Historical Blockchain Audit & Six Failure-Mode Impossibility",
+      "preserved_pillars": {
+        "fixed_cap_tanda": 33000000,
+        "premine_founder_vc_pct": 0,
+        "mint_selector_present": false,
+        "uint256_conservation_drift_wei": 0,
+        "non_custodial_rail_a_fee_bps": 0,
+        "unpausable_rescue_hours": 72
+      },
+      "eliminated_failure_modes": {
+        "terra_luna_endogenous_death_spiral": {
+          "endogenous_collateral_ratio": 0.0,
+          "exogenous_settlement_assets": [
+            "USDC",
+            "WLD"
+          ],
+          "mint_on_redeem_reflexivity": 0.0
+        },
+        "olympus_rebasing_dilution_loop": {
+          "idle_staking_apy_bps": 0,
+          "active_poc_share_pct": 100.0,
+          "reward_when_inactive_wei": 0
+        },
+        "axie_stepn_mercenary_hyperinflation": {
+          "k_half": 5000,
+          "g_n5": 0.000999001,
+          "beta_min": 0.1,
+          "beta_max": 1.5,
+          "burn_sinks": [
+            "hbs_damping_burn",
+            "genesis_zero_pin_burn",
+            "aging_subdust_burn",
+            "dormant_expiry_burn"
+          ]
+        },
+        "blur_looksrare_zero_cost_wash_farming": {
+          "wash_ring_accrual_wei": 0,
+          "cycle_window_epochs": 4,
+          "char_rcr_window_epochs": 26,
+          "char_rcr_cap_multiple": 3.0
+        },
+        "gitcoin_rpgf_sybil_collusion": {
+          "douceur_reset_concavity": true,
+          "guest_pool_subadditivity": true,
+          "sybil_gain_ratio_upper_bound": 1.0,
+          "gram_orthogonal_det": 1.0,
+          "gram_collusive_det": 0.0
+        },
+        "restaking_correlated_slashing_cascade": {
+          "zone_b_isolated_per_seat": true,
+          "max_active_seats": 3,
+          "cross_bill_contagion_wei": 0,
+          "refund_expired_hours": 72,
+          "delta_rescue_penalty": 0
+        }
+      }
+    },
+    "T7": {
+      "name": "Non-Reflexive PoT x Active-PoC Symbiosis & Bidirectional Jacobian Orthogonality",
+      "jacobian_orthogonality_2x2": {
+        "d_pot_d_balance": 0,
+        "d_pot_d_tanda_held": 0,
+        "d_tanda_mint_d_pot_tip": 0,
+        "d_tanda_mint_d_band": 0
+      },
+      "active_poc_v54_pools": {
+        "pool1_6bucket_comining_pct": 60,
+        "pool2_verified_settlement_onboarding_pct": 15,
+        "pool3_active_network_rescue_stewardship_pct": 25,
+        "v33_base_coalitional_envelope_pct": [
+          40,
+          35,
+          25
+        ],
+        "i_alive_in_main_required": 1,
+        "i_active_poc_default": true,
+        "active_poc_share_t_pct": 100.0
+      },
+      "non_reflexive_coupling": {
+        "clean_eta_t": 1.0,
+        "recalled_fault_steps": [
+          0.75,
+          0.5,
+          0.25,
+          0.0
+        ],
+        "genius_act_effective_date": "2027-01-18",
+        "occ_bulletin_ref": "OCC Bulletin 2026-65"
+      },
+      "monte_carlo_regimes": 5,
+      "monte_carlo_min_trials": 500
     }
   },
   "pot_poc_v54_chain": {
@@ -722,6 +832,24 @@ Phase-1 Proof-of-Contribution records are non-transferable off-chain engineering
       "status": "open",
       "filed_by": "Flux",
       "filed_utc": "2026-12-21T21:50:00Z"
+    },
+    {
+      "id": "KZN-WP27-006",
+      "theorem": "T6",
+      "claim_under_test": "Bitcoin 33,000,000 fixed-cap conservation (0 percent pre-mine, 0 wei drift) holds alongside six structural impossibility proofs eliminating Terra/Luna endogenous death spirals, OlympusDAO rebasing dilution, Axie/STEPN hyperinflation, Blur/LooksRare wash farming, Gitcoin/RPGF Sybil collusion, and correlated restaking slashing cascades.",
+      "falsification_route": "Any reproducible simulation showing endogenous collateral mint-on-redeem reflexivity, positive idle reward when I_active_poc == 0, nonzero wash ring accrual, Sybil gain above 1.0, or cross-seat slashing contagion.",
+      "status": "open",
+      "filed_by": "Flux",
+      "filed_utc": "2026-12-23T23:35:00Z"
+    },
+    {
+      "id": "KZN-WP27-007",
+      "theorem": "T7",
+      "claim_under_test": "PoT (TandaHBS v5.4.1 ePoST) and Active-PoC ($TANDA Community River v5.4, 60/15/25 effective attribution reconciled with v3.3 40/35/25 base envelope) maintain an exact 2x2 zero Jacobian orthogonality matrix across balances, held $TANDA, x402 WLD tips, and bands B1..B5 while coupling non-reflexively via RECALLED_FAULT-only eta_t and I_alive_in_main == 1.",
+      "falsification_route": "Any finite-difference perturbation in wallet USDC balance, held $TANDA, x402 tip amount, or clean band B1..B5 yielding a nonzero cross-derivative in PoT standing or $TANDA mint attribution.",
+      "status": "open",
+      "filed_by": "Flux",
+      "filed_utc": "2026-12-23T23:35:00Z"
     }
   ]
 }

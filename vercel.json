@@ -11,16 +11,6 @@
       ],
       "destination": "https://tandabill.world/:path*",
       "permanent": true
-    },
-    {
-      "source": "/support",
-      "destination": "https://tandabill.world/proofs/",
-      "statusCode": 308
-    },
-    {
-      "source": "/support/",
-      "destination": "https://tandabill.world/proofs/",
-      "statusCode": 308
     }
   ],
   "rewrites": [
@@ -584,6 +574,23 @@
         {
           "key": "Access-Control-Allow-Headers",
           "value": "Content-Type, Accept, MCP-Protocol-Version, Mcp-Session-Id"
+        }
+      ]
+    },
+    {
+      "source": "/whitepaper/manifest.sha256.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
         }
       ]
     }

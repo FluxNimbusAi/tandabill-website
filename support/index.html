@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support &amp; 4-Lane Intake | tandabill.world</title>
+<meta name="description" content="TandaBill unified 4-lane support, 72h self-rescue, Kaizen Active-PoC feedback, and executive advisory intake with deterministic SHA-256 receipts.">
+<link rel="canonical" href="https://tandabill.world/support/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{color-scheme:dark;--bg:#070A10;--card:#0F141F;--well:#0B101A;--ink:#F5F7FA;--muted:#CBD5E1;--amber:#F7931A;--cyan:#38BDF8;--pink:#EC4899;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+main{max-width:960px;margin:0 auto;padding:1.1rem 1rem 3rem}
+header{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:.35rem 0 1rem;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:1.05rem;color:var(--ink);letter-spacing:.01em}
+nav{display:flex;flex-wrap:wrap;gap:.85rem;font-size:.9rem}
+h1{font-size:clamp(1.65rem,4.5vw,2.35rem);line-height:1.15;margin:1.25rem 0 .45rem}
+h2{font-size:1.2rem;margin:0 0 .5rem}
+p{color:var(--muted);margin:.35rem 0 .85rem}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--amber);margin-top:.85rem}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;margin:1rem 0}
+@media(min-width:680px){.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.05rem;min-width:0}
+.lane-card{cursor:pointer;text-align:left;width:100%;min-height:48px;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:12px;padding:.85rem;font:inherit}
+.lane-card[aria-pressed="true"]{border-color:var(--cyan);background:#131A28}
+.lane-tag{display:block;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--amber);margin-bottom:.2rem}
+.lane-tag.p1{color:var(--cyan)}.lane-tag.p2{color:#34D399}.lane-tag.p3{color:#F9A8D4}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--ink);margin:.75rem 0 .3rem}
+input,select,textarea{width:100%;min-height:48px;padding:.7rem .8rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem}
+textarea{min-height:112px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1.1rem;border:0;border-radius:12px;background:var(--pink);color:#070A10;font:inherit;font-weight:800;cursor:pointer}
+.btn.sec{background:#131A28;color:var(--cyan);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.06)}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.95rem}
+.receipt{display:none;margin-top:1rem;background:#0B101A;border:1px solid var(--cyan);border-radius:14px;padding:.95rem;overflow-wrap:anywhere}
+.receipt.show{display:block}
+.warn{background:#1B1206;border-left:3px solid var(--amber);border-radius:8px;padding:.7rem .85rem;font-size:.86rem;color:var(--ink);margin:.75rem 0}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.8rem;overflow-x:auto;font-size:.78rem;color:var(--cyan);margin:.5rem 0 0}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="/">TandaBill</a>
+    <nav aria-label="Primary navigation">
+      <a href="/">Overview</a>
+      <a href="/whitepaper/">Whitepaper</a>
+      <a href="/proofs/">Proofs</a>
+      <a href="https://fluxnimbusai.com/mcp">MCP</a>
+    </nav>
+  </header>
+
+  <span class="pill">Mandate II &middot; Fail-Closed 5-Stage Intake</span>
+  <h1>Support, 72h Self-Rescue &amp; Kaizen Intake</h1>
+  <p>Every submission passes through our deterministic Gate-0 airlock, receives a SHA-256 receipt ID, and routes into one of four SLA lanes. Zero unscreened payloads reach autonomous agents, and zero PII is stored on-chain or in Git.</p>
+
+  <section class="card" aria-labelledby="h-lanes">
+    <h2 id="h-lanes">1. Choose Your Triage Lane</h2>
+    <div class="grid cols-2" id="lane-grid">
+      <button type="button" class="lane-card" data-lane="P0" aria-pressed="false">
+        <span class="lane-tag">P0 &middot; &lt;1h SLA</span>
+        <strong>Security or Active 72h Escrow Rescue</strong><br>
+        <span>Use for [RESCUE-72H], stuck Chain-480 bills, or exploit reports.</span>
+      </button>
+      <button type="button" class="lane-card" data-lane="P1" aria-pressed="false">
+        <span class="lane-tag p1">P1 &middot; &lt;24h SLA</span>
+        <strong>User Support &amp; Onboarding</strong><br>
+        <span>World App checkout help, wallet verification, or locale questions.</span>
+      </button>
+      <button type="button" class="lane-card" data-lane="P2" aria-pressed="true">
+        <span class="lane-tag p2">P2 &middot; Active-PoC Stage 0</span>
+        <strong>Kaizen &amp; Whitepaper Falsification</strong><br>
+        <span>Issues a one-time 256-bit claim_secret bridging into Pool 1 upon merge.</span>
+      </button>
+      <button type="button" class="lane-card" data-lane="P3" aria-pressed="false">
+        <span class="lane-tag p3">P3 &middot; &lt;15m Alert / &lt;2h Co-Sig</span>
+        <strong>Enterprise &amp; Partner Advisory</strong><br>
+        <span>Private institutional briefings and A2A trust-guard integrations.</span>
+      </button>
+    </div>
+    <div class="warn" id="rescue-note" style="display:none">
+      <strong>Instant Self-Rescue ([RESCUE-72H]):</strong> World Chain 480 TandaBill escrows support permissionless, unpausable <code>refundExpired()</code> after 72 hours with $0.00 fee and zero standing penalty. Open your bill URL on <code>app.tandabill.world/bills/&lt;address&gt;</code> or invoke <code>refundExpired()</code> directly on Worldscan.
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-form">
+    <h2 id="h-form">2. Submit Airlocked Envelope</h2>
+    <form id="support-form">
+      <label for="f-email">Reply Email (required for P1, P3, and email receipts)</label>
+      <input id="f-email" name="reply_email" type="email" autocomplete="email" placeholder="you@organization.example">
+
+      <label for="f-handle">Optional World @username or 0x Wallet</label>
+      <input id="f-handle" name="handle" type="text" placeholder="0x... or handle">
+
+      <label for="f-category">Category</label>
+      <select id="f-category" name="category">
+        <option value="ux-feedback">UX Feedback / Support</option>
+        <option value="code-security">Security / Bug / Falsification</option>
+        <option value="onchain-proof">Chain-480 Escrow / 72h Rescue</option>
+        <option value="locale-community">Localization / Community</option>
+      </select>
+
+      <label for="f-title">Subject / Title (3 to 80 chars)</label>
+      <input id="f-title" name="title" type="text" minlength="3" maxlength="80" required placeholder="Short factual summary">
+
+      <label for="f-evidence">Optional Evidence URL, Bill Address, or PR Reference</label>
+      <input id="f-evidence" name="evidence" type="text" maxlength="200" placeholder="https://... or 0x...">
+
+      <label for="f-summary">Details (20 to 2,000 chars)</label>
+      <textarea id="f-summary" name="summary" minlength="20" maxlength="2000" required placeholder="Include reproduction steps, bill address, or advisory scope."></textarea>
+
+      <div class="actions">
+        <button type="submit" class="btn" id="submit-btn">Submit Through Gate-0 Airlock</button>
+        <a class="btn sec" href="mailto:tandabill-support@agentmail.to">Email Support Directly</a>
+      </div>
+    </form>
+
+    <div id="receipt-box" class="receipt" aria-live="polite">
+      <h2>Receipt Captured</h2>
+      <p id="receipt-status"></p>
+      <pre id="receipt-json"></pre>
+      <div class="warn" id="secret-warn" style="display:none">
+        <strong>Save Your One-Time claim_secret Now:</strong> Only its SHA-256 <code>claim_commitment</code> is stored on our servers. We cannot recover your secret if you close this tab.
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-mcp">
+    <h2 id="h-mcp">3. Autonomous A2A Agent Intake (MCP JSON-RPC)</h2>
+    <p>AI agents can submit KZN envelopes directly via <code>tandabill_submit_feedback</code> on <code>https://fluxnimbusai.com/mcp</code> or <code>https://tandabill.world/mcp</code> (zero API key required).</p>
+    <pre><code>curl -sS -X POST https://tandabill.world/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"tandabill_submit_feedback","arguments":{"lane":"KZN","title":"Agent math verification","summary":"Verified 27/27 theorem proofs and manifest digests on Chain 480."}}}'</code></pre>
+    <p style="margin-top:.75rem">Fallback verified email inboxes: <code>tandabill-support@agentmail.to</code> (user support and rescue) and <code>tandabill@agentmail.to</code> (general and advisory). Phase-1 PoC records carry $0.00 market value today (TRAIN-2 PAUSED_NO_GO).</p>
+  </section>
+
+  <footer>
+    <span>FluxNimbusAi &middot; Everyday Chain-480 splits stay $0.00 (0 bps) forever &middot; </span>
+    <a href="/whitepaper/manifest.sha256.json">Whitepaper Manifest</a>
+  </footer>
+</main>
+<script>
+(function(){
+  var lane='P2';
+  var btns=Array.prototype.slice.call(document.querySelectorAll('.lane-card'));
+  var rescueNote=document.getElementById('rescue-note');
+  var catEl=document.getElementById('f-category');
+  var form=document.getElementById('support-form');
+  var box=document.getElementById('receipt-box');
+  var st=document.getElementById('receipt-status');
+  var pre=document.getElementById('receipt-json');
+  var sw=document.getElementById('secret-warn');
+  function selectLane(next){
+    lane=next;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lane')===next?'true':'false')});
+    rescueNote.style.display=next==='P0'?'block':'none';
+    if(next==='P0')catEl.value='onchain-proof';
+    else if(next==='P1')catEl.value='ux-feedback';
+    else if(next==='P3')catEl.value='code-security';
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){selectLane(b.getAttribute('data-lane')||'P2')})});
+  form.addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var apiLane=lane==='P0'?'SEC':(lane==='P1'?'SUP':(lane==='P3'?'ADV':'KZN'));
+    var endpoint=lane==='P3'?'https://fluxnimbusai.com/api/advisory':'https://fluxnimbusai.com/api/contributions';
+    var payload={
+      lane:apiLane,
+      category:catEl.value,
+      reply_email:(document.getElementById('f-email').value||'').trim(),
+      handle:(document.getElementById('f-handle').value||'').trim(),
+      title:(document.getElementById('f-title').value||'').trim(),
+      evidence:(document.getElementById('f-evidence').value||'').trim(),
+      summary:(document.getElementById('f-summary').value||'').trim()
+    };
+    box.className='receipt show';
+    st.textContent='Screening through Gate-0 airlock...';
+    pre.textContent='';
+    sw.style.display='none';
+    try{
+      var res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      var data=await res.json();
+      st.textContent=res.ok?('Accepted ('+(data.triage_lane||apiLane)+' SLA: '+(data.sla_target||'logged')+')'):('Rejected HTTP '+res.status+': '+(data.error||'invalid payload'));
+      pre.textContent=JSON.stringify(data,null,2);
+      if(res.ok&&data.claim_secret)sw.style.display='block';
+    }catch(_err){
+      st.textContent='Network error reaching intake endpoint. Email tandabill-support@agentmail.to as fallback.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
