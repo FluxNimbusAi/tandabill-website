@@ -14,7 +14,7 @@
    - **Guest / BiStander Caps:** `25 / 100 / 300 / 500 / 500 USDC`
    - **Standalone Agent Ceiling:** `250 USDC`
 3. **TandaSave x Morpho (`Save` tab):** Non-custodial World Chain `480` **Re7 USDC** and **Re7 WLD** vaults at `https://app.tandabill.world/save`.
-   - **Honesty Disclosures:** Variable protocol APY fetched live (rates fluctuate; never guaranteed), `0%` TandaBill principal fee, zero paid boosts, and strictly isolated from `$0.00` group split checkout.
+   - **Honesty Disclosures:** Variable protocol reserve rate fetched live (rates fluctuate; never guaranteed), `0%` TandaBill principal fee, zero paid boosts, and strictly isolated from `$0.00` group split checkout.
 4. **`$TANDA` TandaRiver (`Profile` tab):** Deflationary `33,000,000` fixed-cap Proof-of-Contribution (`PoC`) appreciation mined via verified contributions (`0` presale, `0` ICO, `0` paid boosts, no streaks). Rewards are pull-claimed only and `$TANDA` is never required at checkout.
 
 ## 2. Verified World Chain Mainnet (`480`) Contracts

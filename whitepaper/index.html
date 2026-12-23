@@ -166,7 +166,7 @@
 <li><strong>External Sink Fan-In Normalization &amp; CCQC:</strong> Whenever a multi-wallet cluster fans transactions into one external hub sink (<code>sink_fanin_from_cluster</code>), credit is divided by cluster fan-in multiplicity and bounded via CCQC <code>ln(1 + v / 50.0)</code> and <code>component_cap_weight = 2.0</code>, neutralizing both sink inflation and 50-wallet splitting.</li>
 <li><strong>CHAR-RCR <code>26</code>-Epoch Rolling High-Water Mark (<code>3.00x</code> Relay Cap):</strong> Tracks cumulative net origin inflows across a rolling <code>26</code>-epoch window and caps downstream multi-hop relay credit at <code>3.00x</code> the high-water mark principal, preventing multi-hop relay chains from laundering circular turnover across epochs.</li>
 </ul>
-<h3>5.3 Pool 3 (<code>25%</code>): TandaSave Stewardship Pool (Continuity-Coupled 168h Share-Unit <code>CVaR_0.10 * sqrt(s_min / max(TWAB, eps))</code> + CCQC)</h3>
+<h3>5.3 Pool 3 (<code>25%</code>): Active Network &amp; Rescue Stewardship Pool (<code>I_active_poc(w,t) &gt; 0</code> Required; Idle Balances Earn <code>0.000000 TANDA</code>; 168h <code>CVaR_0.10</code> + CCQC)</h3>
 <ul style="padding-left:1.25rem;display:grid;gap:.45rem">
 <li><strong>Human Gate:</strong> Non-PoH, HBA (<code>is_hba = True</code>), and hard-excluded wallets earn strictly <code>0.0</code>.</li>
 <li><strong>Upgraded Anti-Flash &amp; Anti-Step-Wave Operator:</strong></li>
