@@ -25,28 +25,28 @@
   ],
   "files": {
     ".well-known/tandapoc-epochs.json": {
-      "bytes": 9501,
-      "sha256": "168826596ab656304ca763431421a78361142d18304bdd7093f9274195da179d"
+      "bytes": 13514,
+      "sha256": "a046bd0bad5abfe56a348b1e4a1d4879674eb0f0733890dc0e8a76a4734f1737"
     },
     "llms-full.txt": {
-      "bytes": 84916,
-      "sha256": "406613661421535b911622c829d4df8a33a9c315a90cf554a9cd4c4e198b0ee9"
+      "bytes": 89818,
+      "sha256": "8b49683fc025d211b4351943b8a1248893cb1cc04705f646d6585ab65a9a206b"
     },
     "well-known/kaizen-challenges.json": {
-      "bytes": 9451,
-      "sha256": "465163aeda8f0cfd39d5c31588143e2c9b6cd3028279424f6e585c22c54ecaa4"
+      "bytes": 10342,
+      "sha256": "41e1b702a2211d2a4b4383390cec03daf1750f3da9f2ed857cf635e33d1cb171"
     },
     "whitepaper/index.html": {
-      "bytes": 237069,
-      "sha256": "080220c36fdf9469a8315b305fb76e5ecb0373fd04a72bb13efc2e8406af7b46"
+      "bytes": 238539,
+      "sha256": "4e33c47a9116c77bba7ae4df906d411b5b9c1b43f33c6cabf5f0d2fc7cebcb0d"
     },
     "whitepaper/pot_poc_v54_vectors.json": {
       "bytes": 17630,
       "sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37"
     },
     "whitepaper/verify_whitepaper_theorems.py": {
-      "bytes": 128311,
-      "sha256": "c918fbf01ce7dc8a0058a5c0059d6b91788cd6d5853ebf63217bb81306a3e598"
+      "bytes": 132323,
+      "sha256": "d970505d6318be02b9787a0249058a741f09605e8ad3d2761efbe69725b0c35f"
     },
     "whitepaper/wp_golden_vectors.json": {
       "bytes": 28654,

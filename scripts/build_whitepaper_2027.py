@@ -524,7 +524,7 @@ def build_quickstart_band(policy_hash: str, golden_vectors_sha256: str) -> str:
         '<span id="quickstart-band" data-testid="wp-quickstart-band" aria-hidden="true"></span>'
         '<span class="wp27-kicker">30-Second Dual-Audience Quickstart &amp; Verifier</span>'
         '<h2 id="h-quick">Verify Pre-Payment Trust in Under 200 ms</h2>'
-        '<p class="wp27-sub">Public Canonical Specification <code>$Tanda_WhitePaper_v3.4</code> (2027 Go-To-Market Cornerstone Edition). Built deterministically from <code>FluxNimbusAi/tanda@'
+        '<p class="wp27-sub">Public Canonical Specification <code>Tanda_WhitePaper_v3.4</code> (2027 Go-To-Market Cornerstone Edition). Built deterministically from <code>FluxNimbusAi/tanda@'
         + esc(TANDA_GIT_SHORT)
         + '</code> with zero private weights and zero runtime dependencies.</p>'
         '<div class="wp27-well">'
@@ -587,7 +587,7 @@ def build_cornerstone_section(vectors: dict) -> str:
         (
             "T3",
             "AV-SBCC &amp; Sleeper Clamp",
-            f'4-line AV-SBCC provenance <code>$25 + 1.85*(F/100)*V_clean</code>: honest <code>12x$120 = $1,440</code> (<code>F = {av["honest_12x120"]["floor_pct"]}</code>) caps at <code>${av["honest_12x120"]["cap_usd"]:,.2f}</code>; dust <code>50x$0.10 = $5</code> (<code>F = {av["dust_50x010"]["floor_pct"]}</code>) caps at <code>${av["dust_50x010"]["cap_usd"]:,.2f}</code>. Wave-2 dual-kernel <code>168h+24h</code> straddle closes midnight splits (<code>Lambda = 3.0</code>, <code>P_extrap = 3.4225</code>, honest <code>0.0</code>); concave upper-tail damping cuts <code>$100k</code> whale exposure at <code>F = 90</code> from <code>$166,525.00</code> to <code>$27,448.68</code>.',
+            f'4-line AV-SBCC provenance <code>25 + 1.85*(F/100)*V_clean</code>: honest <code>12x$120 = $1,440</code> (<code>F = {av["honest_12x120"]["floor_pct"]}</code>) caps at <code>${av["honest_12x120"]["cap_usd"]:,.2f}</code>; dust <code>50x$0.10 = $5</code> (<code>F = {av["dust_50x010"]["floor_pct"]}</code>) caps at <code>${av["dust_50x010"]["cap_usd"]:,.2f}</code>. Wave-2 dual-kernel <code>168h+24h</code> straddle closes midnight splits (<code>Lambda = 3.0</code>, <code>P_extrap = 3.4225</code>, honest <code>0.0</code>); concave upper-tail damping cuts <code>$100k</code> whale exposure at <code>F = 90</code> from <code>$166,525.00</code> to <code>$27,448.68</code>.',
         ),
         (
             "T4",
@@ -1076,6 +1076,12 @@ def build_two_phase_tanda_launch_section():
         '<div class="wp27-grid">'
         '<div class="wp27-row"><span class="wp27-pill cyan" data-i18n="two_phase_p1_title">Phase-1 LIVE TODAY</span><h3>Off-Chain PoC Attribution & $0.00 Splits</h3><p class="wp27-sub" style="margin:0" data-i18n="two_phase_p1_body">Depth-256 path-compressed Sparse Merkle Tree with 0 PII bytes, $0.00 market value, aligned with OCC 12 C.F.R. Part 15 (Jan 18, 2027 GENIUS Act Final Rule). Everyday consumer bill splits use non-custodial smart contracts in USDC and WLD at $0.00 (0 bps) protocol fee.</p></div>'
         '<div class="wp27-row"><span class="wp27-pill pink" data-i18n="two_phase_p2_title">Phase-2 TRAIN-2 PAUSED_NO_GO</span><h3>5 Objective Launch Gates</h3><p class="wp27-sub" style="margin:0" data-i18n="two_phase_p2_body">G1 independent Solidity/SMT audit with 0 Critical/High findings; G2 38/38 executable proofs green across 4 weekly epochs; G3 sustained 741 gross / 780 net-node paid x402 WLD calls per day; G4 post-Jan-18-2027 legal sign-off under OCC Part 15; G5 explicit Founder HUMAN_GATE authorization.</p></div>'
+        '</div>'
+        '<div class="wp27-well">'
+        '<div class="wp27-label">Gate G1 External Auditor Pack & x402 Quickstart</div>'
+        '<p><strong>Gate G1 & OCC 12 C.F.R. Part 15:</strong> <a href="https://github.com/FluxNimbusAi/tanda/blob/main/docs/AUDIT_DOSSIER_V34.md">docs/AUDIT_DOSSIER_V34.md</a> and <code>scripts/run_g1_audit_suite.py</code> provide the external auditor pack for independent SMT audit with 0 Critical/High findings.</p>'
+        '<p><strong>A2A & HTTP x402 Developer Quickstart:</strong> @tandabill/trust-guard delivers sub-80ms pre-settlement checks via 11 zero-key MCP tools, KznEnvelopeV1, and <code>/.well-known/tanda-launch-gates.json</code>.</p>'
+        '<p><strong>Browser SMT Verifier:</strong> 97-byte RFC-6962 path-compressed verifier live on <a href="/support/#smt-verifier">/support/#smt-verifier</a> for client-side proof validation.</p>'
         '</div>'
         '<div class="wp27-well">'
         '<div class="wp27-label" data-i18n="pool3_heading">Pool 3 (25%): Active Network & Rescue Stewardship Pool</div>'
