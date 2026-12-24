@@ -27,6 +27,8 @@ import html
 import json
 import pathlib
 import re
+import subprocess
+import tempfile
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -158,6 +160,12 @@ def wp27_extra_css() -> str:
         ".wp27-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.4rem 0 .75rem;max-width:100%}"
         "@media(min-width:640px){.wp27-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}"
         ".wp27-tab{min-height:48px;white-space:normal;text-align:left;padding:.45rem .6rem}"
+        ".wp27-cluster-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.5rem 0 .45rem}"
+        "@media(min-width:760px){.wp27-cluster-bar{grid-template-columns:repeat(4,minmax(0,1fr))}}"
+        ".wp27-cluster-btn{min-height:48px;border-radius:12px;padding:.45rem .65rem;background:#070A10;color:#CBD5E1;border:1px solid rgba(255,255,255,.08);font:inherit;font-size:var(--fs-tiny);font-weight:700;cursor:pointer;text-align:left}"
+        ".wp27-cluster-btn[aria-selected=\"true\"]{background:#171E2C;color:#F5F7FA;border:2px solid #38BDF8}"
+        ".wp27-tab[hidden]{display:none!important}"
+        ".wp27-links a{min-height:44px;display:inline-flex;align-items:center}"
         ".wp27-mental-grid{display:grid;grid-template-columns:1fr;gap:.4rem;margin:.4rem 0 .75rem;max-width:100%}"
         "@media(min-width:640px){.wp27-mental-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}"
         ".wp27-hierarchy-bar{display:flex;flex-wrap:wrap;gap:.25rem;margin:.4rem 0 .75rem}"
@@ -173,7 +181,7 @@ def wp27_extra_css() -> str:
         ".wp27-range{width:100%;min-height:48px;accent-color:#38BDF8;cursor:pointer}"
         ".wp27-verdict{font-size:var(--fs-small);font-weight:800;color:#F7931A;letter-spacing:.01em}"
         ".wp27-verdict.ok{color:#38BDF8}"
-        ".wp27-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .9rem;font-size:11px;line-height:1.35;color:#F5F7FA;margin-top:.7rem;padding:.45rem .65rem;border-radius:8px;background:#0F141F}"
+        ".wp27-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;font-size:11px;line-height:1.35;color:#F5F7FA;margin-top:.7rem;padding:.45rem .65rem;border-radius:8px;background:#0F141F}"
         ".wp27-leg-item{display:inline-flex;align-items:center;gap:.35rem;font-weight:700;white-space:nowrap}"
         ".wp27-swatch{display:inline-block;width:12px;height:3px;border-radius:2px;flex:none}"
         ".wp27-leg-honest{color:#38BDF8}.wp27-leg-honest .wp27-swatch{background:#38BDF8}"
@@ -204,7 +212,7 @@ def wp27_extra_css() -> str:
         ".wp27-gap-list{margin:.4rem 0 0;padding-left:1.15rem;display:grid;gap:.25rem;font-size:var(--fs-small);color:#F5F7FA}"
         "@media print{"
         "html,body{background:#fff!important;color:#111!important;font-size:10.5pt;line-height:1.45}"
-        "header,nav,.skip-link,.toc,.toc-drawer,.hero-ctas,.phase-bar,.breadcrumb,dialog,button,.wp27-tabs,.wp27-controls,.wp27-cmd-row,.wp27-btn,.wp27-links{display:none!important}"
+        "header,nav,.skip-link,.toc,.toc-drawer,.hero-ctas,.phase-bar,.breadcrumb,dialog,button,.wp27-tabs,.wp27-cluster-bar,.wp27-controls,.wp27-cmd-row,.wp27-btn,.wp27-links{display:none!important}"
         "main,article,section,.wp27-band,.wp27-well,.wp27-stat,.wp27-safe,.wp27-code-box,.thesis-4era,.thesis-era,pre,table{background:#fff!important;color:#111!important;border-color:#cbd5e1!important;box-shadow:none!important;max-width:100%!important;padding-left:0!important;padding-right:0!important}"
         "h1,h2,h3,h4,strong,th,td,p,li,code,a,span,b,.wp27-sub,.wp27-val,.wp27-label,.wp27-kicker,.wp27-verdict,.wp27-pill{color:#111!important}"
         ".wp27-safe{border-left:3px solid #111!important;padding-left:.7rem!important}"
@@ -664,29 +672,67 @@ def build_cornerstone_section(vectors: dict) -> str:
 
 
 def build_falsification_lab() -> str:
+    # Cluster assignments per spec: A={T1,T2,T4,T14}, B={T3,T7,T11,T13}, C={T5,T6,T8,T15}, D={T9,T10,T12,T16}
+    cluster_map = {
+        "A": [1, 2, 4, 14],
+        "B": [3, 7, 11, 13],
+        "C": [5, 6, 8, 15],
+        "D": [9, 10, 12, 16],
+    }
+    
+    # Build cluster bar HTML (above tabs)
+    cluster_labels = {
+        "A": "A: Core Economics",
+        "B": "B: Sybil & Trust", 
+        "C": "C: Custody & Co-Mining",
+        "D": "D: Escrow, ZK & SMT",
+    }
+    
+    cluster_buttons = []
+    for i, (letter, label) in enumerate(cluster_labels.items()):
+        selected = "true" if letter == "A" else "false"
+        tab_idx = "0" if letter == "A" else "-1"
+        cluster_buttons.append(
+            f'<button type="button" id="wp27-cluster-{letter}" role="tab" '
+            f'class="wp27-cluster-btn" data-cluster="{letter}" '
+            f'aria-selected="{selected}" tabindex="{tab_idx}">{esc(label)}</button>'
+        )
+    
+    cluster_bar_html = (
+        '<div class="wp27-cluster-bar" role="tablist" aria-label="Theorem clusters">'
+        + "".join(cluster_buttons) +
+        '</div>'
+    )
+    
+    # Build tab buttons with data-cluster attribute and hidden for non-A clusters
+    tab_buttons = []
+    for t in range(1, 17):
+        # Find which cluster this theorem belongs to
+        theorem_cluster = None
+        for letter, theorems in cluster_map.items():
+            if t in theorems:
+                theorem_cluster = letter
+                break
+        
+        selected = "true" if t == 1 else "false"
+        hidden = "" if theorem_cluster == "A" else ' hidden'
+        
+        tab_buttons.append(
+            f'<button type="button" id="wp27-tab-T{t}" role="tab" '
+            f'class="wp27-tab" data-preset="T{t}" data-cluster="{theorem_cluster}" '
+            f'aria-selected="{selected}" aria-controls="wp27-tabpanel" tabindex="{0 if selected=='true' else -1}"{hidden}>'
+            f'T{t}: {get_theorem_name(t)}</button>'
+        )
+    
+    tabs_html = '<div class="wp27-tabs" role="tablist" aria-label="Theorems in active cluster">' + "".join(tab_buttons) + '</div>'
+    
     return (
         '<section id="falsification-lab" class="wp27-band" data-testid="wp-falsification-lab" aria-labelledby="h-lab">'
         '<span class="wp27-kicker">Zero-Backend Client-Side Simulator</span>'
         '<h2 id="h-lab" data-i18n="wp_lab_heading">Attack the Protocol: Falsification Lab</h2>'
         '<p class="wp27-sub" data-i18n="wp_lab_sub">Stress-test all 16 theorems (46 executable unit proofs) locally using embedded golden vectors and integer micro-USDC math. Zero network calls, zero server trust.</p>'
-        '<div class="wp27-tabs" role="tablist" aria-label="Falsification theorem presets">'
-        '<button type="button" id="wp27-tab-T1" role="tab" class="wp27-tab" data-preset="T1" aria-selected="true" aria-controls="wp27-tabpanel" tabindex="0">T1: Rail Separation & Margin</button>'
-        '<button type="button" id="wp27-tab-T2" role="tab" class="wp27-tab" data-preset="T2" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T2: Evaluator Integrity</button>'
-        '<button type="button" id="wp27-tab-T3" role="tab" class="wp27-tab" data-preset="T3" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T3: Provenance & Flash Clamp</button>'
-        '<button type="button" id="wp27-tab-T4" role="tab" class="wp27-tab" data-preset="T4" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T4: Pool 1 & SMT Proofs</button>'
-        '<button type="button" id="wp27-tab-T5" role="tab" class="wp27-tab" data-preset="T5" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T5: Genesis Tombstone</button>'
-        '<button type="button" id="wp27-tab-T6" role="tab" class="wp27-tab" data-preset="T6" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T6: Failure-Mode Audit</button>'
-        '<button type="button" id="wp27-tab-T7" role="tab" class="wp27-tab" data-preset="T7" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T7: PoT x PoC Matrix</button>'
-        '<button type="button" id="wp27-tab-T8" role="tab" class="wp27-tab" data-preset="T8" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T8: Commitment Binding</button>'
-        '<button type="button" id="wp27-tab-T9" role="tab" class="wp27-tab" data-preset="T9" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T9: 104-Epoch Balance</button>'
-        '<button type="button" id="wp27-tab-T10" role="tab" class="wp27-tab" data-preset="T10" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T10: Phase-1 to 2 SMT</button>'
-        '<button type="button" id="wp27-tab-T11" role="tab" class="wp27-tab" data-preset="T11" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T11: 741/d & Sybil EV</button>'
-        '<button type="button" id="wp27-tab-T12" role="tab" class="wp27-tab" data-preset="T12" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T12: OCC Part 15 Non-Custody</button>'
-        '<button type="button" id="wp27-tab-T13" role="tab" class="wp27-tab" data-preset="T13" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T13: F3R &amp; Gram Gate</button>'
-        '<button type="button" id="wp27-tab-T14" role="tab" class="wp27-tab" data-preset="T14" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T14: Pool 3 Whale Bound</button>'
-        '<button type="button" id="wp27-tab-T15" role="tab" class="wp27-tab" data-preset="T15" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T15: Saturation &amp; AST</button>'
-        '<button type="button" id="wp27-tab-T16" role="tab" class="wp27-tab" data-preset="T16" aria-selected="false" aria-controls="wp27-tabpanel" tabindex="-1">T16: TWAP, CTSLP &amp; SMT</button>'
-        '</div>'
+        + cluster_bar_html +
+        tabs_html +
         '<div id="wp27-tabpanel" role="tabpanel" aria-labelledby="wp27-tab-T1">'
         '<div class="wp27-controls">'
         '<div class="wp27-ctl"><label for="lab-s1"><span id="lab-s1-lbl">Off-rail epochs</span><output id="lab-s1-out" for="lab-s1">26</output></label><input id="lab-s1" class="wp27-range" type="range" min="0" max="52" step="1" value="26"></div>'
@@ -707,7 +753,7 @@ def build_falsification_lab() -> str:
         '<span id="lab-legend-summary" class="wp27-leg-summary">T1 active</span>'
         '</div>'
         '<svg id="lab-curve-svg" class="wp27-svg" viewBox="0 0 320 72" role="img" aria-label="Protocol invariance trajectory">'
-        '<rect x="0" y="0" width="320" height="72" rx="6" fill="#0F141F"/>'
+        '<rect x="0" y="0" width="320" height="72" fill="#0F141F"/>'
         '<polyline id="lab-line-floor" fill="none" stroke="#F7931A" stroke-width="1.5" stroke-dasharray="4 3" points="10,44 310,44"/>'
         '<polyline id="lab-line-honest" fill="none" stroke="#38BDF8" stroke-width="2" points="10,18 310,18"/>'
         '<polyline id="lab-line-attacker" fill="none" stroke="#EC4899" stroke-width="2" points="10,20 310,60"/>'
@@ -720,6 +766,29 @@ def build_falsification_lab() -> str:
         '</div>'
         '</section>'
     )
+
+
+def get_theorem_name(t: int) -> str:
+    """Return the display name for theorem T{t}."""
+    names = {
+        1: "Rail Separation & Margin",
+        2: "Evaluator Integrity", 
+        3: "Provenance & Flash Clamp",
+        4: "Pool 1 & SMT Proofs",
+        5: "Genesis Tombstone",
+        6: "Failure-Mode Audit",
+        7: "PoT x PoC Matrix",
+        8: "Commitment Binding",
+        9: "104-Epoch Balance",
+        10: "Phase-1 to 2 SMT",
+        11: "741/d & Sybil EV",
+        12: "OCC Part 15 Non-Custody",
+        13: "F3R & Gram Gate",
+        14: "Pool 3 Whale Bound",
+        15: "Saturation & AST",
+        16: "TWAP, CTSLP & SMT",
+    }
+    return names.get(t, f"Theorem T{t}")
 
 
 def build_kaizen_challenge_section(vectors: dict, challenges_doc: dict) -> str:
@@ -1023,6 +1092,39 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
     golden_vectors_sha256 = compute_golden_vectors_sha256(raw_vectors_bytes)
     compact_vectors_json = json.dumps(vectors, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
 
+    # Load JS modules from scripts/wp2027_js/ in sorted order
+    js_dir = ROOT / "scripts" / "wp2027_js"
+    js_modules = sorted(js_dir.glob("*.js"))
+    
+    # Validate each module with node --check
+    for mod in js_modules:
+        subprocess.run(["node", "--check", str(mod)], check=True)
+    
+    # Build meta JS as a variable declaration
+    meta_js = "var WP_BUILD_META = " + json.dumps({
+        "gitSha": TANDA_GIT_SHA,
+        "policyHash": policy_hash,
+        "goldenVectorsSha256": golden_vectors_sha256
+    }) + ";\n"
+    
+    # Concatenate all module bodies
+    mod_js = ""
+    for mod in js_modules:
+        mod_js += mod.read_text(encoding="utf-8") + "\n"
+    
+    # Assemble full JS
+    full_js = canon["base_js_body"] + meta_js + mod_js + canon["init_calls"] + "initWp2027Lab();initEpochLaunchExplorer();initLocaleRouter(I18N);"
+    
+    # Verify assembled JS with node --check using tempfile outside repo
+    with tempfile.NamedTemporaryFile(mode='w', suffix='.js', delete=False) as f:
+        f.write(full_js)
+        temp_path = f.name
+    
+    try:
+        subprocess.run(["node", "--check", temp_path], check=True)
+    finally:
+        pathlib.Path(temp_path).unlink(missing_ok=True)
+
     style_css = canon["style_css"] + wp27_extra_css()
     sections_html = canon["sections_html"]
 
@@ -1074,12 +1176,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
     ]
     chapters_html = "".join(f'<a href="{href}">{label}</a>' for href, label in chapter_items)
 
-    lab_js = build_lab_js(policy_hash, golden_vectors_sha256)
-    i18n_js = build_i18n_js()
-    locale_router_js = init_locale_router_js()
-
-
-    full_js = canon["base_js_body"] + lab_js + i18n_js + locale_router_js + canon["init_calls"] + "initWp2027Lab();initEpochLaunchExplorer();initLocaleRouter(I18N);"
+    # full_js already assembled and validated above with all JS modules loaded from scripts/wp2027_js/
 
     page = (
         "<!DOCTYPE html>\n"
