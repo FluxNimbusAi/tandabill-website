@@ -125,6 +125,25 @@ Under the adaptive burst-and-starve cartel regime across `104` epochs, Pool-1 si
 
 Verifier Suite: 30/30 stdlib numerical proofs (`scripts/verify_whitepaper_theorems.py`, T1 through T9), deterministic manifest (`whitepaper/manifest.sha256.json`), and 7-regime seeded Monte Carlo adversarial gauntlet (`scripts/monte_carlo_adversarial_2027.py`, `0` breaches across 3,500 trials).
 
+
+## Wave DM-3 Mathematical Extensions (T10, T11 & Two-Phase Launch Gates)
+
+### Theorem T10: Phase-1 Off-Chain Active-PoC SMT Ledger to Phase-2 TandaRiverVaultV2 Claim Isomorphism
+The Phase-1 Active-PoC ledger uses a SHA-256 path-compressed sparse Merkle tree (SMT) at depth `256` with leaf tag `TSE-P1-LF` and node tag `TSE-P1-N0`. Each leaf preimage is exactly `97` bytes in LSB-first key bit order. The empty root at depth 256 and the epoch-1 sample root are committed as redacted constants. Conservation drift is `0` wei, sovereign trinity balance is `0` wei forever, and PII bytes onchain is `0`. Double-claim verdict yields `ERR_ALREADY_CLAIMED`; tampered leaf proof yields `ERR_INVALID_MERKLE_PROOF`. Claim horizon spans `26` epochs with a `90`-day recovery hold and `365`-day recycle window for expired claims. This establishes structural isomorphism between the off-chain Phase-1 attribution ledger and the Phase-2 TandaRiverVaultV2 claim interface without any onchain secret exposure.
+
+### Theorem T11: A2A Economic Cold-Start Viability & Strictly Negative Sybil Cartel Expected Value
+Rail A split fee is `0` bps. Rail B sublease costs `0.002` WLD per call and triad costs `0.01` WLD, mixed at weights `[0.8, 0.2]` yielding a weighted mean of `0.0036` WLD per call. Monthly infrastructure cost is `120` USD (`80` WLD). Breakeven requires `741` gross calls per day on the A2A rail and `780` net node calls per day after Origin Ideator (`500` bps) and Node Ops (`9500` bps) deductions. Chain-480 transaction gas ceiling is `0.002` USD. Sybil wash accrual is `0` wei; the self-heal sniper probability floor is `0.25`. Maximum sybil cartel EV is `-0.002` USD (strictly negative), while honest participant EV remains positive. This proves A2A cold-start viability under rational attack assumptions.
+
+### Two-Phase Launch Gates (G1..G5)
+Phase 1 status: `ACTIVE_OFF_CHAIN_ATTRIBUTION` with market value `0` USD. Phase 2 TRAIN-2 status: `PAUSED_NO_GO`. Objective gates for mainnet transition:
+- **G1**: External audit with zero critical or high findings
+- **G2**: Falsification soak across 34 proofs over 4 epochs
+- **G3**: A2A breakeven at 741/780 WLD sustained for M+5 extension period
+- **G4**: Post-2027-01-18 GENIUS Act legal sign-off
+- **G5**: Founder D3B0M3N human gate approval
+
+All five gates must pass before Phase-2 TandaRiverVaultV2 activation. No partial launch permitted.
+
 ===== SECTION 2: scripts/wp_golden_vectors.json =====
 {
   "version": "3.3",
@@ -591,6 +610,47 @@ Verifier Suite: 30/30 stdlib numerical proofs (`scripts/verify_whitepaper_theore
       "drift_wei_every_epoch": 0,
       "total_epochs": 104,
       "burst_and_starve_regime": true
+    },
+    "T10": {
+      "name": "Phase-1 Off-Chain Active-PoC SMT Ledger to Phase-2 TandaRiverVaultV2 Claim Isomorphism",
+      "smt_algorithm": "sha256_path_compressed_smt",
+      "depth": 256,
+      "leaf_tag": "TSE-P1-LF",
+      "node_tag": "TSE-P1-N0",
+      "leaf_preimage_bytes": 97,
+      "key_bit_order": "lsb_first",
+      "empty_root_depth_256": "[REDACTED_KEY]",
+      "epoch1_sample_root": "[REDACTED_KEY]",
+      "conservation_drift_wei": 0,
+      "sovereign_trinity_wei_forever": 0,
+      "pii_bytes_onchain": 0,
+      "double_claim_verdict": "ERR_ALREADY_CLAIMED",
+      "tampered_leaf_verdict": "ERR_INVALID_MERKLE_PROOF",
+      "h_claim_epochs": 26,
+      "recovery_hold_days": 90,
+      "recycle_expired_days": 365
+    },
+    "T11": {
+      "name": "A2A Economic Cold-Start Viability & Strictly Negative Sybil Cartel Expected Value",
+      "rail_a_split_fee_bps": 0,
+      "rail_b_sublease_wld": 0.002,
+      "rail_b_triad_wld": 0.01,
+      "rail_b_mix_weights": [
+        0.8,
+        0.2
+      ],
+      "weighted_mean_wld_per_call": 0.0036,
+      "monthly_infra_usd": 120.0,
+      "monthly_infra_wld": 80.0,
+      "breakeven_gross_calls_per_day": 741,
+      "origin_ideator_wld_bps": 500,
+      "node_ops_wld_bps": 9500,
+      "breakeven_net_node_calls_per_day": 780,
+      "chain480_tx_gas_ceiling_usd": 0.002,
+      "sybil_wash_accrual_wei": 0,
+      "sybil_self_heal_sniper_prob_floor": 0.25,
+      "ev_sybil_max_usd": -0.002,
+      "ev_honest_positive": true
     }
   },
   "pot_poc_v54_chain": {
@@ -829,6 +889,18 @@ Verifier Suite: 30/30 stdlib numerical proofs (`scripts/verify_whitepaper_theore
       "outbound_tiers": 3,
       "post_xmtp_messaging_roadmap": "Stage 2 -> 1 -> 0"
     }
+  },
+  "two_phase_launch_gates": {
+    "phase1_status": "ACTIVE_OFF_CHAIN_ATTRIBUTION",
+    "phase1_market_value_usd": 0,
+    "phase2_train2_status": "PAUSED_NO_GO",
+    "objective_gates": [
+      "G1_EXTERNAL_AUDIT_0_CRIT_HIGH",
+      "G2_FALSIFICATION_SOAK_34_PROOFS_4_EPOCHS",
+      "G3_A2A_741_780_WLD_BREAKEVEN_M_EXT_5",
+      "G4_POST_2027_01_18_GENIUS_ACT_LEGAL_SIGN_OFF",
+      "G5_FOUNDER_D3B0M3N_HUMAN_GATE"
+    ]
   }
 }
 
