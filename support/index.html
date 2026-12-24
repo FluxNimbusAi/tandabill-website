@@ -6,6 +6,11 @@
 <title>Support &amp; 4-Lane Intake | tandabill.world</title>
 <meta name="description" content="TandaBill unified 4-lane support, 72h self-rescue, Kaizen Active-PoC feedback, and executive advisory intake with deterministic SHA-256 receipts.">
 <link rel="canonical" href="https://tandabill.world/support/">
+<link rel="alternate" hreflang="en" href="https://tandabill.world/support/?lang=en">
+<link rel="alternate" hreflang="es" href="https://tandabill.world/support/?lang=es">
+<link rel="alternate" hreflang="pt" href="https://tandabill.world/support/?lang=pt">
+<link rel="alternate" hreflang="id" href="https://tandabill.world/support/?lang=id">
+<link rel="alternate" hreflang="x-default" href="https://tandabill.world/support/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
 :root{color-scheme:dark;--bg:#070A10;--card:#0F141F;--well:#0B101A;--ink:#F5F7FA;--muted:#CBD5E1;--amber:#F7931A;--cyan:#38BDF8;--pink:#EC4899;--line:rgba(255,255,255,.1)}
@@ -40,46 +45,58 @@ textarea{min-height:112px;resize:vertical}
 .warn{background:#1B1206;border-left:3px solid var(--amber);border-radius:8px;padding:.7rem .85rem;font-size:.86rem;color:var(--ink);margin:.75rem 0}
 pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.8rem;overflow-x:auto;font-size:.78rem;color:var(--cyan);margin:.5rem 0 0}
 footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.lang-bar{display:inline-flex;flex-wrap:nowrap;gap:4px;align-items:center;max-width:100%;margin:.45rem 0 .25rem}
+.lang-btn{min-height:48px;min-width:48px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0F141F;color:#CBD5E1;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.lang-btn[aria-pressed="true"]{background:#131A28;border-color:#38BDF8;color:#F5F7FA}
+.verify-wrap{display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem}
+.verify-pre{background:#070A10;color:#38BDF8;overflow-wrap:anywhere;white-space:pre-wrap}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <a class="brand" href="/">TandaBill</a>
+    <a class="brand" href="/" data-carry-lang>TandaBill</a>
     <nav aria-label="Primary navigation">
-      <a href="/">Overview</a>
-      <a href="/whitepaper/">Whitepaper</a>
-      <a href="/proofs/">Proofs</a>
-      <a href="https://fluxnimbusai.com/mcp">MCP</a>
+      <a href="/" data-i18n="nav_overview" data-carry-lang>Overview</a>
+      <a href="/whitepaper/" data-i18n="nav_whitepaper" data-carry-lang>Whitepaper</a>
+      <a href="/proofs/" data-i18n="nav_proofs" data-carry-lang>Proofs</a>
+      <a href="https://fluxnimbusai.com/mcp" data-i18n="nav_mcp">MCP 1.1.0</a>
     </nav>
   </header>
 
-  <span class="pill">Mandate II &middot; Fail-Closed 5-Stage Intake</span>
-  <h1>Support, 72h Self-Rescue &amp; Kaizen Intake</h1>
-  <p>Every submission passes through our deterministic Gate-0 airlock, receives a SHA-256 receipt ID, and routes into one of four SLA lanes. Zero unscreened payloads reach autonomous agents, and zero PII is stored on-chain or in Git.</p>
+  <div class="lang-bar" role="group" aria-label="Select page language" data-i18n-attr="aria-label:lang_group_aria">
+    <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">ES</button>
+    <button type="button" class="lang-btn" data-set-lang="pt" aria-pressed="false">PT</button>
+    <button type="button" class="lang-btn" data-set-lang="id" aria-pressed="false">ID</button>
+  </div>
+
+  <span class="pill" data-i18n="sup_kicker">Mandate II &middot; Fail-Closed 5-Stage Intake</span>
+  <h1 data-i18n="sup_h1">Support, 72h Self-Rescue &amp; Kaizen Intake</h1>
+  <p data-i18n="sup_lead">Every submission passes through our deterministic Gate-0 airlock, receives a SHA-256 receipt ID, and routes into one of four SLA lanes. Zero unscreened payloads reach autonomous agents, and zero PII is stored on-chain or in Git.</p>
 
   <section class="card" aria-labelledby="h-lanes">
     <h2 id="h-lanes">1. Choose Your Triage Lane</h2>
     <div class="grid cols-2" id="lane-grid">
       <button type="button" class="lane-card" data-lane="P0" aria-pressed="false">
-        <span class="lane-tag">P0 &middot; &lt;1h SLA</span>
-        <strong>Security or Active 72h Escrow Rescue</strong><br>
-        <span>Use for [RESCUE-72H], stuck Chain-480 bills, or exploit reports.</span>
+        <span class="lane-tag" data-i18n="p0_tag">P0 &middot; &lt;1h SLA</span>
+        <strong data-i18n="p0_title">Security or Active 72h Escrow Rescue</strong><br>
+        <span data-i18n="p0_desc">Use for [RESCUE-72H], stuck Chain-480 bills, or exploit reports.</span>
       </button>
       <button type="button" class="lane-card" data-lane="P1" aria-pressed="false">
-        <span class="lane-tag p1">P1 &middot; &lt;24h SLA</span>
-        <strong>User Support &amp; Onboarding</strong><br>
-        <span>World App checkout help, wallet verification, or locale questions.</span>
+        <span class="lane-tag p1" data-i18n="p1_tag">P1 &middot; &lt;24h SLA</span>
+        <strong data-i18n="p1_title">User Support &amp; Onboarding</strong><br>
+        <span data-i18n="p1_desc">World App checkout help, wallet verification, or locale questions.</span>
       </button>
       <button type="button" class="lane-card" data-lane="P2" aria-pressed="true">
-        <span class="lane-tag p2">P2 &middot; Active-PoC Stage 0</span>
-        <strong>Kaizen &amp; Whitepaper Falsification</strong><br>
-        <span>Issues a one-time 256-bit claim_secret bridging into Pool 1 upon merge.</span>
+        <span class="lane-tag p2" data-i18n="p2_tag">P2 &middot; Active-PoC Stage 0</span>
+        <strong data-i18n="p2_title">Kaizen &amp; Whitepaper Falsification</strong><br>
+        <span data-i18n="p2_desc">Issues a one-time 256-bit claim_secret bridging into Pool 1 upon merge.</span>
       </button>
       <button type="button" class="lane-card" data-lane="P3" aria-pressed="false">
-        <span class="lane-tag p3">P3 &middot; &lt;15m Alert / &lt;2h Co-Sig</span>
-        <strong>Enterprise &amp; Partner Advisory</strong><br>
-        <span>Private institutional briefings and A2A trust-guard integrations.</span>
+        <span class="lane-tag p3" data-i18n="p3_tag">P3 &middot; &lt;15m Alert / &lt;2h Co-Sig</span>
+        <strong data-i18n="p3_title">Enterprise &amp; Partner Advisory</strong><br>
+        <span data-i18n="p3_desc">Private institutional briefings and A2A trust-guard integrations.</span>
       </button>
     </div>
     <div class="warn" id="rescue-note" style="display:none">
@@ -90,13 +107,13 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   <section class="card" aria-labelledby="h-form">
     <h2 id="h-form">2. Submit Airlocked Envelope</h2>
     <form id="support-form">
-      <label for="f-email">Reply Email (required for P1, P3, and email receipts)</label>
+      <label for="f-email" data-i18n="lbl_email">Reply Email (required for P1, P3, and email receipts)</label>
       <input id="f-email" name="reply_email" type="email" autocomplete="email" placeholder="you@organization.example">
 
-      <label for="f-handle">Optional World @username or 0x Wallet</label>
+      <label for="f-handle" data-i18n="lbl_handle">Optional World App handle or 0x wallet</label>
       <input id="f-handle" name="handle" type="text" placeholder="0x... or handle">
 
-      <label for="f-category">Category</label>
+      <label for="f-category" data-i18n="lbl_category">Category</label>
       <select id="f-category" name="category">
         <option value="ux-feedback">UX Feedback / Support</option>
         <option value="code-security">Security / Bug / Falsification</option>
@@ -104,18 +121,18 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         <option value="locale-community">Localization / Community</option>
       </select>
 
-      <label for="f-title">Subject / Title (3 to 80 chars)</label>
+      <label for="f-title" data-i18n="lbl_title">Subject / Title (3 to 80 chars)</label>
       <input id="f-title" name="title" type="text" minlength="3" maxlength="80" required placeholder="Short factual summary">
 
-      <label for="f-evidence">Optional Evidence URL, Bill Address, or PR Reference</label>
+      <label for="f-evidence" data-i18n="lbl_evidence">Optional Evidence URL, Bill Address, or PR Reference</label>
       <input id="f-evidence" name="evidence" type="text" maxlength="200" placeholder="https://... or 0x...">
 
-      <label for="f-summary">Details (20 to 2,000 chars)</label>
+      <label for="f-summary" data-i18n="lbl_summary">Details (20 to 2,000 chars)</label>
       <textarea id="f-summary" name="summary" minlength="20" maxlength="2000" required placeholder="Include reproduction steps, bill address, or advisory scope."></textarea>
 
       <div class="actions">
-        <button type="submit" class="btn" id="submit-btn">Submit Through Gate-0 Airlock</button>
-        <a class="btn sec" href="mailto:tandabill-support@agentmail.to">Email Support Directly</a>
+        <button type="submit" class="btn" id="submit-btn" data-i18n="btn_submit">Submit Through Gate-0 Airlock</button>
+        <a class="btn sec" href="mailto:tandabill-support@agentmail.to" data-i18n="btn_email_direct">Email Support Directly</a>
       </div>
     </form>
 
@@ -123,159 +140,390 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       <h2>Receipt Captured</h2>
       <p id="receipt-status"></p>
       <pre id="receipt-json"></pre>
-      <div class="warn" id="secret-warn" style="display:none">
-        <strong>Save Your One-Time claim_secret Now:</strong> Only its SHA-256 <code>claim_commitment</code> is stored on our servers. We cannot recover your secret if you close this tab.
-      </div>
+      <div class="warn" id="secret-warn" style="display:none" data-i18n="secret_warn">Save your one-time claim_secret now. Only its SHA-256 claim_commitment is stored. Never paste claim_secret into a URL query string.</div>
     </div>
   </section>
 
   <section class="card" aria-labelledby="h-mcp">
     <h2 id="h-mcp">3. Autonomous A2A Agent Intake (MCP JSON-RPC)</h2>
     <p>AI agents can submit KZN envelopes directly via <code>tandabill_submit_feedback</code> on <code>https://fluxnimbusai.com/mcp</code> or <code>https://tandabill.world/mcp</code> (zero API key required).</p>
-    <pre><code>curl -sS -X POST https://tandabill.world/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"tandabill_submit_feedback","arguments":{"lane":"KZN","title":"Agent math verification","summary":"Verified <span data-live-proof-count>34/34</span> theorem proofs and manifest digests on Chain 480."}}}'</code></pre>
+    <pre><code>curl -sS -X POST https://tandabill.world/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"tandabill_submit_feedback","arguments":{"lane":"KZN","title":"Agent math verification","summary":"Verified <span data-live-proof-count>12 Theorems / 38 Proofs</span> on Chain 480."}}}'</code></pre>
     <p style="margin-top:.75rem">Fallback verified email inboxes: <code>tandabill-support@agentmail.to</code> (user support and rescue) and <code>tandabill@agentmail.to</code> (general and advisory). Phase-1 PoC records carry $0.00 market value today (TRAIN-2 PAUSED_NO_GO).</p>
   </section>
 
   <section class="card" id="verify-receipt" aria-labelledby="h-verify">
-<h3 id="h-verify">Verify Claim Receipt</h3>
-<div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem;">
-<label for="claim_commitment" style="font-size:0.9rem;color:#ccc;">Claim Commitment:</label>
-<input type="text" id="claim_commitment" placeholder="0x..." style="min-height:48px;padding:0.5rem;border-radius:4px;background:#1a1a2e;color:#fff;border:1px solid #333;">
-<label for="receipt_sha256" style="font-size:0.9rem;color:#ccc;">Receipt SHA256:</label>
-<input type="text" id="receipt_sha256" placeholder="sha256..." style="min-height:48px;padding:0.5rem;border-radius:4px;background:#1a1a2e;color:#fff;border:1px solid #333;">
-<label for="claim_secret" style="font-size:0.9rem;color:#ccc;">Claim Secret (optional):</label>
-<input type="password" id="claim_secret" placeholder="secret..." style="min-height:48px;padding:0.5rem;border-radius:4px;background:#1a1a2e;color:#fff;border:1px solid #333;">
-<button type="button" class="btn" id="verify-claim-btn" style="min-height:48px;padding:0.75rem 1.5rem;background:#4a9eff;color:#fff;border:none;border-radius:4px;cursor:pointer;font-weight:bold;">Verify Status</button>
-</div>
-<div id="verification-result" class="receipt" aria-live="polite">
-<p id="verify-status"></p>
-<pre id="result-json" style="background:#0d0d1a;padding:1rem;border-radius:4px;overflow-x:auto;color:#0f0;font-size:0.85rem;"></pre>
-</div>
-</section>
+    <h3 id="h-verify" data-i18n="ver_h3">Verify Claim Commitment Status (Keyless)</h3>
+    <p data-i18n="ver_sub">Lookup uses GET with claim_commitment or receipt_sha256 only (0 PII). Optional claim_secret preimage checks run exclusively via POST and clear immediately.</p>
+    <div class="verify-wrap">
+      <label for="claim_commitment" data-i18n="lbl_commitment">Claim Commitment (0x + 64 hex)</label>
+      <input type="text" id="claim_commitment" placeholder="0x...">
+      <label for="receipt_sha256" data-i18n="lbl_receipt_sha">Receipt SHA-256 (0x + 64 hex)</label>
+      <input type="text" id="receipt_sha256" placeholder="sha256...">
+      <label for="claim_secret" data-i18n="lbl_claim_secret_opt">Optional One-Time claim_secret (POST body only, cleared after check)</label>
+      <input type="password" id="claim_secret" placeholder="secret...">
+      <button type="button" class="btn" id="verify-claim-btn" data-i18n="btn_verify_status">Verify Status</button>
+    </div>
+    <div id="verification-result" class="receipt" aria-live="polite">
+      <p id="verify-status"></p>
+      <pre id="result-json" class="verify-pre"></pre>
+    </div>
+  </section>
 
 <footer>
     <span>FluxNimbusAi &middot; Everyday Chain-480 splits stay $0.00 (0 bps) forever &middot; </span>
-    <a href="/whitepaper/manifest.sha256.json">Whitepaper Manifest</a>
+    <a href="/whitepaper/manifest.sha256.json" data-carry-lang>Whitepaper Manifest</a>
   </footer>
 </main>
 <script>
 (function(){
-  var lane='P2';
-  var btns=Array.prototype.slice.call(document.querySelectorAll('.lane-card'));
-  var rescueNote=document.getElementById('rescue-note');
-  var catEl=document.getElementById('f-category');
-  var form=document.getElementById('support-form');
-  var box=document.getElementById('receipt-box');
-  var st=document.getElementById('receipt-status');
-  var pre=document.getElementById('receipt-json');
-  var sw=document.getElementById('secret-warn');
-  function selectLane(next){
-    lane=next;
-    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lane')===next?'true':'false')});
-    rescueNote.style.display=next==='P0'?'block':'none';
-    if(next==='P0')catEl.value='onchain-proof';
-    else if(next==='P1')catEl.value='ux-feedback';
-    else if(next==='P3')catEl.value='code-security';
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){selectLane(b.getAttribute('data-lane')||'P2')})});
-  form.addEventListener('submit',async function(ev){
-    ev.preventDefault();
-    var apiLane=lane==='P0'?'SEC':(lane==='P1'?'SUP':(lane==='P3'?'ADV':'KZN'));
-    var endpoint=lane==='P3'?'https://fluxnimbusai.com/api/advisory':'https://fluxnimbusai.com/api/contributions';
-    var payload={
-      lane:apiLane,
-      category:catEl.value,
-      reply_email:(document.getElementById('f-email').value||'').trim(),
-      handle:(document.getElementById('f-handle').value||'').trim(),
-      title:(document.getElementById('f-title').value||'').trim(),
-      evidence:(document.getElementById('f-evidence').value||'').trim(),
-      summary:(document.getElementById('f-summary').value||'').trim()
-    };
-    box.className='receipt show';
-    st.textContent='Screening through Gate-0 airlock...';
-    pre.textContent='';
-    sw.style.display='none';
+  'use strict';
+  var I18N = {
+    en: {
+      nav_overview: "Overview",
+      nav_whitepaper: "Whitepaper",
+      nav_proofs: "Proofs",
+      nav_mcp: "MCP 1.1.0",
+      lang_group_aria: "Select page language",
+      sup_kicker: "Mandate II \u00b7 Fail-Closed 5-Stage Intake \u00b7 12 Theorems / 38 Proofs",
+      sup_h1: "Support, 72h Self-Rescue & Kaizen Intake",
+      sup_lead: "Every submission passes through our deterministic Gate-0 airlock, receives a SHA-256 receipt ID, and routes into one of four SLA lanes. Zero unscreened payloads reach autonomous agents, and zero PII is stored on-chain or in Git.",
+      p0_tag: "P0 \u00b7 <1h SLA",
+      p0_title: "Security or Active 72h Escrow Rescue",
+      p0_desc: "Use for [RESCUE-72H], stuck Chain-480 bills, or exploit reports.",
+      p1_tag: "P1 \u00b7 <24h Guard-4 SLA",
+      p1_title: "User Support & Onboarding",
+      p1_desc: "World App checkout help, verification, or language questions.",
+      p2_tag: "P2 \u00b7 Active-PoC Stage 0",
+      p2_title: "Kaizen & Whitepaper Falsification",
+      p2_desc: "Issues a one-time 256-bit claim_secret bridging into Pool 1 upon merge.",
+      p3_tag: "P3 \u00b7 <15m Alert / <2h Co-Sig",
+      p3_title: "Enterprise & Partner Advisory",
+      p3_desc: "Private institutional briefings and A2A trust-guard integrations.",
+      lbl_email: "Reply Email (required for P1, P3, and email receipts)",
+      lbl_handle: "Optional World App handle or 0x wallet",
+      lbl_category: "Category",
+      lbl_title: "Subject / Title (3 to 80 chars)",
+      lbl_evidence: "Optional Evidence URL, Bill Address, or PR Reference",
+      lbl_summary: "Details (20 to 2,000 chars)",
+      btn_submit: "Submit Through Gate-0 Airlock",
+      btn_email_direct: "Email Support Directly",
+      secret_warn: "Save your one-time claim_secret now. Only its SHA-256 claim_commitment is stored. Never paste claim_secret into a URL query string.",
+      ver_h3: "Verify Claim Commitment Status (Keyless)",
+      ver_sub: "Lookup uses GET with claim_commitment or receipt_sha256 only (0 PII). Optional claim_secret preimage checks run exclusively via POST and clear immediately.",
+      lbl_commitment: "Claim Commitment (0x + 64 hex)",
+      lbl_receipt_sha: "Receipt SHA-256 (0x + 64 hex)",
+      lbl_claim_secret_opt: "Optional One-Time claim_secret (POST body only, cleared after check)",
+      btn_verify_status: "Verify Status",
+      ver_empty_msg: "Enter a claim_commitment, receipt_sha256, or one-time claim_secret to verify."
+    },
+    es: {
+      nav_overview: "Inicio",
+      nav_whitepaper: "Documento tecnico",
+      nav_proofs: "Pruebas",
+      nav_mcp: "MCP 1.1.0",
+      lang_group_aria: "Seleccionar idioma de la pagina",
+      sup_kicker: "Mandato II \u00b7 Recepcion Segura de 5 Etapas \u00b7 12 Teoremas / 38 Pruebas",
+      sup_h1: "Soporte, 72h Autorescate y Envio Kaizen",
+      sup_lead: "Cada envio pasa por nuestra esclusa determinista Gate-0, recibe un identificador de recibo SHA-256 y se enruta a uno de cuatro carriles SLA. Ningun texto sin filtrar llega a agentes autonomos y cero datos personales se guardan en cadena o en Git.",
+      p0_tag: "P0 \u00b7 SLA <1h",
+      p0_title: "Seguridad o Rescate Activo 72h",
+      p0_desc: "Para [RESCUE-72H], cuentas atascadas en Chain-480 o reportes de vulnerabilidades.",
+      p1_tag: "P1 \u00b7 SLA <24h Guard-4",
+      p1_title: "Soporte y Primeros Pasos",
+      p1_desc: "Ayuda con pagos en World App, verificacion o preguntas de idioma.",
+      p2_tag: "P2 \u00b7 PoC Activo Etapa 0",
+      p2_title: "Kaizen y Falsacion del Documento",
+      p2_desc: "Emite un claim_secret unico de 256 bits hacia el Pool 1 al fusionarse.",
+      p3_tag: "P3 \u00b7 Alerta <15m / Cofirma <2h",
+      p3_title: "Asesoria Empresarial y Alianzas",
+      p3_desc: "Sesiones institucionales privadas e integraciones A2A trust-guard.",
+      lbl_email: "Correo de respuesta (requerido para P1, P3 y recibos)",
+      lbl_handle: "Opcional: identificador de World App o billetera 0x",
+      lbl_category: "Categoria",
+      lbl_title: "Asunto / Titulo (3 a 80 caracteres)",
+      lbl_evidence: "Opcional: URL de evidencia, direccion de cuenta o referencia PR",
+      lbl_summary: "Detalles (20 a 2,000 caracteres)",
+      btn_submit: "Enviar por esclusa Gate-0",
+      btn_email_direct: "Escribir directo a soporte",
+      secret_warn: "Guarda ahora tu claim_secret de un solo uso. Solo se almacena su SHA-256 claim_commitment. Nunca lo coloques en parametros de URL.",
+      ver_h3: "Verificar estado de claim_commitment (sin clave)",
+      ver_sub: "La consulta GET usa solo claim_commitment o receipt_sha256 (0 datos personales). La comprobacion opcional de claim_secret se realiza solo via POST y se borra al instante.",
+      lbl_commitment: "Compromiso de reclamo (0x + 64 hex)",
+      lbl_receipt_sha: "Recibo SHA-256 (0x + 64 hex)",
+      lbl_claim_secret_opt: "claim_secret unico opcional (solo cuerpo POST, se borra tras verificar)",
+      btn_verify_status: "Verificar estado",
+      ver_empty_msg: "Ingresa un claim_commitment, receipt_sha256 o claim_secret unico para verificar."
+    },
+    pt: {
+      nav_overview: "Inicio",
+      nav_whitepaper: "Documento tecnico",
+      nav_proofs: "Provas",
+      nav_mcp: "MCP 1.1.0",
+      lang_group_aria: "Selecionar idioma da pagina",
+      sup_kicker: "Mandato II \u00b7 Recebimento Seguro de 5 Etapas \u00b7 12 Teoremas / 38 Provas",
+      sup_h1: "Suporte, Autorresgate 72h e Envio Kaizen",
+      sup_lead: "Cada envio passa pela nossa barreira deterministica Gate-0, recebe um recibo SHA-256 e segue para uma de quatro faixas SLA. Nenhum conteudo sem triagem chega a agentes autonomos e zero dados pessoais ficam na cadeia ou no Git.",
+      p0_tag: "P0 \u00b7 SLA <1h",
+      p0_title: "Seguranca ou Resgate Ativo 72h",
+      p0_desc: "Para [RESCUE-72H], contas travadas na Chain-480 ou relatos de vulnerabilidades.",
+      p1_tag: "P1 \u00b7 SLA <24h Guard-4",
+      p1_title: "Suporte e Primeiros Passos",
+      p1_desc: "Ajuda com pagamentos no World App, verificacao ou duvidas de idioma.",
+      p2_tag: "P2 \u00b7 PoC Ativo Estagio 0",
+      p2_title: "Kaizen e Falsificacao do Documento",
+      p2_desc: "Emite um claim_secret unico de 256 bits para o Pool 1 ao fazer merge.",
+      p3_tag: "P3 \u00b7 Alerta <15m / Coassinatura <2h",
+      p3_title: "Consultoria Empresarial e Parcerias",
+      p3_desc: "Reunioes institucionais privadas e integracoes A2A trust-guard.",
+      lbl_email: "E-mail de resposta (obrigatorio para P1, P3 e recibos)",
+      lbl_handle: "Opcional: identificador do World App ou carteira 0x",
+      lbl_category: "Categoria",
+      lbl_title: "Assunto / Titulo (3 a 80 caracteres)",
+      lbl_evidence: "Opcional: URL de evidencia, endereco da conta ou referencia PR",
+      lbl_summary: "Detalhes (20 a 2,000 caracteres)",
+      btn_submit: "Enviar pela barreira Gate-0",
+      btn_email_direct: "Enviar e-mail ao suporte",
+      secret_warn: "Salve agora seu claim_secret de uso unico. Apenas seu SHA-256 claim_commitment e armazenado. Nunca o coloque em parametros de URL.",
+      ver_h3: "Verificar status de claim_commitment (sem chave)",
+      ver_sub: "A consulta GET usa apenas claim_commitment ou receipt_sha256 (0 dados pessoais). A verificacao opcional de claim_secret usa apenas POST e limpa o campo na hora.",
+      lbl_commitment: "Compromisso de reivindicacao (0x + 64 hex)",
+      lbl_receipt_sha: "Recibo SHA-256 (0x + 64 hex)",
+      lbl_claim_secret_opt: "claim_secret unico opcional (apenas corpo POST, limpo apos verificar)",
+      btn_verify_status: "Verificar status",
+      ver_empty_msg: "Informe um claim_commitment, receipt_sha256 ou claim_secret unico para verificar."
+    },
+    id: {
+      nav_overview: "Ikhtisar",
+      nav_whitepaper: "Dokumen teknis",
+      nav_proofs: "Bukti",
+      nav_mcp: "MCP 1.1.0",
+      lang_group_aria: "Pilih bahasa halaman",
+      sup_kicker: "Mandat II \u00b7 Penerimaan Aman 5 Tahap \u00b7 12 Teorema / 38 Bukti",
+      sup_h1: "Bantuan, Pemulihan 72 Jam & Masukan Kaizen",
+      sup_lead: "Setiap kiriman melewati saringan deterministik Gate-0, menerima tanda terima SHA-256, dan diarahkan ke salah satu dari empat jalur SLA. Tidak ada muatan tanpa saring yang menyentuh agen otonom, dan nol data pribadi disimpan on-chain atau di Git.",
+      p0_tag: "P0 \u00b7 SLA <1j",
+      p0_title: "Keamanan atau Pemulihan Aktif 72 Jam",
+      p0_desc: "Untuk [RESCUE-72H], tagihan tertahan di Chain-480, atau laporan celah keamanan.",
+      p1_tag: "P1 \u00b7 SLA <24j Guard-4",
+      p1_title: "Bantuan Pengguna & Panduan Awal",
+      p1_desc: "Bantuan transaksi World App, verifikasi, atau pertanyaan bahasa.",
+      p2_tag: "P2 \u00b7 PoC Aktif Tahap 0",
+      p2_title: "Kaizen & Falsifikasi Dokumen",
+      p2_desc: "Menerbitkan claim_secret sekali pakai 256-bit ke Pool 1 setelah merge.",
+      p3_tag: "P3 \u00b7 Peringatan <15m / Co-Sig <2j",
+      p3_title: "Konsultasi Perusahaan & Mitra",
+      p3_desc: "Diskusi institusional privat dan integrasi A2A trust-guard.",
+      lbl_email: "Email balasan (wajib untuk P1, P3, dan tanda terima email)",
+      lbl_handle: "Opsional: nama pengguna World App atau dompet 0x",
+      lbl_category: "Kategori",
+      lbl_title: "Subjek / Judul (3 hingga 80 karakter)",
+      lbl_evidence: "Opsional: URL bukti, alamat tagihan, atau referensi PR",
+      lbl_summary: "Rincian (20 hingga 2,000 karakter)",
+      btn_submit: "Kirim Lewat Saringan Gate-0",
+      btn_email_direct: "Email Langsung ke Bantuan",
+      secret_warn: "Simpan claim_secret sekali pakai Anda sekarang. Hanya SHA-256 claim_commitment yang disimpan. Jangan pernah menaruh claim_secret di URL.",
+      ver_h3: "Verifikasi Status claim_commitment (Tanpa Kunci)",
+      ver_sub: "Pencarian GET hanya memakai claim_commitment atau receipt_sha256 (0 data pribadi). Pemeriksaan opsional claim_secret hanya berjalan lewat POST dan langsung dibersihkan.",
+      lbl_commitment: "Komitmen Klaim (0x + 64 hex)",
+      lbl_receipt_sha: "SHA-256 Tanda Terima (0x + 64 hex)",
+      lbl_claim_secret_opt: "claim_secret sekali pakai opsional (hanya body POST, dihapus setelah cek)",
+      btn_verify_status: "Verifikasi Status",
+      ver_empty_msg: "Masukkan claim_commitment, receipt_sha256, atau claim_secret sekali pakai untuk memverifikasi."
+    }
+  };
+
+  var LANGS = ["en","es","pt","id"];
+  var currentLang = "en";
+
+  function resolveLang(){
     try{
-      var res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-      var data=await res.json();
-      st.textContent=res.ok?('Accepted ('+(data.triage_lane||apiLane)+' SLA: '+(data.sla_target||'logged')+')'):('Rejected HTTP '+res.status+': '+(data.error||'invalid payload'));
-      pre.textContent=JSON.stringify(data,null,2);
-      if(res.ok&&data.claim_secret)sw.style.display='block';
+      var sp = new URLSearchParams(location.search);
+      var q = (sp.get("lang") || "").toLowerCase();
+      if(LANGS.indexOf(q) !== -1) return q;
+      var stored = localStorage.getItem("tb_lang");
+      if(stored && LANGS.indexOf(stored.toLowerCase()) !== -1) return stored.toLowerCase();
+      var nav = (navigator.language || "en").slice(0,2).toLowerCase();
+      if(LANGS.indexOf(nav) !== -1) return nav;
+    }catch(_e){}
+    return "en";
+  }
+
+  function applyI18n(lang){
+    currentLang = lang;
+    var dict = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var key = el.getAttribute("data-i18n");
+      if(dict[key] != null) el.textContent = dict[key];
+      else if(I18N.en[key] != null) el.textContent = I18N.en[key];
+    });
+    document.querySelectorAll("[data-i18n-attr]").forEach(function(el){
+      var spec = el.getAttribute("data-i18n-attr");
+      var parts = spec.split(":");
+      if(parts.length !== 2) return;
+      var attr = parts[0], key = parts[1];
+      var val = dict[key] != null ? dict[key] : I18N.en[key];
+      if(val != null) el.setAttribute(attr, val);
+    });
+    document.querySelectorAll(".lang-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
+    });
+  }
+
+  function syncUrlAndStorage(lang){
+    try{
+      var sp = new URLSearchParams(location.search);
+      sp.set("lang", lang);
+      history.replaceState(null, "", "?" + sp.toString() + location.hash);
+      localStorage.setItem("tb_lang", lang);
+    }catch(_e){}
+  }
+
+  function rewriteCarryLangLinks(lang){
+    document.querySelectorAll("[data-carry-lang]").forEach(function(a){
+      try{
+        var u = new URL(a.getAttribute("href"), location.origin);
+        if(u.origin !== location.origin) return;
+        u.searchParams.set("lang", lang);
+        a.setAttribute("href", u.pathname + "?" + u.searchParams.toString() + u.hash);
+      }catch(_e){}
+    });
+  }
+
+  function initLocaleRouter(){
+    var lang = resolveLang();
+    applyI18n(lang);
+    syncUrlAndStorage(lang);
+    rewriteCarryLangLinks(lang);
+    document.querySelectorAll(".lang-btn").forEach(function(b){
+      b.addEventListener("click", function(){
+        var next = b.getAttribute("data-set-lang");
+        if(!next || LANGS.indexOf(next) === -1) return;
+        applyI18n(next);
+        syncUrlAndStorage(next);
+        rewriteCarryLangLinks(next);
+      });
+    });
+  }
+
+  var lane = "P2";
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".lane-card"));
+  var rescueNote = document.getElementById("rescue-note");
+  var catEl = document.getElementById("f-category");
+  var form = document.getElementById("support-form");
+  var box = document.getElementById("receipt-box");
+  var st = document.getElementById("receipt-status");
+  var pre = document.getElementById("receipt-json");
+  var sw = document.getElementById("secret-warn");
+
+  function selectLane(next){
+    lane = next;
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lane") === next ? "true" : "false"); });
+    rescueNote.style.display = next === "P0" ? "block" : "none";
+    if(next === "P0") catEl.value = "onchain-proof";
+    else if(next === "P1") catEl.value = "ux-feedback";
+    else if(next === "P3") catEl.value = "code-security";
+  }
+  btns.forEach(function(b){ b.addEventListener("click", function(){ selectLane(b.getAttribute("data-lane") || "P2"); }); });
+
+  form.addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var apiLane = lane === "P0" ? "SEC" : (lane === "P1" ? "SUP" : (lane === "P3" ? "ADV" : "KZN"));
+    var endpoint = lane === "P3" ? "https://fluxnimbusai.com/api/advisory" : "https://fluxnimbusai.com/api/contributions";
+    var payload = {
+      lane: apiLane,
+      category: catEl.value,
+      reply_email: (document.getElementById("f-email").value || "").trim(),
+      handle: (document.getElementById("f-handle").value || "").trim(),
+      title: (document.getElementById("f-title").value || "").trim(),
+      evidence: (document.getElementById("f-evidence").value || "").trim(),
+      summary: (document.getElementById("f-summary").value || "").trim()
+    };
+    box.className = "receipt show";
+    st.textContent = "Screening through Gate-0 airlock...";
+    pre.textContent = "";
+    sw.style.display = "none";
+    try{
+      var res = await fetch(endpoint, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)});
+      var data = await res.json();
+      st.textContent = res.ok ? ("Accepted (" + (data.triage_lane || apiLane) + " SLA: " + (data.sla_target || "logged") + ")") : ("Rejected HTTP " + res.status + ": " + (data.error || "invalid payload"));
+      pre.textContent = JSON.stringify(data, null, 2);
+      if(res.ok && data.claim_secret) sw.style.display = "block";
     }catch(_err){
-      st.textContent='Network error reaching intake endpoint. Email tandabill-support@agentmail.to as fallback.';
+      st.textContent = "Network error reaching intake endpoint. Email tandabill-support@agentmail.to as fallback.";
     }
   });
+
+  fetch("/whitepaper/manifest.sha256.json")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var el = document.querySelector("[data-live-proof-count]");
+      if(!el) return;
+      var thm = Array.isArray(d.theorem_ids) ? d.theorem_ids.length : 0;
+      var proofs = typeof d.proof_count === "number" ? d.proof_count : 0;
+      el.textContent = (thm > 0 && proofs > 0) ? (thm + " Theorems / " + proofs + " Proofs") : "12 Theorems / 38 Proofs";
+    })
+    .catch(function(){ /* keep static fallback */ });
+
+  var verifyBtn = document.getElementById("verify-claim-btn");
+  if(verifyBtn){
+    verifyBtn.addEventListener("click", async function(){
+      var secretEl = document.getElementById("claim_secret");
+      var commitmentEl = document.getElementById("claim_commitment");
+      var receiptEl = document.getElementById("receipt_sha256");
+      var statusEl = document.getElementById("verify-status");
+      var resultEl = document.getElementById("result-json");
+      if(!statusEl || !resultEl) return;
+
+      var secret = (secretEl && secretEl.value.trim()) || "";
+      var commitment = (commitmentEl && commitmentEl.value.trim()) || "";
+      var receipt = (receiptEl && receiptEl.value.trim()) || "";
+
+      if(!secret && !commitment && !receipt){
+        var dict = I18N[currentLang] || I18N.en;
+        statusEl.textContent = dict.ver_empty_msg || I18N.en.ver_empty_msg;
+        resultEl.textContent = "";
+        return;
+      }
+
+      statusEl.textContent = "Verifying...";
+      resultEl.textContent = "";
+
+      try{
+        var response, data;
+        if(secret){
+          response = await fetch("https://fluxnimbusai.com/api/contributions", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+              action: "verify_claim",
+              claim_commitment: commitment,
+              receipt_sha256: receipt,
+              claim_secret: secret
+            })
+          });
+          if(secretEl) secretEl.value = "";
+        } else {
+          var params = new URLSearchParams();
+          if(commitment) params.set("claim_commitment", commitment);
+          if(receipt) params.set("receipt_sha256", receipt);
+          response = await fetch("https://fluxnimbusai.com/api/contributions?" + params.toString(), {
+            method: "GET",
+            cache: "no-store"
+          });
+        }
+        data = await response.json();
+        statusEl.textContent = response.ok ? "Verification complete" : "Verification failed";
+        resultEl.textContent = JSON.stringify(data, null, 2);
+      }catch(err){
+        statusEl.textContent = "Error: " + err.message;
+        resultEl.textContent = "";
+      }
+    });
+  }
+
+  initLocaleRouter();
 })();
 </script>
-
-
-
-
-<script>// Sync live proof count from manifest
-fetch('/whitepaper/manifest.sha256.json')
-  .then(r => r.json())
-  .then(d => {
-    const el = document.querySelector('[data-live-proof-count]');
-    if (el) el.textContent = d.proof_count + '/' + d.proof_count;
-  })
-  .catch(e => console.error('Failed to fetch manifest:', e));
-
-// Wire verify-claim-btn click handler
-document.getElementById('verify-claim-btn')?.addEventListener('click', async () => {
-  const secret = document.getElementById('claim_secret')?.value.trim() || '';
-  const commitment = document.getElementById('claim_commitment')?.value.trim() || '';
-  const receipt = document.getElementById('receipt_sha256')?.value.trim() || '';
-  const statusEl = document.getElementById('verify-status');
-  const resultEl = document.getElementById('result-json');
-  
-  if (!statusEl || !resultEl) return;
-  
-  // Guard against empty inputs, do NOT call fetch on empty
-  if (!secret && !commitment && !receipt) {
-    statusEl.textContent = 'Enter a claim_commitment, receipt_sha256, or one-time claim_secret to verify.';
-    resultEl.textContent = '';
-    return;
-  }
-  
-  statusEl.textContent = 'Verifying...';
-  resultEl.textContent = '';
-  
-  try {
-    let response, data;
-    
-    if (secret) {
-      // POST with claim_secret
-      response = await fetch('https://fluxnimbusai.com/api/contributions', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-          action: 'verify_claim',
-          claim_commitment: commitment,
-          receipt_sha256: receipt,
-          claim_secret: secret
-        })
-      });
-      // Clear secret after use
-      document.getElementById('claim_secret').value = '';
-    } else {
-      // GET without secret: build query params from commitment/receipt only
-      const params = new URLSearchParams();
-      if (commitment) params.set('claim_commitment', commitment);
-      if (receipt) params.set('receipt_sha256', receipt);
-      
-      response = await fetch('https://fluxnimbusai.com/api/contributions?' + params.toString(), { 
-        method: 'GET', 
-        cache: 'no-store' 
-      });
-    }
-    
-    data = await response.json();
-    statusEl.textContent = response.ok ? 'Verification complete' : 'Verification failed';
-    resultEl.textContent = JSON.stringify(data, null, 2);
-  } catch (err) {
-    statusEl.textContent = 'Error: ' + err.message;
-    resultEl.textContent = '';
-  }
-});</script>
 </body>
 </html>
