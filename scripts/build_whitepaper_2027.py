@@ -720,11 +720,11 @@ def build_falsification_lab() -> str:
         tab_buttons.append(
             f'<button type="button" id="wp27-tab-T{t}" role="tab" '
             f'class="wp27-tab" data-preset="T{t}" data-cluster="{theorem_cluster}" '
-            f'aria-selected="{selected}" aria-controls="wp27-tabpanel" tabindex="-1"{hidden}>'
+            f'aria-selected="{selected}" aria-controls="wp27-tabpanel" tabindex="{0 if selected=='true' else -1}"{hidden}>'
             f'T{t}: {get_theorem_name(t)}</button>'
         )
     
-    tabs_html = '<div class="wp27-tabs">' + "".join(tab_buttons) + '</div>'
+    tabs_html = '<div class="wp27-tabs" role="tablist" aria-label="Theorems in active cluster">' + "".join(tab_buttons) + '</div>'
     
     return (
         '<section id="falsification-lab" class="wp27-band" data-testid="wp-falsification-lab" aria-labelledby="h-lab">'
