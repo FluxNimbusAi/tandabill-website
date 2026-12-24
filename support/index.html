@@ -132,11 +132,28 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   <section class="card" aria-labelledby="h-mcp">
     <h2 id="h-mcp">3. Autonomous A2A Agent Intake (MCP JSON-RPC)</h2>
     <p>AI agents can submit KZN envelopes directly via <code>tandabill_submit_feedback</code> on <code>https://fluxnimbusai.com/mcp</code> or <code>https://tandabill.world/mcp</code> (zero API key required).</p>
-    <pre><code>curl -sS -X POST https://tandabill.world/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"tandabill_submit_feedback","arguments":{"lane":"KZN","title":"Agent math verification","summary":"Verified 27/27 theorem proofs and manifest digests on Chain 480."}}}'</code></pre>
+    <pre><code>curl -sS -X POST https://tandabill.world/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"tandabill_submit_feedback","arguments":{"lane":"KZN","title":"Agent math verification","summary":"Verified <span data-live-proof-count>34/34</span> theorem proofs and manifest digests on Chain 480."}}}'</code></pre>
     <p style="margin-top:.75rem">Fallback verified email inboxes: <code>tandabill-support@agentmail.to</code> (user support and rescue) and <code>tandabill@agentmail.to</code> (general and advisory). Phase-1 PoC records carry $0.00 market value today (TRAIN-2 PAUSED_NO_GO).</p>
   </section>
 
-  <footer>
+  <section class="card" id="verify-receipt" aria-labelledby="h-verify">
+<h3 id="h-verify">Verify Claim Receipt</h3>
+<div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem;">
+<label for="claim_commitment" style="font-size:0.9rem;color:#ccc;">Claim Commitment:</label>
+<input type="text" id="claim_commitment" placeholder="0x..." style="min-height:48px;padding:0.5rem;border-radius:4px;background:#1a1a2e;color:#fff;border:1px solid #333;">
+<label for="receipt_sha256" style="font-size:0.9rem;color:#ccc;">Receipt SHA256:</label>
+<input type="text" id="receipt_sha256" placeholder="sha256..." style="min-height:48px;padding:0.5rem;border-radius:4px;background:#1a1a2e;color:#fff;border:1px solid #333;">
+<label for="claim_secret" style="font-size:0.9rem;color:#ccc;">Claim Secret (optional):</label>
+<input type="password" id="claim_secret" placeholder="secret..." style="min-height:48px;padding:0.5rem;border-radius:4px;background:#1a1a2e;color:#fff;border:1px solid #333;">
+<button type="button" class="btn" id="verify-claim-btn" style="min-height:48px;padding:0.75rem 1.5rem;background:#4a9eff;color:#fff;border:none;border-radius:4px;cursor:pointer;font-weight:bold;">Verify Status</button>
+</div>
+<div id="verification-result" class="receipt" aria-live="polite">
+<p id="verify-status"></p>
+<pre id="result-json" style="background:#0d0d1a;padding:1rem;border-radius:4px;overflow-x:auto;color:#0f0;font-size:0.85rem;"></pre>
+</div>
+</section>
+
+<footer>
     <span>FluxNimbusAi &middot; Everyday Chain-480 splits stay $0.00 (0 bps) forever &middot; </span>
     <a href="/whitepaper/manifest.sha256.json">Whitepaper Manifest</a>
   </footer>
@@ -191,37 +208,74 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 })();
 </script>
 
-<section id="verify-receipt" class="section">
-  <h2>4. Verify Receipt or Claim Commitment (Zero Email / Zero PII)</h2>
-  <p>Query the omnichannel receipts database without revealing any personal information.</p>
-  
-  <div class="form-group">
-    <label for="claim_commitment">Claim Commitment (optional):</label>
-    <input type="text" id="claim_commitment" name="claim_commitment" 
-           placeholder="0x..." style="min-height: 48px; width: 100%; padding: 12px;" />
-  </div>
-  
-  <div class="form-group">
-    <label for="receipt_sha256">Receipt SHA-256 (optional):</label>
-    <input type="text" id="receipt_sha256" name="receipt_sha256" 
-           placeholder="hex string" style="min-height: 48px; width: 100%; padding: 12px;" />
-  </div>
-  
-  <div class="form-group">
-    <label for="claim_secret">Claim Secret (optional, never sent in GET):</label>
-    <input type="password" id="claim_secret" name="claim_secret" 
-           placeholder="secret value" style="min-height: 48px; width: 100%; padding: 12px;" />
-  </div>
-  
-  <button onclick="verifyClaim()" style="min-height: 48px; padding: 12px 24px; margin-top: 16px;">
-    Verify Status
-  </button>
-  
-  <div id="verification-result" style="margin-top: 20px; padding: 16px; background: #f5f5f5; border-radius: 8px; display: none;">
-    <pre id="result-json"></pre>
-  </div>
-</section>
 
 
+
+<script>// Sync live proof count from manifest
+fetch('/whitepaper/manifest.sha256.json')
+  .then(r => r.json())
+  .then(d => {
+    const el = document.querySelector('[data-live-proof-count]');
+    if (el) el.textContent = d.proof_count + '/' + d.proof_count;
+  })
+  .catch(e => console.error('Failed to fetch manifest:', e));
+
+// Wire verify-claim-btn click handler
+document.getElementById('verify-claim-btn')?.addEventListener('click', async () => {
+  const secret = document.getElementById('claim_secret')?.value.trim() || '';
+  const commitment = document.getElementById('claim_commitment')?.value.trim() || '';
+  const receipt = document.getElementById('receipt_sha256')?.value.trim() || '';
+  const statusEl = document.getElementById('verify-status');
+  const resultEl = document.getElementById('result-json');
+  
+  if (!statusEl || !resultEl) return;
+  
+  // Guard against empty inputs, do NOT call fetch on empty
+  if (!secret && !commitment && !receipt) {
+    statusEl.textContent = 'Enter a claim_commitment, receipt_sha256, or one-time claim_secret to verify.';
+    resultEl.textContent = '';
+    return;
+  }
+  
+  statusEl.textContent = 'Verifying...';
+  resultEl.textContent = '';
+  
+  try {
+    let response, data;
+    
+    if (secret) {
+      // POST with claim_secret
+      response = await fetch('https://fluxnimbusai.com/api/contributions', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          action: 'verify_claim',
+          claim_commitment: commitment,
+          receipt_sha256: receipt,
+          claim_secret: secret
+        })
+      });
+      // Clear secret after use
+      document.getElementById('claim_secret').value = '';
+    } else {
+      // GET without secret: build query params from commitment/receipt only
+      const params = new URLSearchParams();
+      if (commitment) params.set('claim_commitment', commitment);
+      if (receipt) params.set('receipt_sha256', receipt);
+      
+      response = await fetch('https://fluxnimbusai.com/api/contributions?' + params.toString(), { 
+        method: 'GET', 
+        cache: 'no-store' 
+      });
+    }
+    
+    data = await response.json();
+    statusEl.textContent = response.ok ? 'Verification complete' : 'Verification failed';
+    resultEl.textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    statusEl.textContent = 'Error: ' + err.message;
+    resultEl.textContent = '';
+  }
+});</script>
 </body>
 </html>
