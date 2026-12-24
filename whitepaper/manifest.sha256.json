@@ -25,12 +25,12 @@
   ],
   "files": {
     ".well-known/tandapoc-epochs.json": {
-      "bytes": 13499,
-      "sha256": "147c3e2323d1cc9f298e9f4efeb8bafd2ee4384b14c4b75209bd61f4dc1f65aa"
+      "bytes": 13514,
+      "sha256": "a046bd0bad5abfe56a348b1e4a1d4879674eb0f0733890dc0e8a76a4734f1737"
     },
     "llms-full.txt": {
-      "bytes": 89803,
-      "sha256": "0ad535e34b8ec1b7518090439c63b42eb5b4c4c7c68e4fcde82298a6d8522edb"
+      "bytes": 89818,
+      "sha256": "8b49683fc025d211b4351943b8a1248893cb1cc04705f646d6585ab65a9a206b"
     },
     "well-known/kaizen-challenges.json": {
       "bytes": 10342,
@@ -45,8 +45,8 @@
       "sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37"
     },
     "whitepaper/verify_whitepaper_theorems.py": {
-      "bytes": 132308,
-      "sha256": "2409f82c60dd3ef077423b098a35e6a13d6ccff4a6bc2ba3845b6155583bb589"
+      "bytes": 132323,
+      "sha256": "d970505d6318be02b9787a0249058a741f09605e8ad3d2761efbe69725b0c35f"
     },
     "whitepaper/wp_golden_vectors.json": {
       "bytes": 28654,

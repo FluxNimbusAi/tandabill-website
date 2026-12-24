@@ -964,7 +964,7 @@ EMBEDDED_EPOCHS_JSON = r'''{
       "address": "0x3339c511143da4c1654d6a5210a1bbacfa10e1f3"
     },
     {
-      "role": "ValorCorp",
+      "role": "retired_dormant_zero_pin",
       "address": "0xfbf30eb4998048d17321fb916366469bc6308acc"
     },
     {
