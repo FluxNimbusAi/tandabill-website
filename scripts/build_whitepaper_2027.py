@@ -47,7 +47,7 @@ OUT_HTML = ROOT / "whitepaper" / "index.html"
 OUT_LLMS_FULL = ROOT / "llms-full.txt"
 OUT_MANIFEST = ROOT / "whitepaper" / "manifest.sha256.json"
 
-TANDA_GIT_SHA = "bf773ff502999221a316351a9b823172c03f91d2"
+TANDA_GIT_SHA = "20f992deb3ed2b71c5e9a2d2726f6267d9705cd6"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
 GCF_STATE_ROOT = "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679"
 CHAMBER1_POLICY_HASH = "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992"
@@ -1080,7 +1080,7 @@ def build_two_phase_tanda_launch_section():
         '<div class="wp27-well">'
         '<div class="wp27-label">Gate G1 External Auditor Pack & x402 Quickstart</div>'
         '<p><strong>Gate G1 & OCC 12 C.F.R. Part 15:</strong> <a href="https://github.com/FluxNimbusAi/tanda/blob/main/docs/AUDIT_DOSSIER_V34.md">docs/AUDIT_DOSSIER_V34.md</a> and <code>scripts/run_g1_audit_suite.py</code> provide the external auditor pack for independent SMT audit with 0 Critical/High findings.</p>'
-        '<p><strong>A2A & HTTP x402 Developer Quickstart:</strong> @tandabill/trust-guard delivers sub-80ms pre-settlement checks via 11 zero-key MCP tools, KznEnvelopeV1, and <code>/.well-known/tanda-launch-gates.json</code>.</p>'
+        '<p><strong>A2A & HTTP x402 Developer Quickstart:</strong> @tandabill/trust-guard delivers sub-80ms pre-settlement checks via 12 zero-key MCP tools, KznEnvelopeV1, verifier_mcp_url https://fluxnimbusai.com/mcp, ERR_COUNTERPARTY_UNVERIFIED 2-minute ReadyHeartbeatV1 ping, dryRun:true pre-KV check, and <code>/.well-known/tanda-launch-gates.json</code>.</p>'
         '<p><strong>Browser SMT Verifier:</strong> 97-byte RFC-6962 path-compressed verifier live on <a href="/support/#smt-verifier">/support/#smt-verifier</a> for client-side proof validation.</p>'
         '</div>'
         '<div class="wp27-well">'

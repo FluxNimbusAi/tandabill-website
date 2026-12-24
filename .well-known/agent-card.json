@@ -1,0 +1,61 @@
+{
+  "schema_version": "a2a-card/v1",
+  "protocolVersion": "1.0.1",
+  "name": "TandaBill Consumer Front Door & Group Escrow Guide",
+  "description": "Zero-paywall consumer entry point for non-custodial World Chain Mainnet (480) 4-Pillar / 5-Tab group bill escrow at $0.00 protocol fee, World ID v4 + TandaHBS v3.1 6-chain standing checks, non-custodial TandaSave x Morpho Re7 USDC/WLD vaults, and $TANDA Proof-of-Contribution pull-claims.",
+  "url": "https://tandabill.world/",
+  "provider": {
+    "organization": "FluxNimbusAi",
+    "url": "https://fluxnimbusai.com",
+    "support_email": "tandabill-support@agentmail.to"
+  },
+  "version": "1.1.0",
+  "authentication": {
+    "schemes": [
+      "none"
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/html",
+    "text/markdown",
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "extensions": [
+      {
+        "uri": "https://tandabill.world/.well-known/tandahbs-poc-v1.json",
+        "description": "TandaHBS Proof of Contribution standing: bureau verified floor, EIP-712 TrustAttestationV2 leases, and recoverable auth-required handling.",
+        "required": false,
+        "params": {
+          "spec_url": "https://tandabill.world/.well-known/tandahbs-poc-v1.json"
+        }
+      }
+    ]
+  },
+  "mcp_tool_count": 12,
+  "links": [
+    {
+      "url": "https://fluxnimbusai.com/mcp",
+      "rel": "mcp"
+    },
+    {
+      "url": "https://fluxnimbusai.com/api/verify-receipt",
+      "rel": "verify"
+    },
+    {
+      "url": "https://tandabill.world/whitepaper/#falsification-lab",
+      "rel": "falsification"
+    },
+    {
+      "url": "https://tandabill.world/support/#smt-verifier",
+      "rel": "smt-verifier"
+    }
+  ]
+}

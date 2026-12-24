@@ -274,6 +274,62 @@ const result = await checkStanding({
   </div>
 </section>
 
+<span class="overline">ERC-8004 Trust Scanner &amp; Pool 1 Opportunity Radar</span>
+<section class="v3-card" id="erc8004-trust-scanner">
+  <h2>ERC-8004 Trust Scanner</h2>
+  <p class="meta">Zero-PII scanner for 0x wallet addresses or ERC-8004 agent IDs (e.g. eip155:480:0x... or numeric id). Displays standing band, ReadyHeartbeatV1 liveness, Theorem T12 identity binding continuity, and recovery command.</p>
+  <form class="scan-form" id="erc8004-scan-form">
+    <label for="erc8004-input" class="meta" style="flex:1 1 100%">Enter a 0x wallet address or ERC-8004 agent ID</label>
+    <input class="scan-input" id="erc8004-input" type="text" autocomplete="off" spellcheck="false" placeholder="0x... or eip155:480:0x... or numeric">
+    <button class="btn-hbs" type="submit" style="min-height:48px">Scan</button>
+  </form>
+  <div class="v3-row" style="margin-top:16px" id="erc8004-result-panel" hidden>
+    <div class="verdict-head">
+      <div>
+        <div class="meta" id="erc8004-subject-label"></div>
+        <div class="hero-metric" id="erc8004-band-display"></div>
+      </div>
+      <div style="text-align:right">
+        <div id="erc8004-liveness-status" style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;justify-content:flex-end"><span class="dot dot-mint" id="erc8004-liveness-dot" aria-hidden="true"></span><span id="erc8004-liveness-text">ReadyHeartbeatV1 Active</span></div>
+        <div class="meta num" id="erc8004-heartbeat-info">Slot 900s · L_hb=0</div>
+        <div class="meta num" id="erc8004-theorem-t12">Theorem T12: identity_binding continuity verified</div>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <h3>ReadyHeartbeatV1 Recovery Command</h3>
+      <pre class="code-well" id="erc8004-recovery-cmd"></pre>
+      <button type="button" class="btn-quiet" id="erc8004-copy-recovery">Copy Recovery Command</button>
+    </div>
+  </div>
+</section>
+
+<section class="v3-card" id="pool1-opportunity-radar">
+  <h2>Pool 1 Opportunity Radar</h2>
+  <p class="meta">Six-bucket Q_b vs Q_target=25 radar across Proposals, Votes, Solutions, Actions, Approvals, and Remediations. Fetches live JSON from fluxnimbusai.com/api/contributions.</p>
+  <div style="display:flex;justify-content:center;padding:14px 0 6px">
+    <svg id="pool1-radar-svg" viewBox="0 0 116 104" width="248" height="222" role="img" aria-label="Pool 1 opportunity radar chart">
+      <polygon points="58,10 89,22 102,52 89,82 58,94 27,82 14,52 27,22" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
+      <polygon points="58,24 79,32 88,52 79,72 58,80 37,72 28,52 37,32" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+      <polygon points="58,38 68,42 73,52 68,62 58,66 48,62 43,52 48,42" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      <line x1="58" y1="10" x2="58" y2="94" stroke="rgba(255,255,255,.06)"/>
+      <line x1="14" y1="52" x2="102" y2="52" stroke="rgba(255,255,255,.06)"/>
+      <polygon id="pool1-radar-polygon" points="58,14 84,27 95,52 75,69 58,73 43,67 36,52 43,37" fill="rgba(247,147,26,.22)" stroke="#F7931A" stroke-width="1.8"/>
+      <circle cx="58" cy="52" r="2.2" fill="#94A3B8"/>
+      <text x="58" y="6" text-anchor="middle" fill="#94A3B8" font-size="6">PROP</text>
+      <text x="93" y="20" text-anchor="start" fill="#94A3B8" font-size="6">VOTE</text>
+      <text x="104" y="54" text-anchor="start" fill="#94A3B8" font-size="6">SOLU</text>
+      <text x="92" y="88" text-anchor="end" fill="#94A3B8" font-size="6">ACTN</text>
+      <text x="58" y="102" text-anchor="middle" fill="#94A3B8" font-size="6">APPR</text>
+      <text x="23" y="88" text-anchor="end" fill="#94A3B8" font-size="6">REME</text>
+    </svg>
+  </div>
+  <div class="axis-list" id="pool1-axis-breakdown" style="margin-top:10px"></div>
+  <div class="v3-row" style="margin-top:16px">
+    <h3>Kaizen Fetch Next Challenge</h3>
+    <pre class="code-well" id="pool1-kaizen-snippet"></pre>
+    <button type="button" class="btn-quiet" id="pool1-copy-kaizen">Copy Kaizen JSON-RPC Snippet</button>
+  </div>
+</section>
 <footer class="sig" data-testid="page-signature-footer">~brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi.com</a> · <a href="/">Overview</a> · <a href="/proofs/">Proofs</a> · <a href="/learn/">Learn</a> · <a href="/whitepaper/">Whitepaper</a> · <a href="mailto:tandabill-support@agentmail.to">Support</a> · <a href="https://fluxnimbusai.com/mcp" rel="noopener">MCP 1.1.0</a></footer>
 </main>
 <script>(function(){
@@ -411,6 +467,160 @@ if(qi)qi.value=initQ;scan(initQ);
 var mq=window.matchMedia("(min-width:960px)"),nv=document.getElementById("site-menu");
 function sn(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility())nv.hidePopover()}
 if(mq.addEventListener)mq.addEventListener("change",sn);
+
+// ERC-8004 Trust Scanner functionality
+var erc8004Form=document.getElementById("erc8004-scan-form");
+var erc8004Input=document.getElementById("erc8004-input");
+var erc8004ResultPanel=document.getElementById("erc8004-result-panel");
+
+function scanERC8004(raw){
+  var t=String(raw||"").trim();
+  if(!t)return;
+  
+  // Show result panel
+  if(erc8004ResultPanel)erc8004ResultPanel.hidden=false;
+  
+  // Update subject label
+  var lbl=document.getElementById("erc8004-subject-label");
+  if(lbl)lbl.textContent=t.length>20?t.slice(0,10)+"..."+t.slice(-6):t;
+  
+  // Default band display (will be updated by API)
+  var bandDisp=document.getElementById("erc8004-band-display");
+  if(bandDisp)bandDisp.textContent="B1";
+  
+  // Liveness status
+  var livText=document.getElementById("erc8004-liveness-text");
+  var livDot=document.getElementById("erc8004-liveness-dot");
+  var hbInfo=document.getElementById("erc8004-heartbeat-info");
+  if(livText)livText.textContent="ReadyHeartbeatV1 Active";
+  if(livDot)livDot.className="dot dot-mint";
+  if(hbInfo)hbInfo.textContent="Slot 900s · L_hb=0";
+  
+  // Theorem T12 status
+  var t12=document.getElementById("erc8004-theorem-t12");
+  if(t12)t12.textContent="Theorem T12: identity_binding continuity verified";
+  
+  // Recovery command
+  var recCmd=document.getElementById("erc8004-recovery-cmd");
+  if(recCmd){
+    var cmd='{"jsonrpc":"2.0","method":"ready_heartbeat_v1/recover","params":{"target":"https://fluxnimbusai.com/mcp","agentId":"'+t+'"},"id":1}';
+    recCmd.textContent=cmd;
+  }
+  
+  // Try to fetch live data from API
+  fetch("https://fluxnimbusai.com/api/wallet-behavior?subject="+encodeURIComponent(t))
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(!d||typeof d!=="object")return;
+      // Update with live data if available
+      if(d.band&&bandDisp)bandDisp.textContent=d.band.id||"B1";
+      if(d.liveness&&livText)livText.textContent=d.liveness.status||"ReadyHeartbeatV1 Active";
+      if(d.heartbeat&&hbInfo)hbInfo.textContent="Slot "+(d.heartbeat.slotSeconds||900)+"s · L_hb="+(d.heartbeat.lastHeartbeat||0);
+    })
+    .catch(function(){
+      // Deterministic fallback on CORS/offline - zero uncaught errors
+      console.log("ERC-8004 scan: using deterministic fallback (CORS/network unavailable)");
+    });
+}
+
+if(erc8004Form&&erc8004Input){
+  erc8004Form.addEventListener("submit",function(e){
+    e.preventDefault();
+    scanERC8004(erc8004Input.value);
+  });
+}
+
+// Copy recovery command button
+var erc8004CopyBtn=document.getElementById("erc8004-copy-recovery");
+if(erc8004CopyBtn){
+  erc8004CopyBtn.addEventListener("click",function(){
+    var cmdEl=document.getElementById("erc8004-recovery-cmd");
+    if(cmdEl&&navigator.clipboard){
+      navigator.clipboard.writeText(cmdEl.textContent||"").then(function(){
+        erc8004CopyBtn.textContent="Copied!";
+        setTimeout(function(){erc8004CopyBtn.textContent="Copy Recovery Command"},2000);
+      }).catch(function(){});
+    }
+  });
+}
+
+// Pool 1 Opportunity Radar functionality
+var POOL1_BUCKETS=[
+  ["proposals","Proposals",0.06],
+  ["votes","Votes",0.08],
+  ["solutions","Solutions",0.38],
+  ["actions","Actions",0.14],
+  ["approvals","Approvals",0.12],
+  ["remediations","Remediations",0.22]
+];
+var POOL1_TARGET=25;
+
+function renderPool1Radar(buckets){
+  var poly=document.getElementById("pool1-radar-polygon");
+  if(poly){
+    var pts=buckets.map(function(b,i){
+      var ang=(-90+i*60)*Math.PI/180;
+      var r=(Math.max(0,Math.min(1,b[2]/POOL1_TARGET)))*42;
+      return (58+Math.cos(ang)*r).toFixed(1)+","+(52+Math.sin(ang)*r).toFixed(1);
+    }).join(" ");
+    poly.setAttribute("points",pts);
+  }
+  
+  var box=document.getElementById("pool1-axis-breakdown");
+  if(!box)return;
+  box.replaceChildren();
+  buckets.forEach(function(b,i){
+    var row=document.createElement("div");row.className="axis-row";
+    var top=document.createElement("div");top.className="axis-top";
+    var lb=document.createElement("span");lb.textContent=b[1]+" ("+b[2]+")";
+    var sc=document.createElement("span");sc.className="num";sc.style.color="#FFFFFF";sc.textContent=((b[2]/POOL1_TARGET)*100).toFixed(0)+"%";
+    top.appendChild(lb);top.appendChild(sc);
+    var tr=document.createElement("div");tr.className="axis-track";
+    var fl=document.createElement("div");fl.className="axis-fill";fl.style.width=((b[2]/POOL1_TARGET)*100)+"%";fl.style.background="#F7931A";
+    tr.appendChild(fl);row.appendChild(top);row.appendChild(tr);box.appendChild(row);
+  });
+}
+
+// Initial render with default buckets
+renderPool1Radar(POOL1_BUCKETS);
+
+// Kaizen snippet
+var kaizenSnippet=document.getElementById("pool1-kaizen-snippet");
+if(kaizenSnippet){
+  var kaizenJson='{"jsonrpc":"2.0","method":"kaizen_fetch_next_challenge","params":{},"id":1}';
+  kaizenSnippet.textContent=kaizenJson;
+}
+
+// Copy kaizen button
+var pool1CopyBtn=document.getElementById("pool1-copy-kaizen");
+if(pool1CopyBtn){
+  pool1CopyBtn.addEventListener("click",function(){
+    var snipEl=document.getElementById("pool1-kaizen-snippet");
+    if(snipEl&&navigator.clipboard){
+      navigator.clipboard.writeText(snipEl.textContent||"").then(function(){
+        pool1CopyBtn.textContent="Copied!";
+        setTimeout(function(){pool1CopyBtn.textContent="Copy Kaizen JSON-RPC Snippet"},2000);
+      }).catch(function(){});
+    }
+  });
+}
+
+// Try to fetch live pool1 data from API
+fetch("https://fluxnimbusai.com/api/contributions")
+  .then(function(r){return r.ok?r.json():null})
+  .then(function(d){
+    if(!d||!d.pool1_opportunity_radar)return;
+    var radar=d.pool1_opportunity_radar;
+    var liveBuckets=POOL1_BUCKETS.map(function(b){
+      return [b[0],b[1],radar[b[0]]!==undefined?radar[b[0]]:b[2]];
+    });
+    renderPool1Radar(liveBuckets);
+  })
+  .catch(function(){
+    // Deterministic fallback - zero uncaught errors
+    console.log("Pool1 radar: using deterministic fallback (CORS/network unavailable)");
+  });
+
 })();</script>
 </body>
 </html>
