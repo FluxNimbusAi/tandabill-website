@@ -29,16 +29,16 @@
       "sha256": "fc0410d3a1ebc398c6dab173edb937ff3ebc31ef5919ef95d809937d2968c192"
     },
     "llms-full.txt": {
-      "bytes": 90041,
-      "sha256": "d2a0b75a7c6e85c4ef860c7ca094bf139738161172b361f387cd5809eef7eeee"
+      "bytes": 90043,
+      "sha256": "f44214ef2ab726fe3cb549ad4590253529f626491e913836bc71e1166537661e"
     },
     "well-known/kaizen-challenges.json": {
-      "bytes": 10342,
-      "sha256": "41e1b702a2211d2a4b4383390cec03daf1750f3da9f2ed857cf635e33d1cb171"
+      "bytes": 10343,
+      "sha256": "208795ed9ba618af45ffa1d4af543f6a684ac7d556e87f689d5dca172b078bb6"
     },
     "whitepaper/index.html": {
-      "bytes": 238672,
-      "sha256": "5fea5abb7b9de8bf9f90c4ada79535f6c61d1f9c3761a7ac92a8105ec6306356"
+      "bytes": 243424,
+      "sha256": "0e391e9c3535248cb3ae437eedaf53a9ced11367d0919b12409b84c2870f33fa"
     },
     "whitepaper/pot_poc_v54_vectors.json": {
       "bytes": 17630,

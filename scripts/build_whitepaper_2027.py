@@ -51,7 +51,7 @@ TANDA_GIT_SHA = "20f992deb3ed2b71c5e9a2d2726f6267d9705cd6"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
 GCF_STATE_ROOT = "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679"
 CHAMBER1_POLICY_HASH = "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992"
-VERIFY_CMD = "curl -fsSL https://tandabill.world/whitepaper/verify_whitepaper_theorems.py | python3"
+VERIFY_CMD = "curl -fsSL -o verify_whitepaper_theorems.py https://tandabill.world/whitepaper/verify_whitepaper_theorems.py && sha256sum verify_whitepaper_theorems.py && python3 verify_whitepaper_theorems.py"
 
 VERIFY_STEWARD_PY_SNIPPET = '''def verifyStewardPocNInfo(manifest, subject):
     if not isinstance(subject, str) or not subject.startswith(("0x", "0X")): return {"ok": False, "n_info": 0, "reason": "bad_subject"}
@@ -551,7 +551,7 @@ def build_quickstart_band(policy_hash: str, golden_vectors_sha256: str) -> str:
         f'<code id="wp27-verify-cmd" class="wp27-cmd wp27-mono">{esc(VERIFY_CMD)}</code>'
         '<div class="wp27-cmd-row">'
         '<button type="button" class="wp27-btn wp27-btn-amber" id="wp27-copy-cmd">Copy Verifier Command</button>'
-        '<span id="wp27-copy-status" class="wp27-sub" style="margin:0" aria-live="polite">Zero pip packages required. Runs directly from stdin.</span>'
+        '<span id="wp27-copy-status" class="wp27-sub" style="margin:0" aria-live="polite">Zero pip packages required. Compare SHA-256 against /whitepaper/manifest.sha256.json before executing (46/46 stdlib proofs, approx 0.124s).</span>'
         '</div>'
         '</div>'
         '<div class="wp27-links">'
@@ -1066,6 +1066,31 @@ def build_epoch_launch_explorer_section():
 </section>"""
 
 
+def build_attack_tanda_live_section():
+    """Build Attack TANDA Live stress-lab section with 3 interactive controls."""
+    return (
+        '<section id="attack-tanda-live" class="wp27-band" data-testid="wp-attack-tanda-live">'
+        '<span class="wp27-kicker">Stress Lab</span>'
+        '<h2 id="h-atl" data-i18n="atl_heading">Attack TANDA Live Stress Lab</h2>'
+        '<p class="wp27-sub">Analytic correlation-matrix Gram determinant, ERC-8004 mutation quarantine, and CTSLP concurrent-origin burst cap.</p>'
+        '<div class="wp27-controls">'
+        '<label for="atl-rij">|r_ij| 3x3 Viete Cosine Gram (0.00..0.99): '
+        '<input type="range" id="atl-rij" min="0.00" max="0.99" step="0.01" value="0.50" style="min-width:44px;min-height:44px;"></label>'
+        '<label for="atl-mutation">ERC-8004 Mutation: '
+        '<select id="atl-mutation" style="min-width:44px;min-height:44px;">'
+        '<option value="NONE">NONE</option>'
+        '<option value="M1_OWNER_TRANSFER">M1_OWNER_TRANSFER</option>'
+        '<option value="M2_SIGNER_ROTATION">M2_SIGNER_ROTATION</option>'
+        '<option value="M3_DOMAIN_MUTATION">M3_DOMAIN_MUTATION</option>'
+        '</select></label>'
+        '<label for="atl-ctslp">CTSLP 300s Concurrent-Origin Burst (1..60): '
+        '<input type="range" id="atl-ctslp" min="1" max="60" value="10" style="min-width:44px;min-height:44px;"></label>'
+        '</div>'
+        '<div id="atl-output" class="wp27-val wp27-mono"></div>'
+        '</section>'
+    )
+
+
 def build_two_phase_tanda_launch_section():
     """Build Two-Phase TANDA Launch section with full regulatory copy."""
     return (
@@ -1090,6 +1115,10 @@ def build_two_phase_tanda_launch_section():
         '<div class="wp27-safe">'
         '<strong data-i18n="rescue_72h_heading">72-Hour Zero-Penalty Self-Rescue (refundExpired)</strong><br>'
         '<span data-i18n="rescue_72h_body">FluxNimbusAi never takes possession of user funds. Each World Chain 480 group bill deploys an isolated, non-custodial smart contract. If a bill is not completed within 72 hours, any participant can trigger permissionless, unpausable refundExpired() to return 100% of contributed USDC or WLD with $0.00 protocol fee and zero TandaHBS standing penalty (Delta_rescue = 0).</span>'
+        '</div>'
+        '<div class="wp27-well">'
+        '<div class="wp27-label">Engineering Audit Aid</div>'
+        '<p><a href="/docs/SR11_7_ZERO_JACOBIAN_BRIEF.html">SR 11-7 Zero-Jacobian MRM Brief</a>, engineering audit aid, not legal advice.</p>'
         '</div>'
         '</section>'
     )
@@ -1122,7 +1151,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         mod_js += mod.read_text(encoding="utf-8") + "\n"
     
     # Assemble full JS
-    full_js = canon["base_js_body"] + meta_js + mod_js + canon["init_calls"] + "initWp2027Lab();initEpochLaunchExplorer();initLocaleRouter(I18N);"
+    full_js = canon["base_js_body"] + meta_js + mod_js + canon["init_calls"] + "initWp2027Lab();initEpochLaunchExplorer();initLocaleRouter(I18N);initAttackLab();"
     
     # Verify assembled JS with node --check using tempfile outside repo
     with tempfile.NamedTemporaryFile(mode='w', suffix='.js', delete=False) as f:
@@ -1254,7 +1283,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         f"{build_falsification_lab()}\n"
         f"{build_kaizen_challenge_section(vectors, challenges_doc)}\n"
         f"{sections_html}\n"
-        f"{build_v53_appendix_section(epochs_doc)}\n{build_epoch_launch_explorer_section()}\n{build_two_phase_tanda_launch_section()}\n"
+        f"{build_v53_appendix_section(epochs_doc)}\n{build_epoch_launch_explorer_section()}\n{build_attack_tanda_live_section()}\n{build_two_phase_tanda_launch_section()}\n"
         "</article>\n"
         f'{canon["footer_html"]}\n'
         f'{canon["qr_dialog_html"]}\n'

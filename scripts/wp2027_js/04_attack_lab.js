@@ -1,0 +1,75 @@
+// 04_attack_lab.js - Attack TANDA Live Stress Lab
+// Analytic correlation-matrix Gram determinant, ERC-8004 mutation quarantine, CTSLP burst cap
+
+function initAttackLab() {
+    var rijSlider = document.getElementById('atl-rij');
+    var mutSelect = document.getElementById('atl-mutation');
+    var ctslpSlider = document.getElementById('atl-ctslp');
+    var outputDiv = document.getElementById('atl-output');
+
+    if (!rijSlider || !mutSelect || !ctslpSlider || !outputDiv) return;
+
+    function update() {
+        var r = parseFloat(rijSlider.value);
+        var mutation = mutSelect.value;
+        var ctslpBurst = parseInt(ctslpSlider.value, 10);
+        var lines = [];
+
+        // Part 1: 3x3 symmetric correlation matrix Gram determinant and lambda_min
+        // For equal pairwise correlation r_ij = r for all i != j:
+        // det(G) = 1 - 3*r^2 + 2*r^3
+        // lambda_min = 1 - r (for the equicorrelation case)
+        var detG = 1.0 - 3.0 * r * r + 2.0 * r * r * r;
+        var lambdaMin = 1.0 - r;
+
+        lines.push('=== Correlation Gram Analysis ===');
+        lines.push('|r_ij| = ' + r.toFixed(2));
+        lines.push('det(G) = 1 - 3r^2 + 2r^3 = ' + detG.toFixed(6));
+        lines.push('lambda_min = 1 - r = ' + lambdaMin.toFixed(4));
+
+        // Gate check: lambda_min >= 0.20 OR det(G) >= 0.104
+        var gatePass = (lambdaMin >= 0.20) || (detG >= 0.104);
+        if (!gatePass) {
+            lines.push('STATUS: ERR_COLLUSIVE_SPONSOR_RING');
+            lines.push('Gate BREACHED: lambda_min < 0.20 AND det(G) < 0.104');
+        } else {
+            lines.push('STATUS: PASS (lambda_min >= 0.20 or det(G) >= 0.104)');
+        }
+
+        lines.push('');
+
+        // Part 2: ERC-8004 mutation forcing Quarantined_B0
+        lines.push('=== ERC-8004 Mutation Check ===');
+        lines.push('Selected mutation: ' + mutation);
+        if (mutation !== 'NONE') {
+            lines.push('STATUS: Quarantined_B0 IMMEDIATE');
+            lines.push('Reason: ' + mutation + ' triggers mandatory quarantine under ERC-8004 policy.');
+        } else {
+            lines.push('STATUS: No mutation applied. Normal operation.');
+        }
+
+        lines.push('');
+
+        // Part 3: CTSLP 300s concurrent-origin burst capped at 1.0x Cap_AV
+        var capAV = 60; // Assume Cap_AV baseline is 60 origins in 300s window
+        var effectiveBurst = Math.min(ctslpBurst, capAV);
+        lines.push('=== CTSLP Concurrent-Origin Burst ===');
+        lines.push('Requested burst: ' + ctslpBurst + ' origins / 300s');
+        lines.push('Cap_AV limit: ' + capAV + ' origins / 300s');
+        lines.push('Effective burst: ' + effectiveBurst + ' origins / 300s');
+        if (ctslpBurst > capAV) {
+            lines.push('NOTE: Burst capped at 1.0x Cap_AV (' + capAV + '). Excess origins queued.');
+        } else {
+            lines.push('STATUS: Within Cap_AV limit. No throttling.');
+        }
+
+        outputDiv.textContent = lines.join('\n');
+    }
+
+    rijSlider.addEventListener('input', update);
+    mutSelect.addEventListener('change', update);
+    ctslpSlider.addEventListener('input', update);
+
+    // Initial render
+    update();
+}

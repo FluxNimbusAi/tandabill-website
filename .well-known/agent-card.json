@@ -2,14 +2,14 @@
   "schema_version": "a2a-card/v1",
   "protocolVersion": "1.0.1",
   "name": "TandaBill Consumer Front Door & Group Escrow Guide",
-  "description": "Zero-paywall consumer entry point for non-custodial World Chain Mainnet (480) 4-Pillar / 5-Tab group bill escrow at $0.00 protocol fee, World ID v4 + TandaHBS v3.1 6-chain standing checks, non-custodial TandaSave x Morpho Re7 USDC/WLD vaults, and $TANDA Proof-of-Contribution pull-claims.",
+  "description": "Zero-paywall consumer entry point for non-custodial World Chain Mainnet (480) 4-Pillar / 5-Tab group bill escrow at $0.00 protocol fee, World ID v4 + TandaHBS v5.4.1 6-chain standing checks, non-custodial TandaSave x Morpho Re7 USDC/WLD vaults, and $TANDA Proof-of-Contribution pull-claims.",
   "url": "https://tandabill.world/",
   "provider": {
     "organization": "FluxNimbusAi",
     "url": "https://fluxnimbusai.com",
     "support_email": "tandabill-support@agentmail.to"
   },
-  "version": "1.1.0",
+  "version": "3.3.4",
   "authentication": {
     "schemes": [
       "none"
@@ -57,5 +57,11 @@
       "url": "https://tandabill.world/support/#smt-verifier",
       "rel": "smt-verifier"
     }
-  ]
+  ],
+  "jws_verification": {
+    "canonicalization": "RFC8785",
+    "alg": "ES256K",
+    "kid": "epoch1-attester",
+    "signature_status": "PENDING_OFFLINE_FOUNDER_SIGN"
+  }
 }

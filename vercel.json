@@ -164,6 +164,22 @@
     {
       "source": "/mcp/",
       "destination": "https://fluxnimbusai.com/mcp"
+    },
+    {
+      "source": "/.well-known/agents.json",
+      "destination": "/well-known/agents.json"
+    },
+    {
+      "source": "/.well-known/did.json",
+      "destination": "/well-known/did.json"
+    },
+    {
+      "source": "/.well-known/tandapoc-epochs.json",
+      "destination": "/well-known/tandapoc-epochs.json"
+    },
+    {
+      "source": "/.well-known/tanda-launch-gates.json",
+      "destination": "/well-known/tanda-launch-gates.json"
     }
   ],
   "headers": [
