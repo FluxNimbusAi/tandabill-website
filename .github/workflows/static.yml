@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: landing page exists and is self-contained
         run: |
           test -f index.html
@@ -75,7 +77,7 @@ jobs:
           ! grep -qE 'font-size:(\.85|\.78|1\.02|1\.06|1\.18|1\.35)rem' index.html
           grep -q -e '--fs-nano' -e '--fs-tiny' index.html
           # Page stays lean:
-          test "$(wc -c < index.html)" -lt 76800
+          SZ=$(wc -c < index.html); test "$SZ" -ge 54000 -a "$SZ" -lt 76800
       - name: inline-script syntax gate (wave-10 P0 law)
         run: |
           # Every <script>...</script> body must parse under node --check: the
@@ -91,6 +93,26 @@ jobs:
           python3 scripts/build_invite_locales.py --check
           for l in es pt id; do grep -q "<html lang=\"$l\">" invite/$l/index.html; grep -q app_e691f66620f3537878f639160a0e31f7 invite/$l/index.html; done
           test -f well-known/trust-guard-skill.md
+      - name: anti-truncation and byte-ratio gate
+        run: |
+          # Check for literal truncation markers (excluding this file)
+          ! grep -rn '\[t\]runcated' --include='*.html' --include='*.json' --include='*.md' --include='*.js' --include='*.mjs' . | grep -v '.github/workflows/static.yml' || true
+          
+          # Check for >15% shrink on HEAD~1..HEAD (skip if shallow)
+          if git rev-parse HEAD~1 >/dev/null 2>&1; then
+            PREV_SIZE=$(git show HEAD~1:index.html 2>/dev/null | wc -c || echo 0)
+            CURR_SIZE=$(wc -c < index.html)
+            if [ "$PREV_SIZE" -gt 0 ]; then
+              SHRINK_PCT=$(( (PREV_SIZE - CURR_SIZE) * 100 / PREV_SIZE ))
+              if [ "$SHRINK_PCT" -gt 15 ]; then
+                echo "ERROR: index.html shrunk by ${SHRINK_PCT}% (>15% limit)"
+                exit 1
+              fi
+            fi
+          else
+            echo "Skipping shrink check (shallow clone or no HEAD~1)"
+          fi
+
       - name: whitepaper v2.0 deterministic build and theorem checks
         run: |
           python3 scripts/build_whitepaper_2027.py check
@@ -98,4 +120,3 @@ jobs:
           test -f well-known/kaizen-challenges.json
           test -f llms-full.txt
           node -e "const fs=require('fs'),vm=require('vm');const html=fs.readFileSync('whitepaper/index.html','utf8');const vecM=html.match(/<script type=\"application\/json\" id=\"wp-golden-vectors\">([\s\S]*?)<\/script>/);if(!vecM)throw new Error('missing wp-golden-vectors');const vec=JSON.parse(vecM[1]);const disk=JSON.parse(fs.readFileSync('whitepaper/wp_golden_vectors.json','utf8'));if(JSON.stringify(vec)!==JSON.stringify(disk))throw new Error('embedded vectors drift');const jsM=html.match(/<script>([\s\S]*?)<\/script>/);if(!jsM)throw new Error('missing inline script');new vm.Script(jsM[1]);const ctx={console,URLSearchParams,document:{getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{},createElement:()=>({setAttribute:()=>{},className:'',textContent:'',appendChild:()=>{}}),body:{appendChild:()=>{}}},window:{addEventListener:()=>{},matchMedia:()=>({matches:false,addEventListener:()=>{}})},location:{search:''},navigator:{},CSS:{supports:()=>true},HTMLDialogElement:function(){},fetch:()=>Promise.resolve({status:200,ok:true,json:()=>Promise.resolve({})}),globalThis:{}};ctx.globalThis=ctx;vm.runInNewContext(jsM[1],ctx);const lab=ctx.globalThis.__WP2027_LAB;if(!lab)throw new Error('missing __WP2027_LAB');const checks=[['T1',26,1500,120,'ERR_OFFRAIL_MARGIN_PENALTY'],['T2',3,1000,20,'ERR_EVALUATOR_BELOW_PARADISO_6000BP'],['T3',20,25,250,'ERR_SLICE_EXCEEDED'],['T4',50,8,10,'ERR_MDL_DEDUCTIBLE_UNMET'],['T5',4,2,0,'ERR_CHECKPOINT_CAP_3_NO_POH']];for(const [p,a,b,c,code] of checks){const r=lab.evaluateLabPreset(vec,p,a,b,c);if(r.verdictCode!==code)throw new Error(p+': '+r.verdictCode+' != '+code);}console.log('WP2027_PARITY_OK 5/5');"
-

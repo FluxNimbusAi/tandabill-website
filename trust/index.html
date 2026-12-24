@@ -95,9 +95,7 @@ footer.sig a{color:var(--v3-zima)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <meta property="og:type" content="website">
-<meta property="og:title" content="TandaHBS On-Chain Behavioral Analytics Console | tandabill.world">
-<meta property="og:description" content="Keyless 6-chain TandaHBS standing scanner, permanently expanded 8-axis radar matrix, Mondrian conformal Verified Floor, and portable 380x88 SVG shield badge generator.">
-<meta property="og:url" content="https://app.tandabill.world/trust/">
+
 <meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.5">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TandaHBS On-Chain Behavioral Analytics Console | tandabill.world">
@@ -113,8 +111,8 @@ footer.sig a{color:var(--v3-zima)}
     <span>Tanda<b>Bill</b></span>
   </a>
   <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
-  <nav><a href="/">Overview</a>
-<a href="/trust/">Trust Scanner</a>
+  <nav class="top" id="site-menu" popover aria-label="Primary"><a href="/">Overview</a>
+<a href="/trust/" aria-current="page">Trust Scanner</a>
 <a href="/invite/">Split &amp; Invite</a>
 <a href="/whitepaper/">Whitepaper</a>
 <a href="/support/">Developers &amp; Support</a></nav>
@@ -278,6 +276,7 @@ const result = await checkStanding({
 </section>
 
 <span class="overline">ERC-8004 Trust Scanner &amp; Pool 1 Opportunity Radar</span>
+<span id="agent-mesh" style="display:none"></span>
 <section class="v3-card" id="erc8004-trust-scanner">
   <h2>ERC-8004 Trust Scanner</h2>
   <p class="meta">Zero-PII scanner for 0x wallet addresses or ERC-8004 agent IDs (e.g. eip155:480:0x... or numeric id). Displays standing band, ReadyHeartbeatV1 liveness, Theorem T12 identity binding continuity, and recovery command.</p>
@@ -310,20 +309,20 @@ const result = await checkStanding({
   <h2>Pool 1 Opportunity Radar</h2>
   <p class="meta">Six-bucket Q_b vs Q_target=25 radar across Proposals, Votes, Solutions, Actions, Approvals, and Remediations. Fetches live JSON from fluxnimbusai.com/api/contributions.</p>
   <div style="display:flex;justify-content:center;padding:14px 0 6px">
-    <svg id="pool1-radar-svg" viewBox="0 0 116 104" width="248" height="222" role="img" aria-label="Pool 1 opportunity radar chart">
-      <polygon points="58,10 89,22 102,52 89,82 58,94 27,82 14,52 27,22" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
-      <polygon points="58,24 79,32 88,52 79,72 58,80 37,72 28,52 37,32" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-      <polygon points="58,38 68,42 73,52 68,62 58,66 48,62 43,52 48,42" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-      <line x1="58" y1="10" x2="58" y2="94" stroke="rgba(255,255,255,.06)"/>
-      <line x1="14" y1="52" x2="102" y2="52" stroke="rgba(255,255,255,.06)"/>
-      <polygon id="pool1-radar-polygon" points="58,14 84,27 95,52 75,69 58,73 43,67 36,52 43,37" fill="rgba(247,147,26,.22)" stroke="#F7931A" stroke-width="1.8"/>
-      <circle cx="58" cy="52" r="2.2" fill="#94A3B8"/>
-      <text x="58" y="6" text-anchor="middle" fill="#94A3B8" font-size="6">PROP</text>
-      <text x="93" y="20" text-anchor="start" fill="#94A3B8" font-size="6">VOTE</text>
-      <text x="104" y="54" text-anchor="start" fill="#94A3B8" font-size="6">SOLU</text>
-      <text x="92" y="88" text-anchor="end" fill="#94A3B8" font-size="6">ACTN</text>
-      <text x="58" y="102" text-anchor="middle" fill="#94A3B8" font-size="6">APPR</text>
-      <text x="23" y="88" text-anchor="end" fill="#94A3B8" font-size="6">REME</text>
+    <svg id="pool1-radar-svg" viewBox="-8 0 132 108" width="264" height="216" role="img" aria-label="Pool 1 6-bucket opportunity radar chart">
+      <polygon points="58,14 86,32 86,76 58,94 30,76 30,32" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
+      <polygon points="58,28 74,38 74,70 58,80 42,70 42,38" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+      <polygon points="58,41 67,47 67,61 58,67 49,61 49,47" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      <line x1="58" y1="14" x2="58" y2="94" stroke="rgba(255,255,255,.06)"/>
+      <line x1="30" y1="32" x2="86" y2="76" stroke="rgba(255,255,255,.06)"/>
+      <line x1="30" y1="76" x2="86" y2="32" stroke="rgba(255,255,255,.06)"/>
+      <polygon id="pool1-radar-polygon" points="58,20 86,38 88,71 58,82 32,69 30,38" fill="rgba(247,147,26,.22)" stroke="#F7931A" stroke-width="1.8"/>
+      <text x="58" y="9" text-anchor="middle" fill="#94A3B8" font-size="6">PROP</text>
+      <text x="98" y="34" text-anchor="start" fill="#94A3B8" font-size="6">VOTE</text>
+      <text x="98" y="77" text-anchor="start" fill="#94A3B8" font-size="6">SOLU</text>
+      <text x="58" y="104" text-anchor="middle" fill="#94A3B8" font-size="6">ACTN</text>
+      <text x="18" y="77" text-anchor="end" fill="#94A3B8" font-size="6">APPR</text>
+      <text x="18" y="34" text-anchor="end" fill="#94A3B8" font-size="6">REME</text>
     </svg>
   </div>
   <div class="axis-list" id="pool1-axis-breakdown" style="margin-top:10px"></div>
@@ -333,6 +332,7 @@ const result = await checkStanding({
     <button type="button" class="btn-quiet" id="pool1-copy-kaizen">Copy Kaizen JSON-RPC Snippet</button>
   </div>
 </section>
+<span id="support" style="display:none"></span>
 <footer class="sig" data-testid="page-signature-footer">~brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi.com</a> · <a href="/">Overview</a> · <a href="/proofs/">Proofs</a> · <a href="/learn/">Learn</a> · <a href="/whitepaper/">Whitepaper</a> · <a href="mailto:tandabill-support@agentmail.to">Support</a> · <a href="https://fluxnimbusai.com/mcp" rel="noopener">MCP 1.1.0</a></footer>
 </main>
 <script>(function(){

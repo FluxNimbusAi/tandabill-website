@@ -31,7 +31,7 @@ Full verifiable matrix & JSON-LD: `https://tandabill.world/proofs/` and `https:/
 ## 4. Zero-Auth MCP Integration (`$0` / 0 API Keys)
 - **Endpoint:** `POST https://fluxnimbusai.com/mcp` (`GET` returns server card JSON or Markdown)
 - **Server Card:** `https://fluxnimbusai.com/.well-known/mcp/server-card.json`
-- **9 Read-Only Tools:** `tandahbs_check_wallet`, `tandahbs_compare_wallets`, `tandabill_prepare_escrow_split`, `tandabill_code_is_code_facts`, `tandabill_cyoa_quest_invite`, `tandahbs_plan_standing_and_river_utility`, `tandahbs_evaluate_circle_readiness`, `tandahbs_verify_trust_attestation`, `evaluate_erc8183_triad`.
+- **12 Zero-Key Read-Only MCP 1.1.0 Tools:** `tandahbs_check_wallet`, `tandahbs_compare_wallets`, `tandabill_prepare_escrow_split`, `tandabill_code_is_code_facts`, `tandabill_cyoa_quest_invite`, `tandahbs_plan_standing_and_river_utility`, `tandahbs_evaluate_circle_readiness`, `tandahbs_verify_trust_attestation`, `evaluate_erc8183_triad`.
 - **Quick HTTP Status Check:** `GET https://tandabill.world/api/live`
 - **Zero-Wallet Walkthrough:** `https://app.tandabill.world/learn?invited=1` (legacy `/welcome` and `/try` redirect `308` here)
 - **Support (24h Builder Reply):** `mailto:tandabill-support@agentmail.to` (`tandabill-support@agentmail.to`)

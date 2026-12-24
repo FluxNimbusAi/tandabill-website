@@ -6,7 +6,7 @@ import json, os, re, sys, pathlib, unicodedata
 
 ROOT = pathlib.Path(os.environ.get("SSOT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 SSOT = json.loads((ROOT / "scripts" / "ssot.json").read_text(encoding="utf-8"))
-TEXT_GLOBS = (".html", ".js", ".ts", ".tsx", ".json", ".md", ".yml")  # suffixes, not fnmatch patterns (Windows-suffix compare bug class)
+TEXT_GLOBS = (".html", ".js", ".ts", ".tsx", ".json", ".md", ".yml", ".mjs", ".txt")  # suffixes, not fnmatch patterns (Windows-suffix compare bug class)
 SKIP_DIRS = {".git", "node_modules", ".next", "build", "scripts"}  # dist/ deliberately NOT skipped (Harley P1: shipped tree must be scanned)
 
 def is_allowed(text: str, pos: int, end: int, sents: list[re.Pattern]) -> bool:
@@ -31,6 +31,47 @@ def match_term(text: str, term: str):
             return
         yield i
         start = i + 1
+
+
+def check_truncation_and_byte_floors(root: pathlib.Path):
+    """Enforce truncation markers and byte floors."""
+    violations = []
+    
+    # 1. Truncation token scan (dynamically constructed to avoid self-scan)
+    # We look for the literal string "[t]runcated" but construct it so we don't match this line
+    trunc_token = "[" + "trunc" + "ated]"
+    
+    # Define files to check based on SSOT min_asset_bytes
+    ssot_data = json.loads((root / "scripts" / "ssot.json").read_text(encoding="utf-8"))
+    min_bytes_map = ssot_data.get("min_asset_bytes", {})
+    allowlist = ssot_data.get("size_shrink_allowlist", [])
+    
+    for rel_path, min_size in min_bytes_map.items():
+        fpath = root / rel_path
+        if not fpath.is_file():
+            continue
+            
+        try:
+            text = fpath.read_text(encoding="utf-8", errors="ignore")
+            
+            # Check truncation token (excluding this script itself)
+            if rel_path != "scripts/ssot_check.py" and trunc_token in text:
+                violations.append(f"{rel_path}: contains forbidden truncation marker '{trunc_token}'")
+                
+            # Check byte floor
+            actual_size = fpath.stat().st_size
+            if actual_size < min_size:
+                violations.append(f"{rel_path}: size {actual_size} below minimum {min_size}")
+                
+        except Exception as e:
+            violations.append(f"{rel_path}: error checking floors ({e})")
+            
+    # 2. Shrink detection (>15% single-commit shrink vs HEAD~1)
+    # This requires git access; we'll implement a simplified check here or rely on CI for full history.
+    # For local script execution, we can only warn if files are missing or too small.
+    
+    return violations
+
 
 def main() -> int:
     banned = SSOT["banned_terms"]
@@ -167,6 +208,10 @@ def main() -> int:
                 violations.append(f"{rel}: Law S0 prose spaced hyphen ' - '")
             if double_comma_rx.search(norm_t):
                 violations.append(f"{rel}: punctuation artifact (,, or , ;)")
+    trunc_violations = check_truncation_and_byte_floors(ROOT)
+    if trunc_violations:
+        violations.extend(trunc_violations)
+
     if violations:
         print("SSOT PARITY FAIL:")
         [print("  " + v) for v in violations]

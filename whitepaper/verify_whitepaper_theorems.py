@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone stdlib theorem verifier for TANDA WhitePaper v3.4 (46 stdlib proofs across T1 to T16).
+"""Standalone stdlib theorem verifier for $TANDA Whitepaper v3.5 (46 stdlib proofs across T1 to T16).
 
 Zero pip dependencies, zero network calls. Runs identically from disk or via:
   curl -fsSL https://tandabill.world/whitepaper/verify_whitepaper_theorems.py | python3
@@ -561,14 +561,16 @@ EMBEDDED_VECTORS_JSON = r'''{
       "min_gram_eigenvalue": 0.2,
       "min_gram_det": 0.104,
       "max_kappa_2": 13.0,
-      "self_gas_psi": 0.0
+      "self_gas_psi": 0.0,
+      "name": "V5.2-F3R Dirichlet Vacuum Grounding & Viete 3x3 Gram"
     },
     "T14": {
       "s0_usd": 250,
       "kappa": 2.0,
       "k_p3": 10.0,
       "whale_500k_max_share_pct": 0.6,
-      "solo_epoch_max_release_pct": 1.0
+      "solo_epoch_max_release_pct": 1.0,
+      "name": "Pool 3 Harmonic-Log 0-ULP WAD Stewardship"
     },
     "T15": {
       "k1_units": 300,
@@ -576,7 +578,8 @@ EMBEDDED_VECTORS_JSON = r'''{
       "cold_newcomer_micros": 16667,
       "ast_sigma_bps_min": 6000,
       "pioneer_alive_bps": 10000,
-      "wrapper_novel_bps": 0
+      "wrapper_novel_bps": 0,
+      "name": "Pool 1 K_b=300*w0 Saturation & AST Symbol Survival"
     },
     "T16": {
       "p_eff_floor_usd": 0.01,
@@ -591,7 +594,8 @@ EMBEDDED_VECTORS_JSON = r'''{
       "claim_v2": "8a704a541f8976e2cc75c7d34342115ab546501b9d3ec815a626cc8698928c14",
       "poc_claim_v2_typehash": "2266bdf959eb7f48726d62b1a788262d7305ec981a31c33ce79e0fec627c51a6",
       "leaf_97b_hash": "aecd54ff1f92bca82f00e359fca1dda614a20bfff5c82379366d4de807b605cd",
-      "empty_root_z256": "ca35b60c4cbb11bc17b902989f14c51d764dfb865e9ade93d57df3def62a1e05"
+      "empty_root_z256": "ca35b60c4cbb11bc17b902989f14c51d764dfb865e9ade93d57df3def62a1e05",
+      "name": "Dual-Window TWAP & Chain-480 SMT Client-ZK"
     }
   },
   "pot_poc_v54_chain": {

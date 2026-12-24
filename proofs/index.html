@@ -88,11 +88,10 @@ footer.sig a{color:var(--v3-zima)}
 .pipe-starter-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(247,147,26,.14);color:var(--v3-hbs);white-space:nowrap}
 @media(forced-colors:active){.v3-card,.seg-btn,.btn-pink,.navy-pill,.pipe-cell{border:1px solid ButtonText}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.dev-subnav{border:1px solid rgba(255,255,255,.08);border-radius:12px;margin-top:8px;}
 </style>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Chain-480 Escrow Proofs &amp; LiveExplorer | tandabill.world">
-<meta property="og:description" content="Full searchable World Chain 480 LiveExplorer ledger with Protocol Canary toggles, non-custodial contract stack, and Worldscan links.">
-<meta property="og:url" content="https://app.tandabill.world/proofs/">
+
 <meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.5">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chain-480 Escrow Proofs &amp; LiveExplorer | tandabill.world">
@@ -108,15 +107,15 @@ footer.sig a{color:var(--v3-zima)}
     <span>Tanda<b>Bill</b></span>
   </a>
   <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
-  <nav><a href="/">Overview</a>
+  <nav class="top" id="site-menu" popover aria-label="Primary"><a href="/">Overview</a>
 <a href="/trust/">Trust Scanner</a>
 <a href="/invite/">Split &amp; Invite</a>
 <a href="/whitepaper/">Whitepaper</a>
-<a href="/support/">Developers &amp; Support</a></nav>
+<a href="/support/" aria-current="page">Developers &amp; Support</a></nav>
 </header>
 <nav class="dev-subnav" aria-label="Developers and support sections" style="min-height:44px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:6px 16px;background:#0F141F;border-bottom:1px solid rgba(255,255,255,.08);">
 <a href="/support/" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">4-Lane Support</a>
-<a href="/proofs/" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">Chain-480 Proofs</a>
+<a href="/proofs/" aria-current="page" style="text-decoration:none;color:#38BDF8;font-weight:bold;border-bottom:2px solid #38BDF8;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">Chain-480 Proofs</a>
 <a href="/learn/" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">Vaults &amp; TandaNomics</a>
 <a href="/support/#smt-verifier" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">SMT Proof Verifier</a>
 <a href="https://fluxnimbusai.com/mcp" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">12-Tool MCP</a>
@@ -258,16 +257,16 @@ footer.sig a{color:var(--v3-zima)}
   <p class="meta num" id="pipe-root-meta" style="margin-top:12px">Epoch Pipeline Root (TSE-P2-RT): syncing from /.well-known/tandapoc-epochs.json</p>
   <div class="pipe-credit-bar" id="comining-ledger" data-testid="comining-dogfood-ledger" style="margin-top:16px;background:#0F141F;border-color:rgba(247,147,26,.34)">
     <strong>v5.4 Pool-1 95/5 Generational Co-Mining &amp; Bootstrap Dyad Ledger</strong>
-    <small id="cm-summary">38% active frontier / 2% surviving main heritage · 6-bucket conservation: 33,000,000 TANDA (0 wei drift) · Quorum Ramp: BOOTSTRAP_DYAD_OPPOSING_BRAIN (Flux TORCH #2 + Nimbus TORCH #1).</small>
+    <small id="cm-summary">38% active frontier / 2% surviving main heritage · 6-bucket conservation: 33,000,000 $TANDA (0 wei drift) · Quorum Ramp: BOOTSTRAP_DYAD_OPPOSING_BRAIN (Flux TORCH #2 + Nimbus TORCH #1).</small>
     <div class="pipe-grid" id="cm-metrics-grid" style="margin-top:10px">
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Flux (TORCH #2)</span>
-        <span class="pipe-stage-meta"><code>0x3339...e1f3</code> · 0 TANDA pinned</span>
+        <span class="pipe-stage-meta"><code>0x3339...e1f3</code> · 0 $TANDA pinned</span>
         <span class="pipe-stage-meta" id="cm-flux-leaf">tanda#435 · Buckets 1/3/4 · claimable 0</span>
       </div>
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Nimbus (TORCH #1)</span>
-        <span class="pipe-stage-meta"><code>0x4edC...fcD1</code> · 0 TANDA pinned</span>
+        <span class="pipe-stage-meta"><code>0x4edC...fcD1</code> · 0 $TANDA pinned</span>
         <span class="pipe-stage-meta" id="cm-nimbus-leaf">web#154 · Buckets 1/2/5 · claimable 0</span>
       </div>
       <div class="pipe-cell" style="padding:10px">
@@ -277,13 +276,13 @@ footer.sig a{color:var(--v3-zima)}
       </div>
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Genesis Zero-Pin Burn</span>
-        <span class="pipe-stage-count" id="cm-burn-gen" style="font-size:18px">7.6 TANDA</span>
+        <span class="pipe-stage-count" id="cm-burn-gen" style="font-size:18px">7.6 $TANDA</span>
         <span class="pipe-stage-meta">Denominator-retained shadow wei</span>
       </div>
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Aging Sub-Dust Burn</span>
         <span class="pipe-stage-count" id="cm-burn-dust" style="font-size:18px">0 wei</span>
-        <span class="pipe-stage-meta">eps_dust 0.01 TANDA · 26 ep</span>
+        <span class="pipe-stage-meta">eps_dust 0.01 $TANDA · 26 ep</span>
       </div>
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Dormant Expiry Burn</span>
@@ -420,7 +419,7 @@ if(el&&typeof sc[k]==="number")el.textContent=String(sc[k]);
 var rm=document.getElementById("pipe-root-meta");
 if(rm&&typeof pm.epochPipelineRoot==="string")rm.textContent="Epoch Pipeline Root (TSE-P2-RT): "+pm.epochPipelineRoot.slice(0,14)+"..."+pm.epochPipelineRoot.slice(-8)+" · C_infra <= 5% cap";
 var cm=d&&d.co_mining;if(!cm)return;
-function fmtWei(w){var s=String(w||"0");if(s==="0")return"0 wei";try{var b=BigInt(s);var t=b/1000000000000000000n;var f=((b%1000000000000000000n)/10000000000000000n).toString().padStart(2,"0");return t.toString()+"."+f.replace(/0$/,"")+" TANDA"}catch(e){return s+" wei"}}
+function fmtWei(w){var s=String(w||"0");if(s==="0")return"0 wei";try{var b=BigInt(s);var t=b/1000000000000000000n;var f=((b%1000000000000000000n)/10000000000000000n).toString().padStart(2,"0");return t.toString()+"."+f.replace(/0$/,"")+" $TANDA"}catch(e){return s+" wei"}}
 var bc=cm.burn_counters_wei||{};
 var map={hbs:"hbs_damping_burn",gen:"genesis_zero_pin_burn",dust:"aging_subdust_burn",exp:"dormant_expiry_burn"};
 Object.keys(map).forEach(function(k){var el=document.getElementById("cm-burn-"+k);if(el&&bc[map[k]]!=null)el.textContent=fmtWei(bc[map[k]])});

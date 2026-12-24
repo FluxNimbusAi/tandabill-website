@@ -28,12 +28,12 @@ function initAttackLab() {
         lines.push('lambda_min = 1 - r = ' + lambdaMin.toFixed(4));
 
         // Gate check: lambda_min >= 0.20 OR det(G) >= 0.104
-        var gatePass = (lambdaMin >= 0.20) || (detG >= 0.104);
+        var gatePass = (lambdaMin >= 0.20) && (detG >= 0.104);
         if (!gatePass) {
             lines.push('STATUS: ERR_COLLUSIVE_SPONSOR_RING');
-            lines.push('Gate BREACHED: lambda_min < 0.20 AND det(G) < 0.104');
+            lines.push('STATUS: ERR_COLLUSIVE_SPONSOR_RING: lambda_min < 0.20 or det(G) < 0.104');
         } else {
-            lines.push('STATUS: PASS (lambda_min >= 0.20 or det(G) >= 0.104)');
+            lines.push('STATUS: PASS (lambda_min >= 0.20 AND det(G) >= 0.104)');
         }
 
         lines.push('');
@@ -50,15 +50,17 @@ function initAttackLab() {
 
         lines.push('');
 
-        // Part 3: CTSLP 300s concurrent-origin burst capped at 1.0x Cap_AV
-        var capAV = 60; // Assume Cap_AV baseline is 60 origins in 300s window
-        var effectiveBurst = Math.min(ctslpBurst, capAV);
+        // Part 3: CTSLP concurrent-origin burst capped at dollar exposure sum(leaseSliceUsdcMicros) <= 1.0 * Cap_AV
+        var sliceUsd = 150; // Each slice is $150 USD equivalent
+        var capAvUsd = 1500; // B3 lineage ceiling = 10 slices ($150 each)
+        var requestedUsd = ctslpBurst * sliceUsd;
+        var acceptedUsd = Math.min(requestedUsd, capAvUsd);
         lines.push('=== CTSLP Concurrent-Origin Burst ===');
-        lines.push('Requested burst: ' + ctslpBurst + ' origins / 300s');
-        lines.push('Cap_AV limit: ' + capAV + ' origins / 300s');
-        lines.push('Effective burst: ' + effectiveBurst + ' origins / 300s');
-        if (ctslpBurst > capAV) {
-            lines.push('NOTE: Burst capped at 1.0x Cap_AV (' + capAV + '). Excess origins queued.');
+        lines.push('Requested burst: ' + ctslpBurst + ' slices x $' + sliceUsd + ' = $' + requestedUsd);
+        lines.push('Cap_AV limit: $' + capAvUsd + ' (B3 lineage ceiling)');
+        lines.push('Accepted exposure: $' + acceptedUsd);
+        if (requestedUsd > capAvUsd) {
+            lines.push('HTTP 409 ERR_CTSLP_CAP_EXCEEDED: Requested $' + requestedUsd + ' exceeds Cap_AV $' + capAvUsd);
         } else {
             lines.push('STATUS: Within Cap_AV limit. No throttling.');
         }

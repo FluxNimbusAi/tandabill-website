@@ -1,8 +1,9 @@
 {
   "schema": "tanda-whitepaper-manifest/v2027.1",
   "version": "3.5",
-  "tanda_git_sha": "f26c242f9a8340b6b330284f38d106327f4e9564",
+  "tanda_git_sha": "3ab6a0ae524a81619929fc1645ff16db4241cce6",
   "gcf_state_root": "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679",
+  "historical_calibration_gcf_root": "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679",
   "chamber1_policy_hash": "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992",
   "proof_count": 46,
   "theorem_ids": [
@@ -29,28 +30,28 @@
       "sha256": "fc0410d3a1ebc398c6dab173edb937ff3ebc31ef5919ef95d809937d2968c192"
     },
     "llms-full.txt": {
-      "bytes": 110557,
-      "sha256": "16b619e4cf9fa8616739ac048bafdb2ee86ad75d633d714b8c85852015a9ab07"
+      "bytes": 119434,
+      "sha256": "9f80861406e8b978bde3a853ce2f729d7284bfb46fcf22eca3b8e509ad2676b0"
     },
     "well-known/kaizen-challenges.json": {
-      "bytes": 10343,
-      "sha256": "208795ed9ba618af45ffa1d4af543f6a684ac7d556e87f689d5dca172b078bb6"
+      "bytes": 10953,
+      "sha256": "ef4ae7580f77f688c02f9c0d85296bf193627a224272b0bba24f0600d7c6d9ad"
     },
     "whitepaper/index.html": {
-      "bytes": 296107,
-      "sha256": "df22acdf0a779b740d36c215ddfc7dee8d255fb56d523ff08815c6b99074a511"
+      "bytes": 339736,
+      "sha256": "aafea794a62bb82d6709e19ad49e2118859ae4d0656d6656891a5cec93b3a6e8"
     },
     "whitepaper/pot_poc_v54_vectors.json": {
       "bytes": 17630,
       "sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37"
     },
     "whitepaper/verify_whitepaper_theorems.py": {
-      "bytes": 132526,
-      "sha256": "45f2f09e8961663862c861566c8b1f82cb971e4f9be409296d83e81523ecdf0c"
+      "bytes": 132784,
+      "sha256": "58f0cb6e812921187104696d152130406ee5bc5b56e040ea26632701ca2bcc85"
     },
     "whitepaper/wp_golden_vectors.json": {
-      "bytes": 28654,
-      "sha256": "7f4e779e457c0b823a638b7052ef589a8c75eaa162da40d992805246bde5c357"
+      "bytes": 28911,
+      "sha256": "4d951163f6fac0a724f20a35d4baa1299181625527e2e696e471b8051b4c9a75"
     }
   }
 }
