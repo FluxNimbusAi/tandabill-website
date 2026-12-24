@@ -614,3 +614,7 @@ input:not([type="checkbox"]) {
     gap: 8px;
   }
 }
+
+.containment-bar nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.containment-bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: #94A3B8; text-decoration: none; border-radius: 10px; }
+.containment-bar nav a:hover { color: #F1F5F9; background: rgba(255,255,255,.08); text-decoration: none; }

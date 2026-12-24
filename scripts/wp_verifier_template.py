@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone stdlib theorem verifier for TANDA WhitePaper v3.4 (46 stdlib proofs across T1 to T16).
+"""Standalone stdlib theorem verifier for $TANDA Whitepaper v3.5 (46 stdlib proofs across T1 to T16).
 
 Zero pip dependencies, zero network calls. Runs identically from disk or via:
   curl -fsSL https://tandabill.world/whitepaper/verify_whitepaper_theorems.py | python3

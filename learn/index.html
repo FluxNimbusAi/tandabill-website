@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.5 | tandabill.world</title>
-<meta name="description" content="Deep-dive companion guide to TandaSave x Morpho ERC-4626 reserve vault mechanics, Merkl incentives, TandaNomics v3.5 (40/35/25), and FAQ archive.">
+<meta name="description" content="Deep-dive companion guide to TandaSave x Morpho ERC-4626 reserve vault mechanics, Merkl incentives, TandaNomics v3.5 (60/15/25 Active-PoC), and FAQ archive.">
 <meta property="og:title" content="TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.5">
 <meta property="og:description" content="Non-custodial Morpho Re7 USDC &amp; WLD reserve architecture, TandaNomics v3.5 off-chain recognition, and World Chain 480 FAQ archive.">
 <meta property="og:url" content="https://tandabill.world/learn/">
@@ -59,15 +59,7 @@ footer.sig{margin-top:40px;padding-top:20px;border-top:1px solid var(--v3-hair);
 footer.sig a{color:var(--v3-zima)}
 @media(forced-colors:active){.v3-card,.btn-pink,.navy-pill{border:1px solid ButtonText}}
 </style>
-<meta property="og:type" content="website">
-<meta property="og:title" content="TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.5 | tandabill.world">
-<meta property="og:description" content="Deep-dive companion guide to TandaSave x Morpho ERC-4626 reserve vault mechanics, Merkl incentives, TandaNomics v3.5 (40/35/25), and FAQ archive.">
-<meta property="og:url" content="https://app.tandabill.world/learn/">
-<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.5">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.5 | tandabill.world">
-<meta name="twitter:description" content="Deep-dive companion guide to TandaSave x Morpho ERC-4626 reserve vault mechanics, Merkl incentives, TandaNomics v3.5 (40/35/25), and FAQ archive.">
-<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.5">
+
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -78,16 +70,16 @@ footer.sig a{color:var(--v3-zima)}
     <span>Tanda<b>Bill</b></span>
   </a>
   <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
-  <nav><a href="/">Overview</a>
+  <nav class="top" id="site-menu" popover aria-label="Primary"><a href="/">Overview</a>
 <a href="/trust/">Trust Scanner</a>
 <a href="/invite/">Split &amp; Invite</a>
 <a href="/whitepaper/">Whitepaper</a>
-<a href="/support/">Developers &amp; Support</a></nav>
+<a href="/support/" aria-current="page">Developers &amp; Support</a></nav>
 </header>
-<nav class="dev-subnav" aria-label="Developers and support sections" style="min-height:44px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:6px 16px;background:#0F141F;border-bottom:1px solid rgba(255,255,255,.08);">
+<nav class="dev-subnav" aria-label="Developers and support sections" style="min-height:44px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:6px 16px;background:#0F141F;border-bottom:1px solid rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:12px;margin-top:8px;">
 <a href="/support/" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">4-Lane Support</a>
 <a href="/proofs/" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">Chain-480 Proofs</a>
-<a href="/learn/" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">Vaults &amp; TandaNomics</a>
+<a href="/learn/" aria-current="page" style="text-decoration:none;color:#38BDF8;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid #38BDF8;">Vaults &amp; TandaNomics</a>
 <a href="/support/#smt-verifier" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">SMT Proof Verifier</a>
 <a href="https://fluxnimbusai.com/mcp" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">12-Tool MCP</a>
 </nav>
@@ -122,7 +114,7 @@ footer.sig a{color:var(--v3-zima)}
 
 <span class="overline" id="tandanomics">TandaNomics v3.5 · Glass-Box Recognition Constitution</span>
 <section class="v3-card" data-testid="companion-tandanomics-guide">
-  <h2>40% / 35% / 25% Effort-Fair PoC Recognition</h2>
+  <h2>60% / 15% / 25% Effort-Fair PoC Recognition</h2>
   <p class="meta">Phase 1 tracks off-chain Proof-of-Contribution recognition only. Consumer bill checkout remains strictly $0.00 (USDC and WLD only, zero $TANDA at checkout).</p>
   <div class="split-grid">
     <div class="v3-row" style="border-top:0;padding-top:0"><div class="pillar-pct">40%</div><h3>Kaizen Contributions</h3><p class="meta">Verified bug fixes, security disclosures, UX improvements, and audited PRs.</p></div>
@@ -137,7 +129,7 @@ footer.sig a{color:var(--v3-zima)}
 </section>
 
 <span class="overline">FAQ Archive · Security &amp; Recovery</span>
-<section class="v3-card">
+<section class="v3-card" id="faq">
   <h2>Frequently Asked Questions</h2>
   <details class="v3-row" open><summary>Does TandaBill ever hold custody of my group bill?</summary><p>No. Every bill deploys its own isolated EIP-1167 lockbox clone on World Chain (480). Funds release only after every seat confirms, or open for 100% permissionless self-rescue past 72 hours.</p></details>
   <details class="v3-row"><summary>Can anyone pay to boost their TandaHBS score?</summary><p>No. TandaHBS has zero paywalls and zero paid boosts. $TANDA never buys standing and never enters checkout.</p></details>

@@ -1,5 +1,5 @@
 /**
- * Wave DM-10: Scroll-Spy Table of Contents for $TANDA WhitePaper v3.5
+ * Wave DM-10: Scroll-Spy Table of Contents for $TANDA Whitepaper v3.5
  * Implements IntersectionObserver-based active section tracking with passive scroll progress bar.
  * Spec Sections 3.2 & 3.4 : Responsive Two-Column Shell + Formula Callout Cards
  */
@@ -200,7 +200,7 @@ function initScrollSpyToc() {
           return;
         }
         
-        // Smooth scroll to workbench - guard against missing scrollIntoView
+        // Smooth scroll to workbench, guard against missing scrollIntoView
         if (typeof workbenchSection.scrollIntoView === 'function') {
           workbenchSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
@@ -216,7 +216,7 @@ function initScrollSpyToc() {
             window.__WP2027_LAB[presetId]();
           }
           
-          // Update hash without jumping - guard against missing history API
+          // Update hash without jumping, guard against missing history API
           if (window.history && typeof window.history.pushState === 'function') {
             window.history.pushState(null, null, `#${presetId}`);
           } else {
@@ -227,16 +227,278 @@ function initScrollSpyToc() {
     });
   }
   
-  // Run initialization when DOM is ready - guard against missing document.readyState
+
+  // =========================================================================
+  // Wave DM-10R Rev B: 4 Persona Reader Lens switching
+  // =========================================================================
+  const LENS_VALID = ['all', 'human', 'builder', 'academic'];
+
+  function getLensFromUrl() {
+    if (typeof window === 'undefined' || typeof window.location === 'undefined') return 'all';
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var lens = params.get('lens');
+      if (lens && LENS_VALID.indexOf(lens) >= 0) return lens;
+    } catch (_e) {}
+    return 'all';
+  }
+
+  function applyReaderLens(lens) {
+    if (!document || !document.querySelector) return;
+    var main = document.querySelector('main');
+    if (main) main.setAttribute('data-reader-lens', lens);
+
+    // Update aria-pressed on lens buttons
+    document.querySelectorAll('[data-set-lens]').forEach(function(btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lens') === lens ? 'true' : 'false');
+    });
+
+    // Update status text from I18N if available
+    var statusEl = document.getElementById('wp35-lens-status');
+    if (statusEl && typeof I18N !== 'undefined' && I18N['lens_note_' + lens]) {
+      statusEl.textContent = I18N['lens_note_' + lens];
+    }
+
+    // Auto-open/close proof folds based on lens
+    var proofFolds = document.querySelectorAll('.wp35-proof-fold');
+    proofFolds.forEach(function(det) {
+      if (lens === 'academic') {
+        det.open = true;
+      } else if (lens === 'human') {
+        det.open = false;
+      }
+    });
+
+    // Sync URL without page reload
+    if (typeof window !== 'undefined' && window.history && typeof window.history.replaceState === 'function') {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        params.set('lens', lens);
+        window.history.replaceState(null, '', '?' + params.toString() + window.location.hash);
+      } catch (_e) {}
+    }
+  }
+
+  function setupReaderLensSwitcher() {
+    if (!document || !document.querySelectorAll) return;
+    var lensButtons = document.querySelectorAll('[data-set-lens]');
+    lensButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var lens = btn.getAttribute('data-set-lens');
+        if (lens && LENS_VALID.indexOf(lens) >= 0) {
+          applyReaderLens(lens);
+        }
+      });
+    });
+    // Apply initial lens from URL
+    applyReaderLens(getLensFromUrl());
+  }
+
+  // =========================================================================
+  // Wave DM-10R Rev B: Deep Link and Verify Live auto expand
+  // =========================================================================
+  function openAncestorDetails(el) {
+    var node = el;
+    while (node && node !== document.body) {
+      if (node.tagName === 'DETAILS') {
+        node.open = true;
+      }
+      node = node.parentElement;
+    }
+  }
+
+  function handleDeepLinkTarget(targetId) {
+    if (!document || !targetId) return;
+    var target = document.getElementById(targetId);
+    if (!target) return;
+
+    // If target is hidden by current lens, reset to "all"
+    var main = document.querySelector('main');
+    if (main && main.getAttribute('data-reader-lens') !== 'all') {
+      applyReaderLens('all');
+    }
+
+    // Open any ancestor <details> elements
+    openAncestorDetails(target);
+
+    // Smooth scroll to target
+    if (typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // If target is a theorem section (#T1..#T16), click corresponding tab
+    var theoremMatch = targetId.match(/^T(\d+)$/);
+    if (theoremMatch) {
+      var tNum = theoremMatch[1];
+      var tabBtn = document.getElementById('wp27-tab-T' + tNum);
+      if (tabBtn && typeof tabBtn.click === 'function') {
+        setTimeout(function() { tabBtn.click(); }, 50);
+      }
+    }
+  }
+
+  function setupDeepLinkHandling() {
+    if (!document || !window) return;
+
+    // Handle initial hash on load
+    if (window.location.hash) {
+      var initialId = window.location.hash.substring(1);
+      setTimeout(function() { handleDeepLinkTarget(initialId); }, 100);
+    }
+
+    // Handle hashchange events
+    window.addEventListener('hashchange', function() {
+      var id = window.location.hash.substring(1);
+      handleDeepLinkTarget(id);
+    });
+
+    // Handle [data-verify-preset] clicks for deep-linking
+    document.querySelectorAll('[data-verify-preset]').forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        var presetId = chip.getAttribute('data-verify-preset');
+        if (presetId) {
+          setTimeout(function() { handleDeepLinkTarget(presetId); }, 50);
+        }
+      });
+    });
+
+    // Handle [data-prefill-challenge] clicks
+    document.querySelectorAll('[data-prefill-challenge]').forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        var challengeId = chip.getAttribute('data-prefill-challenge');
+        if (challengeId) {
+          setTimeout(function() { handleDeepLinkTarget(challengeId); }, 50);
+        }
+      });
+    });
+  }
+
+  // =========================================================================
+  // Wave DM-10R Rev B: Utility Strip and Cite Drawer Handlers
+  // =========================================================================
+  function copyToClipboard(text) {
+    if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    // Fallback for older browsers / Node VM mocks
+    return Promise.reject(new Error('Clipboard API not available'));
+  }
+
+  function setupUtilityHandlers() {
+    if (!document || !document.querySelectorAll) return;
+
+    // [data-copy-verify-cmd]: copy exact curl+sha256sum+python3 command
+    document.querySelectorAll('[data-copy-verify-cmd]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var cmd = 'curl -fsSL -o verify_whitepaper_theorems.py https://tandabill.world/whitepaper/verify_whitepaper_theorems.py && sha256sum verify_whitepaper_theorems.py && python3 verify_whitepaper_theorems.py';
+        copyToClipboard(cmd).catch(function() {});
+      });
+    });
+
+    // [data-trigger-print]: trigger window.print()
+    document.querySelectorAll('[data-trigger-print]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        if (typeof window !== 'undefined' && typeof window.print === 'function') {
+          window.print();
+        }
+      });
+    });
+
+    // [data-toggle-cite]: toggle cite drawer
+    document.querySelectorAll('[data-toggle-cite]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var drawer = document.getElementById('wp35-cite-drawer');
+        if (drawer) {
+          if (drawer.tagName === 'DETAILS') {
+            drawer.open = !drawer.open;
+          } else {
+            drawer.classList.toggle('open');
+          }
+        }
+      });
+    });
+
+    // [data-copy-bibtex]: copy bibtex code block text
+    document.querySelectorAll('[data-copy-bibtex]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var codeEl = document.getElementById('wp35-bibtex-code');
+        if (codeEl && codeEl.textContent) {
+          copyToClipboard(codeEl.textContent).catch(function() {});
+        }
+      });
+    });
+
+    // [data-copy-sha]: copy attribute value
+    document.querySelectorAll('[data-copy-sha]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var sha = btn.getAttribute('data-copy-sha');
+        if (sha) {
+          copyToClipboard(sha).catch(function() {});
+        }
+      });
+    });
+  }
+
+  // =========================================================================
+  // Wave DM-10R Rev B: Print Hooks beforeprint afterprint
+  // =========================================================================
+  function setupPrintHooks() {
+    if (typeof window === 'undefined') return;
+
+    var savedStates = [];
+
+    window.addEventListener('beforeprint', function() {
+      savedStates = [];
+      document.querySelectorAll('details.wp35-proof-fold').forEach(function(det) {
+        savedStates.push({ el: det, wasOpen: det.open });
+        det.open = true;
+      });
+      var citeDrawer = document.getElementById('wp35-cite-drawer');
+      if (citeDrawer) {
+        if (citeDrawer.tagName === 'DETAILS') {
+          savedStates.push({ el: citeDrawer, wasOpen: citeDrawer.open });
+          citeDrawer.open = true;
+        } else {
+          savedStates.push({ el: citeDrawer, wasOpen: citeDrawer.classList.contains('open') });
+          citeDrawer.classList.add('open');
+        }
+      }
+    });
+
+    window.addEventListener('afterprint', function() {
+      savedStates.forEach(function(item) {
+        if (item.el.tagName === 'DETAILS') {
+          item.el.open = item.wasOpen;
+        } else {
+          if (item.wasOpen) {
+            item.el.classList.add('open');
+          } else {
+            item.el.classList.remove('open');
+          }
+        }
+      });
+      savedStates = [];
+    });
+  }
+
+  // Run initialization when DOM is ready, guard against missing document.readyState
   if (document && typeof document.readyState !== 'undefined') {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
         initialize();
         setupVerifyPresetHandlers();
+        setupReaderLensSwitcher();
+        setupDeepLinkHandling();
+        setupUtilityHandlers();
+        setupPrintHooks();
       });
     } else {
       initialize();
       setupVerifyPresetHandlers();
+      setupReaderLensSwitcher();
+      setupDeepLinkHandling();
+      setupUtilityHandlers();
+      setupPrintHooks();
     }
   } else {
     console.warn('ScrollSpy: Document readyState not available, skipping auto-initialization');

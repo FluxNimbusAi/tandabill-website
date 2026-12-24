@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic compiler for TANDA WhitePaper v3.5 (Unified Monograph & 2027 Edition).
+"""Deterministic compiler for TANDA Whitepaper v3.5 (Unified Monograph & 2027 Edition).
 
 Reads staged canonical sources:
   * scripts/wp_golden_vectors.json
@@ -47,7 +47,7 @@ OUT_HTML = ROOT / "whitepaper" / "index.html"
 OUT_LLMS_FULL = ROOT / "llms-full.txt"
 OUT_MANIFEST = ROOT / "whitepaper" / "manifest.sha256.json"
 
-TANDA_GIT_SHA = "f26c242f9a8340b6b330284f38d106327f4e9564"
+TANDA_GIT_SHA = "3ab6a0ae524a81619929fc1645ff16db4241cce6"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
 GCF_STATE_ROOT = "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679"
 CHAMBER1_POLICY_HASH = "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992"
@@ -262,7 +262,7 @@ def build_i18n_js() -> str:
             "id": "Dipersembahkan oleh FluxNimbusAi · Edisi Utama 2027"
         },
         "wp_title": {
-            "en": "$TANDA WhitePaper v3.5",
+            "en": "$TANDA Whitepaper v3.5",
             "es": "Documento tecnico $TANDA v3.5",
             "pt": "Documento tecnico $TANDA v3.5",
             "id": "Dokumen teknis $TANDA v3.5"
@@ -548,7 +548,7 @@ def build_quickstart_band(policy_hash: str, golden_vectors_sha256: str) -> str:
         '<span id="quickstart-band" data-testid="wp-quickstart-band" aria-hidden="true"></span>'
         '<span class="wp27-kicker">30-Second Dual-Audience Quickstart &amp; Verifier</span>'
         '<h2 id="h-quick">Verify Pre-Payment Trust in Under 200 ms</h2>'
-        '<p class="wp27-sub">Public Canonical Specification <code>Tanda_WhitePaper_v3.5</code> (2027 Go-To-Market Cornerstone Edition). Built deterministically from <code>FluxNimbusAi/tanda@'
+        '<p class="wp27-sub">Public Canonical Specification <code>Tanda_Whitepaper_v3.5</code> (2027 Go-To-Market Cornerstone Edition). Built deterministically from <code>FluxNimbusAi/tanda@'
         + esc(TANDA_GIT_SHORT)
         + '</code> with zero private weights and zero runtime dependencies.</p>'
         '<div class="wp27-well">'
@@ -641,7 +641,7 @@ def build_cornerstone_section(vectors: dict) -> str:
         (
             "T9",
             "104 Epoch Coupled Dynamic Equilibrium Conservation",
-            'uint256 conservation across TandaRiverVault + POLVault over 104 epochs with drift_wei == 0.',
+            'uint256 conservation across TandaRiverVaultV2 + POLVault104 over 104 epochs with drift_wei == 0.',
         ),
         (
             "T10",
@@ -655,7 +655,7 @@ def build_cornerstone_section(vectors: dict) -> str:
         ),
         (
             "T12",
-            "OCC 12 C.F.R. Part 15 Non-Custodial Trinity Lock",
+            "ERC-8004 Immunity &amp; OCC Part 15",
             'Identity drift detection, heartbeat age verification, and Gram determinant check ensuring strict non-custodial compliance.',
         ),
         (
@@ -682,9 +682,9 @@ def build_cornerstone_section(vectors: dict) -> str:
     rows = []
     for key, tag, desc in specs:
         rows.append(
-            f'<div class="wp27-row">'
+            f'<div class="wp27-row" data-theorem-id="{esc(key)}">'
             f'<span class="wp27-pill">{esc(key)} &middot; {tag}</span>'
-            f'<h3>{esc(t[key].get("name", tag))}</h3>'
+            f'<h3>{esc(html.unescape(t[key].get("name") or tag))}</h3>'
             f'<p class="wp27-sub" style="margin:0">{desc}</p>'
             f'</div>'
         )
@@ -1095,7 +1095,7 @@ def build_attack_tanda_live_section():
     return (
         '<section id="attack-tanda-live" class="wp27-band" data-testid="wp-attack-tanda-live">'
         '<span class="wp27-kicker">Stress Lab</span>'
-        '<h2 id="h-atl" data-i18n="atl_heading">Attack TANDA Live Stress Lab</h2>'
+        '<h2 id="h-atl" data-i18n="atl_heading">Attack $TANDA Live Stress Lab</h2>'
         '<p class="wp27-sub">Analytic correlation-matrix Gram determinant, ERC-8004 mutation quarantine, and CTSLP concurrent-origin burst cap.</p>'
         '<div class="wp27-controls">'
         '<label for="atl-rij">|r_ij| 3x3 Viete Cosine Gram (0.00..0.99): '
@@ -1124,7 +1124,7 @@ def build_two_phase_tanda_launch_section():
         '<p class="wp27-sub">Non-custodial, zero-passive-return settlement rails on World Chain 480.</p>'
         '<div class="wp27-grid">'
         '<div class="wp27-row"><span class="wp27-pill cyan" data-i18n="two_phase_p1_title">Phase-1 LIVE TODAY</span><h3>Off-Chain PoC Attribution & $0.00 Splits</h3><p class="wp27-sub" style="margin:0" data-i18n="two_phase_p1_body">Depth-256 path-compressed Sparse Merkle Tree with 0 PII bytes, $0.00 market value, aligned with OCC 12 C.F.R. Part 15 (Jan 18, 2027 GENIUS Act Final Rule). Everyday consumer bill splits use non-custodial smart contracts in USDC and WLD at $0.00 (0 bps) protocol fee.</p></div>'
-        '<div class="wp27-row"><span class="wp27-pill pink" data-i18n="two_phase_p2_title">Phase-2 TRAIN-2 PAUSED_NO_GO</span><h3>5 Objective Launch Gates</h3><p class="wp27-sub" style="margin:0" data-i18n="two_phase_p2_body">G1 independent Solidity/SMT audit with 0 Critical/High findings; G2 38/38 executable proofs green across 4 weekly epochs; G3 sustained 741 gross / 780 net-node paid x402 WLD calls per day; G4 post-Jan-18-2027 legal sign-off under OCC Part 15; G5 explicit Founder HUMAN_GATE authorization.</p></div>'
+        '<div class="wp27-row"><span class="wp27-pill pink" data-i18n="two_phase_p2_title">Phase-2 TRAIN-2 PAUSED_NO_GO</span><h3>5 Objective Launch Gates</h3><p class="wp27-sub" style="margin:0" data-i18n="two_phase_p2_body">G1 independent Solidity/SMT audit with 0 Critical/High findings; G2 46/46 executable proofs green across 4 weekly epochs; G3 sustained 741 gross / 780 net-node paid x402 WLD calls per day; G4 post-Jan-18-2027 legal sign-off under OCC Part 15; G5 explicit Founder HUMAN_GATE authorization.</p></div>'
         '</div>'
         '<div class="wp27-well">'
         '<div class="wp27-label">Gate G1 External Auditor Pack & x402 Quickstart</div>'
@@ -1146,7 +1146,7 @@ def build_two_phase_tanda_launch_section():
         '</div>'
         '</section>'
     )
-def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epochs_doc: dict) -> str:
+def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epochs_doc: dict, golden_md: str = "") -> str:
     vectors = json.loads(raw_vectors_bytes.decode("utf-8"))
     assert vectors.get("chamber1_policy_hash") == CHAMBER1_POLICY_HASH, "chamber1_policy_hash mismatch"
     assert vectors.get("gcf_state_root") == GCF_STATE_ROOT, "gcf_state_root mismatch"
@@ -1187,8 +1187,9 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
     finally:
         pathlib.Path(temp_path).unlink(missing_ok=True)
 
-    style_css = canon["style_css"] + wp27_extra_css()
-    sections_html = canon["sections_html"]
+    import wp2027_revb_css, wp2027_svgs, wp2027_revb_sections
+    style_css = canon["style_css"] + wp27_extra_css() + wp2027_revb_css.revb_extra_css()
+    sections_html = wp2027_revb_sections.post_upgrade_canon_html(canon["sections_html"], wp2027_svgs.revb_svg_hbs_pipeline())
 
     # Cowan 4+-1 primary navigation bar (exact 4 anchors)
     primary_toc_items = [
@@ -1214,6 +1215,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '<span class="wp27-pill cyan">46/46 Stdlib Proofs</span>'
         '<span class="wp27-pill pink">16 Falsification Bounties</span>'
         '</div>'
+        f'{wp2027_svgs.revb_svg_dual_pillar()}'
         '</section>'
     )
 
@@ -1249,7 +1251,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         ("#part-2-hbr-recovery-dignity", "HBR Recovery Dignity"),
         ("#part-2-attestation-v2", "Attestation V2"),
         ("#part-2-private-calibration-boundary", "Private Calibration Boundary"),
-        ("#part-3-tanda-proof-of-contribution", "Part III: Tanda Proof of Contribution"),
+        ("#part-3-tanda-proof-of-contribution", "Part III: $TANDA Proof of Contribution"),
         ("#poc-pool-evolution", "PoC Pool Evolution"),
         ("#sec-v53-appendix", "Appendix: v5.3 &amp; v5.4 PoT x PoC"),
         ("#part-4-verifier-workbench", "Part IV: Verifier Workbench"),
@@ -1258,6 +1260,9 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         ("#epoch-launch-explorer", "Epoch &amp; Launch-Gate Explorer"),
         ("#attack-tanda-live", "Attack $TANDA Live"),
         ("#two-phase-tanda-launch", "Two-Phase $TANDA Launch"),
+        ("#two-chamber-ip-seam", "Two-Chamber IP Seam"),
+        ("#master-notation-table", "14-Row Notation Table"),
+        ("#participation-ramp", "Participation Ramp"),
     ]
     sidebar_toc_html = "".join(f'<a href="{href}">{label}</a>' for href, label in sidebar_toc_items)
 
@@ -1269,23 +1274,23 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         "<head>\n"
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        "<title>$TANDA WhitePaper v3.5 (Unified Monograph & 2027 Edition) | tandabill.world</title>\n"
+        "<title>$TANDA Whitepaper v3.5 (Unified Monograph & 2027 Edition) | tandabill.world</title>\n"
         '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">\n'
         '<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">\n'
-        '<meta name="description" content="Canonical $TANDA WhitePaper v3.5 (Unified Monograph & 2027 Edition): $0.00 World Chain 480 bill splits in USDC and WLD, 12-tool MCP 1.1.0 pre-payment trust verification, 46/46 stdlib proofs across T1 to T16, interactive Falsification Lab, unified monograph integration, and safe-harbor Kaizen River attribution.">\n'
+        '<meta name="description" content="Canonical $TANDA Whitepaper v3.5 (Unified Monograph & 2027 Edition): $0.00 World Chain 480 bill splits in USDC and WLD, 12-tool MCP 1.1.0 pre-payment trust verification, 46/46 stdlib proofs across T1 to T16, interactive Falsification Lab, unified monograph integration, and safe-harbor Kaizen River attribution.">\n'
         '<meta property="og:type" content="article">\n'
-        '<meta property="og:title" content="$TANDA WhitePaper v3.5 (Unified Monograph & 2027 Edition) | tandabill.world">\n'
+        '<meta property="og:title" content="$TANDA Whitepaper v3.5 (Unified Monograph & 2027 Edition) | tandabill.world">\n'
         '<meta property="og:description" content="Verify 46/46 proofs locally in under 200 ms, stress-test T1 to T16 in the zero-backend Falsification Lab, inspect depth-256 Sparse Merkle epoch roots on World Chain 480, and explore unified monograph mathematical foundations.">\n'
         '<meta property="og:url" content="https://tandabill.world/whitepaper/">\n'
         '<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.5">\n'
         '<meta property="og:image:width" content="1824">\n'
         '<meta property="og:image:height" content="912">\n'
-        '<meta property="og:image:alt" content="$TANDA WhitePaper v3.5 (Unified Monograph & 2027 Edition)">\n'
+        '<meta property="og:image:alt" content="$TANDA Whitepaper v3.5 (Unified Monograph & 2027 Edition)">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
-        '<meta name="twitter:title" content="$TANDA WhitePaper v3.5 (Unified Monograph & 2027 Edition) | tandabill.world">\n'
+        '<meta name="twitter:title" content="$TANDA Whitepaper v3.5 (Unified Monograph & 2027 Edition) | tandabill.world">\n'
         '<meta name="twitter:description" content="Verify 46/46 proofs locally in under 200 ms, stress-test T1 to T16 in the zero-backend Falsification Lab, inspect depth-256 Sparse Merkle epoch roots on World Chain 480, and explore unified monograph mathematical foundations.">\n'
         '<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.5">\n'
-        '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"$TANDA WhitePaper v3.5 (Unified Monograph & 2027 Edition)","name":"$TANDA WhitePaper v3.5 (Unified Monograph & 2027 Edition)","version":"3.5","dateModified":"2026-12-24","url":"https://tandabill.world/whitepaper/","image":"https://app.tandabill.world/brand/og-banner-1824x912.png","description":"Canonical $TANDA WhitePaper v3.5 (Unified Monograph & 2027 Edition) covering $0.00 World Chain 480 bill splits in USDC and WLD, 12-tool MCP 1.1.0 pre-payment trust verification, 16 theorems T1 to T16 with 46/46 executable stdlib proofs, unified PoT x PoC v5.4 chain, unified monograph integration, and Phase-1 off-chain safe-harbor attribution.","author":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"},"publisher":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://tandabill.world/"},{"@type":"ListItem","position":2,"name":"Whitepaper v3.5","item":"https://tandabill.world/whitepaper/"}]},{"@type":"SoftwareSourceCode","name":"verify_whitepaper_theorems.py","description":"Standalone Python stdlib verifier for 46 executable proofs across T1 to T16","url":"https://tandabill.world/whitepaper/verify_whitepaper_theorems.py"}]}</script>\n'
+        '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["ScholarlyArticle","TechArticle"],"headline":"$TANDA Whitepaper v3.5 (Unified Monograph & 2027 Edition)","name":"$TANDA Whitepaper v3.5 (Unified Monograph & 2027 Edition)","version":"3.5","dateModified":"2026-12-24","url":"https://tandabill.world/whitepaper/","image":"https://app.tandabill.world/brand/og-banner-1824x912.png","description":"Canonical $TANDA Whitepaper v3.5 (Unified Monograph & 2027 Edition) covering $0.00 World Chain 480 bill splits in USDC and WLD, 12-tool MCP 1.1.0 pre-payment trust verification, 16 theorems T1 to T16 with 46/46 executable stdlib proofs, unified PoT x PoC v5.4 chain, unified monograph integration, and Phase-1 off-chain safe-harbor attribution.","author":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"},"publisher":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://tandabill.world/"},{"@type":"ListItem","position":2,"name":"Whitepaper v3.5","item":"https://tandabill.world/whitepaper/"}]},{"@type":"SoftwareSourceCode","name":"verify_whitepaper_theorems.py","description":"Standalone Python stdlib verifier for 46 executable proofs across T1 to T16","url":"https://tandabill.world/whitepaper/verify_whitepaper_theorems.py"}]}</script>\n'
         '<link rel="canonical" href="https://tandabill.world/whitepaper/">\n'
         '<link rel="alternate" hreflang="en" href="https://tandabill.world/whitepaper/?lang=en">\n'
         '<link rel="alternate" hreflang="es" href="https://tandabill.world/whitepaper/?lang=es">\n'
@@ -1293,12 +1298,12 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '<link rel="alternate" hreflang="id" href="https://tandabill.world/whitepaper/?lang=id">\n'
         '<link rel="alternate" hreflang="x-default" href="https://tandabill.world/whitepaper/">\n'
         '<link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">\n'
-        '<link rel="alternate" type="text/plain" href="/llms-full.txt" title="Tanda WhitePaper v3.5 Full Corpus">\n'
+        '<link rel="alternate" type="text/plain" href="/llms-full.txt" title="Tanda Whitepaper v3.5 Full Corpus">\n'
         '<link rel="icon" href="/favicon.ico" sizes="any">\n'
         f"<style>{style_css}</style>\n"
         "</head>\n"
         "<body>\n"
-        '<main id="main-content">\n'
+        '<main id="main-content" data-reader-lens="all">\n'
         '<a class="skip-link" href="#main-content">Skip to content</a>\n'
         f'{canon["header_html"]}\n'
         '<nav class="breadcrumb" aria-label="Breadcrumbs"><ol><li><a href="/" data-carry-lang>Overview</a></li><li><span aria-current="page">Whitepaper v3.5</span></li></ol></nav>\n'
@@ -1317,7 +1322,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '      <div class="wp35-progress-fill"></div>\n'
         '    </div>\n'
         '    <details class="wp35-mobile-toc">\n'
-        '      <summary>WhitePaper v3.5 Contents</summary>\n'
+        '      <summary>Whitepaper v3.5 Contents</summary>\n'
         '      <nav class="wp35-toc-list" aria-label="Mobile section navigation">\n'
         + sidebar_toc_html + '\n'
         '      </nav>\n'
@@ -1329,7 +1334,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '  <p class="wp27-sub" data-i18n="wp_locale_notice">Technical Parts I to III remain in canonical English.</p>\n'
         "<section>\n"
         '  <span class="prov-pill" data-i18n="wp_kicker">Brought to you by FluxNimbusAi &middot; 2027 Go-To-Market Cornerstone Edition</span>\n'
-        '  <h1 data-i18n="wp_title">$TANDA <span>WhitePaper v3.5</span></h1>\n'
+        '  <h1 data-i18n="wp_title">$TANDA <span>Whitepaper v3.5</span></h1>\n'
         '  <div class="wp27-pill" data-i18n="wp_proof_badge">16 Theorems (T1 to T16) &middot; 46/46 Executable Stdlib Proofs</div>\n'
         '  <p class="lead" data-i18n="wp_lead">2027 Go-To-Market Cornerstone Edition pairing live $0.00 World Chain 480 Dollar Checkout and 12-tool MCP 1.1.0 agent verification with 46/46 stdlib numerical proofs across T1 to T16, an interactive Falsification Lab, and paused Phase-2 contracts (<code>TRAIN-2 PAUSED_NO_GO</code>, $0 market value today).</p>\n'
         '  <div class="phase-bar" aria-label="Protocol phase status"><span class="phase-pill" data-i18n="wp_phase1_pill" data-phase1-status>Phase-1 PoC River Ledger: ACTIVE (Off-Chain)</span><span class="phase-pill paused" data-i18n="wp_phase2_pill" data-phase2-status>Phase-2 On-Chain Vault: PAUSED_NO_GO</span></div>\n'
@@ -1338,6 +1343,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '    <a class="hc hc2" href="#falsification-lab" data-i18n="wp_cta_lab">Open Falsification Lab</a>\n'
         '    \n'
         "  </div>\n"
+        f'{wp2027_revb_sections.revb_header_controls_html(TANDA_GIT_SHA, CHAMBER1_POLICY_HASH)}\n'
         f'  <nav class="toc" aria-label="Primary sections">{toc_html}</nav>\n'
         f'  \n'
         "</section>\n"
@@ -1345,6 +1351,12 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         f"{mental_model_hero}\n"
         f"{sections_html}\n"
         f"{build_v53_appendix_section(epochs_doc)}\n"
+        f'{wp2027_revb_sections.revb_two_chamber_and_notation_html(golden_md)}\n'
+        f'{wp2027_svgs.revb_svg_conservation()}\n'
+        f'{wp2027_revb_sections.revb_formula_cards_html()}\n'
+        f'{wp2027_svgs.revb_svg_zk_smt_ruler()}\n'
+        f'{wp2027_revb_sections.revb_theorem_anchors_html()}\n'
+        f'{wp2027_revb_sections.revb_participation_ramp_html()}\n'
         '<section id="part-4-verifier-workbench">\n'
         f"{build_quickstart_band(policy_hash, golden_vectors_sha256)}\n"
         f"{build_cornerstone_section(vectors)}\n"
@@ -1370,8 +1382,9 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
     assert page.count("<script>") == 1, f"Expected exactly 1 <script> tag, got {page.count('<script>')}"
     assert "\u2014" not in page and "\u2013" not in page, "Law S0 violation: Unicode dash in whitepaper HTML"
     assert "$WLD" not in page, "SSOT violation: $WLD in whitepaper HTML"
-    ids = re.findall(r'\bid="([^"]+)"', page)
+    ids = re.findall(r'(?<![-\w])id="([^"]+)"', page)
     assert len(ids) == len(set(ids)), f"Duplicate DOM IDs: {[x for x in ids if ids.count(x) > 1]}"
+    wp2027_revb_sections.assert_revb_invariants(page)
     return page
 
 
@@ -1408,6 +1421,7 @@ def build_manifest(files: dict[str, bytes]) -> str:
         "version": "3.5",
         "tanda_git_sha": TANDA_GIT_SHA,
         "gcf_state_root": GCF_STATE_ROOT,
+    "historical_calibration_gcf_root": GCF_STATE_ROOT,
         "chamber1_policy_hash": CHAMBER1_POLICY_HASH,
         "proof_count": 46,
         "theorem_ids": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16"],
@@ -1440,7 +1454,7 @@ def main() -> int:
 
     verifier_out = build_standalone_verifier(raw_vectors_text, raw_epochs_text)
     epochs_doc = json.loads(raw_epochs_text)
-    html_out = build_html(raw_vectors_bytes, challenges_doc, canon, epochs_doc)
+    html_out = build_html(raw_vectors_bytes, challenges_doc, canon, epochs_doc, golden_md=golden_md)
     llms_out = build_llms_full(golden_md, raw_vectors_text, raw_challenges_text, raw_epochs_text)
 
     manifest_out = build_manifest({

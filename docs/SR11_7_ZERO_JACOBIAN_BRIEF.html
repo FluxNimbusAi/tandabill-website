@@ -24,7 +24,7 @@ th, td { border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.6rem; text-align:
 th { background: rgba(56, 189, 248, 0.1); color: var(--cyan); font-weight: 600; }
 a { color: var(--cyan); text-decoration: none; border-bottom: 1px dotted var(--cyan); overflow-wrap: anywhere; word-break: break-word; }
 a:hover { border-bottom-style: solid; }
-.badge { display: inline-block; background: var(--pink); color: white; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8em; font-weight: 600; margin-left: 0.5rem; }
+.badge { display: inline-block; background: var(--pink); color: #070A10; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8em; font-weight: 600; margin-left: 0.5rem; }
 .footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(56, 189, 248, 0.2); color: var(--muted); font-size: 0.85em; overflow-wrap: anywhere; word-break: break-word; }
 @media (max-width: 600px) { body { padding: 1rem; } }
 </style>
@@ -32,14 +32,14 @@ a:hover { border-bottom-style: solid; }
 <body>
 
 <h1>SR 11-7 Zero-Jacobian MRM Brief <span class="badge">Engineering Audit Aid</span></h1>
-<p style="color: var(--muted); margin-bottom: 1.5rem;">Federal Reserve SR 11-7-style Model Risk Management analysis for FluxNimbusAi $TANDA settlement rails. This document is an engineering audit aid, not legal advice.</p>
+<p style="color: var(--muted); margin-bottom: 1.5rem;">Federal Reserve SR 11-7-style Model Risk Management analysis for live TandaBill non-custodial settlement rails (TandaRouter / TandaBillV2 on World Chain 480) and paused Phase-2 $TANDA Active-PoC (TRAIN-2 PAUSED_NO_GO). This document is an engineering audit aid, not legal advice.</p>
 
 <div class="disclaimer">
 <strong>Disclaimer:</strong> This brief provides technical model risk mapping for internal engineering review and external auditor reference. It does not constitute legal counsel, regulatory compliance certification, or investment advice. All regulatory interpretations should be validated by qualified counsel under OCC 12 C.F.R. Part 15 (GENIUS Act Final Rule, Jan 18, 2027).
 </div>
 
 <h2>1. Zero-Jacobian Property: Eight Partial Derivatives</h2>
-<p>The $TANDA non-custodial settlement contract exhibits a zero-Jacobian structure across four critical state variables. This ensures that no single parameter can unilaterally alter fund custody or fee extraction without triggering multi-signature consensus.</p>
+<p>The TandaBill non-custodial settlement stack (orthogonal to paused Phase-2 $TANDA Active-PoC) exhibits a zero-Jacobian structure across four critical state variables. This ensures that no single parameter can unilaterally alter fund custody or fee extraction because TandaRouter and TandaBillV2 contain zero admin or multisig custody or fee override selectors.</p>
 
 <div class="table-wrap">
 <table>
@@ -56,10 +56,10 @@ a:hover { border-bottom-style: solid; }
 <table>
 <thead>
 <tr><th>Partial Derivative</th><th>State Variable</th><th>Value</th><th>Rationale</th></tr>
-<tr><td><code>d(PoT)/d(Balance)</code></td><td>Proof-of-Transfer balance input</td><td>0</td><td>Transfer settlement is independent of wallet balance state; no feedback loop exists.</td></tr>
+<tr><td><code>d(PoT)/d(Balance)</code></td><td>Proof of Trust (TandaHBS behavioral standing) vs wallet balance</td><td>0</td><td>Transfer settlement is independent of wallet balance state; no feedback loop exists.</td></tr>
 <tr><td><code>d(HBS)/d(Tip)</code></td><td>HBS score vs tip amount</td><td>0</td><td>Standing score updates are decoupled from tip magnitude; tipping cannot inflate reputation.</td></tr>
 <tr><td><code>d(TANDA)/d(Tip)</code></td><td>$TANDA supply vs tip volume</td><td>0</td><td>Token issuance is fixed by schedule; tips do not mint or burn supply.</td></tr>
-<tr><td><code>d(PoC)/d(Band)</code></td><td>Proof-of-Custody vs bandwidth</td><td>0</td><td>Custody attestation does not vary with network throughput; no degradation path under load.</td></tr>
+<tr><td><code>d(PoC)/d(Band)</code></td><td>Active Proof of Contribution ($TANDA attribution) vs TandaHBS Spend Comfort Standing Band (B1 to B5)</td><td>0</td><td>Active-PoC work attribution does not vary with Spend Comfort band; trust bands buy zero token multipliers.</td></tr>
 </table>
 </div>
 
@@ -99,5 +99,6 @@ a:hover { border-bottom-style: solid; }
 Aligned with OCC 12 C.F.R. Part 15 (GENIUS Act Final Rule, Jan 18, 2027) and Federal Reserve SR 11-7 Model Risk Management standards.</p>
 </div>
 
+<p><a href="/whitepaper/#part-4-verifier-workbench">Back to Whitepaper v3.5 Part IV Verifier Workbench</a></p>
 </body>
 </html>
