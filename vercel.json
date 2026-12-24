@@ -11,6 +11,11 @@
       ],
       "destination": "https://tandabill.world/:path*",
       "permanent": true
+    },
+    {
+      "source": "/whitepaper",
+      "destination": "/whitepaper/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -363,11 +368,44 @@
       ]
     },
     {
-      "source": "/whitepaper(.*)",
+      "source": "/whitepaper/(.*)",
       "headers": [
         {
-          "key": "Vary",
-          "value": "Accept"
+          "key": "Cache-Control",
+          "value": "public, s-maxage=3600, stale-while-revalidate=86400"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Link",
+          "value": "<https://tandabill.world/llms-full.txt>; rel=\"describedby\", <https://tandabill.world/whitepaper/manifest.sha256.json>; rel=\"alternate\"; type=\"application/json\""
+        }
+      ]
+    },
+    {
+      "source": "/whitepaper/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, s-maxage=3600, stale-while-revalidate=86400"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Link",
+          "value": "<https://tandabill.world/llms-full.txt>; rel=\"describedby\", <https://tandabill.world/whitepaper/manifest.sha256.json>; rel=\"alternate\"; type=\"application/json\""
         }
       ]
     },

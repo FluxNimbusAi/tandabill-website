@@ -147,7 +147,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   <section class="card" aria-labelledby="h-mcp">
     <h2 id="h-mcp">3. Autonomous A2A Agent Intake (MCP JSON-RPC)</h2>
     <p>AI agents can submit KZN envelopes directly via <code>tandabill_submit_feedback</code> on <code>https://fluxnimbusai.com/mcp</code> or <code>https://tandabill.world/mcp</code> (zero API key required).</p>
-    <pre><code>curl -sS -X POST https://tandabill.world/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"tandabill_submit_feedback","arguments":{"lane":"KZN","title":"Agent math verification","summary":"Verified <span data-live-proof-count>12 Theorems / 38 Proofs</span> on Chain 480."}}}'</code></pre>
+    <pre><code>curl -sS -X POST https://tandabill.world/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"tandabill_submit_feedback","arguments":{"lane":"KZN","title":"Agent math verification","summary":"Verified <span data-live-proof-count>16 Theorems / 46 Proofs</span> on Chain 480."}}}'</code></pre>
     <p style="margin-top:.75rem">Fallback verified email inboxes: <code>tandabill-support@agentmail.to</code> (user support and rescue) and <code>tandabill@agentmail.to</code> (general and advisory). Phase-1 PoC records carry $0.00 market value today (TRAIN-2 PAUSED_NO_GO).</p>
   </section>
 
@@ -184,7 +184,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Proofs",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Select page language",
-      sup_kicker: "Mandate II \u00b7 Fail-Closed 5-Stage Intake \u00b7 12 Theorems / 38 Proofs",
+      sup_kicker: "Mandate II \u00b7 Fail-Closed 5-Stage Intake \u00b7 16 Theorems / 46 Proofs",
       sup_h1: "Support, 72h Self-Rescue & Kaizen Intake",
       sup_lead: "Every submission passes through our deterministic Gate-0 airlock, receives a SHA-256 receipt ID, and routes into one of four SLA lanes. Zero unscreened payloads reach autonomous agents, and zero PII is stored on-chain or in Git.",
       p0_tag: "P0 \u00b7 <1h SLA",
@@ -222,7 +222,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Pruebas",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Seleccionar idioma de la pagina",
-      sup_kicker: "Mandato II \u00b7 Recepcion Segura de 5 Etapas \u00b7 12 Teoremas / 38 Pruebas",
+      sup_kicker: "Mandato II \u00b7 Recepcion Segura de 5 Etapas \u00b7 16 Teoremas / 46 Pruebas",
       sup_h1: "Soporte, 72h Autorescate y Envio Kaizen",
       sup_lead: "Cada envio pasa por nuestra esclusa determinista Gate-0, recibe un identificador de recibo SHA-256 y se enruta a uno de cuatro carriles SLA. Ningun texto sin filtrar llega a agentes autonomos y cero datos personales se guardan en cadena o en Git.",
       p0_tag: "P0 \u00b7 SLA <1h",
@@ -260,7 +260,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Provas",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Selecionar idioma da pagina",
-      sup_kicker: "Mandato II \u00b7 Recebimento Seguro de 5 Etapas \u00b7 12 Teoremas / 38 Provas",
+      sup_kicker: "Mandato II \u00b7 Recebimento Seguro de 5 Etapas \u00b7 16 Teoremas / 46 Provas",
       sup_h1: "Suporte, Autorresgate 72h e Envio Kaizen",
       sup_lead: "Cada envio passa pela nossa barreira deterministica Gate-0, recebe um recibo SHA-256 e segue para uma de quatro faixas SLA. Nenhum conteudo sem triagem chega a agentes autonomos e zero dados pessoais ficam na cadeia ou no Git.",
       p0_tag: "P0 \u00b7 SLA <1h",
@@ -298,7 +298,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Bukti",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Pilih bahasa halaman",
-      sup_kicker: "Mandat II \u00b7 Penerimaan Aman 5 Tahap \u00b7 12 Teorema / 38 Bukti",
+      sup_kicker: "Mandat II \u00b7 Penerimaan Aman 5 Tahap \u00b7 16 Teorema / 46 Bukti",
       sup_h1: "Bantuan, Pemulihan 72 Jam & Masukan Kaizen",
       sup_lead: "Setiap kiriman melewati saringan deterministik Gate-0, menerima tanda terima SHA-256, dan diarahkan ke salah satu dari empat jalur SLA. Tidak ada muatan tanpa saring yang menyentuh agen otonom, dan nol data pribadi disimpan on-chain atau di Git.",
       p0_tag: "P0 \u00b7 SLA <1j",
@@ -334,6 +334,118 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 
   var LANGS = ["en","es","pt","id"];
   var currentLang = "en";
+
+  // Pure-JS Keccak-256 (Ethereum, 0x01 pad) via BigInt lanes. No external deps.
+  var _KECCAK_RC = [
+    0x0000000000000001n, 0x0000000000008082n, 0x800000000000808An, 0x8000000080008000n,
+    0x000000000000808Bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
+    0x000000000000008An, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000An,
+    0x000000008000808Bn, 0x800000000000008Bn, 0x8000000000008089n, 0x8000000000008003n,
+    0x8000000000008002n, 0x8000000000000080n, 0x000000000000800An, 0x800000008000000An,
+    0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n
+  ];
+  var _KECCAK_ROT = [
+    [0, 36, 3, 41, 18],
+    [1, 44, 10, 45, 2],
+    [62, 6, 43, 15, 61],
+    [28, 55, 25, 21, 56],
+    [27, 20, 39, 8, 14]
+  ];
+  var _M64 = (1n << 64n) - 1n;
+
+  function _keccakRol(x, n){
+    n = n % 64n;
+    if(n === 0n) return x & _M64;
+    return ((x << n) | (x >> (64n - n))) & _M64;
+  }
+
+  function _keccakF(a){
+    for(var rnd = 0; rnd < 24; rnd++){
+      var c = new Array(5);
+      for(var x = 0; x < 5; x++) c[x] = a[x][0] ^ a[x][1] ^ a[x][2] ^ a[x][3] ^ a[x][4];
+      var d = new Array(5);
+      for(x = 0; x < 5; x++) d[x] = c[(x + 4) % 5] ^ _keccakRol(c[(x + 1) % 5], 1n);
+      for(x = 0; x < 5; x++){
+        for(var y = 0; y < 5; y++) a[x][y] ^= d[x];
+      }
+      var b = [[0n,0n,0n,0n,0n],[0n,0n,0n,0n,0n],[0n,0n,0n,0n,0n],[0n,0n,0n,0n,0n],[0n,0n,0n,0n,0n]];
+      for(x = 0; x < 5; x++){
+        for(y = 0; y < 5; y++) b[y][(2 * x + 3 * y) % 5] = _keccakRol(a[x][y], BigInt(_KECCAK_ROT[x][y]));
+      }
+      for(x = 0; x < 5; x++){
+        for(y = 0; y < 5; y++){
+          a[x][y] = b[x][y] ^ ((~b[(x + 1) % 5][y] & _M64) & b[(x + 2) % 5][y]);
+        }
+      }
+      a[0][0] ^= _KECCAK_RC[rnd];
+    }
+  }
+
+  function keccak256(bytes){
+    var rate = 136;
+    var st = [[0n,0n,0n,0n,0n],[0n,0n,0n,0n,0n],[0n,0n,0n,0n,0n],[0n,0n,0n,0n,0n],[0n,0n,0n,0n,0n]];
+    var padded = new Uint8Array(bytes);
+    var padLen = rate - (padded.length % rate);
+    if(padLen === 0) padLen = rate;
+    var full = new Uint8Array(padded.length + padLen);
+    full.set(padded, 0);
+    full[padded.length] = 0x01;
+    full[full.length - 1] |= 0x80;
+    for(var off = 0; off < full.length; off += rate){
+      for(var i = 0; i < rate / 8; i++){
+        var lane = 0n;
+        for(var j = 7; j >= 0; j--) lane = (lane << 8n) | BigInt(full[off + i * 8 + j]);
+        st[i % 5][Math.floor(i / 5)] ^= lane;
+      }
+      _keccakF(st);
+    }
+    var out = [];
+    for(i = 0; i < rate / 8 && out.length < 32; i++){
+      var v = st[i % 5][Math.floor(i / 5)];
+      for(j = 0; j < 8 && out.length < 32; j++) out.push(Number((v >> BigInt(8 * j)) & 0xFFn));
+    }
+    return out;
+  }
+
+  function keccak256Hex(bytes){
+    var h = keccak256(bytes);
+    var s = "";
+    for(var i = 0; i < h.length; i++) s += ("0" + h[i].toString(16)).slice(-2);
+    return "0x" + s;
+  }
+
+  function bytesToHex(b){
+    var s = "";
+    for(var i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2);
+    return s;
+  }
+
+  // claim_v2 commitment (83B preimage): prefix || uint16 version || uint64 chainId || uint32 epochId || bytes20 claimer || salt32
+  function deriveClaimCommitmentV2(epochId, claimerHex, salt32){
+    var pre = new Uint8Array(83);
+    var prefix = "TANDAPOC_CLAIM_V2";
+    for(var i = 0; i < prefix.length; i++) pre[i] = prefix.charCodeAt(i);
+    pre[17] = 0x00; pre[18] = 0x01; // uint16 version = 1 (big-endian) at offset 17-18
+    var chainId = 480n;
+    for(i = 0; i < 8; i++) pre[19 + i] = Number((chainId >> BigInt(8 * (7 - i))) & 0xFFn); // uint64 BE at 19-26
+    var ep = BigInt(epochId >>> 0);
+    for(i = 0; i < 4; i++) pre[27 + i] = Number((ep >> BigInt(8 * (3 - i))) & 0xFFn); // uint32 BE at 27-30
+    var claimer = new Uint8Array(claimHexToBytes(claimerHex, 20));
+    pre.set(claimer, 31); // bytes20 at offset 31-50
+    pre.set(salt32, 51); // bytes32 at offset 51-82
+    return keccak256Hex(pre);
+  }
+
+  function claimHexToBytes(hex, len){
+    hex = (hex || "").replace(/^0x/i, "");
+    var out = new Uint8Array(len);
+    if(!hex) return out;
+    for(var i = 0; i < len; i++){
+      var byte = parseInt(hex.substr(i * 2, 2), 16);
+      out[i] = isNaN(byte) ? 0 : byte;
+    }
+    return out;
+  }
 
   function resolveLang(){
     try{
@@ -439,6 +551,34 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       evidence: (document.getElementById("f-evidence").value || "").trim(),
       summary: (document.getElementById("f-summary").value || "").trim()
     };
+
+    // P2/KZN lane: client-side ZK claim commitment. salt32 is generated locally
+    // and NEVER transmitted to the server; only the keccak256 commitment leaves.
+    var claimKitBlobUrl = null;
+    if(apiLane === "KZN"){
+      try{
+        var salt32 = new Uint8Array(32);
+        crypto.getRandomValues(salt32);
+        var epochId = 7; // Active-PoC epoch window (Chain-480 POLVault104)
+        var handle = (document.getElementById("f-handle").value || "").trim();
+        var claimerHex = /^0x[0-9a-fA-F]{40}$/.test(handle) ? handle : ("0x" + "00".repeat(20));
+        var commitment = deriveClaimCommitmentV2(epochId, claimerHex, salt32);
+        payload.claim_commitment_version = "v2";
+        payload.claim_commitment = commitment; // Already 0x+64 hex from deriveClaimCommitmentV2
+
+        var kit = {
+          schema: "tandapoc-claim-kit/v2",
+          claim_commitment: commitment, // Already hashed
+          claimer_placeholder: claimerHex,
+          salt32_hex: bytesToHex(salt32),
+          epoch_id: epochId,
+          receipt_sha256: "",
+          note: "Keep locally; never send salt32 to intake."
+        };
+        // Kit will be built after res.ok with receipt_sha256
+      }catch(_kitErr){ /* commitment optional; submission still proceeds */ }
+    }
+
     box.className = "receipt show";
     st.textContent = "Screening through Gate-0 airlock...";
     pre.textContent = "";
@@ -449,6 +589,34 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       st.textContent = res.ok ? ("Accepted (" + (data.triage_lane || apiLane) + " SLA: " + (data.sla_target || "logged") + ")") : ("Rejected HTTP " + res.status + ": " + (data.error || "invalid payload"));
       pre.textContent = JSON.stringify(data, null, 2);
       if(res.ok && data.claim_secret) sw.style.display = "block";
+      if(res.ok){
+        // Build claim kit with receipt_sha256 from response
+        var kitData = {
+          schema: "tandapoc-claim-kit/v2",
+          claim_commitment: payload.claim_commitment,
+          claimer_placeholder: claimerHex,
+          salt32_hex: bytesToHex(salt32),
+          epoch_id: epochId,
+          receipt_sha256: data.receipt_sha256 || "",
+          note: "Keep locally; never send salt32 to intake."
+        };
+        var kitBlob = new Blob([JSON.stringify(kitData, null, 2)], {type: "application/json"});
+        claimKitBlobUrl = URL.createObjectURL(kitBlob);
+        
+        // Remove any previous claim-kit-link before appending new one
+        var existingLink = document.getElementById("claim-kit-link");
+        if(existingLink) existingLink.remove();
+        
+        var a = document.createElement("a");
+        a.id = "claim-kit-link";
+        a.href = claimKitBlobUrl;
+        a.download = "tandapoc-claim-kit-v2.json";
+        a.textContent = "Download tandapoc-claim-kit-v2.json (keep salt locally)";
+        a.className = "btn sec";
+        a.style.marginTop = ".65rem";
+        pre.appendChild(document.createElement("br"));
+        pre.appendChild(a);
+      }
     }catch(_err){
       st.textContent = "Network error reaching intake endpoint. Email tandabill-support@agentmail.to as fallback.";
     }
@@ -461,7 +629,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       if(!el) return;
       var thm = Array.isArray(d.theorem_ids) ? d.theorem_ids.length : 0;
       var proofs = typeof d.proof_count === "number" ? d.proof_count : 0;
-      el.textContent = (thm > 0 && proofs > 0) ? (thm + " Theorems / " + proofs + " Proofs") : "12 Theorems / 38 Proofs";
+      el.textContent = (thm > 0 && proofs > 0) ? (thm + " Theorems / " + proofs + " Proofs") : "16 Theorems / 46 Proofs";
     })
     .catch(function(){ /* keep static fallback */ });
 
