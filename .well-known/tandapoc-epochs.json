@@ -20,6 +20,114 @@
     "empty_root_depth_256": "0xd6ef9892e0ead2fcb7d403bd0a17e2394d7fa9a81a1d776055942836bd48cc80",
     "epoch_root": "0x627161af539c190475c307f5ca16aa801bee4e31086bff84253819adef382a81"
   },
+  "smt_v2_rfc6962_chain480": {
+    "algorithm": "keccak256_rfc6962_depth256_smt",
+    "chain_id": 480,
+    "leaf_domain_prefix": "0x00",
+    "node_domain_prefix": "0x01",
+    "leaf_preimage_bytes": 97,
+    "claim_preimage_tag": "TANDAPOC_CLAIM_V2",
+    "claim_preimage_bytes": 83,
+    "empty_root_depth_256": "0xca35b60c4cbb11bc17b902989f14c51d764dfb865e9ade93d57df3def62a1e05",
+    "pinned_t16_vector": {
+      "claim_v2": "0x8a704a541f8976e2cc75c7d34342115ab546501b9d3ec815a626cc8698928c14",
+      "leaf_97b_hash": "0xaecd54ff1f92bca82f00e359fca1dda614a20bfff5c82379366d4de807b605cd",
+      "poc_claim_v2_typehash": "0x2266bdf959eb7f48726d62b1a788262d7305ec981a31c33ce79e0fec627c51a6"
+    },
+    "epoch1_3steward_sample": {
+      "epoch_id": 1,
+      "vault_address": "0x7777777777777777777777777777777777777777",
+      "market_value_usd": 0,
+      "pii_bytes": 0,
+      "epoch_root": "0x51d3a18e4cfc5f8c8fa46715977a7222a98b1cfc303eb5435aab260d3e188f5e",
+      "leaves": [
+        {
+          "claim_commitment": "0x10e013e0b693552f68fb466e18ec827beafe81d542dbca0e2fc5641e18289d4d",
+          "leaf_hash": "0xdf0ecc47614a1f432b3722acb5e081c5c11e0aaa92d3bc36c07ea913e40839bd",
+          "market_value_usd": 0,
+          "pii_bytes": 0
+        },
+        {
+          "claim_commitment": "0x7c177dc1702ba8b43ee93eb2c43b6d9b2dd6b355e32b2a16d9039256c8707ffe",
+          "leaf_hash": "0xaa2466d360ebcf189ff60875e6a139146c9e530b5973a8932f1a9913b86872b3",
+          "market_value_usd": 0,
+          "pii_bytes": 0
+        },
+        {
+          "claim_commitment": "0xabc615f2641d7371e64894683e2bee996fa1026b94fc292080e2a5679f446f77",
+          "leaf_hash": "0x776d1d2b10a8fe351faaa06669dbd96e95cd1d3d289fd1bcaa95d1f42c4540d5",
+          "market_value_usd": 0,
+          "pii_bytes": 0
+        }
+      ],
+      "proofs": [
+        {
+          "leaf_hash": "0xdf0ecc47614a1f432b3722acb5e081c5c11e0aaa92d3bc36c07ea913e40839bd",
+          "claim_commitment": "0x10e013e0b693552f68fb466e18ec827beafe81d542dbca0e2fc5641e18289d4d",
+          "non_empty_bitmap": [
+            {
+              "level": 254,
+              "hash": "0xa81c157dade3cf42b95b566b5ac6b7270943c6bd10771bcca9beb27c45348db8"
+            },
+            {
+              "level": 255,
+              "hash": "0x7dfbdece8cdf67ba6af234f9b56e8e915a7cffe1c1efd025822a849e60f6a9b8"
+            }
+          ]
+        },
+        {
+          "leaf_hash": "0xaa2466d360ebcf189ff60875e6a139146c9e530b5973a8932f1a9913b86872b3",
+          "claim_commitment": "0x7c177dc1702ba8b43ee93eb2c43b6d9b2dd6b355e32b2a16d9039256c8707ffe",
+          "non_empty_bitmap": [
+            {
+              "level": 254,
+              "hash": "0x6289b24e99766473e1aad630649e8c5f5c6c10a6f55ad21049c8ba5f3e6a9e1c"
+            },
+            {
+              "level": 255,
+              "hash": "0x7dfbdece8cdf67ba6af234f9b56e8e915a7cffe1c1efd025822a849e60f6a9b8"
+            }
+          ]
+        },
+        {
+          "leaf_hash": "0x776d1d2b10a8fe351faaa06669dbd96e95cd1d3d289fd1bcaa95d1f42c4540d5",
+          "claim_commitment": "0xabc615f2641d7371e64894683e2bee996fa1026b94fc292080e2a5679f446f77",
+          "non_empty_bitmap": [
+            {
+              "level": 255,
+              "hash": "0xdaf856f1923a9493b7aded262f0b5c1515456e3eaf86c5881d132012898900d5"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zero_pinned_exclusions_v34": [
+    {
+      "role": "Founder OG",
+      "address": "0xb3d6c7745d84bcd845dbbc996994fe698dd171f8"
+    },
+    {
+      "role": "Nimbus",
+      "address": "0x4edc9dd38117702303fb78ab0db8118b28ccfcd1"
+    },
+    {
+      "role": "Flux",
+      "address": "0x3339c511143da4c1654d6a5210a1bbacfa10e1f3"
+    },
+    {
+      "role": "ValorCorp",
+      "address": "0xfbf30eb4998048d17321fb916366469bc6308acc"
+    },
+    {
+      "role": "MasterDeploy",
+      "address": "0x881d8ef5174cc57393120a9b798462f96d107975"
+    },
+    {
+      "role": "Epoch1Attester",
+      "address": "0x9a59fd7274084429fa11ea5575c509a7682062b3"
+    }
+  ],
   "sovereign_trinity_exclusions": [
     {
       "role": "founder_poh_og",

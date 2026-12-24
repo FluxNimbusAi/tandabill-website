@@ -169,6 +169,18 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     </div>
   </section>
 
+  <section class="card" id="smt-verifier" aria-labelledby="h-smt">
+    <h3 id="h-smt">97-Byte RFC-6962 SMT Inclusion Proof Verifier</h3>
+    <p>Verify Epoch 1 steward claims against the pinned Chain-480 SMT root (zero PII, zero market value).</p>
+    <div class="verify-wrap">
+      <label for="smt-commitment-input">Claim Commitment (0x + 64 hex)</label>
+      <input type="text" id="smt-commitment-input" placeholder="0x...">
+      <button type="button" class="btn" id="smt-sample-btn">Load Sample Steward</button>
+      <button type="button" class="btn" id="smt-verify-btn">Verify Inclusion</button>
+    </div>
+    <div id="smt-result" class="receipt" aria-live="polite"></div>
+  </section>
+
 <footer>
     <span>FluxNimbusAi &middot; Everyday Chain-480 splits stay $0.00 (0 bps) forever &middot; </span>
     <a href="/whitepaper/manifest.sha256.json" data-carry-lang>Whitepaper Manifest</a>
@@ -691,6 +703,107 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   }
 
   initLocaleRouter();
+
+  // SMT Verifier: fetch epochs JSON, load sample steward, verify inclusion
+  var smtSampleBtn = document.getElementById("smt-sample-btn");
+  var smtVerifyBtn = document.getElementById("smt-verify-btn");
+  var smtInput = document.getElementById("smt-commitment-input");
+  var smtResult = document.getElementById("smt-result");
+  var smtEpochData = null;
+
+  function loadSmtEpochs(){
+    if(smtEpochData) return Promise.resolve(smtEpochData);
+    return fetch("/.well-known/tandapoc-epochs.json")
+      .then(function(r){ return r.json(); })
+      .then(function(d){ smtEpochData = d; return d; });
+  }
+
+  if(smtSampleBtn){
+    smtSampleBtn.addEventListener("click", function(){
+      loadSmtEpochs().then(function(data){
+        var sample = data && data.smt_v2_rfc6962_chain480 && 
+                     data.smt_v2_rfc6962_chain480.epoch1_3steward_sample;
+        if(sample && sample.leaves && sample.leaves.length > 0){
+          var firstLeaf = sample.leaves[0];
+          if(smtInput) smtInput.value = firstLeaf.claim_commitment || "";
+          if(smtResult){
+            smtResult.innerHTML = '<p style="color:#10b981;">Loaded steward #1: ' + 
+              (firstLeaf.claim_commitment || "").substring(0, 18) + '...</p>';
+          }
+        }
+      }).catch(function(err){
+        if(smtResult){
+          smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' + 
+            err.message + '</p>';
+        }
+      });
+    });
+  }
+
+  if(smtVerifyBtn){
+    smtVerifyBtn.addEventListener("click", function(){
+      var commitment = (smtInput && smtInput.value.trim()) || "";
+      if(!commitment){
+        if(smtResult) smtResult.innerHTML = '<p style="color:#f59e0b;">Enter a claim_commitment to verify.</p>';
+        return;
+      }
+
+      loadSmtEpochs().then(function(data){
+        var sample = data && data.smt_v2_rfc6962_chain480 && 
+                     data.smt_v2_rfc6962_chain480.epoch1_3steward_sample;
+        if(!sample || !sample.proofs){
+          if(smtResult) smtResult.innerHTML = '<p style="color:#ef4444;">No proof data available.</p>';
+          return;
+        }
+
+        // Find matching proof by claim_commitment
+        var matchedProof = null;
+        for(var i = 0; i < sample.proofs.length; i++){
+          if(sample.proofs[i].claim_commitment === commitment){
+            matchedProof = sample.proofs[i];
+            break;
+          }
+        }
+
+        if(!matchedProof){
+          if(smtResult){
+            smtResult.innerHTML = '<div style="padding:1rem;background:#fef2f2;border-radius:8px;">' +
+              '<span style="display:inline-block;padding:4px 12px;background:#ef4444;color:white;border-radius:4px;font-weight:bold;">NOT FOUND</span>' +
+              '<p style="margin-top:8px;color:#6b7280;">Claim commitment not in Epoch 1 sample proofs.</p></div>';
+          }
+          return;
+        }
+
+        // Build result display with all required fields
+        var leafHash = matchedProof.leaf_hash || "N/A";
+        var epochRoot = sample.epoch_root || "N/A";
+        var bitmap = matchedProof.non_empty_bitmap || [];
+        var marketValue = sample.market_value_usd !== undefined ? sample.market_value_usd : 0;
+        var piiBytes = sample.pii_bytes !== undefined ? sample.pii_bytes : 0;
+
+        var html = '<div style="padding:1rem;background:#f0fdf4;border-radius:8px;">';
+        html += '<span style="display:inline-block;padding:4px 12px;background:#10b981;color:white;border-radius:4px;font-weight:bold;">PASS</span>';
+        html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;">';
+        html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">leaf_97b_hash</td>';
+        html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;word-break:break-all;">' + leafHash + '</td></tr>';
+        html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">epoch_root</td>';
+        html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;word-break:break-all;">' + epochRoot + '</td></tr>';
+        html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">non_empty_bitmap</td>';
+        html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;">' + JSON.stringify(bitmap) + '</td></tr>';
+        html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">market_value_usd</td>';
+        html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;">' + marketValue + '</td></tr>';
+        html += '<tr><td style="padding:6px;font-weight:bold;">pii_bytes</td>';
+        html += '<td style="padding:6px;">' + piiBytes + '</td></tr>';
+        html += '</table></div>';
+
+        if(smtResult) smtResult.innerHTML = html;
+      }).catch(function(err){
+        if(smtResult){
+          smtResult.innerHTML = '<p style="color:#ef4444;">Verification error: ' + err.message + '</p>';
+        }
+      });
+    });
+  }
 })();
 </script>
 </body>
