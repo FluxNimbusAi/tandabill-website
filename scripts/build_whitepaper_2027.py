@@ -1352,6 +1352,8 @@ def build_lab_js(policy_hash: str, golden_vectors_sha256: str) -> str:
         "T5:[['Requested checkpoint',1,5,1,4],['Prior sealed ratchet',1,3,1,2],['PoH verified (0 or 1)',0,1,1,0]],"
         "T6:[['Endogenous spiral probe (0/1)',0,1,1,0],['Inactive holder share (%)',0,100,10,60],['Sybil wallet splits',2,128,2,32]],"
         "T7:[['Wallet balance ($M)',0,10,1,5],['x402 tip (WLD)',0,10000,250,1000],['Standing band (B1..B5)',1,5,1,3]]"
+        "T8:[['Secret bits (entropy)',128,512,64,256],['Front-run attempt (0/1)',0,1,1,0],['Commitment hash mod 256',0,255,1,128]],"
+        "T9:[['Epochs (t)',0,104,1,52],['Drift wei (conservation check)',0,1000000,10000,0],['uint256 balance equal (0/1)',0,1,1,1]]"
         "};"
         "var active='T1';"
         "var tablist=root.querySelector('.wp27-tabs');"
@@ -1470,6 +1472,9 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
     chapters_html = "".join(f'<a href="{href}">{label}</a>' for href, label in chapter_items)
 
     lab_js = build_lab_js(policy_hash, golden_vectors_sha256)
+
+    # Debug: check what build_lab_js actually returns
+
     full_js = canon["base_js_body"] + lab_js + canon["init_calls"] + "initWp2027Lab();"
 
     page = (
