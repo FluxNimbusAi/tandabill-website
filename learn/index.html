@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.1 | tandabill.world</title>
-<meta name="description" content="Deep-dive companion guide to TandaSave x Morpho ERC-4626 reserve vault mechanics, Merkl incentives, TandaNomics v3.1 (40/35/25), and FAQ archive.">
-<meta property="og:title" content="TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.1">
-<meta property="og:description" content="Non-custodial Morpho Re7 USDC &amp; WLD reserve architecture, TandaNomics v3.1 off-chain recognition, and World Chain 480 FAQ archive.">
+<title>TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.5 | tandabill.world</title>
+<meta name="description" content="Deep-dive companion guide to TandaSave x Morpho ERC-4626 reserve vault mechanics, Merkl incentives, TandaNomics v3.5 (40/35/25), and FAQ archive.">
+<meta property="og:title" content="TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.5">
+<meta property="og:description" content="Non-custodial Morpho Re7 USDC &amp; WLD reserve architecture, TandaNomics v3.5 off-chain recognition, and World Chain 480 FAQ archive.">
 <meta property="og:url" content="https://tandabill.world/learn/">
-<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">
 <link rel="canonical" href="https://tandabill.world/learn/">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -60,6 +59,15 @@ footer.sig{margin-top:40px;padding-top:20px;border-top:1px solid var(--v3-hair);
 footer.sig a{color:var(--v3-zima)}
 @media(forced-colors:active){.v3-card,.btn-pink,.navy-pill{border:1px solid ButtonText}}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.5 | tandabill.world">
+<meta property="og:description" content="Deep-dive companion guide to TandaSave x Morpho ERC-4626 reserve vault mechanics, Merkl incentives, TandaNomics v3.5 (40/35/25), and FAQ archive.">
+<meta property="og:url" content="https://app.tandabill.world/learn/">
+<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.5">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.5 | tandabill.world">
+<meta name="twitter:description" content="Deep-dive companion guide to TandaSave x Morpho ERC-4626 reserve vault mechanics, Merkl incentives, TandaNomics v3.5 (40/35/25), and FAQ archive.">
+<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.5">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -70,22 +78,25 @@ footer.sig a{color:var(--v3-zima)}
     <span>Tanda<b>Bill</b></span>
   </a>
   <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
-  <nav class="top" id="site-menu" popover aria-label="Primary">
-    <a href="/">Overview</a>
-    <a href="/trust/">Trust</a>
-    <a href="/proofs/">Proofs</a>
-    <a href="/learn/" aria-current="page">Learn</a>
-    <a href="/invite/">Invite</a>
-    <a href="/whitepaper/">Whitepaper</a>
-    <a href="/monograph/">Monograph</a>
-    <a href="https://app.tandabill.world/learn" rel="noopener">Practice App</a>
-  </nav>
+  <nav><a href="/">Overview</a>
+<a href="/trust/">Trust Scanner</a>
+<a href="/invite/">Split &amp; Invite</a>
+<a href="/whitepaper/">Whitepaper</a>
+<a href="/support/">Developers &amp; Support</a></nav>
 </header>
+<div style="min-height:44px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 16px;">
+<a href="/support/" style="text-decoration:none;color:#333;font-size:14px;">4-Lane Support</a>
+<a href="/proofs/" style="text-decoration:none;color:#333;font-size:14px;">Chain-480 Proofs</a>
+<a href="/learn/" style="text-decoration:none;color:#333;font-size:14px;">Vaults &amp; TandaNomics</a>
+<a href="/support/#smt-verifier" style="text-decoration:none;color:#333;font-size:14px;">SMT Proof Verifier</a>
+<a href="https://fluxnimbusai.com/mcp" style="text-decoration:none;color:#333;font-size:14px;">12-Tool MCP</a>
+</div>
+
 
 <span class="overline">TandaBill Companion Library · Deep-Dive Specifications</span>
 <section class="v3-card">
-  <h1>Reserve Mechanics &amp; <span>TandaNomics v3.1</span></h1>
-  <p class="lead">Everything relocated off the compact mobile app tabs lives here in full clarity: Morpho ERC-4626 reserve architecture, Merkl distribution, TandaNomics v3.1 recognition rules, and the complete FAQ archive.</p>
+  <h1>Reserve Mechanics &amp; <span>TandaNomics v3.5</span></h1>
+  <p class="lead">Everything relocated off the compact mobile app tabs lives here in full clarity: Morpho ERC-4626 reserve architecture, Merkl distribution, TandaNomics v3.5 recognition rules, and the complete FAQ archive.</p>
   <a class="btn-pink" href="https://app.tandabill.world/learn" rel="noopener">Open TandaBill Practice</a>
 </section>
 
@@ -109,7 +120,7 @@ footer.sig a{color:var(--v3-zima)}
   </div>
 </section>
 
-<span class="overline" id="tandanomics">TandaNomics v3.1 · Glass-Box Recognition Constitution</span>
+<span class="overline" id="tandanomics">TandaNomics v3.5 · Glass-Box Recognition Constitution</span>
 <section class="v3-card" data-testid="companion-tandanomics-guide">
   <h2>40% / 35% / 25% Effort-Fair PoC Recognition</h2>
   <p class="meta">Phase 1 tracks off-chain Proof-of-Contribution recognition only. Consumer bill checkout remains strictly $0.00 (USDC and WLD only, zero $TANDA at checkout).</p>
@@ -122,7 +133,7 @@ footer.sig a{color:var(--v3-zima)}
     <h3>Immutable Supply &amp; Distribution Invariants</h3>
     <p class="meta">Fixed 33,000,000 $TANDA lifetime cap (98% Community River, 2% Protocol-Owned Liquidity, 0% VC allocation, and <code>FounderExcluded()</code>). Phase 2 token and vault contracts remain <strong>PAUSED_NO_GO</strong> with $0 extractable market value today.</p>
   </div>
-  <a class="navy-pill" href="/whitepaper/">Read Whitepaper v1.1 &amp; Section 9 PoC Kaizen Drawer</a>
+  <a class="navy-pill" href="/whitepaper/">Read Whitepaper v3.5 &amp; Section 9 PoC Kaizen Drawer</a>
 </section>
 
 <span class="overline">FAQ Archive · Security &amp; Recovery</span>

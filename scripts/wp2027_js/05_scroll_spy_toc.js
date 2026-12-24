@@ -1,0 +1,244 @@
+/**
+ * Wave DM-10: Scroll-Spy Table of Contents for $TANDA WhitePaper v3.5
+ * Implements IntersectionObserver-based active section tracking with passive scroll progress bar.
+ * Spec Sections 3.2 & 3.4 : Responsive Two-Column Shell + Formula Callout Cards
+ */
+
+function initScrollSpyToc() {
+  'use strict';
+
+  // Configuration from spec
+  const INTERSECTION_ROOT_MARGIN = '-96px 0px -65% 0px';
+  const PROGRESS_UPDATE_THROTTLE_MS = 120;
+  
+  // DOM elements (will be populated on init)
+  let sidebarTocLinks = [];
+  let mobileTocDetails = null;
+  let progressFillElement = null;
+  let currentActiveSection = null;
+  
+  /**
+   * Initialize scroll spy TOC system
+   */
+  function initialize() {
+    // Guard against missing DOM APIs in Node VM mocks
+    if (!document || !document.documentElement) {
+      console.warn('ScrollSpy: document or documentElement not available');
+      return;
+    }
+    
+    // Find all TOC links in sidebar and mobile drawer
+    const tocSelectors = [
+      '.wp35-sidebar .wp35-toc-list a[href^="#"]',
+      '.wp35-mobile-toc .wp35-toc-list a[href^="#"]'
+    ];
+    
+    sidebarTocLinks = [];
+    tocSelectors.forEach(selector => {
+      const links = document.querySelectorAll(selector);
+      links.forEach(link => {
+        sidebarTocLinks.push({
+          element: link,
+          targetId: link.getAttribute('href').substring(1),
+          section: null // Will be populated below
+        });
+      });
+    });
+    
+    // Map each link to its corresponding section element
+    sidebarTocLinks.forEach(item => {
+      const section = document.getElementById(item.targetId);
+      if (section) {
+        item.section = section;
+      } else {
+        console.warn(`ScrollSpy: Target section #${item.targetId} not found`);
+      }
+    });
+    
+    // Get mobile TOC details element for auto-close behavior
+    mobileTocDetails = document.querySelector('.wp35-mobile-toc');
+    
+    // Get progress fill element
+    progressFillElement = document.querySelector('.wp35-progress-fill');
+    
+    // Set up IntersectionObserver for active section tracking
+    setupIntersectionObserver();
+    
+    // Set up passive scroll listener for progress bar
+    setupScrollProgressListener();
+    
+    // Set up mobile TOC auto-close on anchor tap
+    setupMobileTocAutoClose();
+  }
+  
+  /**
+   * IntersectionObserver callback: update active TOC link when section enters viewport
+   */
+  function handleIntersection(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const sectionId = entry.target.id;
+        
+        // Update aria-current on matching links
+        sidebarTocLinks.forEach(item => {
+          if (item.targetId === sectionId) {
+            item.element.setAttribute('aria-current', 'true');
+            currentActiveSection = sectionId;
+          } else {
+            item.element.removeAttribute('aria-current');
+          }
+        });
+      }
+    });
+  }
+  
+  /**
+   * Set up IntersectionObserver with rootMargin from spec
+   */
+  function setupIntersectionObserver() {
+    if (!window || !('IntersectionObserver' in window)) {
+      console.warn('ScrollSpy: IntersectionObserver not supported, falling back to basic scroll tracking');
+      return;
+    }
+    
+    const observer = new IntersectionObserver(handleIntersection, {
+      rootMargin: INTERSECTION_ROOT_MARGIN,
+      threshold: 0
+    });
+    
+    // Observe all sections that have corresponding TOC entries
+    sidebarTocLinks.forEach(item => {
+      if (item.section) {
+        observer.observe(item.section);
+      }
+    });
+  }
+  
+  /**
+   * Passive scroll listener for progress bar width calculation
+   */
+  function setupScrollProgressListener() {
+    // Guard against missing window properties in Node VM mocks
+    if (!window || typeof window.innerHeight !== 'number' || typeof window.pageYOffset !== 'number') {
+      console.warn('ScrollSpy: Window properties not available for scroll tracking');
+      return;
+    }
+    
+    let lastUpdateTime = 0;
+    
+    const updateProgress = () => {
+      const now = Date.now();
+      
+      // Throttle updates per spec (120ms)
+      if (now - lastUpdateTime < PROGRESS_UPDATE_THROTTLE_MS) {
+        return;
+      }
+      lastUpdateTime = now;
+      
+      if (!progressFillElement) return;
+      
+      // Calculate scroll percentage
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      
+      // Update progress fill width
+      progressFillElement.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
+    };
+    
+    // Use passive listener for performance
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    
+    // Initial update
+    updateProgress();
+  }
+  
+  /**
+   * Auto-close mobile TOC drawer when user taps a chapter anchor
+   */
+  function setupMobileTocAutoClose() {
+    if (!mobileTocDetails) return;
+    
+    const summary = mobileTocDetails.querySelector('summary');
+    if (!summary) return;
+    
+    // Listen for clicks on TOC links within the mobile drawer
+    const mobileLinks = mobileTocDetails.querySelectorAll('.wp35-toc-list a[href^="#"]');
+    
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        // Close the details element after a brief delay to allow navigation
+        setTimeout(() => {
+          mobileTocDetails.open = false;
+        }, 100);
+      });
+    });
+  }
+  
+  /**
+   * Handle [data-verify-preset] click events (for Formula Card verify chips)
+   * Smooth scroll to #part-4-verifier-workbench + trigger tab or lab call
+   */
+  function setupVerifyPresetHandlers() {
+    // Guard against missing DOM APIs in Node VM mocks
+    if (!document || !document.querySelectorAll) {
+      console.warn('ScrollSpy: Document querySelectorAll not available');
+      return;
+    }
+    
+    const verifyChips = document.querySelectorAll('[data-verify-preset]');
+    
+    verifyChips.forEach(chip => {
+      chip.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        const presetId = chip.getAttribute('data-verify-preset');
+        const workbenchSection = document.getElementById('part-4-verifier-workbench');
+        
+        if (!workbenchSection) {
+          console.warn(`ScrollSpy: Verifier workbench section not found`);
+          return;
+        }
+        
+        // Smooth scroll to workbench - guard against missing scrollIntoView
+        if (typeof workbenchSection.scrollIntoView === 'function') {
+          workbenchSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          console.warn('ScrollSpy: scrollIntoView not available');
+        }
+        
+        // Try to click corresponding tab or call lab function
+        setTimeout(() => {
+          const tabElement = document.querySelector(`#wp27-tab-${presetId}`);
+          if (tabElement) {
+            tabElement.click();
+          } else if (window.__WP2027_LAB && typeof window.__WP2027_LAB[presetId] === 'function') {
+            window.__WP2027_LAB[presetId]();
+          }
+          
+          // Update hash without jumping - guard against missing history API
+          if (window.history && typeof window.history.pushState === 'function') {
+            window.history.pushState(null, null, `#${presetId}`);
+          } else {
+            console.warn('ScrollSpy: History API not available');
+          }
+        }, 300);
+      });
+    });
+  }
+  
+  // Run initialization when DOM is ready - guard against missing document.readyState
+  if (document && typeof document.readyState !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        initialize();
+        setupVerifyPresetHandlers();
+      });
+    } else {
+      initialize();
+      setupVerifyPresetHandlers();
+    }
+  } else {
+    console.warn('ScrollSpy: Document readyState not available, skipping auto-initialization');
+  }
+}

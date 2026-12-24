@@ -2,7 +2,7 @@
   "schema_version": "a2a-card/v1",
   "protocolVersion": "0.2.1",
   "name": "TandaBill Consumer Front Door & Group Escrow Guide",
-  "description": "Zero-paywall consumer entry point for non-custodial World Chain Mainnet (480) 4-Pillar / 5-Tab group bill escrow at $0.00 protocol fee, World ID v4 + TandaHBS v3.1 6-chain standing checks, non-custodial TandaSave x Morpho Re7 USDC/WLD vaults, and $TANDA Proof-of-Contribution pull-claims.",
+  "description": "Zero-paywall consumer entry point for non-custodial World Chain Mainnet (480) 4-Pillar / 5-Tab group bill escrow at $0.00 protocol fee, World ID v4 + TandaHBS v5.4.1 6-chain standing checks, non-custodial TandaSave x Morpho Re7 USDC/WLD vaults, and $TANDA Proof-of-Contribution pull-claims.",
   "url": "https://tandabill.world/",
   "provider": {
     "organization": "FluxNimbusAi",
@@ -59,7 +59,7 @@
     "learn_and_reserves": "https://tandabill.world/learn/",
     "circle_qr_invite_kit": "https://tandabill.world/invite/",
     "whitepaper": "https://tandabill.world/whitepaper/",
-    "monograph_part2": "https://tandabill.world/monograph/",
+    "monograph_part2": "https://tandabill.world/whitepaper/#part-2-tandahbs-proof-of-trust",
     "agents_md": "https://tandabill.world/agents.md",
     "llms_txt": "https://tandabill.world/llms.txt",
     "auth_md": "https://tandabill.world/auth.md",
@@ -87,7 +87,7 @@
     "chain_id": 480,
     "world_miniapp_id": "app_e691f66620f3537878f639160a0e31f7",
     "world_id_version": "v4",
-    "tandahbs_version": "v5.2",
+    "tandahbs_version": "v5.4.1",
     "protocol_fee_bps": 0,
     "founder_excluded": "0xb3d6c7745D84bCD845dbbc996994fE698Dd171F8",
     "tokens": [
@@ -192,7 +192,7 @@
     {
       "id": "tandahbs_plan_standing_and_river_utility",
       "name": "Plan TandaHBS Standing and Community River Utility",
-      "description": "Map 33M fixed-cap $TANDA TandaNomics v3.1 rules (40% Kaizen, 35% Diverse Escrow, 25% TandaSave, 0% Founder via FounderExcluded(), TRAIN-2 PAUSED_NO_GO) and $0.00 checkout separation.",
+      "description": "Map 33M fixed-cap $TANDA TandaNomics v3.5 rules (40% Kaizen, 35% Diverse Escrow, 25% TandaSave, 0% Founder via FounderExcluded(), TRAIN-2 PAUSED_NO_GO) and $0.00 checkout separation.",
       "tags": [
         "poc",
         "tanda-river",

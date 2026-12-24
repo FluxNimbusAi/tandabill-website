@@ -8,7 +8,6 @@
 <meta property="og:title" content="TandaHBS On-Chain Behavioral Analytics Console | tandabill.world">
 <meta property="og:description" content="Keyless 6-chain TandaHBS standing scanner, 8-axis radar matrix, conformal Verified Floor, and portable 380x88 SVG badge generator.">
 <meta property="og:url" content="https://tandabill.world/trust/">
-<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png">
 <link rel="canonical" href="https://tandabill.world/trust/">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -95,6 +94,15 @@ footer.sig a{color:var(--v3-zima)}
 @media(forced-colors:active){.v3-card,.btn-pink,.btn-hbs,.btn-quiet,.navy-pill{border:1px solid ButtonText}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="TandaHBS On-Chain Behavioral Analytics Console | tandabill.world">
+<meta property="og:description" content="Keyless 6-chain TandaHBS standing scanner, permanently expanded 8-axis radar matrix, Mondrian conformal Verified Floor, and portable 380x88 SVG shield badge generator.">
+<meta property="og:url" content="https://app.tandabill.world/trust/">
+<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.5">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TandaHBS On-Chain Behavioral Analytics Console | tandabill.world">
+<meta name="twitter:description" content="Keyless 6-chain TandaHBS standing scanner, permanently expanded 8-axis radar matrix, Mondrian conformal Verified Floor, and portable 380x88 SVG shield badge generator.">
+<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.5">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -105,16 +113,11 @@ footer.sig a{color:var(--v3-zima)}
     <span>Tanda<b>Bill</b></span>
   </a>
   <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
-  <nav class="top" id="site-menu" popover aria-label="Primary">
-    <a href="/">Overview</a>
-    <a href="/trust/" aria-current="page">Trust</a>
-    <a href="/proofs/">Proofs</a>
-    <a href="/learn/">Learn</a>
-    <a href="/invite/">Invite</a>
-    <a href="/whitepaper/">Whitepaper</a>
-    <a href="/monograph/">Monograph</a>
-    <a href="https://app.tandabill.world/create" rel="noopener">Open App</a>
-  </nav>
+  <nav><a href="/">Overview</a>
+<a href="/trust/">Trust Scanner</a>
+<a href="/invite/">Split &amp; Invite</a>
+<a href="/whitepaper/">Whitepaper</a>
+<a href="/support/">Developers &amp; Support</a></nav>
 </header>
 
 <span class="overline">TandaHBS · Companion Deep-Dive Console</span>
@@ -239,17 +242,17 @@ const result = await checkStanding({
 <span class="overline">Protocol Comparison · Escrow &amp; Standing Matrix</span>
 <section class="v3-card" id="protocol-comparison" data-testid="companion-protocol-comparison">
   <h2>Protocol Comparison</h2>
-  <p class="meta">How TandaBill and TandaHBS v3.1 compare against general-purpose escrow protocols on fee posture, standing verification, and self-rescue guarantees.</p>
+  <p class="meta">How TandaBill and TandaHBS v5.4.1 compare against general-purpose escrow protocols on fee posture, standing verification, and self-rescue guarantees.</p>
   <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="comparison-caption">
     <table>
       <caption id="comparison-caption" class="meta" style="text-align:left;padding-bottom:8px">Feature comparison across non-custodial escrow protocols</caption>
-      <thead><tr><th>Capability</th><th>TandaBill + TandaHBS v3.1</th><th>Trustless Work</th><th>Vaultion</th></tr></thead>
+      <thead><tr><th>Capability</th><th>TandaBill + TandaHBS v5.4.1</th><th>Trustless Work</th><th>Vaultion</th></tr></thead>
       <tbody>
-        <tr><th>Network &amp; Fee</th><td data-label="TandaBill + TandaHBS v3.1">World Chain (480) · $0.00 fee (0 bps)</td><td data-label="Trustless Work">Soroban API milestones</td><td data-label="Vaultion">Smart-contract escrow</td></tr>
-        <tr><th>Standing Oracle</th><td data-label="TandaBill + TandaHBS v3.1">6-chain zero-API scan + Verified Floor</td><td data-label="Trustless Work">No behavioral trust oracle</td><td data-label="Vaultion">No behavioral trust oracle</td></tr>
-        <tr><th>Sybil &amp; Caps</th><td data-label="TandaBill + TandaHBS v3.1">World ID v4 human vs agent caps</td><td data-label="Trustless Work">Caller-defined roles</td><td data-label="Vaultion">No World ID cap ladder</td></tr>
-        <tr><th>Safety Exit</th><td data-label="TandaBill + TandaHBS v3.1">5-min exact Permit2 + 72h <code>refundExpired()</code></td><td data-label="Trustless Work">Dispute resolver flow</td><td data-label="Vaultion">Contract-defined release</td></tr>
-        <tr><th>Reserves &amp; Tools</th><td data-label="TandaBill + TandaHBS v3.1">Morpho Re7 vaults + keyless MCP 1.1.0</td><td data-label="Trustless Work">Escrow SDK / API</td><td data-label="Vaultion">Escrow primitives</td></tr>
+        <tr><th>Network &amp; Fee</th><td data-label="TandaBill + TandaHBS v5.4.1">World Chain (480) · $0.00 fee (0 bps)</td><td data-label="Trustless Work">Soroban API milestones</td><td data-label="Vaultion">Smart-contract escrow</td></tr>
+        <tr><th>Standing Oracle</th><td data-label="TandaBill + TandaHBS v5.4.1">6-chain zero-API scan + Verified Floor</td><td data-label="Trustless Work">No behavioral trust oracle</td><td data-label="Vaultion">No behavioral trust oracle</td></tr>
+        <tr><th>Sybil &amp; Caps</th><td data-label="TandaBill + TandaHBS v5.4.1">World ID v4 human vs agent caps</td><td data-label="Trustless Work">Caller-defined roles</td><td data-label="Vaultion">No World ID cap ladder</td></tr>
+        <tr><th>Safety Exit</th><td data-label="TandaBill + TandaHBS v5.4.1">5-min exact Permit2 + 72h <code>refundExpired()</code></td><td data-label="Trustless Work">Dispute resolver flow</td><td data-label="Vaultion">Contract-defined release</td></tr>
+        <tr><th>Reserves &amp; Tools</th><td data-label="TandaBill + TandaHBS v5.4.1">Morpho Re7 vaults + keyless MCP 1.1.0</td><td data-label="Trustless Work">Escrow SDK / API</td><td data-label="Vaultion">Escrow primitives</td></tr>
       </tbody>
     </table>
   </div>
@@ -270,7 +273,7 @@ const result = await checkStanding({
   <div class="v3-row">
     <h3>Risk Notes &amp; Liquidity Boundaries</h3>
     <p class="meta">Immediate withdrawals depend on unborrowed liquidity inside the underlying Morpho market. High utilization can queue redemptions until borrowers repay or supply returns. Review curator parameters, oracle risk, and smart-contract risk before signing. Web deposits remain gated in Preview Mode while <code>NEXT_PUBLIC_SAVE_WRITES_LIVE</code> stays off.</p>
-    <a class="navy-pill" href="/learn/#reserves">Open Reserve FAQ &amp; TandaNomics v3.1</a>
+    <a class="navy-pill" href="/learn/#reserves">Open Reserve FAQ &amp; TandaNomics v5.4.1</a>
   </div>
 </section>
 

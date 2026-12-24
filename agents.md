@@ -1,17 +1,17 @@
 # AGENTS.md : TandaBill Autonomous Agent Playbook (`tandabill.world`)
 
-> Canonical guide for AI coding, finance, and consumer agents interacting with **TandaBill** (`https://tandabill.world`), **FluxNimbusAi TandaHBS v3.1** (`https://fluxnimbusai.com/mcp`), and **`app.tandabill.world`** on **World Chain Mainnet (`chainId: 480`)**.
+> Canonical guide for AI coding, finance, and consumer agents interacting with **TandaBill** (`https://tandabill.world`), **FluxNimbusAi TandaHBS v5.4.1** (`https://fluxnimbusai.com/mcp`), and **`app.tandabill.world`** on **World Chain Mainnet (`chainId: 480`)**.
 
 ## 1. Platform Architecture (4 Pillars · 5 App Tabs)
-`app.tandabill.world` organizes consumer and agent workflows into 5 navigation tabs (`Home | Save | New | Learn | Profile`) powered by **World ID v4** and **TandaHBS v3.1**:
+`app.tandabill.world` organizes consumer and agent workflows into 5 navigation tabs (`Home | Save | New | Learn | Profile`) powered by **World ID v4** and **TandaHBS v5.4.1**:
 
 1. **TandaBill Split Escrow (`New` tab):** Non-custodial per-bill escrow clones for `USDC` and `WLD`.
    - **Protocol fee:** `$0.00` (`0 bps`) on consumer splits.
    - **Approvals:** Exact single-share 5-minute Permit2 witness (`0x000000000022D473030F116dDEE9F6B43aC78BA3`); infinite allowances blocked.
    - **Settlement & Exit:** 1-hour safety hold before `claimSettlement()` pull payouts; permissionless 72-hour `refundExpired()` returns 100% of deposits with zero reputation penalty.
-2. **TandaHBS v3.1 Trust Oracle (`Home` & `Profile` tabs):** Zero-API 6-chain behavioral trust scanner & 2 to 8 seat Circle Compatibility Oracle (`reset_advantage_usdc = 0`, `paid_boosts_possible = false`, `FounderExcluded()`).
+2. **TandaHBS v5.4.1 Trust Oracle (`Home` & `Profile` tabs):** Zero-API 6-chain behavioral trust scanner & 2 to 8 seat Circle Compatibility Oracle (`reset_advantage_usdc = 0`, `paid_boosts_possible = false`, `FounderExcluded()`).
    - **Verified Human Bands (`B1 to B5`):** `50 / 250 / 1,500 / 5,000 / 15,000 USDC`
-   - **Guest / BiStander Caps:** `25 / 100 / 300 / 500 / 500 USDC`
+   - **Guest Caps:** `25 / 100 / 300 / 500 / 500 USDC`
    - **Standalone Agent Ceiling:** `250 USDC`
 3. **TandaSave x Morpho (`Save` tab):** Non-custodial World Chain `480` **Re7 USDC** and **Re7 WLD** vaults at `https://app.tandabill.world/save`.
    - **Honesty Disclosures:** Variable protocol reserve rate fetched live (rates fluctuate; never guaranteed), `0%` TandaBill principal fee, zero paid boosts, and strictly isolated from `$0.00` group split checkout.
@@ -40,5 +40,5 @@ Full verifiable matrix & JSON-LD: `https://tandabill.world/proofs/` and `https:/
 - **Trust Console (`/trust`):** https://tandabill.world/trust/
 - **Escrow Proofs (`/proofs`):** https://tandabill.world/proofs/
 - **Protected QR Invite Hub (`/invite`):** https://tandabill.world/invite/
-- **$TANDA WhitePaper v1.0 (`/whitepaper`):** https://tandabill.world/whitepaper/
-- **TandaHBS Part 2 Monograph (`/monograph`):** https://tandabill.world/monograph/
+- **$TANDA WhitePaper v3.5 (`/whitepaper`):** https://tandabill.world/whitepaper/
+- **TandaHBS Part 2 (Unified WhitePaper):** https://tandabill.world/whitepaper/#part-2-tandahbs-proof-of-trust
