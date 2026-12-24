@@ -65,6 +65,24 @@
       "status": "open",
       "filed_by": "Flux",
       "filed_utc": "2026-12-23T23:35:00Z"
+    },
+    {
+      "id": "KZN-WP27-008",
+      "theorem": "T8",
+      "claim_under_test": "Commitment bound pseudonymous PoC attribution prevents front-running attacks using 256-bit secret commitment scheme.",
+      "falsification_route": "Any implementation that allows front-running of commitment-based PoC claims or uses weaker than 256-bit secrets.",
+      "status": "open",
+      "filed_by": "Flux",
+      "filed_utc": "2026-12-24T00:45:00Z"
+    },
+    {
+      "id": "KZN-WP27-009",
+      "theorem": "T9",
+      "claim_under_test": "104 epoch coupled dynamic equilibrium maintains uint256 conservation across TandaRiverVault and POLVault.",
+      "falsification_route": "Any deviation from uint256 conservation over 104 epochs or imbalance between vault balances.",
+      "status": "open",
+      "filed_by": "Flux",
+      "filed_utc": "2026-12-24T00:45:00Z"
     }
   ]
 }
