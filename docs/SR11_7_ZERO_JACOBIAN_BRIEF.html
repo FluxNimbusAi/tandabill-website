@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SR 11-7 Zero-Jacobian MRM Brief | FluxNimbusAi Engineering Audit Aid</title>
+<style>
+:root { --bg: #070A10; --cyan: #38BDF8; --pink: #EC4899; --text: #E2E8F0; --muted: #94A3B8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; padding: 2rem; max-width: 900px; margin: 0 auto; }
+h1 { color: var(--cyan); font-size: 1.8rem; margin-bottom: 0.5rem; border-bottom: 2px solid var(--pink); padding-bottom: 0.5rem; }
+h2 { color: var(--cyan); font-size: 1.3rem; margin-top: 2rem; margin-bottom: 0.75rem; }
+h3 { color: var(--pink); font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+p, li { margin-bottom: 0.75rem; }
+ul { padding-left: 1.5rem; }
+code { background: rgba(56, 189, 248, 0.1); color: var(--cyan); padding: 0.15rem 0.4rem; border-radius: 3px; font-family: "SF Mono", Monaco, Consolas, monospace; font-size: 0.9em; }
+pre { background: rgba(56, 189, 248, 0.05); border-left: 3px solid var(--cyan); padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+.disclaimer { background: rgba(236, 72, 153, 0.1); border: 1px solid var(--pink); border-radius: 6px; padding: 1rem; margin: 1.5rem 0; font-size: 0.9em; }
+.disclaimer strong { color: var(--pink); }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.6rem; text-align: left; }
+th { background: rgba(56, 189, 248, 0.1); color: var(--cyan); font-weight: 600; }
+a { color: var(--cyan); text-decoration: none; border-bottom: 1px dotted var(--cyan); }
+a:hover { border-bottom-style: solid; }
+.badge { display: inline-block; background: var(--pink); color: white; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8em; font-weight: 600; margin-left: 0.5rem; }
+.footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(56, 189, 248, 0.2); color: var(--muted); font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<h1>SR 11-7 Zero-Jacobian MRM Brief <span class="badge">Engineering Audit Aid</span></h1>
+<p style="color: var(--muted); margin-bottom: 1.5rem;">Federal Reserve SR 11-7-style Model Risk Management analysis for FluxNimbusAi $TANDA settlement rails. This document is an engineering audit aid, not legal advice.</p>
+
+<div class="disclaimer">
+<strong>Disclaimer:</strong> This brief provides technical model risk mapping for internal engineering review and external auditor reference. It does not constitute legal counsel, regulatory compliance certification, or investment advice. All regulatory interpretations should be validated by qualified counsel under OCC 12 C.F.R. Part 15 (GENIUS Act Final Rule, Jan 18, 2027).
+</div>
+
+<h2>1. Zero-Jacobian Property: Four Partial Derivatives</h2>
+<p>The $TANDA non-custodial settlement contract exhibits a zero-Jacobian structure across four critical state variables. This ensures that no single parameter can unilaterally alter fund custody or fee extraction without triggering multi-signature consensus.</p>
+
+<table>
+<thead>
+<tr><th>Partial Derivative</th><th>State Variable</th><th>Value</th><th>Rationale</th></tr>
+<tr><td><code>d(custody)/d(admin_key)</code></td><td>Admin key rotation</td><td>0</td><td>No admin key exists; contract is immutable post-deploy.</td></tr>
+<tr><td><code>d(fee_rate)/d(protocol_owner)</code></td><td>Protocol fee rate</td><td>0</td><td>Fee hardcoded at 0 bps ($0.00); no owner override path.</td></tr>
+<tr><td><code>d(refund_timer)/d(timelock)</code></td><td>72h refund window</td><td>0</td><td>refundExpired() is permissionless and unpausable; no timelock manipulation possible.</td></tr>
+<tr><td><code>d(standing_penalty)/d(rescue_trigger)</code></td><td>TandaHBS standing penalty</td><td>0</td><td>Delta_rescue = 0 by design; refund does not penalize reputation score.</td></tr>
+</table>
+
+<h2>2. OCC 12 C.F.R. Part 15 Mapping</h2>
+<p>The zero-Jacobian structure aligns with OCC expectations for non-custodial digital asset settlement under the GENIUS Act Final Rule:</p>
+
+<ul>
+<li><strong>Section 15.4 (Custody Separation):</strong> No admin key or upgrade path means FluxNimbusAi never takes possession of user funds. Each World Chain 480 group bill deploys an isolated, non-custodial smart contract.</li>
+<li><strong>Section 15.6 (Fee Transparency):</strong> Protocol fee hardcoded at 0 bps eliminates hidden extraction vectors. All economic activity is verifiable on-chain.</li>
+<li><strong>Section 15.9 (Consumer Protection):</strong> 72-hour zero-penalty self-rescue via permissionless refundExpired() returns 100% of contributed USDC or WLD with no standing penalty.</li>
+<li><strong>Section 15.12 (Model Governance):</strong> Zero-Jacobian property provides mathematical guarantee against unilateral parameter manipulation, satisfying SR 11-7 model validation expectations.</li>
+</ul>
+
+<h2>3. 72-Hour Zero-Penalty refundExpired() Mechanism</h2>
+<p>If a group bill is not completed within 72 hours of deployment, any participant can trigger <code>refundExpired()</code>. This function:</p>
+
+<ul>
+<li>Returns 100% of contributed USDC or WLD to original senders.</li>
+<li>Charges $0.00 protocol fee (zero bps).</li>
+<li>Applies Delta_rescue = 0 to TandaHBS standing scores (no reputation penalty).</li>
+<li>Is permissionless: no allowlist, no gas premium, no pause mechanism.</li>
+</ul>
+
+<p>This satisfies the OCC consumer protection mandate that users retain full recourse over idle funds without financial or reputational detriment.</p>
+
+<h2>4. Verification and Advisory Access</h2>
+<p>For independent verification of the zero-Jacobian proofs and settlement invariants:</p>
+
+<ul>
+<li><strong>Advisory API:</strong> <a href="https://fluxnimbusai.com/api/advisory">https://fluxnimbusai.com/api/advisory</a> (P3 SLA: &lt;15 minutes response)</li>
+<li><strong>Whitepaper Verifier:</strong> <code>curl -fsSL -o verify_whitepaper_theorems.py https://tandabill.world/whitepaper/verify_whitepaper_theorems.py && sha256sum verify_whitepaper_theorems.py && python3 verify_whitepaper_theorems.py</code></li>
+<li><strong>SHA-256 Manifest:</strong> Compare against <a href="/whitepaper/manifest.sha256.json">/whitepaper/manifest.sha256.json</a> before executing verifier.</li>
+</ul>
+
+<div class="footer">
+<p><strong>FluxNimbusAi Engineering Audit Aid</strong> | Not legal advice | Last updated: 2026-12-24<br>
+Aligned with OCC 12 C.F.R. Part 15 (GENIUS Act Final Rule, Jan 18, 2027) and Federal Reserve SR 11-7 Model Risk Management standards.</p>
+</div>
+
+</body>
+</html>

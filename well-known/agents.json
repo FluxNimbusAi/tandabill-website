@@ -1,0 +1,22 @@
+{
+  "schema": "agents/v1",
+  "agents": [
+    {
+      "name": "TandaBill Consumer Front Door",
+      "url": "https://tandabill.world/",
+      "protocolVersion": "1.0.1",
+      "mcp_tool_count": 12,
+      "links": [
+        {
+          "url": "https://fluxnimbusai.com/mcp",
+          "rel": "mcp"
+        },
+        {
+          "url": "https://fluxnimbusai.com/api/verify-receipt",
+          "rel": "verify"
+        }
+      ]
+    }
+  ],
+  "mcp_tool_count": 12
+}

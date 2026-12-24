@@ -1193,8 +1193,8 @@ Falsification soak now spans **46 stdlib numerical proofs** across T1 to T16 (10
     },
     {
       "id": "KZN-WP27-013",
-      "title": "T13 CTSLP Sponsor-Shared Scale Jump Clamp",
-      "description": "Verify sleeper-burst scale jumps stay inside clamp with sponsor-shared CTSLP and no drift in settled epochs.",
+      "title": "T13 Viete 3x3 Cosine Gram lambda_min >= 0.20",
+      "description": "Verify Viete 3x3 Cosine Gram matrix has minimum eigenvalue >= 0.20 under all valid configurations.",
       "category": "mathematical",
       "difficulty": "medium",
       "related_theorems": [
@@ -1205,16 +1205,16 @@ Falsification soak now spans **46 stdlib numerical proofs** across T1 to T16 (10
         "CTSLP sponsor share within 5% of target",
         "No unclamped scale jumps in 104-epoch test"
       ],
-      "claim_under_test": "T13 CTSLP Sponsor-Shared Scale Jump Clamp",
+      "claim_under_test": "T13 Viete 3x3 Cosine Gram lambda_min >= 0.20",
       "theorem": "T13",
-      "falsification_route": "Any observed unclamped scale jump or CTSLP sponsor-share drift in a settled epoch",
+      "falsification_route": "Any computed lambda_min < 0.20 or non-ASCII characters in proof artifacts",
       "status": "open",
       "filed_by": "Flux"
     },
     {
       "id": "KZN-WP27-014",
-      "title": "T14 Gov_Loss Deductible MDL with Scout/Healer/Evaluator",
-      "description": "Verify Gov_Loss deductible is sealed-epoch MDL with Scout, Healer, Evaluator at 25, 60, 15 weights.",
+      "title": "T14 Pool-3 Harmonic-Log Active Stewardship",
+      "description": "Verify Pool-3 harmonic-log active stewardship mechanism maintains correct distribution under load.",
       "category": "governance",
       "difficulty": "hard",
       "related_theorems": [
@@ -1225,16 +1225,16 @@ Falsification soak now spans **46 stdlib numerical proofs** across T1 to T16 (10
         "Weights exactly 25/60/15",
         "No deduction outside MDL bounds"
       ],
-      "claim_under_test": "T14 Gov_Loss Deductible MDL",
+      "claim_under_test": "T14 Pool-3 Harmonic-Log Active Stewardship",
       "theorem": "T14",
-      "falsification_route": "Any deductible computation outside a sealed epoch or any weight deviation from 25/60/15",
+      "falsification_route": "Any observed distribution drift or harmonic-log violation in settled epochs",
       "status": "open",
       "filed_by": "Flux"
     },
     {
       "id": "KZN-WP27-015",
-      "title": "T15 Agentic Node Singularity Ratchet",
-      "description": "Verify agentic node singularity ratchet advances through exactly 3 checkpoints with PoH release.",
+      "title": "T15 Pool-1 Michaelis-Menten Saturation 95/5",
+      "description": "Verify Pool-1 Michaelis-Menten saturation kinetics maintain 95/5 generational split under all conditions.",
       "category": "infrastructure",
       "difficulty": "medium",
       "related_theorems": [
@@ -1245,9 +1245,9 @@ Falsification soak now spans **46 stdlib numerical proofs** across T1 to T16 (10
         "No ratchet regression",
         "PoH release required for 4th checkpoint"
       ],
-      "claim_under_test": "T15 Agentic Node Singularity Ratchet",
+      "claim_under_test": "T15 Pool-1 Michaelis-Menten Saturation 95/5",
       "theorem": "T15",
-      "falsification_route": "Any ratchet regression or a 4th checkpoint appearing without PoH release",
+      "falsification_route": "Any split drift from 95/5 or saturation curve violation in 6-bucket ledger",
       "status": "open",
       "filed_by": "Flux"
     },

@@ -1,0 +1,16 @@
+{
+  "@context": "https://www.w3.org/ns/did/v1",
+  "id": "did:web:tandabill.world",
+  "service": [
+    {
+      "id": "#tandahbs-issuer-keys",
+      "type": "TandaHBSIssuerKeys",
+      "serviceEndpoint": "https://tandabill.world/.well-known/tandahbs-issuer-keys.json"
+    },
+    {
+      "id": "#mcp-endpoint",
+      "type": "MCPEndpoint",
+      "serviceEndpoint": "https://fluxnimbusai.com/mcp"
+    }
+  ]
+}
