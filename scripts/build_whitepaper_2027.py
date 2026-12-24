@@ -47,7 +47,7 @@ OUT_HTML = ROOT / "whitepaper" / "index.html"
 OUT_LLMS_FULL = ROOT / "llms-full.txt"
 OUT_MANIFEST = ROOT / "whitepaper" / "manifest.sha256.json"
 
-TANDA_GIT_SHA = "f00fa60eb84b7c3182cf3d314e441f352f6f8436"
+TANDA_GIT_SHA = "bf773ff502999221a316351a9b823172c03f91d2"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
 GCF_STATE_ROOT = "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679"
 CHAMBER1_POLICY_HASH = "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992"
@@ -122,7 +122,10 @@ def build_standalone_verifier(raw_vectors_text: str, raw_epochs_text: str) -> st
     # Update pinned commit string and proof count in header
     template_content = template_content.replace(
         "FluxNimbusAi/tanda@46cb41729e58",
-        "FluxNimbusAi/tanda@f00fa60eb84b"
+        "FluxNimbusAi/tanda@bf773ff50299"
+    ).replace(
+        "FluxNimbusAi/tanda@f00fa60eb84b",
+        "FluxNimbusAi/tanda@bf773ff50299"
     )
     template_content = template_content.replace(
         "38 stdlib proofs across T1 to T12",
