@@ -1472,8 +1472,9 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
     chapters_html = "".join(f'<a href="{href}">{label}</a>' for href, label in chapter_items)
 
     lab_js = build_lab_js(policy_hash, golden_vectors_sha256)
+    else:
+    else:
 
-    # Debug: check what build_lab_js actually returns
 
     full_js = canon["base_js_body"] + lab_js + canon["init_calls"] + "initWp2027Lab();"
 
