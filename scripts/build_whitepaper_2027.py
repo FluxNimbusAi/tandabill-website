@@ -1488,18 +1488,18 @@ def init_locale_router_js() -> str:
         "if(typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=lang;}"
         # Apply I18N translations to [data-i18n] elements
         "function applyLang(l){"
-        "var dict=I18N[l]||I18N.en;"
         "if(typeof document==='undefined')return;"
+        # Guard documentElement + sync lang attribute (I18N is {key:{lang}} not {lang:{key}})
+        "if(document.documentElement){document.documentElement.lang=l;}"
+        # Apply I18N[key][l] with per-key EN fallback for every [data-i18n] element
         "document.querySelectorAll('[data-i18n]').forEach(function(el){"
-        "var key=el.getAttribute('data-i18n');"
-        "if(dict[key])el.textContent=dict[key];"
-        "else if(I18N.en[key])el.textContent=I18N.en[key];"
+        "var k=el.getAttribute('data-i18n');"
+        "if(I18N[k]&&(I18N[k][l]||I18N[k].en))el.textContent=I18N[k][l]||I18N[k].en;"
         "});"
-        # Re-render T1..T12 tab labels
-        "for(var i=1;i<=12;i++){"
-        "var btn=document.getElementById('wp27-tab-T'+i);"
-        "if(btn&&dict['tab_T'+i])btn.textContent=dict['tab_T'+i];"
-        "else if(btn&&I18N.en['tab_T'+i])btn.textContent=I18N.en['tab_T'+i];"
+        # Re-render T1..T12 tab labels via I18N['tab_T'+t][l] with EN fallback
+        "for(var t=1;t<=12;t++){"
+        "var btn=document.getElementById('wp27-tab-T'+t);"
+        "if(btn&&I18N['tab_T'+t]&&(I18N['tab_T'+t][l]||I18N['tab_T'+t].en))btn.textContent=I18N['tab_T'+t][l]||I18N['tab_T'+t].en;"
         "}"
         # Sync ?lang=<lang> into URL via history.replaceState
         "if(typeof history!=='undefined'&&history.replaceState&&typeof location!=='undefined'){"
