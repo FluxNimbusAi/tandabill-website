@@ -4,7 +4,7 @@
   "tanda_git_sha": "46cb41729e585849963abbb487888feb719fd7a0",
   "gcf_state_root": "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679",
   "chamber1_policy_hash": "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992",
-  "proof_count": 34,
+  "proof_count": 38,
   "theorem_ids": [
     "T1",
     "T2",
@@ -16,7 +16,8 @@
     "T8",
     "T9",
     "T10",
-    "T11"
+    "T11",
+    "T12"
   ],
   "files": {
     ".well-known/tandapoc-epochs.json": {
@@ -24,28 +25,28 @@
       "sha256": "e96e8f77b0dc9d5d8b36ab43482a5352e84890477eb5857978087cd7a8638be8"
     },
     "llms-full.txt": {
-      "bytes": 72617,
-      "sha256": "5e977e967590fd0160ee22a0714b6796d9263cf9ef8f38e20594c1463daaa586"
+      "bytes": 77970,
+      "sha256": "1169e1435ec7ebb759647cf7ad22ff093bb0a7492659a30adf78a7bd9d158a13"
     },
     "well-known/kaizen-challenges.json": {
-      "bytes": 6582,
-      "sha256": "939216d63dac91234c30e4a93ad67e8ccf6bc545187f6ffd40dee4a7d10209fb"
+      "bytes": 6413,
+      "sha256": "13c7b6ea087f05e9bd66aaac300d2296c8189a41c8caefbc2a1e952a93b4c307"
     },
     "whitepaper/index.html": {
-      "bytes": 196542,
-      "sha256": "c47e8cfebcef677ad967ed5dcf6e684f03871409bdaa42194f32bfb1454af37c"
+      "bytes": 218415,
+      "sha256": "9dde97abeb35d19f29968ba9425b41666e9ca124b6017a699e3b461a186f0279"
     },
     "whitepaper/pot_poc_v54_vectors.json": {
       "bytes": 17630,
       "sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37"
     },
     "whitepaper/verify_whitepaper_theorems.py": {
-      "bytes": 84864,
-      "sha256": "9fe14996a38f5fccc1a3194dcc02489a9ad3ff1ba0169993271ab508f65ba82a"
+      "bytes": 95379,
+      "sha256": "a981897b135072ccd369faa31a098d0f428bdd0b6df3a853cc3a64227a2d0635"
     },
     "whitepaper/wp_golden_vectors.json": {
-      "bytes": 25916,
-      "sha256": "05f79e14d3e0cd659fc12fc57bd848b10aac0375d849a8c14e18424aa6e9e64c"
+      "bytes": 27316,
+      "sha256": "2164c202e2cbb11176a62ac4fd87692980d10827a9d76c387a70a4405f695caf"
     }
   }
 }
