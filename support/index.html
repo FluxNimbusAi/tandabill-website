@@ -109,7 +109,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       <button type="button" class="lane-card" data-lane="P2" aria-pressed="true">
         <span class="lane-tag p2" data-i18n="p2_tag">P2 &middot; Active-PoC Stage 0</span>
         <strong data-i18n="p2_title">Kaizen &amp; Whitepaper Falsification</strong><br>
-        <span data-i18n="p2_desc">Issues a one-time 256-bit claim_secret bridging into Pool 1 upon merge.</span>
+        <span data-i18n="p2_desc">Generates a client-side 83-byte TANDAPOC_CLAIM_V2 claim_commitment (zero server preimage exposure) toward the Pool 1 upon merge.</span>
       </button>
       <button type="button" class="lane-card" data-lane="P3" aria-pressed="false">
         <span class="lane-tag p3" data-i18n="p3_tag">P3 &middot; &lt;15m Alert / &lt;2h Co-Sig</span>
@@ -242,7 +242,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       p1_desc: "World App checkout help, verification, or language questions.",
       p2_tag: "P2 \u00b7 Active-PoC Stage 0",
       p2_title: "Kaizen & Whitepaper Falsification",
-      p2_desc: "Issues a one-time 256-bit claim_secret bridging into Pool 1 upon merge.",
+      p2_desc: "Generates a client-side 83-byte TANDAPOC_CLAIM_V2 claim_commitment (zero server preimage exposure) toward the Pool 1 upon merge.",
       p3_tag: "P3 \u00b7 <15m Alert / <2h Co-Sig",
       p3_title: "Enterprise & Partner Advisory",
       p3_desc: "Private institutional briefings and A2A trust-guard integrations.",
@@ -280,7 +280,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       p1_desc: "Ayuda con pagos en World App, verificacion o preguntas de idioma.",
       p2_tag: "P2 \u00b7 PoC Activo Etapa 0",
       p2_title: "Kaizen y Falsacion del Documento",
-      p2_desc: "Emite un claim_secret unico de 256 bits hacia el Pool 1 al fusionarse.",
+      p2_desc: "Genera localmente un claim_commitment TANDAPOC_CLAIM_V2 de 83 bytes (sin exposicion de preimagen en el servidor) hacia el Pool 1 al fusionarse.",
       p3_tag: "P3 \u00b7 Alerta <15m / Cofirma <2h",
       p3_title: "Asesoria Empresarial y Alianzas",
       p3_desc: "Sesiones institucionales privadas e integraciones A2A trust-guard.",
@@ -318,7 +318,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       p1_desc: "Ajuda com pagamentos no World App, verificacao ou duvidas de idioma.",
       p2_tag: "P2 \u00b7 PoC Ativo Estagio 0",
       p2_title: "Kaizen e Falsificacao do Documento",
-      p2_desc: "Emite um claim_secret unico de 256 bits para o Pool 1 ao fazer merge.",
+      p2_desc: "Gera localmente um claim_commitment TANDAPOC_CLAIM_V2 de 83 bytes (sem exposicao de preimagem no servidor) para o Pool 1 ao fazer merge.",
       p3_tag: "P3 \u00b7 Alerta <15m / Coassinatura <2h",
       p3_title: "Consultoria Empresarial e Parcerias",
       p3_desc: "Reunioes institucionais privadas e integracoes A2A trust-guard.",
@@ -356,7 +356,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       p1_desc: "Bantuan transaksi World App, verifikasi, atau pertanyaan bahasa.",
       p2_tag: "P2 \u00b7 PoC Aktif Tahap 0",
       p2_title: "Kaizen & Falsifikasi Dokumen",
-      p2_desc: "Menerbitkan claim_secret sekali pakai 256-bit ke Pool 1 setelah merge.",
+      p2_desc: "Membuat claim_commitment TANDAPOC_CLAIM_V2 83-byte secara lokal (tanpa eksposur preimage di server) menuju Pool 1 setelah merge.",
       p3_tag: "P3 \u00b7 Peringatan <15m / Co-Sig <2j",
       p3_title: "Konsultasi Perusahaan & Mitra",
       p3_desc: "Diskusi institusional privat dan integrasi A2A trust-guard.",
@@ -606,7 +606,20 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       try{
         var salt32 = new Uint8Array(32);
         crypto.getRandomValues(salt32);
-        var epochId = 7; // Active-PoC epoch window (Chain-480 POLVault104)
+        var epochId = 1; // Fallback if offline
+        try {
+          var smtData = await loadSmtEpochs();
+          var chain480 = smtData && smtData.smt_v2_rfc6962_chain480;
+          if (chain480) {
+            if (chain480.epoch1_3steward_sample && chain480.epoch1_3steward_sample.epoch_id != null) {
+              epochId = chain480.epoch1_3steward_sample.epoch_id;
+            } else if (chain480.current_epoch_id != null) {
+              epochId = chain480.current_epoch_id;
+            } else if (chain480.epochs && chain480.epochs.length > 0) {
+              epochId = chain480.epochs[chain480.epochs.length - 1].epoch_id || 1;
+            }
+          }
+        } catch(e) { /* offline fallback to epochId=1 */ }
         var handle = (document.getElementById("f-handle").value || "").trim();
         var claimerHex = /^0x[0-9a-fA-F]{40}$/.test(handle) ? handle : ("0x" + "00".repeat(20));
         var commitment = deriveClaimCommitmentV2(epochId, claimerHex, salt32);
