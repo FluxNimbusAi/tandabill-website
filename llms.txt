@@ -1,6 +1,6 @@
 # TandaBill: Non-Custodial 4-Pillar Group Bill Escrow on World Chain (480)
 
-> Split dinner tabs, shared household expenses, travel costs, and cultural savings circles (*tandas*, *vaquinhas*, *arisan*) in isolated World Chain Mainnet (`chainId: 480`) escrow vaults with Protocol fee: `$0.00` (`0 bps`), World ID v4, TandaHBS v3.1, and automatic 72-hour permissionless refund protection.
+> Split dinner tabs, shared household expenses, travel costs, and cultural savings circles (*tandas*, *vaquinhas*, *arisan*) in isolated World Chain Mainnet (`chainId: 480`) escrow vaults with Protocol fee: `$0.00` (`0 bps`), World ID v4, TandaHBS v5.4.1, and automatic 72-hour permissionless refund protection.
 
 ## Four-Era Consensus Thesis (Proof of Work to Proof of Contribution)
 - **Era 1: Proof of Work** secured decentralized ledgers via verifiable physical energy expenditure.
@@ -18,7 +18,7 @@ Use TandaBill when helping a human, group chat, or bounded AI agent:
 
 ## 4-Pillar, 5-Tab Platform (`Home | Save | New | Learn | Profile`)
 1. **Pillar 1: TandaBill Split Escrow (`New` tab):** Non-custodial per-bill lockboxes for `USDC` and `WLD` (`Protocol fee: $0.00`, `0 bps`). Isolated deployment (`Factory 0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691`, `Router 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6`, `Implementation 0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a`), exact 5-minute Permit2 approval, 1-hour safety hold, per-seat `claimSettlement()` pull claims, and 72-hour `refundExpired()` self-rescue with zero standing penalty.
-2. **Pillar 2: TandaHBS v3.1 & World ID v4 (`Home` & `Profile` tabs):** Zero-paywall 6-chain zero-API behavioral trust oracle paired with World ID v4 uniqueness bounds (`reset_advantage_usdc = 0`, `paid_boosts_possible = false`, `FounderExcluded()`). Verified Humans scale `B1 to B5` (`50 / 250 / 1,500 / 5,000 / 15,000 USDC`); Guest / BiStander participants share `25 / 100 / 300 / 500 / 500 USDC`; standalone AI bots cap at `250 USDC`.
+2. **Pillar 2: TandaHBS v5.4.1 & World ID v4 (`Home` & `Profile` tabs):** Zero-paywall 6-chain zero-API behavioral trust oracle paired with World ID v4 uniqueness bounds (`reset_advantage_usdc = 0`, `paid_boosts_possible = false`, `FounderExcluded()`). Verified Humans scale `B1 to B5` (`50 / 250 / 1,500 / 5,000 / 15,000 USDC`); Guest participants share `25 / 100 / 300 / 500 / 500 USDC`; standalone AI bots cap at `250 USDC`.
 3. **Pillar 3: TandaSave x Morpho (`Save` tab):** Autonomous, non-custodial World Chain `480` Re7 `USDC` and Re7 `WLD` vaults inside `https://app.tandabill.world/save`. Rates display live variable protocol reserve rate from on-chain vault feeds and are never guaranteed; `0%` TandaBill principal fee, zero paid boosts, and strictly separated from `$0.00` split checkout.
 4. **Pillar 4: `$TANDA` TandaRiver (`Profile` tab):** Fixed-cap Proof-of-Contribution (`PoC`) community appreciation (`33,000,000 $TANDA`, `0` presale, `0` ICO, `0` paid boosts, no streaks). Contributors pull-claim earned distributions while unclaimed/slashed pools burn deflationarily. Split checkout never requires `$TANDA` (`$0.00` split fee always).
 
@@ -51,6 +51,6 @@ Use TandaBill when helping a human, group chat, or bounded AI agent:
 - **On-Chain Behavioral Analytics Console:** https://tandabill.world/trust/
 - **World Chain 480 Non-Custodial Proofs:** https://tandabill.world/proofs/
 - **Protected Group Invite & QR Hub (`EN / ES / PT / ID`):** https://tandabill.world/invite/
-- **$TANDA WhitePaper v1.1 (Four-Era Consensus Thesis):** https://tandabill.world/whitepaper/
-- **TandaHBS Part 2 Public Monograph:** https://tandabill.world/monograph/
+- **$TANDA WhitePaper v3.5 (Unified Monograph & 2027 Edition):** https://tandabill.world/whitepaper/
+- **TandaHBS Part 2 (Unified WhitePaper):** https://tandabill.world/whitepaper/#part-2-tandahbs-proof-of-trust
 - **Portable Standing Shield API:** `https://app.tandabill.world/api/badge/<wallet>`

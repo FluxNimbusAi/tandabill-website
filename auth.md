@@ -4,11 +4,11 @@ TandaBill public web pages, Chain-480 proof feeds, 6-chain TandaHBS standing che
 
 ## 1. Keyless Read-Only Access (`schemes: ["none"]`)
 
-- **Web & Markdown Negotiation:** Request `Accept: text/markdown` on `/`, `/trust/`, `/proofs/`, `/invite/`, `/learn/`, `/whitepaper/`, `/monograph/`, or `/v3-flagship/` (`Vary: Accept`).
+- **Web & Markdown Negotiation:** Request `Accept: text/markdown` on `/`, `/trust/`, `/proofs/`, `/invite/`, `/learn/`, `/whitepaper/#part-2-tandahbs-proof-of-trust`, `/whitepaper/`, `/whitepaper/#part-2-tandahbs-proof-of-trust`, or `/v3-flagship/` (`Vary: Accept`).
 - **Live Chain-480 Ledger Feed:** `GET https://tandabill.world/api/live` (public JSON, zero auth).
 - **6-Chain TandaHBS Standing Check:** `GET https://app.tandabill.world/api/hbs-standing?address=<@handle_or_0x>` (public JSON, zero auth).
 - **Portable SVG Standing Shield:** `GET https://app.tandabill.world/api/badge/<@handle_or_0x>` (`380x88` SVG with `X-TandaHBS-Verified-Floor` header).
-- **Streamable HTTP MCP 1.1.0:** `POST https://fluxnimbusai.com/mcp` (JSON-RPC 2.0, zero API keys, 11 read-only analytics and split preparation tools).
+- **Streamable HTTP MCP 1.1.0:** `POST https://fluxnimbusai.com/mcp` (JSON-RPC 2.0, zero API keys, 12 zero-key behavioral analytics, circle readiness, attestation verification, and split preparation tools).
 
 ## 2. Cryptographic Pre-Payment Verification (`x402` & EIP-712 v4)
 

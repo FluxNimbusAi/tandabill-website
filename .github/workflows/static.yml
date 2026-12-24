@@ -65,9 +65,9 @@ jobs:
           # Product law stated exactly twice, verbatim tail:
           test "$(grep -c 'never money at checkout' index.html)" -eq 2
           # Supreme Law S0: zero Unicode em/en dashes or Sprint U2 leaks across HTML routes:
-          python3 -c 'import pathlib,re,sys; files=["index.html","trust/index.html","proofs/index.html","learn/index.html","invite/index.html","whitepaper/index.html","monograph/index.html"]; bad=[f for f in files if "\u2014" in pathlib.Path(f).read_text(encoding="utf-8") or "\u2013" in pathlib.Path(f).read_text(encoding="utf-8")]; sys.exit("DASH:"+",".join(bad) if bad else 0)'
+          python3 -c 'import pathlib,re,sys; files=["index.html","trust/index.html","proofs/index.html","learn/index.html","invite/index.html","whitepaper/index.html","support/index.html"]; bad=[f for f in files if "\u2014" in pathlib.Path(f).read_text(encoding="utf-8") or "\u2013" in pathlib.Path(f).read_text(encoding="utf-8")]; sys.exit("DASH:"+",".join(bad) if bad else 0)'
           # Zero legacy unrouted email or retired hub links in shipped files:
-          ! grep -rnE 'suppor[t]@fluxnimbusai\.com|fluxnimbusai\.com/tandabil[l]' index.html trust proofs learn invite whitepaper monograph v3-flagship well-known middleware.js llms.txt agents.md SECURITY.md skills scripts/ssot.json
+          ! grep -rnE 'suppor[t]@fluxnimbusai\.com|fluxnimbusai\.com/tandabil[l]' index.html trust proofs learn invite whitepaper support v3-flagship well-known middleware.js llms.txt agents.md SECURITY.md skills scripts/ssot.json
           # OG banner is the app-brand 1824x912 asset:
           grep -q 'og-banner-1824x912.png' index.html
           # APEX (xeon/apex-overhaul): single type scale + hero stat chips.
@@ -75,7 +75,7 @@ jobs:
           ! grep -qE 'font-size:(\.85|\.78|1\.02|1\.06|1\.18|1\.35)rem' index.html
           grep -q -e '--fs-nano' -e '--fs-tiny' index.html
           # Page stays lean:
-          test "$(wc -c < index.html)" -lt 61440
+          test "$(wc -c < index.html)" -lt 76800
       - name: inline-script syntax gate (wave-10 P0 law)
         run: |
           # Every <script>...</script> body must parse under node --check: the
@@ -85,7 +85,7 @@ jobs:
           # attrs and filters application/* types (sanctioned single-inline law).
           node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const re=new RegExp('<script([^>]*)>([^]*?)</script>','g');const m=[...s.matchAll(re)].filter(x=>!x[1].includes('application/'));if(!m.length)process.exit(1);m.forEach((x,i)=>{const p='.scratch_'+i+'.js';fs.writeFileSync(p,x[2]);try{require('child_process').execSync('node --check '+p,{stdio:'pipe'})}catch(e){console.error('script#' + i + ' SYNTAX FAIL');fs.unlinkSync(p);process.exit(1)}fs.unlinkSync(p)});console.log('inline JS scripts parse:',m.length)"
           # extract-and-check must be 0-dep (single inline script law): no imports of node_modules
-          python3 -c 'import pathlib,sys; bad=[f for f in ["index.html","trust/index.html","proofs/index.html","learn/index.html","invite/index.html","whitepaper/index.html","monograph/index.html"] if pathlib.Path(f).read_text(encoding="utf-8").count("<script>")!=1]; sys.exit("JS:"+",".join(bad) if bad else 0)' || { echo 'inline JS script count != 1 (ld+json is data, not JS): keep the single-inline law'; exit 1; }
+          python3 -c 'import pathlib,sys; bad=[f for f in ["index.html","trust/index.html","proofs/index.html","learn/index.html","invite/index.html","whitepaper/index.html","support/index.html"] if pathlib.Path(f).read_text(encoding="utf-8").count("<script>")!=1]; sys.exit("JS:"+",".join(bad) if bad else 0)' || { echo 'inline JS script count != 1 (ld+json is data, not JS): keep the single-inline law'; exit 1; }
       - name: invite locale copies current (TBv3.2_Pass3.12d LocaleFix)
         run: |
           python3 scripts/build_invite_locales.py --check

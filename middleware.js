@@ -1,7 +1,7 @@
 export const config = {
   runtime: "edge",
   matcher: [
-    "/((?!api/|assets/|audits/|bridge/|docs/|references/|scripts/|well-known/|\\.well-known/|skills/|packages/|tandahbs-poc-v1\\.json|tandahbs-issuer-keys\\.json|favicon\\.|robots\\.txt|sitemap\\.xml|llms\\.txt|agents\\.md|auth\\.md|AUTH\\.md|pricing\\.md|SECURITY\\.md|README\\.md|whitepaper/|whitepaper$|llms-full\\.txt).*)",
+    "/((?!api/|assets/|audits/|bridge/|docs/|references/|scripts/|well-known/|\\.well-known/|skills/|packages/|tandahbs-poc-v1\\.json|tandahbs-issuer-keys\\.json|favicon\\.|robots\\.txt|sitemap\\.xml|llms\\.txt|agents\\.md|auth\\.md|AUTH\\.md|pricing\\.md|SECURITY\\.md|README\\.md|whitepaper/|whitepaper$|monograph/|monograph$|llms-full\\.txt).*)",
   ],
 };
 
@@ -45,15 +45,15 @@ var ROUTES = {
   "/": [
     "# TandaBill: 4-Pillar Group Bill Escrow on World Chain (480)",
     "",
-    "> Non-custodial World Chain Mainnet (`chainId: 480`) 4-Pillar / 5-Tab (`Home | Save | New | Learn | Profile`) platform with World ID v4 and TandaHBS v3.1. Protocol fee: `$0.00` (`0 bps`) on `USDC` & `WLD` splits, direct `claimSettlement()` pull payouts, and permissionless 72-hour `refundExpired()` self-rescue.",
+    "> Non-custodial World Chain Mainnet (`chainId: 480`) 4-Pillar / 5-Tab (`Home | Save | New | Learn | Profile`) platform with World ID v4 and TandaHBS v5.4.1. Protocol fee: `$0.00` (`0 bps`) on `USDC` & `WLD` splits, direct `claimSettlement()` pull payouts, and permissionless 72-hour `refundExpired()` self-rescue.",
     "",
     "## Consolidated Consumer & Institutional Routes (`tandabill.world`)",
     "- **Overview:** https://tandabill.world/",
     "- **On-Chain Behavioral Analytics Console (`TandaHBS`):** https://tandabill.world/trust/",
     "- **Chain-480 Non-Custodial Proofs:** https://tandabill.world/proofs/",
     "- **Protected QR Circle Invite Hub (`EN / ES / PT / ID`):** https://tandabill.world/invite/",
-    "- **$TANDA WhitePaper v3.4:** https://tandabill.world/whitepaper/",
-    "- **TandaHBS Part 2 Public Monograph:** https://tandabill.world/monograph/",
+    "- **$TANDA WhitePaper v3.5:** https://tandabill.world/whitepaper/",
+    "- **TandaHBS Part 2 (Unified WhitePaper):** https://tandabill.world/whitepaper/#part-2-tandahbs-proof-of-trust",
     "- **V3 Trust & Cap Simulator:** https://tandabill.world/v3-flagship/",
     "",
     "## Verified Contracts (World Chain Mainnet `480`)",
@@ -94,7 +94,7 @@ var ROUTES = {
     "- **Zero-Wallet Interactive Quest:** https://app.tandabill.world/learn?invited=1",
   ].join("\n"),
   "/whitepaper": [
-    "# $TANDA WhitePaper v3.4 (2027 Go-To-Market Cornerstone Edition)",
+    "# $TANDA WhitePaper v3.5 (2027 Go-To-Market Cornerstone Edition)",
     "",
     "Governance Posture: Phase-1 off-chain attribution ACTIVE (`$0.00`) | Phase-2 TRAIN-2 `PAUSED_NO_GO`.",
     "Proofs: 16 Theorems (T1 to T16), 46/46 executable Python stdlib unit proofs, 10-regime 5,000-trial Monte Carlo gauntlet (0 breaches).",
@@ -102,19 +102,13 @@ var ROUTES = {
     "- **LLM Discovery Doc:** https://tandabill.world/llms-full.txt",
     "- **Theorem Verification Script:** https://tandabill.world/whitepaper/verify_whitepaper_theorems.py",
   ].join("\n"),
-  "/monograph": [
-    "# TandaHBS Wallet Trust Score IP v1.0 (Part 2 Public Monograph)",
-    "",
-    "Symbolic behavioral trust architecture, Five Ethical Axioms, Aggregate Concurrent PSTI reservation locks, World ID 4.0 recovery dignity, and `TrustLeaseV2` capacity leases (`0` Part-1 private weights exposed).",
-    "- **Web Reader:** https://tandabill.world/monograph/",
-  ].join("\n"),
   "/learn": [
-    "# TandaBill Learn: Reserve Vault Mechanics & TandaNomics v3.4",
+    "# TandaBill Learn: Reserve Vault Mechanics & TandaNomics v3.5",
     "",
     "Companion deep dive for app.tandabill.world/learn and /save.",
     "- **Reserves (`#reserves`):** https://tandabill.world/learn/#reserves (non-custodial Chain-480 Morpho Re7 USDC & Re7 WLD vaults, 0% principal fee, variable live rates, instant exit subject to liquid availability).",
-    "- **TandaNomics v3.4 (`#tandanomics`):** https://tandabill.world/learn/#tandanomics (40% Kaizen / 35% Diverse Escrow / 25% TandaSave Phase 1 off-chain recognition, 33,000,000 fixed cap, TRAIN-2 PAUSED_NO_GO).",
-    "- **WhitePaper v3.4 & PoC Kaizen Drawer:** https://tandabill.world/whitepaper/",
+    "- **TandaNomics v3.5 (`#tandanomics`):** https://tandabill.world/learn/#tandanomics (40% Kaizen / 35% Diverse Escrow / 25% TandaSave Phase 1 off-chain recognition, 33,000,000 fixed cap, TRAIN-2 PAUSED_NO_GO).",
+    "- **WhitePaper v3.5 & PoC Kaizen Drawer:** https://tandabill.world/whitepaper/",
   ].join("\n"),
   "/support": [
     "# TandaBill Support: 4-Lane Fail-Closed Intake",
@@ -189,8 +183,8 @@ export default function middleware(request) {
       "- **Trust Console:** https://tandabill.world/trust/",
       "- **Chain Proofs:** https://tandabill.world/proofs/",
       "- **Protected QR Invite Hub:** https://tandabill.world/invite/",
-      "- **WhitePaper v3.4:** https://tandabill.world/whitepaper/",
-      "- **Monograph Part 2:** https://tandabill.world/monograph/",
+      "- **WhitePaper v3.5:** https://tandabill.world/whitepaper/",
+      "- **TandaHBS Part 2 (Unified WhitePaper):** https://tandabill.world/whitepaper/#part-2-tandahbs-proof-of-trust",
       "- **Agents Playbook (`agents.md`):** https://tandabill.world/agents.md",
       "- **Auth Guide (`auth.md`):** https://tandabill.world/auth.md",
       "- **Pricing (`pricing.md`):** https://tandabill.world/pricing.md",

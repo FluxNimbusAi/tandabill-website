@@ -16,6 +16,16 @@
       "source": "/whitepaper",
       "destination": "/whitepaper/",
       "permanent": true
+    },
+    {
+      "source": "/monograph",
+      "destination": "/whitepaper/#part-2-tandahbs-proof-of-trust",
+      "permanent": true
+    },
+    {
+      "source": "/monograph/",
+      "destination": "/whitepaper/#part-2-tandahbs-proof-of-trust",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -226,6 +236,10 @@
         {
           "key": "Link",
           "value": "</.well-known/ard.json>; rel=\"ard\", </.well-known/agent.json>; rel=\"describedby\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </pricing.md>; rel=\"describedby\"; type=\"text/markdown\", </llms.txt>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=60, must-revalidate"
         }
       ]
     },
@@ -362,6 +376,10 @@
         {
           "key": "Vary",
           "value": "Accept"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=60, must-revalidate"
         }
       ]
     },
@@ -371,6 +389,10 @@
         {
           "key": "Vary",
           "value": "Accept"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=60, must-revalidate"
         }
       ]
     },
@@ -380,6 +402,10 @@
         {
           "key": "Vary",
           "value": "Accept"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=60, must-revalidate"
         }
       ]
     },
@@ -388,7 +414,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, s-maxage=3600, stale-while-revalidate=86400"
+          "value": "public, max-age=0, s-maxage=60, must-revalidate"
         },
         {
           "key": "X-Robots-Tag",
@@ -409,7 +435,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, s-maxage=3600, stale-while-revalidate=86400"
+          "value": "public, max-age=0, s-maxage=60, must-revalidate"
         },
         {
           "key": "X-Robots-Tag",
@@ -426,20 +452,15 @@
       ]
     },
     {
-      "source": "/monograph(.*)",
-      "headers": [
-        {
-          "key": "Vary",
-          "value": "Accept"
-        }
-      ]
-    },
-    {
       "source": "/learn(.*)",
       "headers": [
         {
           "key": "Vary",
           "value": "Accept"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=60, must-revalidate"
         }
       ]
     },
@@ -645,6 +666,32 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/support(.*)",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=60, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/v3-flagship(.*)",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=60, must-revalidate"
         }
       ]
     }
