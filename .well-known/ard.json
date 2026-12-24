@@ -1,0 +1,41 @@
+{
+  "specVersion": "0.91",
+  "ard_version": "0.91",
+  "domain": "tandabill.world",
+  "did": "did:web:tandabill.world",
+  "host": {
+    "displayName": "TandaBill",
+    "documentationUrl": "https://tandabill.world/"
+  },
+  "publisher": {
+    "name": "FluxNimbusAi",
+    "url": "https://fluxnimbusai.com"
+  },
+  "trust": {
+    "verification_protocol": "tandahbs-eip712-attestation/v4",
+    "verification_endpoint": "https://fluxnimbusai.com/api/verify-receipt",
+    "chain_id": 480,
+    "custody_model": "non-custodial",
+    "privacy_policy": "https://app.tandabill.world/privacy",
+    "terms_of_service": "https://app.tandabill.world/terms"
+  },
+  "mcp_tool_count": 12,
+  "links": [
+    {
+      "url": "https://fluxnimbusai.com/mcp",
+      "rel": "mcp"
+    },
+    {
+      "url": "https://fluxnimbusai.com/api/verify-receipt",
+      "rel": "verify"
+    },
+    {
+      "url": "https://tandabill.world/whitepaper/#falsification-lab",
+      "rel": "falsification"
+    },
+    {
+      "url": "https://tandabill.world/support/#smt-verifier",
+      "rel": "smt-verifier"
+    }
+  ]
+}

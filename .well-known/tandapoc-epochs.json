@@ -45,19 +45,22 @@
           "claim_commitment": "0x10e013e0b693552f68fb466e18ec827beafe81d542dbca0e2fc5641e18289d4d",
           "leaf_hash": "0xdf0ecc47614a1f432b3722acb5e081c5c11e0aaa92d3bc36c07ea913e40839bd",
           "market_value_usd": 0,
-          "pii_bytes": 0
+          "pii_bytes": 0,
+          "leaf_origin": "synthetic_genesis_sample"
         },
         {
           "claim_commitment": "0x7c177dc1702ba8b43ee93eb2c43b6d9b2dd6b355e32b2a16d9039256c8707ffe",
           "leaf_hash": "0xaa2466d360ebcf189ff60875e6a139146c9e530b5973a8932f1a9913b86872b3",
           "market_value_usd": 0,
-          "pii_bytes": 0
+          "pii_bytes": 0,
+          "leaf_origin": "synthetic_genesis_sample"
         },
         {
           "claim_commitment": "0xabc615f2641d7371e64894683e2bee996fa1026b94fc292080e2a5679f446f77",
           "leaf_hash": "0x776d1d2b10a8fe351faaa06669dbd96e95cd1d3d289fd1bcaa95d1f42c4540d5",
           "market_value_usd": 0,
-          "pii_bytes": 0
+          "pii_bytes": 0,
+          "leaf_origin": "synthetic_genesis_sample"
         }
       ],
       "proofs": [
@@ -99,7 +102,8 @@
             }
           ]
         }
-      ]
+      ],
+      "verified_community_leaves_count": 0
     }
   },
   "zero_pinned_exclusions_v34": [
