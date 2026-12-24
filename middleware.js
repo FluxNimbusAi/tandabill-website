@@ -1,7 +1,7 @@
 export const config = {
   runtime: "edge",
   matcher: [
-    "/((?!api/|assets/|audits/|bridge/|docs/|references/|scripts/|well-known/|\\.well-known/|skills/|packages/|tandahbs-poc-v1\.json|tandahbs-issuer-keys\.json|favicon\\.|robots\\.txt|sitemap\\.xml|llms\\.txt|agents\\.md|auth\\.md|AUTH\\.md|pricing\\.md|SECURITY\\.md|README\\.md).*)",
+    "/((?!api/|assets/|audits/|bridge/|docs/|references/|scripts/|well-known/|\\.well-known/|skills/|packages/|tandahbs-poc-v1\\.json|tandahbs-issuer-keys\\.json|favicon\\.|robots\\.txt|sitemap\\.xml|llms\\.txt|agents\\.md|auth\\.md|AUTH\\.md|pricing\\.md|SECURITY\\.md|README\\.md|whitepaper/|whitepaper$|llms-full\\.txt).*)",
   ],
 };
 
@@ -33,7 +33,12 @@ export function prefersMarkdown(acceptHeader) {
 
 function normPath(pathname) {
   if (!pathname || pathname === "/") return "/";
-  return pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  var p = pathname;
+  if (p.endsWith("/index.html")) {
+    p = p.slice(0, -"/index.html".length);
+    if (p === "") p = "/";
+  }
+  return p.endsWith("/") ? p.slice(0, -1) : p;
 }
 
 var ROUTES = {
@@ -47,7 +52,7 @@ var ROUTES = {
     "- **On-Chain Behavioral Analytics Console (`TandaHBS`):** https://tandabill.world/trust/",
     "- **Chain-480 Non-Custodial Proofs:** https://tandabill.world/proofs/",
     "- **Protected QR Circle Invite Hub (`EN / ES / PT / ID`):** https://tandabill.world/invite/",
-    "- **$TANDA WhitePaper v1.1:** https://tandabill.world/whitepaper/",
+    "- **$TANDA WhitePaper v3.4:** https://tandabill.world/whitepaper/",
     "- **TandaHBS Part 2 Public Monograph:** https://tandabill.world/monograph/",
     "- **V3 Trust & Cap Simulator:** https://tandabill.world/v3-flagship/",
     "",
@@ -89,11 +94,13 @@ var ROUTES = {
     "- **Zero-Wallet Interactive Quest:** https://app.tandabill.world/learn?invited=1",
   ].join("\n"),
   "/whitepaper": [
-    "# $TANDA WhitePaper v1.1 (Canonical Architecture & Economic Constitution)",
+    "# $TANDA WhitePaper v3.4 (2027 Go-To-Market Cornerstone Edition)",
     "",
-    "Governance Posture: Phase 1 PoC River Ledger ACTIVE (off-chain attribution + `$0.00` Consumer Dollar Checkout Live on World Chain `480`) | Phase 2 Token & Vault Contracts `PAUSED_NO_GO` (`$0` Extractable Market Value Today, `33,000,000 $TANDA` fixed cap).",
+    "Governance Posture: Phase-1 off-chain attribution ACTIVE (`$0.00`) | Phase-2 TRAIN-2 `PAUSED_NO_GO`.",
+    "Proofs: 16 Theorems (T1 to T16), 46/46 executable Python stdlib unit proofs, 10-regime 5,000-trial Monte Carlo gauntlet (0 breaches).",
     "- **Web Reader:** https://tandabill.world/whitepaper/",
-    "- **PoC Kaizen Intake:** mailto:tandabill@agentmail.to (or PoC Drawer on `/whitepaper/`)",
+    "- **LLM Discovery Doc:** https://tandabill.world/llms-full.txt",
+    "- **Theorem Verification Script:** https://tandabill.world/whitepaper/verify_whitepaper_theorems.py",
   ].join("\n"),
   "/monograph": [
     "# TandaHBS Wallet Trust Score IP v1.0 (Part 2 Public Monograph)",
@@ -102,12 +109,18 @@ var ROUTES = {
     "- **Web Reader:** https://tandabill.world/monograph/",
   ].join("\n"),
   "/learn": [
-    "# TandaBill Learn: Reserve Vault Mechanics & TandaNomics v3.1",
+    "# TandaBill Learn: Reserve Vault Mechanics & TandaNomics v3.4",
     "",
     "Companion deep dive for app.tandabill.world/learn and /save.",
     "- **Reserves (`#reserves`):** https://tandabill.world/learn/#reserves (non-custodial Chain-480 Morpho Re7 USDC & Re7 WLD vaults, 0% principal fee, variable live rates, instant exit subject to liquid availability).",
-    "- **TandaNomics v3.1 (`#tandanomics`):** https://tandabill.world/learn/#tandanomics (40% Kaizen / 35% Diverse Escrow / 25% TandaSave Phase 1 off-chain recognition, 33,000,000 fixed cap, TRAIN-2 PAUSED_NO_GO).",
-    "- **WhitePaper v1.1 & PoC Kaizen Drawer:** https://tandabill.world/whitepaper/",
+    "- **TandaNomics v3.4 (`#tandanomics`):** https://tandabill.world/learn/#tandanomics (40% Kaizen / 35% Diverse Escrow / 25% TandaSave Phase 1 off-chain recognition, 33,000,000 fixed cap, TRAIN-2 PAUSED_NO_GO).",
+    "- **WhitePaper v3.4 & PoC Kaizen Drawer:** https://tandabill.world/whitepaper/",
+  ].join("\n"),
+  "/support": [
+    "# TandaBill Support: 4-Lane Fail-Closed Intake",
+    "",
+    "Priority-based intake (P0 / P1 / P2 / P3) with client-ZK 83B v2 claim commitment.",
+    "- **Support Portal:** https://tandabill.world/support/",
   ].join("\n"),
   "/v3-flagship": [
     "# TandaBill V3 Trust & Fair Cap Simulator",
@@ -176,7 +189,7 @@ export default function middleware(request) {
       "- **Trust Console:** https://tandabill.world/trust/",
       "- **Chain Proofs:** https://tandabill.world/proofs/",
       "- **Protected QR Invite Hub:** https://tandabill.world/invite/",
-      "- **WhitePaper v1.1:** https://tandabill.world/whitepaper/",
+      "- **WhitePaper v3.4:** https://tandabill.world/whitepaper/",
       "- **Monograph Part 2:** https://tandabill.world/monograph/",
       "- **Agents Playbook (`agents.md`):** https://tandabill.world/agents.md",
       "- **Auth Guide (`auth.md`):** https://tandabill.world/auth.md",

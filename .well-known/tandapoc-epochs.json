@@ -1,6 +1,6 @@
 {
   "schema": "tandapoc-epochs/v3.3",
-  "version": "3.3",
+  "version": "3.4",
   "epoch_id": 1,
   "generated_utc": "2026-12-21T19:45:00Z",
   "chamber1_policy_hash": "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992",
