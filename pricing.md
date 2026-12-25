@@ -24,5 +24,5 @@ TandaBill separates everyday group bill settlement from speculative tokens. Cons
 - **Consumer Home:** `https://tandabill.world/`
 - **Live Mini App:** `https://app.tandabill.world/`
 - **Agent Authentication Guide:** `https://tandabill.world/auth.md`
-- **WhitePaper v3.5 (Unified Monograph & 2027 Edition):** `https://tandabill.world/whitepaper/`
+- **Whitepaper v3.6 (Unified Monograph & 2027 Edition):** `https://tandabill.world/whitepaper/`
 - **Support:** `mailto:tandabill-support@agentmail.to`
