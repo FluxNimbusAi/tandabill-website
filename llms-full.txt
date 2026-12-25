@@ -1,5 +1,5 @@
 TANDA WHITEPAPER v3.5 2027 GO-TO-MARKET CORNERSTONE EDITION: FULL MACHINE-READABLE CORPUS
-Pinned upstream commit: FluxNimbusAi/tanda@892eda6e43bd
+Pinned upstream commit: FluxNimbusAi/tanda@236d20be0e5c
 Sections: [1] golden markdown, [2] golden vectors JSON, [3] kaizen challenge registry JSON, [4] tandapoc epochs SMT JSON.
 
 ===== SECTION 1: docs/TANDA_WHITEPAPER_2027_GOLDEN.md =====

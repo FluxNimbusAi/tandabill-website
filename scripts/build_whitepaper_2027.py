@@ -47,7 +47,7 @@ OUT_HTML = ROOT / "whitepaper" / "index.html"
 OUT_LLMS_FULL = ROOT / "llms-full.txt"
 OUT_MANIFEST = ROOT / "whitepaper" / "manifest.sha256.json"
 
-TANDA_GIT_SHA = "892eda6e43bd75c588e8d647604fd8fb1ea88fae"
+TANDA_GIT_SHA = "236d20be0e5c4a2deb3abab72f6cea1e5e7586ed"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
 GCF2_MERKLE_ROOT = re.search(r"GCF State Root:\s*`([0-9a-f]{64})`", GOLDEN_MD_PATH.read_text(encoding="utf-8")).group(1)
 HISTORICAL_CALIBRATION_GCF_ROOT = json.loads(VECTORS_SRC_PATH.read_text(encoding="utf-8"))["gcf_state_root"]
@@ -556,7 +556,7 @@ def build_quickstart_band(policy_hash: str, golden_vectors_sha256: str) -> str:
         '</div>'
         '<div class="wp27-grid">'
         '<div class="wp27-row"><span class="wp27-pill pink">Rail A &middot; Humans</span><h3>app.tandabill.world</h3><p class="wp27-sub" style="margin:0"><code>$0.00</code> (<code>0 bps</code>) single-bill <code>PERMIT2</code> bill splits in <code>USDC</code> and <code>WLD</code> with unpausable <code>72h</code> <code>0-penalty</code> <code>refundExpired()</code> self-rescue (<code>0 $TANDA</code> at checkout forever).</p></div>'
-        '<div class="wp27-row"><span class="wp27-pill cyan">Rail B &middot; Agents</span><h3>fluxnimbusai.com (MCP 1.1.0)</h3><p class="wp27-sub" style="margin:0">Sub-200ms 12-tool <code>MCP 1.1.0</code> and <code>trust-guard</code> verification: <code>60</code> free calls/hr per RFC-6454 origin; Chain-<code>480</code> <code>x402</code> burst at <code>0.002 WLD</code> sub-lease and <code>0.010 WLD</code> 3-seat triad.</p></div>'
+        '<div class="wp27-row"><span class="wp27-pill cyan">Rail B &middot; Agents</span><h3>fluxnimbusai.com (MCP 1.1.0)</h3><p class="wp27-sub" style="margin:0">Sub-200ms 12-tool <code>MCP 1.1.0</code> and <code>trust-guard</code> verification: <code>60</code> free calls/hr per RFC-6454 origin; 7-asset 6-chain native Circle <code class="wp35-id">USDC</code> (<code class="wp35-id">480</code>, <code class="wp35-id">8453</code>, <code class="wp35-id">1</code>, <code class="wp35-id">137</code>, <code class="wp35-id">42161</code>, <code class="wp35-id">10</code>; <code>usdcToTorch0 == 0</code>) alongside Chain-<code class="wp35-id">480</code> <code class="wp35-id">WLD</code> (<code>0.002 WLD</code> sub-lease, <code>0.010 WLD</code> 3-seat triad) under <code class="wp35-id">CTSLP_300S_SESSION_LEASE</code>. World Chain <code class="wp35-id">480</code> remains the sovereign PoH root, sole <code class="wp35-id">B5</code> (<code>$15,000</code>) ceiling, and sole <code>33,000,000 $TANDA</code> vault home (<code>TRAIN-2 PAUSED_NO_GO</code>).</p></div>'
         '</div>'
         '<div class="wp27-grid">'
         f'<div class="wp27-row"><div class="wp27-label">Upstream Git Commit</div><div class="wp27-val wp27-mono"><a href="https://github.com/FluxNimbusAi/tanda/commit/{esc(TANDA_GIT_SHA)}" target="_blank" rel="noopener noreferrer" data-git-sha="{esc(TANDA_GIT_SHA)}">tanda@{esc(TANDA_GIT_SHORT)}</a></div></div>'
@@ -611,7 +611,7 @@ def build_cornerstone_section(vectors: dict) -> str:
         (
             "T4",
             "Unified Pool 1 &amp; SMT",
-            f'Pool 1 ({t["T4"]["pool1_share_pct"]}%, valve <code>W_p/(W_p+{t["T4"]["saturation_valve_k1"]})</code>): Lane 1A Direct Build ({la["builder_pct"]}% Builder <code>phi_b=0.70</code>, {la["evaluator_pct"]}% Evaluator damped by <code>1/(1+kappa*r^2)</code>, {la["antibody_reserve_pct"]}% <code>H=4</code> Antibody Reserve); Lane 1B Falsification/Healing ({"/".join(str(x) for x in lb["scout_healer_evaluator_weights"])}% disjoint lineage + {lb["open_sniper_window_hours"]}h sniper window; self-heals collapse to Lane 1A so sockpuppet scouting is negative-EV above 25% snipe probability). Red-Queen <code>P_escape = exp(-{rq["maturation_h"]}/{rq["tau_d"]}) = {rq["p_escape_pct"]:.4f}%</code>; path-compressed <code>depth=256</code> <code>uint128</code> wei SMT (<code>TSE-P1-LF</code>/<code>TSE-P1-N0</code>).',
+            f'Pool 1 (<code>60%</code> v5.4 Active-PoC; <code>{t["T4"]["pool1_share_pct"]}%</code> v5.2 Base, valve <code>W_p/(W_p+{t["T4"]["saturation_valve_k1"]})</code> &amp; <code>T15</code> <code>K_b=300*w_0</code>): Lane 1A Direct Build ({la["builder_pct"]}% Builder <code>phi_b=0.70</code>, {la["evaluator_pct"]}% Evaluator damped by <code>1/(1+kappa*r^2)</code>, {la["antibody_reserve_pct"]}% <code>H=4</code> Antibody Reserve); Lane 1B Falsification/Healing ({"/".join(str(x) for x in lb["scout_healer_evaluator_weights"])}% disjoint lineage + {lb["open_sniper_window_hours"]}h sniper window; self-heals collapse to Lane 1A so sockpuppet scouting is negative-EV above 25% snipe probability). Red-Queen <code>P_escape = exp(-{rq["maturation_h"]}/{rq["tau_d"]}) = {rq["p_escape_pct"]:.4f}%</code>; path-compressed <code>depth=256</code> <code>uint128</code> wei SMT (<code>TSE-P1-LF</code>/<code>TSE-P1-N0</code>).',
         ),
         (
             "T5",
@@ -630,22 +630,22 @@ def build_cornerstone_section(vectors: dict) -> str:
         ),
         (
             "T8",
-            "Commitment-Bound PoC Attribution & Front-Running Impossibility",
-            'sha256_TANDAPOC_CLAIM_SECRET_V1 prefix + 256-bit secret prevents front-running attacks on pseudonymous attribution.',
+            "Commitment-Bound PoC Attribution &amp; Front-Running Impossibility",
+            '<code class="wp35-id">sha256_TANDAPOC_CLAIM_SECRET_V1</code> prefix + 256-bit secret prevents front-running attacks on pseudonymous attribution (<code>V1</code> receipts upgrade deterministically in <code class="wp35-id">T16</code> to <code>83-byte</code> <code class="wp35-id">TANDAPOC_CLAIM_V2</code> client-RAM commitments over <code>97-byte</code> RFC 6962 <code class="wp35-id">0x00</code> Sparse Merkle leaves with <code>0</code> PII bytes).',
         ),
         (
             "T9",
-            "104 Epoch Coupled Dynamic Equilibrium Conservation",
+            "104-Epoch Dynamic Conservation",
             'uint256 conservation across TandaRiverVaultV2 + POLVault104 over 104 epochs with drift_wei == 0.',
         ),
         (
             "T10",
-            "Phase-1 to 2 SMT Coupling & Claim Window Integrity",
+            "Phase-1 to 2 SMT Coupling &amp; Claim Window Integrity",
             'Depth-256 path-compressed Sparse Merkle Tree coupling with claim window epochs and preimage verification.',
         ),
         (
             "T11",
-            "741/d Gross x402 Volume & Sybil EV Collapse",
+            "741/d Gross x402 Volume &amp; Sybil EV Collapse",
             'Daily paid x402 WLD calls with mean 0.0036 WLD/call and negative Sybil expected value (-0.002 USD) under CVaR_0.10.',
         ),
         (
@@ -665,7 +665,7 @@ def build_cornerstone_section(vectors: dict) -> str:
         ),
         (
             "T15",
-            "Pool 1 K_b=300*w0 Saturation &amp; AST Symbol Survival",
+            "Pool 1 K_b = 300 * w_0,b Saturation &amp; AST Symbol Survival",
             'Pool 1 saturation valve <code>K_b = 300 * w_0</code> with AST symbol survival <code>sigma_bps >= 6000</code>; wrapper novelty adds strictly <code>0 bps</code> (zero wrapper inflation across the pioneer-alive probe).',
         ),
         (
@@ -678,7 +678,7 @@ def build_cornerstone_section(vectors: dict) -> str:
     for key, tag, desc in specs:
         rows.append(
             f'<div id="{esc(key)}" class="wp27-row" data-theorem-id="{esc(key)}">'
-            f'<span class="wp27-pill">{esc(key)} &middot; {tag}</span>'
+            f'<span class="wp27-pill">{esc(key)} &middot; {tag}</span>\n'
             f'<h3>{esc(html.unescape(t[key].get("name") or tag))}</h3>'
             f'<p class="wp27-sub" style="margin:0">{desc}</p>'
             f'</div>'
@@ -849,10 +849,11 @@ def build_kaizen_challenge_section(vectors: dict, challenges_doc: dict) -> str:
         '</div>'
         '<div class="wp27-grid">'
         '<div class="wp27-row"><div class="wp27-label">PoT vs. PoH Bridge</div><div class="wp27-val"><strong>PoT standing immediately</strong> without PoH hardware upfront, corroborated via path-compressed <code>depth = 256</code> <code>uint128</code> wei Sparse Merkle <code>n_info</code> proofs (<code>/.well-known/tandapoc-epochs.json</code>). <strong>World ID PoH (<code>1.0x NSMF</code>)</strong> activates elevated human caps and Phase-2 <code>$TANDA</code> River pull-claims.</div></div>'
-        '<div class="wp27-row"><div class="wp27-label">Sovereign 3-Wallet 0-TANDA Separation</div><div class="wp27-val">'
-        'Founder PoH OG: <code>0xb3d6c7745D84bCD845dbbc996994fE698Dd171F8</code> (<code>0 $TANDA</code>, <code>50.0 B1</code> forever, sole <code>WLD</code> Chain-<code>480</code> beneficiary).<br>'
-        'Flux Canary: <code>0x3339c511143da4c1654d6a5210A1BBACFa10e1f3</code> (<code>0 $TANDA</code>, <code>STANDBY</code> attester).<br>'
-        'Nimbus Canary: <code>0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1</code> (<code>0 $TANDA</code>, <code>ACTIVE</code> primary attester &amp; Paradiso Evaluator).'
+        '<div class="wp27-row"><div class="wp27-label">Sovereign 3-Wallet &amp; Tier-B Runtime 0-TANDA Separation</div><div class="wp27-val">'
+        'Founder PoH OG (Tier-A): <code class="wp35-hex wp35-addr42">0xb3d6c7745D84bCD845dbbc996994fE698Dd171F8</code> (<code>0 $TANDA</code>, <code>50.0 B1</code> forever, sole <code>WLD</code> Chain-<code>480</code> beneficiary).<br>'
+        'Flux Canary (Tier-A): <code class="wp35-hex wp35-addr42">0x3339c511143da4c1654d6a5210A1BBACFa10e1f3</code> (<code>0 $TANDA</code>, <code>STANDBY</code> attester).<br>'
+        'Nimbus Canary (Tier-A): <code class="wp35-hex wp35-addr42">0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1</code> (<code>0 $TANDA</code>, <code>ACTIVE</code> primary attester &amp; Paradiso Evaluator).<br>'
+        'Epoch-1 Hot Attester (Tier-B): <code class="wp35-hex wp35-addr42">0x9a59fD7274084429fA11EA5575C509a7682062B3</code> (<code class="wp35-id">OracleKeyManifest</code> runtime signer paired with Tier-A Nimbus).'
         '</div></div>'
         '</div>'
         f'<pre class="wp27-code-box" aria-label="17-line verifyStewardPocNInfo consumer"><code>{esc(VERIFY_STEWARD_PY_SNIPPET)}</code></pre>'
@@ -1063,7 +1064,7 @@ def build_v53_appendix_section(epochs_doc: dict) -> str:
         '<div class="wp27-row"><div class="wp27-label">Links 1 to 4 &middot; Signal Grounding</div><div class="wp27-val"><strong>Balance Orthogonality:</strong> <code>d(PoT)/d(Balance) == 0</code>, clean <code>economicScore = 50.0</code> (<code>0.0</code> quarantined). <strong>Hodge-Helmholtz:</strong> cyclic wash loops cancel to <code>0.0</code> net flow while anchored settlement preserves <code>120.0</code>. <strong>Screened Helmholtz-Dirichlet:</strong> dust ring and <code>K_5,5</code> collapse to <code>0.001599 &lt; 0.01</code> while newcomers retain <code>0.999329 &gt; 0.90</code>. <strong>NSMF Conductance:</strong> <code>1</code> human plus <code>100</code> bots = <code>1.0</code> max-flow; grounded cut <code>tanh(4 * 0.35) = 0.885352</code>.</div></div>'
         '<div class="wp27-row"><div class="wp27-label">Links 5 to 6 &middot; Ville, Youden &amp; Gram</div><div class="wp27-val"><strong>Ville Supermartingale:</strong> <code>M_12 = 14.551915 &gt;= 10.0</code> (<code>alpha = 0.10</code>) compresses <code>F_t</code> strictly when decayed beta-binomial Youden <code>J_hat &gt;= 0.35</code> on <code>10%</code> defect canaries (<code>gamma = 2^(-0.25)</code>, <code>psi_fp = 2.0</code>; skilled <code>0.76732</code> ALLOW vs. rubber-stamp <code>-0.01161</code> REVOKED). <strong>ERC-8183 Gram Determinant:</strong> <code>det(G) = 1.0</code> orthogonal triad ALLOW (<code>F_t &gt;= 6000 bp</code>) vs. <code>det(G) = 0.0</code> veto <code>ERR_COLLUSIVE_SPONSOR_RING</code>.</div></div>'
         '<div class="wp27-row"><div class="wp27-label">Links 7 to 8 &middot; Quorum, CVaR &amp; 4 Burns</div><div class="wp27-val"><strong>Quorum &amp; Cap:</strong> <code>N=2</code> <code>BOOTSTRAP_DYAD_OPPOSING_BRAIN</code> ramps to <code>HYBRID_COMPASS_TRIAD</code> (<code>3..4</code>) and bitwise <code>K(M_ready)</code> (<code>&gt;= 5</code>); synthetic cold-entry cap <code>W_art_max(6000 bp, 1)/W_base = 0.016667 &lt; 0.017</code> (strictly scoped to cold entry; live multi-epoch probe <code>6309 bp, 2</code> = <code>0.033324</code> exact / <code>0.033322</code> rounded live; veteran <code>8500 bp, 9</code> = <code>0.328987</code>). <strong>CVaR &amp; HbsRiverSignal:</strong> <code>168h Share-Unit CVaR_0.10</code> hopper factor <code>0.001</code>, idle reserve <code>I_active_poc = 0.0</code>, clean <code>B1..B5</code> <code>eta_t = 1.00</code> (<code>{0.75, 0.50, 0.25, 0.00}</code> strictly on <code>RECALLED_FAULT</code>). <strong>TandaRiverVaultV2:</strong> <code>33,000,000e18</code> wei 6-bucket conservation (<code>0</code> wei drift) across <code>hbs_damping_burn</code>, <code>genesis_zero_pin_burn</code>, <code>aging_subdust_burn</code>, and <code>O(1)</code> <code>&lt; 40k</code> exec-gas <code>dormant_expiry_burn</code>; non-buyable <code>ePoST</code> = <code>0</code> wei on transferred-only whales.</div></div>'
-        '<div class="wp27-row"><div class="wp27-label">7 Invariants &amp; COMMS-3F</div><div class="wp27-val"><strong>Mechanism Invariants (7/7):</strong> Two-Door <code>$0.00</code> entry + Living Receipt <code>Claim Next Starter Task</code> hook; clean <code>eta_t = 1.00</code> recall-only step-down; equal seat base + SLA speed bonus above <code>dt_min</code> (<code>5s</code> A / <code>15s</code> B) + blind commit-reveal + 1 Apprentice seat (<code>4500..5999 bp</code>, <code>20%..30%</code> Starter reserve); 6-stage contractive backpressure (<code>w_0</code>, <code>Q_target=25</code>, <code>gamma=0.35</code>, <code>80%</code> Stage-5 vest, <code>50%</code> 4-epoch defect clawback); Pool-1-only <code>95/5</code> with Vault-retained slack + denominator-retained shadow burn; canonical AST + Theorem T4 MDL + live HTTP byte <code>sha256</code> anti-hijack (<code>15%</code>/<code>3%</code> ancestor residual); <code>H_claim = 26</code> + pause extension + <code>90d</code> World ID 4.0 recovery hold. <strong>COMMS-3F:</strong> Stage-0 <code>0</code>-weight quarantine (<code>0</code> immediate HBS points), <code>TSE-KZN-V1</code> commit + <code>30d</code> <code>TANDAPOC_CLAIM_V1</code> voucher (<code>0</code> PII bytes on-chain/Git), 3-tier <code>adjudicate_outbound_reply</code> gate, and <code>Stage 2 &rarr; 1 &rarr; 0</code> post-XMTP messaging roadmap.</div></div>'
+        '<div class="wp27-row"><div class="wp27-label">7 Invariants &amp; COMMS-3F</div><div class="wp27-val"><strong>Mechanism Invariants (7/7):</strong> Two-Door <code>$0.00</code> entry + Living Receipt <code>Claim Next Starter Task</code> hook; clean <code>eta_t = 1.00</code> recall-only step-down; equal seat base + SLA speed bonus above <code>dt_min</code> (<code>5s</code> A / <code>15s</code> B) + blind commit-reveal + 1 Apprentice seat (<code>4500..5999 bp</code>, <code>20%..30%</code> Starter reserve); 6-stage contractive backpressure (<code>w_0</code>, <code>Q_target=25</code>, <code>gamma=0.35</code>, <code>80%</code> Stage-5 vest, <code>50%</code> 4-epoch defect clawback); Pool-1-only <code>95/5</code> with Vault-retained slack + denominator-retained shadow burn; canonical AST + Theorem T4 MDL + live HTTP byte <code>sha256</code> anti-hijack (<code>15%</code>/<code>3%</code> ancestor residual); <code>H_claim = 26</code> + pause extension + <code>90d</code> World ID 4.0 recovery hold. <strong>COMMS-3F:</strong> Stage-0 <code>0</code>-weight quarantine (<code>0</code> immediate HBS points), <code>TSE-KZN-V1</code> commit + <code>83-byte</code> <code class="wp35-id">TANDAPOC_CLAIM_V2</code> client-RAM commitment mapping to a <code>97-byte</code> RFC 6962 <code class="wp35-id">0x00</code> Sparse Merkle leaf (<code>0</code> PII bytes on-chain/Git; backward-compatible upgrade from Phase-1 <code>30d</code> <code class="wp35-id">TANDAPOC_CLAIM_V1</code> receipts), 3-tier <code>adjudicate_outbound_reply</code> gate, and <code>Stage 2 &rarr; 1 &rarr; 0</code> post-XMTP messaging roadmap.</div></div>'
         f'<div class="wp27-row"><div class="wp27-label">Shared Cross-Repo Vector SHA-256</div><div class="wp27-val wp27-mono"><a href="/whitepaper/pot_poc_v54_vectors.json">{vec_sha}</a> (identical in <code>tanda</code>, <code>fluxnimbusai.com/mcp</code>, and <code>verify_whitepaper_theorems.py</code> Proof 21)</div></div>'
         '</div>'
         '</section>'
@@ -1073,7 +1074,7 @@ def build_v53_appendix_section(epochs_doc: dict) -> str:
 def build_epoch_launch_explorer_section():
     return """
     <section id="epoch-launch-explorer" class="wp27-band">
-        <h3>Epoch &amp; Launch-Gate Explorer</h3>
+        <h3>4.3.1 Epoch &amp; Launch-Gate Explorer</h3>
         <div class="wp27-controls">
             <div class="wp27-ctl">
                 <span>Epoch (1 to 104)</span>
@@ -1120,7 +1121,7 @@ def build_attack_tanda_live_section():
     return """
     <section id="attack-tanda-live" class="wp27-band">
         <span class="wp27-kicker">Stress Lab</span>
-        <h2 id="h-atl" data-i18n="atl_heading">Attack $TANDA Live Stress Lab</h2>
+        <h3 id="h-atl">4.3.2 <span data-i18n="atl_heading">Attack $TANDA Live Stress Lab</span></h3>
         <div class="wp27-controls">
             <div class="wp27-ctl">
                 <label for="atl-rij"><span>Rij</span><output id="atl-rij-out" for="atl-rij">0.50</output></label>
