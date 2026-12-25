@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Playwright DOM bounding-box & Letter PDF verification gate for Whitepaper v3.5."""
+"""Playwright DOM bounding-box & Letter PDF verification gate for Whitepaper v3.6 (WP36)."""
 import asyncio, re, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -84,6 +84,41 @@ async def run_gate(html_path: str, out_pdf: str) -> None:
         if lab_state["lblDisp"] != "none" or lab_state["capDisp"] != "block":
             failures.append(f"LAB_PRINT_STATE: {lab_state}")
 
+        # WP36 Gate: Print-specific assertions for table row and algorithm blocks
+        wp36_dom_checks = await page.evaluate("""() => {
+            const issues = [];
+            
+            // Check 1: contracts-480-table first child td starts with TandaRouter
+            const ct = document.querySelector('#contracts-480-table tbody tr:first-child td');
+            if (!ct) {
+                issues.push('MISSING #contracts-480-table tbody tr:first-child td');
+            } else {
+                const txt = (ct.textContent || '').trim();
+                if (!txt.startsWith('TandaRouter')) {
+                    issues.push(`CONTRACTS_TABLE_FIRST_ROW_MISMATCH: ${txt.slice(0, 50)}`);
+                }
+            }
+
+            // Check 2: Required elements exist and have positive width within viewport
+            const requiredEls = ['#alg-quotient-hodge', '#alg-verify-standing', '#alg-smt-claim-v2', '#watchtower-sla-table'];
+            for (const sel of requiredEls) {
+                const el = document.querySelector(sel);
+                if (!el) {
+                    issues.push(`MISSING ${sel}`);
+                } else {
+                    const r = el.getBoundingClientRect();
+                    const cw = document.documentElement.clientWidth;
+                    if (r.width <= 0 || r.right > cw + 1) {
+                        issues.push(`RENDER_FAIL ${sel} width=${r.width.toFixed(1)} right=${r.right.toFixed(1)} cw=${cw}`);
+                    }
+                }
+            }
+            
+            return issues;
+        }""")
+        if wp36_dom_checks:
+            failures.append("WP36_DOM_GATE: " + "; ".join(wp36_dom_checks))
+
         await page.pdf(
             path=out_pdf,
             format="Letter",
@@ -98,14 +133,22 @@ async def run_gate(html_path: str, out_pdf: str) -> None:
     n = len(reader.pages)
     texts = [pg.extract_text() or "" for pg in reader.pages]
     full = "\n".join(texts)
-    if n > 36:
-        failures.append(f"PDF_PAGES {n} > 36")
-    cite_pages = [i + 1 for i, t in enumerate(texts) if "Cite Whitepaper v3.5" in t]
+    
+    if not (25 <= n <= 31):
+        failures.append(f"PDF_PAGES {n} not in 25..31")
+        
+    cite_pages = [i + 1 for i, t in enumerate(texts) if "Cite Whitepaper v3.6" in t]
     if cite_pages != [n]:
         failures.append(f"CITE_PAGES {cite_pages} != [{n}]")
-    
+
+    # Strict case-sensitive STANDA check (must be exactly 0 occurrences)
+    standa_count = full.count("STANDA")
+    if standa_count != 0:
+        failures.append(f"PDF_STANDA_COUNT {standa_count}")
+
     # Case-insensitive checks as requested
     full_lower = re.sub(r"\s+", " ", full).lower()
+    
     must_have_ci = [
         "yr 50 fp buffer ($tanda)",
         "max conservation error",
@@ -118,27 +161,53 @@ async def run_gate(html_path: str, out_pdf: str) -> None:
     for mh in must_have_ci:
         if mh.lower() not in full_lower:
             failures.append(f"PDF_MISSING: {mh}")
-            
-    must_not = [
-        "STANDA", "FP_APPEAL_REMEDIATI", "THEOREMS IN SELECTED CLUSTER", 
-        "Part II: FluxNimbusAi Trust Engine", "never write", 
-        "reputation-weighted invitations", "draft-only", "TandaBil1V2", 
+
+    # Expanded exact-match forbidden strings list (WP36 scope)
+    must_not_exact = [
+        "TandaBil1V2", "Multical13", "Oxaffed0e0", "106 USDC", 
+        "ant / Band", "tcvaR", "12tool", "T13V5", "T1741", 
+        "1.5x rescue_72h_audit", "Wave CEO-3E", "FP_APPEAL_REMEDIATI", 
+        "THEOREMS IN SELECTED CLUSTER", "Part II: FluxNimbusAi Trust Engine", 
+        "never write", "reputation-weighted invitations", "draft-only", 
         "ValueErrorfrom", "19,426,000~"
     ]
-    for mn in must_not:
-        if (re.search(r"\bSTANDA\b", full) if mn == "STANDA" else mn in full): # Exact match for forbidden strings usually safer, but prompt implies checking presence
-            failures.append(f"PDF_FORBIDDEN: {mn}")
+    for mn in must_not_exact:
+        if mn in full:
+            failures.append(f"PDF_FORBIDDEN_EXACT: {mn}")
+
+    # Additional regex checks (case-insensitive where specified)
+    if re.search(r"\bto\s+to\b", full, re.I):
+        failures.append("PDF_REGEX_FORBIDDEN: \\bto\\s+to\\b")
+        
+    if "v3.3 resolution" in full_lower:
+        failures.append("PDF_CASE_INSENSITIVE_FORBIDDEN: v3.3 resolution")
+
+    # Character-order assertions (Section 1.3 Live Chain-480 before Part II, etc.)
+    pos_tandarouter = full.find("TandaRouter")
+    pos_part_ii = full.find("Part II: TandaHBS Proof of Trust")
+    if not (0 <= pos_tandarouter < pos_part_ii):
+        failures.append(f"CHAR_ORDER_FAIL TandaRouter({pos_tandarouter}) >= PartII:{pos_part_ii}")
+
+    pos_314 = full.find("3.1.4")
+    pos_099 = full.find("0.990099")
+    if not (0 <= pos_314 < pos_099):
+        failures.append(f"CHAR_ORDER_FAIL 3.1.4({pos_314}) >= 0.990099:{pos_099}")
+
+    pos_500k = full.rfind("500,000")
+    if not (pos_314 < pos_500k):
+        failures.append(f"CHAR_ORDER_FAIL 3.1.4({pos_314}) >= 500,000:{pos_500k}")
 
     if failures:
-        print("REVD_GATE_FAIL:")
+        print("WP36_GATE_FAIL:")
         for f in failures:
             print("  " + f)
         sys.exit(1)
-    print(f"REVD_GATE_PASS pages={n} regime_clearance_px={clearance:.1f}")
+        
+    print(f"WP36_GATE_PASS pages={n} regime_clearance_px={clearance:.1f} standa_count={standa_count}")
 
 if __name__ == "__main__":
     # CLI argument handling
     target = sys.argv[1] if len(sys.argv) > 1 else "whitepaper/index.html"
-    out_pdf = sys.argv[2] if len(sys.argv) > 2 else "/tmp/whitepaper_v35_revd.pdf"
+    out_pdf = sys.argv[2] if len(sys.argv) > 2 else "/tmp/whitepaper_v36_gate.pdf"
     
     asyncio.run(run_gate(target, out_pdf))

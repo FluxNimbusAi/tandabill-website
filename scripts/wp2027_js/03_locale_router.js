@@ -6,22 +6,22 @@ var I18N={
   "id": "Dipersembahkan oleh FluxNimbusAi · Edisi Utama 2027",
 },
 "wp_title": {
-  "en": "$TANDA Whitepaper v3.5",
-  "es": "Documento tecnico $TANDA v3.5",
-  "pt": "Documento tecnico $TANDA v3.5",
-  "id": "Dokumen teknis $TANDA v3.5",
+  "en": "$TANDA Whitepaper v3.6",
+  "es": "Documento tecnico $TANDA v3.6",
+  "pt": "Documento tecnico $TANDA v3.6",
+  "id": "Dokumen teknis $TANDA v3.6",
 },
 "wp_proof_badge": {
-  "en": "16 Theorems (T1 to T16) · 46/46 Executable Stdlib Proofs",
-  "es": "16 Teoremas (T1 a T16) · 46/46 Pruebas Ejecutables Stdlib",
-  "pt": "16 Teoremas (T1 a T16) · 46/46 Provas Executaveis Stdlib",
-  "id": "16 Teorema (T1 hingga T16) · 46/46 Bukti Eksekusi Stdlib",
+  "en": "17 Theorems (T1 to T17) · 50/50 Executable Stdlib Proofs",
+  "es": "17 Teoremas (T1 a T17) · 50/50 Pruebas Ejecutables Stdlib",
+  "pt": "17 Teoremas (T1 a T17) · 50/50 Provas Executaveis Stdlib",
+  "id": "17 Teorema (T1 hingga T17) · 50/50 Bukti Eksekusi Stdlib",
 },
 "wp_lead": {
-  "en": "2027 edition pairing $0.00 non-custodial World Chain 480 group bill splits in USDC and WLD with 12-tool MCP 1.1.0 pre-payment verification, 16 formal theorems checked by 46 executable Python stdlib unit proofs, an interactive Falsification Lab, and paused Phase-2 contracts (TRAIN-2 PAUSED_NO_GO, $0.00 market value today).",
-  "es": "Edicion 2027 que combina divisiones grupales sin custodia de $0.00 en World Chain 480 con USDC y WLD, verificacion previa al pago MCP 1.1.0 de 12 herramientas, 16 teoremas formales comprobados por 46 pruebas ejecutables stdlib de Python, Laboratorio de Falsacion interactivo y contratos de Fase 2 en pausa (TRAIN-2 PAUSED_NO_GO, valor de mercado de $0.00 hoy).",
-  "pt": "Edicao 2027 que combina divisoes de contas sem custodia de $0.00 na World Chain 480 em USDC e WLD, verificacao previa de pagamento MCP 1.1.0 com 12 ferramentas, 16 teoremas formais validados por 46 provas executaveis stdlib em Python, Laboratorio de Falsificacao interativo e contratos de Fase 2 pausados (TRAIN-2 PAUSED_NO_GO, valor de mercado de $0.00 hoje).",
-  "id": "Edisi 2027 yang menggabungkan patungan tagihan grup non-kustodial $0.00 di World Chain 480 dalam USDC dan WLD, verifikasi pra-pembayaran MCP 1.1.0 dengan 12 alat, 16 teorema formal yang diuji oleh 46 bukti eksekusi stdlib Python, Laboratorium Falsifikasi interaktif, dan kontrak Fase 2 yang dijeda (TRAIN-2 PAUSED_NO_GO, nilai pasar $0.00 saat ini).",
+  "en": "2027 edition pairing $0.00 non-custodial World Chain 480 group bill splits in USDC and WLD with 12-tool MCP 1.1.0 pre-payment verification, 17 formal theorems checked by 50 executable Python stdlib unit proofs, an interactive Falsification Lab, and paused Phase-2 contracts (TRAIN-2 PAUSED_NO_GO, $0.00 market value today).",
+  "es": "Edicion 2027 que combina divisiones grupales sin custodia de $0.00 en World Chain 480 con USDC y WLD, verificacion previa al pago MCP 1.1.0 de 12 herramientas, 17 teoremas formales comprobados por 50 pruebas ejecutables stdlib de Python, Laboratorio de Falsacion interactivo y contratos de Fase 2 en pausa (TRAIN-2 PAUSED_NO_GO, valor de mercado de $0.00 hoy).",
+  "pt": "Edicao 2027 que combina divisoes de contas sem custodia de $0.00 na World Chain 480 em USDC e WLD, verificacao previa de pagamento MCP 1.1.0 com 12 ferramentas, 17 teoremas formais validados por 50 provas executaveis stdlib em Python, Laboratorio de Falsificacao interativo e contratos de Fase 2 pausados (TRAIN-2 PAUSED_NO_GO, valor de mercado de $0.00 hoje).",
+  "id": "Edisi 2027 yang menggabungkan patungan tagihan grup non-kustodial $0.00 di World Chain 480 dalam USDC dan WLD, verifikasi pra-pembayaran MCP 1.1.0 dengan 12 alat, 17 teorema formal yang diuji oleh 50 bukti eksekusi stdlib Python, Laboratorium Falsifikasi interaktif, dan kontrak Fase 2 yang dijeda (TRAIN-2 PAUSED_NO_GO, nilai pasar $0.00 saat ini).",
 },
 "wp_phase1_pill": {
   "en": "Phase-1 Off-Chain Ledger: ACTIVE ($0.00 market value)",
@@ -36,16 +36,16 @@ var I18N={
   "id": "Brankas Fase 2 On-Chain: TRAIN-2 PAUSED_NO_GO",
 },
 "wp_lab_heading": {
-  "en": "Attack the Protocol: Falsification Lab (T1 to T16)",
-  "es": "Pon a prueba el protocolo: Laboratorio de Falsacion (T1 a T16)",
-  "pt": "Teste o protocolo: Laboratorio de Falsificacao (T1 a T16)",
-  "id": "Uji Protokol: Laboratorium Falsifikasi (T1 hingga T16)",
+  "en": "Attack the Protocol: Falsification Lab (T1 to T17)",
+  "es": "Pon a prueba el protocolo: Laboratorio de Falsacion (T1 a T17)",
+  "pt": "Teste o protocolo: Laboratorio de Falsificacao (T1 a T17)",
+  "id": "Uji Protokol: Laboratorium Falsifikasi (T1 hingga T17)",
 },
 "wp_lab_sub": {
-  "en": "Stress-test all 16 theorems (46 executable unit proofs) locally using embedded golden vectors and integer micro-USDC math. Zero network calls, zero server trust.",
-  "es": "Evalua los 16 teoremas (46 pruebas unitarias ejecutables) localmente con vectores dorados integrados y aritmetica entera micro-USDC. Sin llamadas de red ni confianza en servidores.",
-  "pt": "Avalie todos os 16 teoremas (46 provas unitarias executaveis) localmente com vetores padrao embutidos e matematica inteira micro-USDC. Sem chamadas de rede ou confianca em servidores.",
-  "id": "Uji seluruh 16 teorema (46 bukti unit eksekusi) secara lokal memakai vektor acuan tertanam dan aritmetika bilangan bulat micro-USDC. Tanpa panggilan jaringan, tanpa ketergantungan server.",
+  "en": "Stress-test all 17 theorems (50 executable unit proofs) locally using embedded golden vectors and integer micro-USDC math. Zero network calls, zero server trust.",
+  "es": "Evalua los 17 teoremas (50 pruebas unitarias ejecutables) localmente con vectores dorados integrados y aritmetica entera micro-USDC. Sin llamadas de red ni confianza en servidores.",
+  "pt": "Avalie todos os 17 teoremas (50 provas unitarias executaveis) localmente com vetores padrao embutidos e matematica inteira micro-USDC. Sem chamadas de rede ou confianca em servidores.",
+  "id": "Uji seluruh 17 teorema (50 bukti unit eksekusi) secara lokal memakai vektor acuan tertanam dan aritmetika bilangan bulat micro-USDC. Tanpa panggilan jaringan, tanpa ketergantungan server.",
 },
 "wp_cta_submit": {
   "en": "Submit PoC Contribution",
@@ -84,10 +84,10 @@ var I18N={
   "id": "Fase 2 (TRAIN-2 PAUSED_NO_GO): 5 Gerbang Objektif Peluncuran",
 },
 "two_phase_p2_body": {
-  "en": "On-chain Phase-2 contracts stay frozen until all five objective gates pass: (G1) independent Solidity and SMT audit with 0 Critical or High findings; (G2) 46/46 executable proofs green across 4 consecutive weekly Falsification Lab epochs; (G3) sustained 741 gross / 780 net-node paid x402 WLD calls per day across 5 or more independent sponsor clusters; (G4) post-Jan-18-2027 legal sign-off under OCC 12 C.F.R. Part 15 confirming 0% FounderExcluded() Trinity lock and strict Rail A/B separation; (G5) explicit Founder HUMAN_GATE authorization.",
-  "es": "Los contratos de Fase 2 en cadena permanecen congelados hasta superar las cinco compuertas objetivas: (G1) auditoria independiente de Solidity y SMT con 0 hallazgos criticos o altos; (G2) 46/46 pruebas ejecutables en verde durante 4 epocas semanales consecutivas del Laboratorio de Falsacion; (G3) volumen sostenido de 741 llamadas brutas / 780 netas por nodo x402 WLD pagadas por dia en 5 o mas grupos patrocinadores independientes; (G4) dictamen legal posterior al 18 de enero de 2027 bajo OCC 12 C.F.R. Part 15 confirmando el bloqueo 0% FounderExcluded() y separacion estricta Carril A/B; (G5) autorizacion explicita HUMAN_GATE del fundador.",
-  "pt": "Os contratos da Fase 2 na cadeia permanecem congelados ate que todos os cinco portoes objetivos sejam aprovados: (G1) auditoria independente de Solidity e SMT com 0 falhas criticas ou altas; (G2) 46/46 provas executaveis aprovadas por 4 epocas semanais consecutivas no Laboratorio de Falsificacao; (G3) volume sustentado de 741 chamadas brutas / 780 liquidas por no x402 WLD pagas por dia em 5 ou mais grupos patrocinadores independentes; (G4) parecer juridico apos 18 de janeiro de 2027 sob OCC 12 C.F.R. Part 15 confirmando trava 0% FounderExcluded() e separacao estrita Trilho A/B; (G5) autorizacao explicita HUMAN_GATE do fundador.",
-  "id": "Kontrak on-chain Fase 2 tetap dibekukan hingga kelima gerbang objektif terpenuhi: (G1) audit independen Solidity dan SMT dengan 0 temuan Kritis atau Tinggi; (G2) 46/46 bukti eksekusi lulus selama 4 epoch mingguan berturut-turut di Laboratorium Falsifikasi; (G3) volume berkelanjutan 741 panggilan kotor / 780 bersih node x402 WLD berbayar per hari di minimal 5 klaster sponsor independen; (G4) persetujuan hukum pasca 18 Januari 2027 berdasarkan OCC 12 C.F.R. Part 15 yang mengonfirmasi kunci 0% FounderExcluded() dan pemisahan ketat Jalur A/B; (G5) otorisasi eksplisit HUMAN_GATE dari pendiri.",
+  "en": "On-chain Phase-2 contracts stay frozen until all five objective gates pass: (G1) independent Solidity and SMT audit with 0 Critical or High findings; (G2) 50/50 executable proofs green across 4 consecutive weekly Falsification Lab epochs; (G3) sustained 741 gross / 780 net-node paid x402 WLD calls per day across 5 or more independent sponsor clusters; (G4) post-Jan-18-2027 legal sign-off under OCC 12 C.F.R. Part 15 confirming 0% FounderExcluded() Trinity lock and strict Rail A/B separation; (G5) explicit Founder HUMAN_GATE authorization.",
+  "es": "Los contratos de Fase 2 en cadena permanecen congelados hasta superar las cinco compuertas objetivas: (G1) auditoria independiente de Solidity y SMT con 0 hallazgos criticos o altos; (G2) 50/50 pruebas ejecutables en verde durante 4 epocas semanales consecutivas del Laboratorio de Falsacion; (G3) volumen sostenido de 741 llamadas brutas / 780 netas por nodo x402 WLD pagadas por dia en 5 o mas grupos patrocinadores independientes; (G4) dictamen legal posterior al 18 de enero de 2027 bajo OCC 12 C.F.R. Part 15 confirmando el bloqueo 0% FounderExcluded() y separacion estricta Carril A/B; (G5) autorizacion explicita HUMAN_GATE del fundador.",
+  "pt": "Os contratos da Fase 2 na cadeia permanecem congelados ate que todos os cinco portoes objetivos sejam aprovados: (G1) auditoria independente de Solidity e SMT com 0 falhas criticas ou altas; (G2) 50/50 provas executaveis aprovadas por 4 epocas semanais consecutivas no Laboratorio de Falsificacao; (G3) volume sustentado de 741 chamadas brutas / 780 liquidas por no x402 WLD pagas por dia em 5 ou mais grupos patrocinadores independentes; (G4) parecer juridico apos 18 de janeiro de 2027 sob OCC 12 C.F.R. Part 15 confirmando trava 0% FounderExcluded() e separacao estrita Trilho A/B; (G5) autorizacao explicita HUMAN_GATE do fundador.",
+  "id": "Kontrak on-chain Fase 2 tetap dibekukan hingga kelima gerbang objektif terpenuhi: (G1) audit independen Solidity dan SMT dengan 0 temuan Kritis atau Tinggi; (G2) 50/50 bukti eksekusi lulus selama 4 epoch mingguan berturut-turut di Laboratorium Falsifikasi; (G3) volume berkelanjutan 741 panggilan kotor / 780 bersih node x402 WLD berbayar per hari di minimal 5 klaster sponsor independen; (G4) persetujuan hukum pasca 18 Januari 2027 berdasarkan OCC 12 C.F.R. Part 15 yang mengonfirmasi kunci 0% FounderExcluded() dan pemisahan ketat Jalur A/B; (G5) otorisasi eksplisit HUMAN_GATE dari pendiri.",
 },
 "pool3_heading": {
   "en": "Pool 3 (25%): Active Network & Rescue Stewardship Pool",
@@ -215,6 +215,12 @@ var I18N={
   "pt": "T16: TWAP, CTSLP e SMT",
   "id": "T16: TWAP, CTSLP & SMT",
 },
+"tab_T17": {
+  "en": "T17: 6-Chain Quotient Hodge",
+  "es": "T17: Hodge Cociente 6 Cadenas",
+  "pt": "T17: Hodge Quociente 6 Redes",
+  "id": "T17: Hodge Kuosien 6 Rantai",
+},
 "cluster_A": {
   "en": "A: Core Economics",
   "es": "A: Economia Central",
@@ -300,10 +306,10 @@ var I18N={
   "id": "Panggilan Evolusi",
 },
 "evo_kicker": {
-  "en": "From v3.4 to v3.5: Unified Monograph Integration",
-  "es": "De v3.4 a v3.5: Integracion de Monografia Unificada",
-  "pt": "De v3.4 para v3.5: Integracao de Monografia Unificada",
-  "id": "Dari v3.4 ke v3.5: Integrasi Monografi Terpadu",
+  "en": "From v3.4 to v3.6: Unified Monograph Integration",
+  "es": "De v3.4 a v3.6: Integracion de Monografia Unificada",
+  "pt": "De v3.4 para v3.6: Integracao de Monografia Unificada",
+  "id": "Dari v3.4 ke v3.6: Integrasi Monografi Terpadu",
 },
 "eq_22a_takeaway": {
   "en": "Aggregate concurrent exposure PSTI ensures no single lineage can exceed its earned standing headroom.",
@@ -408,10 +414,10 @@ var I18N={
   "id": "Akademisi & Auditor",
 },
 "lens_note_all": {
-  "en": "Showing complete canonical v3.5 specification (Parts I to IV, 16 theorems, 46/46 proofs).",
-  "es": "Mostrando especificacion canonica completa v3.5 (Partes I a IV, 16 teoremas, 46/46 pruebas).",
-  "pt": "Mostrando especificacao canonica completa v3.5 (Partes I a IV, 16 teoremas, 46/46 provas).",
-  "id": "Menampilkan spesifikasi kanonik lengkap v3.5 (Bagian I hingga IV, 16 teorema, 46/46 bukti).",
+  "en": "Showing complete canonical v3.6 specification (Parts I to IV, 16 theorems, 46/46 proofs).",
+  "es": "Mostrando especificacion canonica completa v3.6 (Partes I a IV, 16 teoremas, 46/46 pruebas).",
+  "pt": "Mostrando especificacao canonica completa v3.6 (Partes I a IV, 16 teoremas, 46/46 provas).",
+  "id": "Menampilkan spesifikasi kanonik lengkap v3.6 (Bagian I hingga IV, 16 teorema, 46/46 bukti).",
 },
 "lens_note_human": {
   "en": "Plain-English view: 3-stage loop, axioms, ceilings, SVGs, and ramp.",
@@ -487,7 +493,7 @@ var I18N={
 },
 };
 
-function initLocaleRouter(I18N){var lang='en';if(typeof location!=='undefined'&&location.search){var m=location.search.match(/[?&]lang=(en|es|pt|id)(?:&|$)/);if(m)lang=m[1];}else if(typeof localStorage!=='undefined'){try{var s=localStorage.getItem('tb_lang');if(s&&['en','es','pt','id'].indexOf(s)>=0)lang=s;}catch(_e){}}else if(typeof navigator!=='undefined'&&navigator.language){var p=navigator.language.slice(0,2).toLowerCase();if(['en','es','pt','id'].indexOf(p)>=0)lang=p;}if(typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=lang;}function applyLang(l){if(document.documentElement){document.documentElement.lang=l;}document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(I18N[k]&&(I18N[k][l]||I18N[k].en))el.textContent=I18N[k][l]||I18N[k].en;});for(var t=1;t<=16;t++){var btn=document.getElementById('wp27-tab-T'+t);if(btn&&I18N['tab_T'+t]&&(I18N['tab_T'+t][l]||I18N['tab_T'+t].en))btn.textContent=I18N['tab_T'+t][l]||I18N['tab_T'+t].en;}if(typeof history!=='undefined'&&history.replaceState&&typeof location!=='undefined'){var sp=new URLSearchParams(location.search);sp.set('lang',l);history.replaceState(null,'','?'+sp.toString()+location.hash);}if(typeof localStorage!=='undefined'){try{localStorage.setItem('tb_lang',l);}catch(_e){}}document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set-lang')===l?'true':'false');});['A','B','C','D'].forEach(function(c){var el=document.getElementById('wp27-cluster-'+c);if(el&&I18N['cluster_'+c])el.textContent=I18N['cluster_'+c][l]||I18N['cluster_'+c].en;});
+function initLocaleRouter(I18N){var lang='en';if(typeof location!=='undefined'&&location.search){var m=location.search.match(/[?&]lang=(en|es|pt|id)(?:&|$)/);if(m)lang=m[1];}else if(typeof localStorage!=='undefined'){try{var s=localStorage.getItem('tb_lang');if(s&&['en','es','pt','id'].indexOf(s)>=0)lang=s;}catch(_e){}}else if(typeof navigator!=='undefined'&&navigator.language){var p=navigator.language.slice(0,2).toLowerCase();if(['en','es','pt','id'].indexOf(p)>=0)lang=p;}if(typeof document!=='undefined'&&document.documentElement){document.documentElement.lang=lang;}function applyLang(l){if(document.documentElement){document.documentElement.lang=l;}document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(I18N[k]&&(I18N[k][l]||I18N[k].en))el.textContent=I18N[k][l]||I18N[k].en;});for(var t=1;t<=17;t++){var btn=document.getElementById('wp27-tab-T'+t);if(btn&&I18N['tab_T'+t]&&(I18N['tab_T'+t][l]||I18N['tab_T'+t].en))btn.textContent=I18N['tab_T'+t][l]||I18N['tab_T'+t].en;}if(typeof history!=='undefined'&&history.replaceState&&typeof location!=='undefined'){var sp=new URLSearchParams(location.search);sp.set('lang',l);history.replaceState(null,'','?'+sp.toString()+location.hash);}if(typeof localStorage!=='undefined'){try{localStorage.setItem('tb_lang',l);}catch(_e){}}document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set-lang')===l?'true':'false');});['A','B','C','D'].forEach(function(c){var el=document.getElementById('wp27-cluster-'+c);if(el&&I18N['cluster_'+c])el.textContent=I18N['cluster_'+c][l]||I18N['cluster_'+c].en;});
       var mEl=document.querySelector('main');var al=(mEl&&mEl.getAttribute('data-reader-lens'))||'all';var lsEl=document.getElementById('wp35-lens-status');if(lsEl&&I18N['lens_note_'+al]){lsEl.textContent=I18N['lens_note_'+al][l]||I18N['lens_note_'+al].en||'';}
       document.querySelectorAll('[data-set-lens]').forEach(function(btn){var bl=btn.getAttribute('data-set-lens');if(I18N['lens_'+bl]){btn.textContent=I18N['lens_'+bl][l]||I18N['lens_'+bl].en||btn.textContent;}});
 }applyLang(lang);document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-set-lang');if(l&&['en','es','pt','id'].indexOf(l)>=0)applyLang(l);});});if(typeof document!=='undefined'){document.querySelectorAll('[data-carry-lang]').forEach(function(a){var href=a.getAttribute('href');try{var u=new URL(href,location.origin);u.searchParams.set('lang',lang);a.setAttribute('href',u.pathname+u.search+u.hash);}catch(_e){}});}};

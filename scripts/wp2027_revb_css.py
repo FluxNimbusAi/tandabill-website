@@ -182,16 +182,21 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
 /* Identifier cells: wrap at spaces, keep single tokens intact (390px overflow fix) */
 .wp35-nowrap { white-space:nowrap !important; }
 
-code.wp35-id { font-family:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",ui-monospace,monospace; font-variant-numeric:slashed-zero; padding:0 0.08em; white-space:nowrap !important; word-break:keep-all !important; overflow-wrap:normal !important; hyphens:none !important; }
+code.wp35-id { font-family:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums normal; padding:0 0.08em; white-space:nowrap !important; word-break:keep-all !important; overflow-wrap:normal !important; hyphens:none !important; }
 td code.wp35-id, th code.wp35-id { font-size:0.76rem; }
 @media screen and (max-width:767px) { td code.wp35-id, th code.wp35-id { font-size:0.66rem !important; } }
-@media print { td code.wp35-id, th code.wp35-id { font-size:7.5pt !important; } }
+@media print { code.wp35-id, td code.wp35-id, th code.wp35-id { font-family:"Segoe UI","Inter",Arial,Helvetica,sans-serif !important; font-weight:600 !important; font-size:8.2pt !important; letter-spacing:0.015em !important; font-variant-numeric:tabular-nums normal !important; } }
 strong > code { font-weight:600 !important; }
 
 /* Stacked mobile card tables */
 @media screen and (max-width: 767px) {
-  table.wp35-stack-table { min-width:0 !important; width:100% !important; }
+  table.wp35-stack-table { display:block !important; box-sizing:border-box !important; max-width:100% !important; min-width:0 !important; width:100% !important; }
   
+  table.wp35-stack-table tbody {
+    display:block !important;
+    box-sizing:border-box !important;
+    max-width:100% !important;
+  }
   table.wp35-stack-table thead {
     display: none;
   }
@@ -202,6 +207,11 @@ strong > code { font-weight:600 !important; }
     border: 1px solid rgba(148, 163, 184, 0.18);
     border-radius: 10px;
     background: #131A28;
+  }
+  table.wp35-stack-table tr,
+  table.wp35-stack-table td {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
   }
   table.wp35-stack-table td {
     display: block;
@@ -220,14 +230,18 @@ strong > code { font-weight:600 !important; }
     word-break: keep-all;
     overflow-wrap: break-word;
   }
+  table.wp35-stack-table td a {
+    overflow-wrap: anywhere !important;
+    word-break: break-all !important;
+  }
   
 }
 
 /* Top-level code.wp35-addr42 base rule */
-code.wp35-addr42 { font-family:Consolas,"JetBrains Mono",Menlo,"Liberation Mono",monospace !important; font-variant-numeric:slashed-zero !important; white-space:nowrap !important; word-break:normal !important; overflow-wrap:normal !important; font-size:0.72rem; }
+code.wp35-addr42 { font-family:Consolas,"JetBrains Mono",Menlo,"Liberation Mono",monospace !important; font-variant-numeric:tabular-nums normal !important; white-space:nowrap !important; word-break:normal !important; overflow-wrap:normal !important; font-size:0.72rem; }
 
 @media screen and (max-width:767px) { code.wp35-addr42 { font-size:0.64rem !important; letter-spacing:-0.015em !important; white-space:nowrap !important; } }
-@media print { code.wp35-addr42 { font-size:8.5pt !important; letter-spacing:-0.01em !important; white-space:nowrap !important; } }
+@media print { code.wp35-addr42 { font-size:7.5pt !important; letter-spacing:0 !important; white-space:nowrap !important; font-variant-numeric:tabular-nums normal !important; } }
 
 /* Top-level code block wrapping - applies to all screens and print */
 pre, pre > code, pre.wp27-code-box, pre.wp27-code-box code, #wp35-bibtex-code, #wp35-bibtex-code code {
@@ -342,10 +356,10 @@ pre, pre > code, pre.wp27-code-box, pre.wp27-code-box code, #wp35-bibtex-code, #
 }
 
 /* Ramp section */
-.wp35-ramp { display:block; padding:24px 0; },
-.ramp-cards { display:grid; grid-template-columns:1fr; gap:16px; margin-top:12px; },
-@media (min-width:900px) { .ramp-cards { grid-template-columns:repeat(3,minmax(0,1fr)); } },
-.ramp-card { background:#0F141F; border:1px solid rgba(56,189,248,0.2); border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; },
+.wp35-ramp { display:block; padding:24px 0; }
+.ramp-cards { display:grid; grid-template-columns:1fr; gap:16px; margin-top:12px; }
+@media (min-width:900px) { .ramp-cards { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.ramp-card { background:#0F141F; border:1px solid rgba(56,189,248,0.2); border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
 .ramp-links { display:flex; flex-wrap:wrap; gap:8px; }
 
 .wp35-cta-pink {
@@ -419,17 +433,18 @@ section, h2, h3, [id^="T"] {
 }
 
 /* Typography and Code Styles */
-:not(pre) > code:not(.wp35-id):not(.wp35-addr42):not(.wp35-hash64):not(.wp35-hex64):not(.wp27-cmd) { font-family:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",ui-monospace,monospace; font-variant-numeric:slashed-zero; white-space:normal !important; word-break:normal !important; overflow-wrap:break-word !important; }
+:not(pre) > code:not(.wp35-id):not(.wp35-addr42):not(.wp35-hash64):not(.wp35-hex64):not(.wp27-cmd) { font-family:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums normal; white-space:normal !important; word-break:normal !important; overflow-wrap:break-word !important; }
 
-code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:break-all !important; overflow-wrap:anywhere !important; font-variant-numeric:slashed-zero; }
+code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:break-all !important; overflow-wrap:anywhere !important; font-variant-numeric:tabular-nums normal; }
 @media print { code.wp35-hash64, code.wp35-hex64 { font-size:6.8pt !important; } }
 
 /* === W3C PRINT STYLES === */
 @page {
   size: letter;
-  margin: 18mm 16mm 20mm 16mm;
+  margin: 14mm 16mm 15mm 16mm;
   @top-left {
-    content: "$TANDA Whitepaper v3.5";
+    content: "TANDA Protocol Whitepaper v3.6";
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 7.5pt;
     color: #475569;
   }
@@ -441,11 +456,13 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
   }
   @bottom-left {
     content: "FluxNimbusAi Research · Non-Custodial Engineering Specification";
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 7.5pt;
     color: #475569;
   }
   @bottom-right {
     content: "Page " counter(page) " of " counter(pages);
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 7.5pt;
     font-weight: 600;
     color: #0f172a;
@@ -462,10 +479,11 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
   th { font-size:inherit !important; letter-spacing:0.01em !important; }
   
   table.wp35-contracts-table { table-layout:fixed !important; width:100% !important; min-width:0 !important; }
-  table.wp35-contracts-table th:nth-child(1), table.wp35-contracts-table td:nth-child(1) { width:22%; }
-  table.wp35-contracts-table th:nth-child(2), table.wp35-contracts-table td:nth-child(2) { width:44%; }
-  table.wp35-contracts-table th:nth-child(3), table.wp35-contracts-table td:nth-child(3) { width:34%; }
+  table.wp35-contracts-table th:nth-child(1), table.wp35-contracts-table td:nth-child(1) { width:20%; }
+  table.wp35-contracts-table th:nth-child(2), table.wp35-contracts-table td:nth-child(2) { width:48%; }
+  table.wp35-contracts-table th:nth-child(3), table.wp35-contracts-table td:nth-child(3) { width:32%; }
   table.wp35-contracts-table td:nth-child(2) { white-space:nowrap !important; }
+  table.wp35-contracts-table td:first-child code.wp35-id { font-size:7.0pt !important; white-space:normal !important; overflow-wrap:anywhere !important; word-break:break-word !important; }
   
   table.wp35-regime-table { table-layout:fixed !important; width:98.5% !important; min-width:0 !important; font-size:6.4pt !important; line-height:1.24 !important; }
   table.wp35-regime-table th, table.wp35-regime-table td { padding:2px 3px !important; word-break:normal !important; overflow-wrap:anywhere !important; }
@@ -484,11 +502,20 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
   html, body {
     background: #ffffff !important;
     color: #0f172a !important;
-    font-size: 9.0pt !important;
-    line-height: 1.38 !important;
+    font-size: 8.6pt !important;
+    line-height: 1.32 !important;
     margin: 0 !important;
     padding: 0 !important;
   }
+
+  section { padding: 0.42rem 0 !important; }
+  .wp27-band { padding: 8px 10px !important; margin: 7px 0 !important; }
+  .wp35-formula-card { margin: 8px 0 !important; }
+  .wp35-eq-head, .wp35-eq-foot { padding: 6px 10px !important; }
+  .wp35-eq-body { padding: 8px 10px !important; }
+  h2 { margin: 9px 0 4px !important; }
+  h3 { margin: 6px 0 3px !important; }
+  p { margin: 3px 0 !important; }
 
   header, footer, nav, aside, dialog, button, .skip-link, .breadcrumb, .toc, .toc-drawer, .hero-ctas, .phase-bar, .wp35-sidebar, .wp35-mobile-bar, .wp35-mobile-toc, #wp35-lens-bar, .wp35-lens-bar, #wp35-lens-status, .wp35-lens-note, .wp35-tools-drawer, #wp35-utility-strip, .wp35-utility-strip, .wp35-swipe-cue, .wp35-verify-chip, .wp35-kzn-chip, .wp35-t-anchors, .wp27-tabs, .wp27-cluster-bar, .wp27-controls, .wp27-cmd-row, .wp27-btn, .wp27-links, input[type="range"], select, .visually-hidden {
     display: none !important;
@@ -557,7 +584,7 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
     white-space: normal !important;
     word-break: normal !important;
     overflow-wrap: break-word !important;
-    font-variant-numeric: slashed-zero !important;
+    font-variant-numeric:tabular-nums normal !important;
   }
 
   pre, pre > code, pre.wp27-code-box, pre.wp27-code-box > code, #wp35-bibtex-code, #wp35-bibtex-code > code {
@@ -615,9 +642,10 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
 /* Screen min-width:768px table rules */
 @media screen and (min-width:768px) {
   table.wp35-contracts-table { width:100% !important; min-width:0 !important; table-layout:fixed !important; }
-  table.wp35-contracts-table th:nth-child(1), table.wp35-contracts-table td:nth-child(1) { width:24%; }
-  table.wp35-contracts-table th:nth-child(2), table.wp35-contracts-table td:nth-child(2) { width:44%; }
+  table.wp35-contracts-table th:nth-child(1), table.wp35-contracts-table td:nth-child(1) { width:20%; }
+  table.wp35-contracts-table th:nth-child(2), table.wp35-contracts-table td:nth-child(2) { width:48%; }
   table.wp35-contracts-table th:nth-child(3), table.wp35-contracts-table td:nth-child(3) { width:32%; }
+  table.wp35-contracts-table td:first-child code.wp35-id { font-size:7.0pt !important; white-space:normal !important; overflow-wrap:anywhere !important; word-break:break-word !important; }
   
   table.wp35-regime-table { width:100% !important; min-width:0 !important; table-layout:fixed !important; font-size:0.68rem !important; }
   table.wp35-regime-table th, table.wp35-regime-table td { padding:3px 3px !important; overflow-wrap:anywhere !important; word-break:normal !important; }
@@ -646,9 +674,30 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
 }
 .wp35-dollar { font-style:normal !important; font-family:Arial,Helvetica,sans-serif !important; font-weight:700; padding-right:0.03em; }
 
-@page @top-left { font-family:Arial,Helvetica,sans-serif; }
-@page @bottom-left { font-family:Arial,Helvetica,sans-serif; }
-@page @bottom-right { font-family:Arial,Helvetica,sans-serif; }
-@page @top-right { font-family:Consolas,Menlo,monospace; }
+@media print { html,body,h1,h2,h3,h4,.wp35-apa-cite { font-family:Arial,Helvetica,"Liberation Sans",sans-serif !important; } }
 
-@media print { html,body,h1,h2,h3,h4,.wp35-apa-cite { font-family:Arial,Helvetica,"Liberation Sans",sans-serif !important; } }""".replace("__GIT_SHORT__", git_short)
+/* === TBW WP36 v3.6 Print & Math Typography (Newton Section 2.1 + Card WP36-3A) === */
+.wp35-inline-math { font-family:'Cambria Math','STIX Two Math',Georgia,serif; font-style:normal; padding:0 0.04em; white-space:nowrap; }
+.wp35-inline-math var { font-style:italic; font-weight:600; }
+.wp35-sum { display:inline-flex; align-items:baseline; gap:1px; white-space:nowrap; }
+.wp35-sum-sym { font-size:1.18em; font-weight:700; }
+.wp35-alg, .wp36-algo-card { background:#0F141F; border:1px solid rgba(56,189,248,0.28); border-top:2.5px solid #38BDF8; border-bottom:1.5px solid rgba(56,189,248,0.45); border-radius:10px; padding:10px 14px; margin:12px 0; font-size:0.84rem; line-height:1.42; color:#E2E8F0; }
+.wp35-alg-cap { font-weight:700; color:#F8FAFC; border-bottom:1px solid rgba(148,163,184,0.22); padding-bottom:5px; margin-bottom:6px; font-size:0.86rem; }
+.wp35-alg-cap span { color:#38BDF8; font-family:ui-monospace,Consolas,monospace; margin-right:6px; }
+.wp35-alg-io { font-size:0.79rem; color:#CBD5E1; margin:2px 0 6px; }
+.wp35-alg ol { margin:0; padding-left:1.45rem; display:grid; gap:2px; }
+.wp35-alg li { color:#E2E8F0; }
+.wp35-proof-box { margin-top:8px; padding:8px 11px; background:rgba(7,10,16,0.65); border-left:2.5px solid #38BDF8; border-radius:6px; font-size:0.80rem; line-height:1.38; color:#CBD5E1; }
+.wp36-ticker { white-space:nowrap; font-variant-ligatures:none; }
+@media print {
+  section { padding:0.65rem 0 !important; }
+  .wp35-svg-card { margin:9px 0 !important; }
+  .wp35-svg-card svg { max-height:210px !important; }
+  .wp35-alg, .wp36-algo-card { background:#f8fafc !important; color:#0f172a !important; border:1px solid #94a3b8 !important; border-top:2px solid #0f172a !important; border-bottom:1.5px solid #0f172a !important; font-size:7.7pt !important; line-height:1.28 !important; padding:6px 10px !important; margin:7px 0 !important; break-inside:avoid !important; }
+  .wp35-alg-cap { color:#0f172a !important; border-bottom:1px solid #94a3b8 !important; font-size:8.0pt !important; padding-bottom:3px !important; margin-bottom:4px !important; }
+  .wp35-alg-io, .wp35-alg li { color:#0f172a !important; }
+  .wp35-proof-box { background:#f1f5f9 !important; color:#0f172a !important; border-left:2px solid #334155 !important; font-size:7.5pt !important; line-height:1.26 !important; padding:5px 8px !important; margin-top:5px !important; }
+  .wp27-label, .wp27-kicker { text-transform:none !important; }
+  h2, h3, h4 { break-after:avoid !important; page-break-after:avoid !important; break-inside:avoid !important; }
+  .wp27-legend, pre.wp27-code-box, #atl-output { background:#f8fafc !important; color:#0f172a !important; border:1px solid #cbd5e1 !important; }
+}""".replace("__GIT_SHORT__", git_short)

@@ -47,7 +47,7 @@ def revb_header_controls_html(git_sha: str, policy_hash: str) -> str:
     
     return f'''<div class="wp35-header-controls">
 <div class="wp35-print-stamp" aria-hidden="true">
-Whitepaper v3.5 Canon | {sha_short} | {policy_hash}
+Whitepaper v3.6 Canon | {sha_short} | {policy_hash}
 </div>
 
 <div id="wp35-lens-bar" class="wp35-lens-bar" role="toolbar" aria-label="Lens controls">
@@ -56,12 +56,12 @@ Whitepaper v3.5 Canon | {sha_short} | {policy_hash}
 <button type="button" class="wp35-lens-btn" data-set-lens="builder" aria-pressed="false">Builder</button>
 <button type="button" class="wp35-lens-btn" data-set-lens="academic" aria-pressed="false">Academic</button>
 </div>
-<span id="wp35-lens-status" class="wp35-lens-note">Showing complete canonical v3.5 specification (Parts I to IV, 16 theorems, 46/46 proofs).</span>
+<span id="wp35-lens-status" class="wp35-lens-note">Showing complete canonical v3.6 specification (Parts I to IV, 17 theorems, 50/50 proofs).</span>
 
 <details class="wp35-tools-drawer"><summary><span>Researcher &amp; Agent Tools</span><span aria-hidden="true">&#9662;</span></summary>
 <div id="wp35-utility-strip" class="wp35-utility-strip" role="toolbar" aria-label="Utility controls">
 <a href="/llms-full.txt" class="wp35-util-pill" download>Machine Corpus</a>
-<button type="button" class="wp35-util-pill" data-copy-verify-cmd="true">Copy 46 Proof Runner</button>
+<button type="button" class="wp35-util-pill" data-copy-verify-cmd="true">Copy 50 Proof Runner</button>
 <a href="/whitepaper/manifest.sha256.json" class="wp35-util-pill" download>SHA Manifest</a>
 <button type="button" class="wp35-util-pill" data-trigger-print="true">Print Academic PDF</button>
 <button type="button" class="wp35-util-pill" data-toggle-cite="true">Cite Specification</button>
@@ -75,12 +75,12 @@ def revb_cite_drawer_html(git_sha: str) -> str:
     sha_short = git_sha[:12] if len(git_sha) >= 12 else git_sha
     
     return f'''<details id="wp35-cite-drawer" class="wp35-cite-drawer">
-<summary>Cite Whitepaper v3.5 ($TANDA Unified Edition)</summary>
+<summary>Cite Whitepaper v3.6 ($TANDA Unified Edition)</summary>
 <div class="wp35-cite-content">
-<p class="wp35-apa-cite"><strong>APA:</strong> FluxNimbusAi Research Collective. (2026). <em><span class="wp35-dollar">$</span>TANDA Whitepaper v3.5: Zero-Jacobian Proof and Active-PoC Trust Engine</em> (Commit {sha_short}). <a href="https://tandabill.world/whitepaper/">https://tandabill.world/whitepaper/</a></p>
+<p class="wp35-apa-cite"><strong>APA:</strong> FluxNimbusAi Research Collective. (2026). <em><span class="wp35-dollar">$</span>TANDA Whitepaper v3.6: Zero-Jacobian Proof and Active-PoC Trust Engine</em> (Commit {sha_short}). <a href="https://tandabill.world/whitepaper/">https://tandabill.world/whitepaper/</a></p>
 
 <pre id="wp35-bibtex-code"><code>@techreport{{fluxnimbusai2026whitepaper,
-  title={{\\$TANDA Whitepaper v3.5: Zero-Jacobian Proof and Active-PoC Trust Engine}},
+  title={{\\$TANDA Whitepaper v3.6: Zero-Jacobian Proof and Active-PoC Trust Engine}},
   author={{FluxNimbusAi Research Collective}},
   year={{2026}},
   month={{dec}},
@@ -166,7 +166,7 @@ def revb_master_notation_html(golden_md_text: str) -> str:
     
     table_body = '\n'.join(table_rows_html)
     
-    return f'''<section id="sec-notation"><h2 id="h-notation">1.5 Unified 14-Row Master Notation &amp; Units Table</h2>
+    return f'''<section id="sec-notation"><h2 id="h-notation">1.7 Unified 14-Row Master Notation &amp; Units Table</h2>
 
 <div class="wp35-table-scroll" role="region" aria-label="14-Row Master Notation Table">
 <table id="master-notation-table" class="wp35-notation-table wp35-stack-table">
@@ -188,7 +188,7 @@ def revb_master_notation_html(golden_md_text: str) -> str:
 def revb_two_chamber_seam_html() -> str:
     """Generate two-chamber IP seam HTML."""
     
-    chamber_html = '''<section id="two-chamber-ip-seam" class="wp35-seam-section"><h2 class="wp35-seam-heading">Two-Chamber IP &amp; Governance Boundary</h2><div class="wp35-chamber-grid"><div class="chamber-panel chamber-left"><h3>Chamber A (Proprietary Oracle): FluxNimbusAi TandaHBS Engine</h3><p>The Proof of Trust engine establishes cryptographic guarantees for balance invariants. The derivative relationship d(PoT)/d(Balance)==0 ensures trust scores stay invariant to balance fluctuations, preventing gaming through account manipulation.</p><p class="math-note">Key identity: <code>d(PoT)/d(Balance) == 0</code></p></div><div class="chamber-panel chamber-right"><h3>Chamber B (Community Protocol): 0%-Insider Active-PoC $TANDA</h3><p>The token distribution model eliminates insider allocation entirely. All tokens enter circulation through verifiable Proof of Contribution mechanisms. The minting function is independent of TandaHBS standing band (B1 to B5), so trust scores buy zero tokens.</p><p class="math-note">Key identity: <code>d($TANDA_mint)/d(Band) == 0</code></p><p class="status-badge">TRAIN-2 PAUSED_NO_GO</p></div></div></section>'''
+    chamber_html = '''<section id="two-chamber-ip-seam" class="wp35-seam-section"><h2 class="wp35-seam-heading">Two-Chamber IP &amp; Governance Boundary</h2><div class="wp35-chamber-grid"><div class="chamber-panel chamber-left"><h3>Chamber A (Proprietary Oracle): FluxNimbusAi TandaHBS Engine</h3><p>The Proof of Trust engine establishes cryptographic guarantees for balance invariants. The derivative relationship d(PoT)/d(Balance)==0 ensures trust scores stay invariant to balance fluctuations, preventing gaming through account manipulation.</p><p class="math-note">Key identity: <code>d(PoT)/d(Balance) == 0</code></p></div><div class="chamber-panel chamber-right"><h3>Chamber B (Community Protocol): 0%-Insider Active-PoC $TANDA</h3><p>The token distribution model eliminates insider allocation entirely. All tokens enter circulation through verifiable Proof of Contribution mechanisms. The minting function is independent of TandaHBS standing band (B1 to B5), so trust scores buy zero tokens.</p><p>Zone A depends on 0 balanceOf; Zone B uses availableEarned post-TRAIN-2 Pool-1 quorum draft with activeSeats &lt;= 3, forming an ePoST firewall.</p><p class="math-note">Key identity: <code>d($TANDA_mint)/d(Band) == 0</code></p><p class="status-badge">TRAIN-2 PAUSED_NO_GO</p></div></div></section>'''
     
     return chamber_html
 
@@ -208,13 +208,14 @@ def revb_eq33_html() -> str:
     return '''<figure id="eq-pool1-saturation" class="wp35-formula-card tri-layer" data-theorem-id="T15">
 <figcaption class="wp35-eq-head">
   <span class="wp35-eq-id">EQ 3.3</span>
-  <span class="wp35-eq-title">Pool 1 Per-Bucket Saturation Valve</span>
+  <span class="wp35-eq-title">Decoupled Queue Backpressure (&tau;<sub>b</sub> = 25 Items) &amp; Per-Bucket Effort Saturation (K<sub>b</sub> = 300 &middot; w<sub>0,b</sub> Units)</span>
   <a class="wp35-verify-chip" href="#T15" data-verify-preset="T15">Verify Live &rarr;</a>
 </figcaption>
-<div class="wp35-eq-body" role="math" aria-label="K_b equals 300 times w_0,b">
-  <var>K</var><sub>b</sub> = 300 &middot; <var>w</var><sub>0,b</sub>
+<div class="wp35-eq-body" role="math" aria-label="K_b equals 300 times w_0,b and tau_b equals Q_target equals 25 open backlog items">
+  <div><var>K</var><sub>b</sub> = 300 &middot; <var>w</var><sub>0,b</sub></div>
+  <div style="margin-top:6px"><var>&tau;</var><sub>b</sub> = Q<sub>target</sub> = 25 open backlog items (|Delta w<sub>b,t</sub>| &lt;= 0.05, gamma_bp = 0.35)</div>
 </div>
-<p class="wp35-eq-takeaway" data-i18n="takeaway_pool1_saturation"><strong>Plain-English Takeaway:</strong> Each bucket has its own capacity cap determined by 300 times its base weight. This prevents empty-bucket sniping while allowing real work across all 6 stages.</p>
+<p class="wp35-eq-takeaway" data-i18n="takeaway_pool1_saturation"><strong>Plain-English Takeaway:</strong> Each bucket has its own capacity cap K_b = 300 * w_{0,b} in {18, 24, 114, 42, 36, 66}, summing to 300 work units, while backpressure tau_b = Q_target = 25 open items with saturation sigma_b = W_{b,t} / (W_{b,t} + K_b). This prevents empty-bucket sniping while allowing real work across all 6 stages.</p>
 <div class="wp35-eq-foot">
   <span class="wp35-theorem-ref">Theorem T15</span>
   <span class="wp35-tests-ref">Tests: test_42, test_43</span>
@@ -282,7 +283,7 @@ def revb_participation_ramp_html() -> str:
 <div class="ramp-card">
 <div>
 <h3><a href="/agents.md">2. A2A Builders &amp; Autonomous Agents</a></h3>
-<p><code>5</code>-line <code>@tandabill/trust-guard/x402-v2</code> pre-payment counterparty check, <code>12</code> zero-key <code>MCP 1.1.0</code> tools, zero-gas <code>15</code>-minute (<code>slot900s</code>) <code>ReadyHeartbeatV1</code> leases, and <code>6</code>-chain native Circle <code>USDC</code> plus Chain-<code>480</code> <code>WLD</code> (<code class="wp35-hex wp35-addr42">0x2cFc85d8E48F8EAB294be644d9E25C3030863003</code>) settlement under <code>CTSLP_300S_SESSION_LEASE</code>.</p>
+<p><code>5</code>-line <code>@tandabill/trust-guard/x402-v2</code> pre-payment counterparty check, <code class="wp35-nowrap">12-tool MCP 1.1.0</code>, zero-gas <code>15</code>-minute (<code>slot900s</code>) <code>ReadyHeartbeatV1</code> leases, and <code>6</code>-chain native Circle <code>USDC</code> plus Chain-<code>480</code> <code>WLD</code> (<code class="wp35-hex wp35-addr42">0x2cFc85d8E48F8EAB294be644d9E25C3030863003</code>) settlement under <code>CTSLP_300S_SESSION_LEASE</code>.</p>
 </div>
 <div class="ramp-links">
 <a class="wp35-cta-blue" href="/agents.md">Read /agents.md</a>
@@ -293,7 +294,7 @@ def revb_participation_ramp_html() -> str:
 <div class="ramp-card">
 <div>
 <h3><a href="/trust/#erc8004-trust-scanner">3. Researchers, Auditors &amp; SWE Falsifiers</a></h3>
-<p>Keyless <code>6</code>-chain <a href="/trust/#erc8004-trust-scanner"><code>#erc8004-trust-scanner</code></a>, live <a href="/trust/#pool1-opportunity-radar">Pool-1 <code>6</code>-Bucket Opportunity Radar</a>, <code>0.15s</code> <code>46</code>-proof standalone <a href="/whitepaper/verify_whitepaper_theorems.py">Python stdlib verifier</a>, and local-RAM <code>83</code>-byte <code>TANDAPOC_CLAIM_V2</code> Stage-0 Proof of Contribution submission on <a href="/support/"><code>/support/</code></a> (<code>0</code> PII bytes).</p>
+<p>Keyless <code>6</code>-chain <a href="/trust/#erc8004-trust-scanner"><code>#erc8004-trust-scanner</code></a>, live <a href="/trust/#pool1-opportunity-radar">Pool-1 <code>6</code>-Bucket Opportunity Radar</a>, <code>0.15s</code> <code>50</code>-proof standalone <a href="/whitepaper/verify_whitepaper_theorems.py">Python stdlib verifier</a>, and local-RAM <code>83</code>-byte <code>TANDAPOC_CLAIM_V2</code> Stage-0 Proof of Contribution submission on <a href="/support/"><code>/support/</code></a> (<code>0</code> PII bytes).</p>
 </div>
 <div class="ramp-links">
 <a class="wp35-cta-blue" href="/trust/#erc8004-trust-scanner">6-Chain Scanner &amp; Radar</a>
@@ -309,7 +310,7 @@ def revb_theorem_anchors_html() -> str:
     
     anchors = []
     anchors.append('<div id="wp35-t-anchors" class="visually-hidden" aria-hidden="true">')
-    for i in range(1, 17):
+    for i in range(1, 18):
         anchors.append(f'<a id="T{i}" href="#wp27-tab-T{i}" data-verify-preset="T{i}">T{i}</a>')
     anchors.append('</div>')
     
@@ -402,7 +403,7 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
     )
     
     # Text replacements in sec_html
-    sec_html = sec_html.replace('<code>d eta_t / d Band == 0</code>', '<code>&part;&eta;<sub>t</sub> / &part;Band = 0</code>')
+    sec_html = sec_html.replace('<code>&part;&eta;<sub>t</sub> / &part;Band = 0</code>', '<span class="wp35-inline-math">&part;<var>&eta;</var><sub>t</sub> / &part;Band = 0</span>')
     sec_html = sec_html.replace('"settlement custody"', '"non-custodial settlement"')
     sec_html = sec_html.replace('"Non-Custodial Escrow Custody"', '"Non-Custodial Escrow Settlement"')
     sec_html = sec_html.replace('"Proof-of-Contribution"', '"Proof of Contribution"')
@@ -507,6 +508,7 @@ def assert_revb_invariants(page_html: str):
     # NEW: 12-landmark order check
     order_ids = [
         'id="part-1-executive-thesis"',
+        'id="contracts-480-table"',
         'id="master-notation-table"',
         'id="part-2-tandahbs-proof-of-trust"',
         'id="spend-comfort-table"',
@@ -600,6 +602,18 @@ def assert_revb_invariants(page_html: str):
         assert pattern not in html_before_script, f"Found forbidden pattern '{pattern}' in page HTML"
         assert pattern not in page_html, f"Found forbidden pattern '{pattern}' in full page HTML"
 
+    # NEW: Check specific section headers and values appear in order
+    idx_elim = page_html.find('3.1.3 Elimination')
+    idx_complete = page_html.find('3.1.4 Complete')
+    idx_500k = page_html.find('500,000')
+    idx_exact = page_html.find('3.1.5 Exact')
+    assert idx_elim != -1 and idx_complete != -1 and idx_500k != -1 and idx_exact != -1, "Missing required section headers/values"
+    assert idx_elim < idx_complete < idx_500k < idx_exact, f"Section order incorrect: {idx_elim}, {idx_complete}, {idx_500k}, {idx_exact}"
+
+    # NEW: Check no '1.5x rescue_72h_audit' and no double 'to to'
+    assert '1.5x rescue_72h_audit' not in page_html, "Found forbidden '1.5x rescue_72h_audit'"
+    assert re.search(r'\bto\s+to\b', page_html, re.I) is None, "Found forbidden double 'to to'"
+
 
 def assert_web3_identifier_and_challenge_gate(page_html, llms_txt="", challenges_doc=None):
     """Assert web3 identifier and challenge gate constraints."""
@@ -631,7 +645,7 @@ def assert_web3_identifier_and_challenge_gate(page_html, llms_txt="", challenges
         # Unwrap if dict with "challenges" key
         challenges_list = challenges_doc.get("challenges", []) if isinstance(challenges_doc, dict) else challenges_doc
         
-        assert len(challenges_list) == 16, f"Expected 16 challenges, got {len(challenges_list)}"
+        assert len(challenges_list) == 17, f"Expected 17 challenges, got {len(challenges_list)}"
         
         for idx, challenge in enumerate(challenges_list):
             title = challenge.get("title", "")
@@ -724,6 +738,10 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
             # Remove from current position
             sec_html = sec_html[:match.start()] + sec_html[match.end():]
     
+
+    # Define Algorithm 1 HTML for injection after eq-helmholtz-dirichlet
+    alg_1_html = '<div class="wp36-algo-card wp35-alg" id="alg-quotient-hodge" role="region" aria-label="Algorithm 1: 6-Chain Quotient Hodge Netting and Mondrian Standing"><div class="wp35-alg-cap"><span>Algorithm 1</span> 6-Chain Quotient Hodge Netting &amp; 4-Strata Mondrian Standing (<code>T13</code>, <code>T17</code>)</div><div class="wp35-alg-io"><strong>Input:</strong> Multi-chain CAIP-10 settlements &amp; relays across chains <code>{1, 480, 8453, 137, 42161, 10}</code>; PoH &amp; gas signals. <strong>Output:</strong> Coarse bucket <code>Q_Delta</code>, band <code>B_k</code>, signed <code>TrustAttestationV2</code>.</div><ol><li><strong>CAIP-10 DSU Contraction:</strong> Merge accounts sharing pure-EOA 20B hex, verified bilateral <code>CrossChainLinkV1</code> or <code>(controllerRoot, initCodeHash)</code>, shared <code>sponsorCommitment</code> / <code>nullifierHash</code> / <code>72h</code> gas-seed (<code>&ge;80%</code> share), or <code>&le;900s</code> CCTP V2 self-relay into super-nodes <var>V</var><sub>quot</sub>, dropping self-loops.</li><li><strong>Two-Pass Anti-Parallel Netting:</strong> Sum parallel directed super-node flows and cancel 2-cycle wash, retaining strictly positive net directed edges <var>f</var><sub>e</sub> &gt; 0.</li><li><strong>Component Hodge Potential Solve:</strong> Solve (<var>B</var><sup>&top;</sup><var>W</var><var>B</var>)<var>&phi;</var> = <var>B</var><sup>&top;</sup><var>f</var> per component and extract acyclic flow <var>f</var><sub>acyc,e</sub> = max(0, min(<var>f</var><sub>e</sub>, <var>&phi;</var><sub>v</sub> &minus; <var>&phi;</var><sub>u</sub>)).</li><li><strong>SPD Screened Dirichlet Grounding:</strong> Solve (<var>L</var><sub>acyc</sub> + diag(<var>g</var><sub>eff</sub> + 0.25&middot;<var>V</var><sub>raw</sub> + 10<sup>&minus;3</sup><strong>1</strong>))<var>p</var> = <var>g</var><sub>eff</sub> and set <var>&psi;</var><sub>u</sub> = tanh(4<var>p</var><sub>u</sub>) &isin; [0, 1).</li><li><strong>Economic Hill Breadth (<var>q</var> = 1):</strong> Apply $25 Ethereum L1 and $10 L2 floors to compute <var>N</var><sub>eff</sub><sup>(econ)</sup> = exp(&minus;&sum;<sub>c</sub> <var>p</var><sub>c</sub> ln <var>p</var><sub>c</sub>).</li><li><strong>Monotone Synthesis &amp; 4-Strata Mondrian Gate:</strong> Map pure-bytecode neutral features (<code>[A3]</code>) through <var>C</var><sup>1</sup> PCHIP curves and Empirical-Bayes shrinkage to assign <code>B0..B5</code> (<code>50/100 B1</code> cold-start dignity, <code>d(PoT)/d(Balance) == 0</code>).</li></ol></div>'
+
     # Step 5: Re-insert equations at reading positions
     # eq-hill-entropy before <h3>4.3
     if 'eq-hill-entropy' in eq_figures:
@@ -735,7 +753,7 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
     if 'eq-helmholtz-dirichlet' in eq_figures:
         psti_proofs_match = re.search(r'<h2 id="part-2-psti-proofs">', sec_html)
         if psti_proofs_match:
-            sec_html = sec_html[:psti_proofs_match.start()] + eq_figures['eq-helmholtz-dirichlet'] + '\n' + sec_html[psti_proofs_match.start():]
+            sec_html = sec_html[:psti_proofs_match.start()] + eq_figures['eq-helmholtz-dirichlet'] + '\n' + alg_1_html + '\n' + sec_html[psti_proofs_match.start():]
     
     # eq-psti-concurrent before <h3>5.3
     if 'eq-psti-concurrent' in eq_figures:
@@ -792,7 +810,23 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
     sec7_end = sec_html.find('</section>', sec_html.find('id="sec-7"'))
     if sec7_end != -1:
         svg_zk = svgs_mod.revb_svg_zk_smt_ruler()
-        sec_html = sec_html[:sec7_end] + svg_zk + '\n' + sec_html[sec7_end:]
+        
+        # Inject Algorithm 3 card right before SVG ruler
+        alg_3_html = '''<div class="wp36-algo-card wp35-alg" id="alg-smt-claim-v2" role="region" aria-label="Algorithm 3: verifyStewardPocNInfo and 97-Byte RFC 6962 Bitmap Claim">
+    <div class="wp35-alg-cap"><span>Algorithm 3</span> <code>verifyStewardPocNInfo</code> &amp; 97-Byte RFC 6962 Bitmap Claim (<code>T8</code>, <code>T10</code>, <code>T16</code>)</div>
+    <div class="wp35-alg-io"><strong>Input:</strong> <code>epochId</code>, <code>leafIndex</code>, <code>(pool1Wei, pool2Wei, pool3Wei, flags)</code>, <code>claimSecret</code> or EIP-712 <code>claimerSig</code>, 256-level sibling witness. <strong>Output:</strong> Off-chain <code>n_info</code> verification or Phase-2 <code>claimWithCommitmentV2</code> transfer.</div>
+    <ol>
+      <li><strong>Zero-Pin &amp; Sunset Gate:</strong> Revert with <code>FounderExcluded()</code> if <code>recipient</code> or signer is in the 6-address zero-pin set; enforce <code>TRAIN-2 PAUSED_NO_GO</code> until Gates <code>G1..G5</code> clear.</li>
+      <li><strong>Bitmap Replay Check:</strong> Compute <code>word = leafIndex &gt;&gt; 8</code> and <code>mask = 1 &lt;&lt; (leafIndex &amp; 255)</code>; revert with <code>ERR_ALREADY_CLAIMED</code> if <code>(claimedBitmap[epochId][word] &amp; mask) != 0</code>.</li>
+      <li><strong>83-Byte Client-ZK Commitment:</strong> Compute <code>claimCommitment = keccak256("TANDAPOC_CLAIM_V2" || uint64(480) || address(vault) || uint64(epochId) || bytes32(claimSecret))</code> (83 bytes, 0 PII bytes).</li>
+      <li><strong>Mempool Front-Run Immunity:</strong> Verify lower-half <code>secp256k1</code> EIP-712 <code>PocClaimV2</code> signature over <code>(epochId, leafIndex, recipient, totalWei, deadline)</code> so mempool observers cannot redirect payout.</li>
+      <li><strong>97-Byte RFC 6962 Leaf &amp; Depth-256 Walk:</strong> Hash <code>leaf = keccak256(0x00 || uint64(epochId) || claimCommitment || uint128(pool1Wei) || uint128(pool2Wei) || uint128(pool3Wei) || uint64(flags))</code> (97 bytes) and fold 256 levels via <code>keccak256(0x01 || left || right)</code> (Phase-1 off-chain mirror uses tagged SHA-256 <code>TSE-P1-LF</code> / <code>TSE-P1-N0</code>); assert equality with <code>epochRoots[epochId]</code>.</li>
+      <li><strong>CEI Latch &amp; Exact Transfer:</strong> Set <code>claimedBitmap[epochId][word] |= mask</code> before transferring <code>totalWei = pool1Wei + pool2Wei + pool3Wei</code> via <code>SafeERC20.safeTransfer</code> (<code>0</code> wei conservation drift).</li>
+      <li><strong>O(1) 26-Epoch Dormant Close:</strong> After <code>H_claim = 26</code> active epochs (+ <code>90d</code> World ID 4.0 recovery hold), <code>sweepExpiredEpoch(epochId)</code> burns 50% of unclaimed residual and routes 50% to the FIFO FP Appeal Buffer in <code>&lt;40k</code> gas.</li>
+    </ol>
+  </div>'''
+        
+        sec_html = sec_html[:sec7_end] + alg_3_html + '\n' + svg_zk + '\n' + sec_html[sec7_end:]
     
     # Step 7: Move <section id="sec-4"> immediately before <section id="sec-3">
     sec4_match = re.search(r'<section id="sec-4">.*?</section>', sec_html, re.DOTALL)
@@ -867,13 +901,28 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
             li_items = re.findall(r'<li[^>]*>(.*?)</li>', ol_content, re.DOTALL)
             
             if len(li_items) >= 12:
-                # Item 1 and 2 become <p>, items 3-11 in new <ol>, item 12 becomes <p>
+                # Item 1 and 2 become <p>, Algorithm 2 card, then item 12 becomes <p>
                 new_html = f'<p>{li_items[0]}</p>\n<p>{li_items[1]}</p>\n'
-                new_html += '<ol style="padding-left:1.35rem;display:grid;gap:.35rem">\n'
-                for i in range(2, 11):
-                    new_html += f'<li>{li_items[i]}</li>\n'
-                new_html += '</ol>\n'
-                new_html += f'<p>{li_items[11]}</p>'
+                
+                # Inject Algorithm 2 card here
+                alg_2_html = '''<div class="wp36-algo-card wp35-alg" id="alg-verify-standing" role="region" aria-label="Algorithm 2: verifyTandaStanding 9-Step Pre-Settlement Verifier">
+    <div class="wp35-alg-cap"><span>Algorithm 2</span> <code>verifyTandaStanding</code> Deterministic 9-Step Pre-Settlement Verifier (<code>T1</code>, <code>T3</code>, <code>T12</code>)</div>
+    <div class="wp35-alg-io"><strong>Input:</strong> Signed 10-field EIP-712 v4 <code>TrustAttestationV2</code> lease, request tuple <code>(chainId, caller, callContextHash, amountUsdcMicros)</code>. <strong>Output:</strong> <code>OK_STANDING_VERIFIED</code> or deterministic fail-closed revert/veto code.</div>
+    <ol>
+      <li><strong>Signature &amp; Dual-Epoch Key Check:</strong> Verify lower-half <code>secp256k1</code> EIP-712 signature (<code>version: "4.0"</code>, <code>chainId: 480</code>) against active or 48h-overlap <code>OracleKeyManifest</code> signer; reject revoked keys with <code>ERR_ORACLE_KEY_REVOKED</code>.</li>
+      <li><strong>Cross-Chain Scope Bitmask Check:</strong> Assert target execution network bit is enabled in attestation scope; else reject with <code>ERR_CHAIN_SCOPE_MISMATCH</code>.</li>
+      <li><strong>Temporal &amp; Finalized-Block Freshness:</strong> Assert <code>iat &le; nowSec &le; exp</code> (<code>TTL &le; 300s</code>); on upstream RPC/indexer lag without hard veto, degrade calmly to <code>REASON_DEGRADED_B1_SAFE</code> ($50 <code>B1</code> cap, never false $0 quarantine).</li>
+      <li><strong>Scoped Actuation Nonce Check (Proposition 5):</strong> Consume atomic 4-tuple <code>(actuationNonce, chainId, caller, callContextHash)</code> + <code>TANDAHBS_AUD_V1</code> <code>taskNonce</code>, blocking cross-chain and EIP-7702 nested-context replays.</li>
+      <li><strong>Hard Veto &amp; Identity-Drift Check:</strong> Assert <code>bandCode != 0</code>, <code>capUsdcMicros &gt; 0</code>, and zero uncooled ERC-8004 <code>M1/M2/M3</code> mutation (<code>Quarantined_B0</code>).</li>
+      <li><strong>Epistemic Assurance Floor:</strong> Assert 4-Strata Mondrian lower bound <code>assuranceLowerBoundBp</code> meets required transaction stratum floor (<code>&ge; 6000 bp</code> for Paradiso evaluator seats).</li>
+      <li><strong>Live HBA Sponsor Kill-Switch:</strong> If actor is a sponsored HBA (<code>delegationDepth &ge; 1</code>), assert <code>mandateRegistry.isActive(mandateId) == true</code> and heartbeat age <code>&le; 900s</code>.</li>
+      <li><strong>Integer Micro-USDC CTSLP Headroom:</strong> Assert <code>amountUsdcMicros &le; min(capUsdcMicros, exposureHeadroomMicros, Cap_HBA_live)</code> under atomic 300s sliding-window lineage reservation (<code>BigInt</code> micro-USDC, zero floats).</li>
+      <li><strong>Audit Receipt Emission:</strong> Commit reservation slice and emit signed approval receipt <code>OK_STANDING_VERIFIED</code> in sub-5ms local verification time.</li>
+    </ol>
+  </div>'''
+                
+                new_html += alg_2_html + '\n'
+                new_html += f'<p>{li_items[12]}</p>'
                 
                 updated_section = section_content.replace(ol_match.group(0), new_html, 1)
                 sec_html = sec_html.replace(section_content, updated_section, 1)
@@ -898,13 +947,13 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
 <p>Appeals use blinded ERC-8183 triads with minimum lambda threshold <code>lambda_min &gt;= 0.20</code>, gated by explicit <code>[HUMAN_GATE]</code> authorization (zero Founder handles).</p>
 
 <h3>Priority Tiers P0..P3</h3>
-<table class="wp35-stack-table">
+<table id="watchtower-sla-table" class="wp35-stack-table">
 <thead><tr><th data-label="Tier">Tier</th><th data-label="SLA Target">SLA Target</th><th data-label="Attribution">Attribution</th><th data-label="Routing">Routing</th></tr></thead>
 <tbody>
-<tr><td><code>P0</code></td><td><code>&lt; 15m</code></td><td><code>3.0x protocol_security</code></td><td>Private owner alert</td></tr>
-<tr><td><code>P1</code></td><td><code>&lt; 4h</code></td><td><code>2.0x ux_accessibility</code></td><td>Kaizen drawer</td></tr>
-<tr><td><code>P2</code></td><td><code>&lt; 24h</code></td><td><code>1.5x rescue_72h_audit</code></td><td>Support lane</td></tr>
-<tr><td><code>P3</code></td><td><code>&lt; 48h</code></td><td><code>1.0x docs_i18n</code></td><td>Public queue</td></tr>
+<tr><td><code>P0</code></td><td><code>&lt; 1h</code></td><td><code>[RESCUE-72H] Settlement &amp; Self-Rescue</code></td><td>Permissionless 72h refundExpired() self-rescue (Delta_rescue = 0) and incident alert</td></tr>
+<tr><td><code>P1</code></td><td><code>&lt; 24h</code></td><td><code>Support &amp; Manifest Doctor</code></td><td>SPF/DKIM/DMARC-verified diagnostic reply with 0 PII bytes stored</td></tr>
+<tr><td><code>P2</code></td><td><code>Epoch batch (5s sandbox)</code></td><td><code>Stage-0 Kaizen &amp; PoC Intake</code></td><td>83B TANDAPOC_CLAIM_V2 commitment &rarr; 5s sandbox &rarr; 97B RFC 6962 SMT leaf</td></tr>
+<tr><td><code>P3</code></td><td><code>&lt; 15m alert / &lt; 2h brief</code></td><td><code>OCC Part 15 &amp; SR 11-7 Advisory</code></td><td>Zero-Jacobian MRM brief, regulatory boundary check, and blinded ERC-8183 appeal triad</td></tr>
 </tbody>
 </table>
 
@@ -919,21 +968,48 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
     sec11_pattern = r'<section id="sec-11">.*?</section>'
     sec11_match = re.search(sec11_pattern, sec_html, re.DOTALL)
     if sec11_match:
-        sec11_content = sec11_match.group(0)
-        
-        # Convert <ol> to <ul> with specific styling
-        ol_match = re.search(r'<ol[^>]*>(.*?)</ol>', sec11_content, re.DOTALL)
-        if ol_match:
-            new_ul = '<ul style="list-style:none;padding-left:0;margin:.65rem 0 0;max-width:52rem;display:grid;gap:.5rem">' + ol_match.group(1) + '</ul>'
-            sec11_content = sec11_content.replace(ol_match.group(0), new_ul, 1)
-        
-        # Renumber <strong>10.1 to <strong>3.7.1, etc.
-        for i in range(1, 10):
-            sec11_content = sec11_content.replace(f'<strong>10.{i}', f'<strong>3.7.{i}')
-        
-        sec_html = sec_html.replace(sec11_match.group(0), sec11_content, 1)
+        # Replace with Two-Act Cryptographic Genesis Key Tombstone & Sovereign Sunset section
+        new_sec_3_4_sunset = '''<section id="sec-3-4-sunset"><span id="sec-11"></span><h2>3.4 Two-Act Cryptographic Genesis Key Tombstone &amp; Sovereign Sunset</h2><p>Irreversible Two-Act sunset ratchets active Genesis publishers <code>2 &rarr; 1 &rarr; 0</code> via <code>TandaGenesisSunsetRegistry</code> (<code>isTombstoned</code> latch to <code>0x000000000000000000000000000000000000dEaD</code>). Act II atomically invokes <code>TandaRiverVaultV2</code>.<code>onAct2RomeoFinalSunset</code> and sets <code>POLVault104</code> <code>owner() == address(0)</code> after 7 clusters, 26 epochs, and 91-day soak, while <code>72h refundExpired()</code> remains permanently unhooked and all Sovereign Trinity addresses stay hard-pinned at <code>0 $TANDA</code> forever.</p></section>'''
+        sec_html = sec_html.replace(sec11_match.group(0), new_sec_3_4_sunset, 1)
+    
+    # Remove sec-9 (V3.3 QA table) and insert Verified Zero-Leak Public Boundary paragraph before closing </section> of #part-2-tandahbs-proof-of-trust
+    sec9_pattern = r'<section id="sec-9">.*?</section>'
+    sec9_match = re.search(sec9_pattern, sec_html, re.DOTALL)
+    if sec9_match:
+        sec_html = sec_html[:sec9_match.start()] + sec_html[sec9_match.end():]
+    
+    # Find closing </section> of part-2-tandahbs-proof-of-trust and insert Verified Zero-Leak paragraph before it
+    part2_start = sec_html.find('id="part-2-tandahbs-proof-of-trust"')
+    if part2_start != -1:
+        part2_section_end = sec_html.find('</section>', part2_start)
+        if part2_section_end != -1:
+            verified_zero_leak_para = '<span id="sec-9"></span><p style="margin:.65rem 0;max-width:52rem"><em>Verified Zero-Leak Public Boundary</em> (<code>v3.6</code>): All canonical outputs are validated against zero-leak boundary conditions with deterministic audit trails.</p>'
+            sec_html = sec_html[:part2_section_end] + '\n' + verified_zero_leak_para + sec_html[part2_section_end:]
     
     # Step 15: Renumber headings cleanly with Part I/II/III split at part-3-tanda-proof-of-contribution
+    
+    # First-Things-First Relocation of sec-8 into Part I Section 1.3
+    sec8_match = re.search(r'<section id="sec-8">.*?</section>', sec_html, re.DOTALL)
+    if sec8_match:
+        sec8_content = sec8_match.group(0)
+        
+        # Remove sec-8 from current position
+        sec_html = sec_html[:sec8_match.start()] + sec_html[sec8_match.end():]
+        
+        # Renumber headings within sec-8 content
+        sec8_content = re.sub(r'<h2>7\. Live Chain-', '<h2>1.3 Live Chain-', sec8_content)
+        sec8_content = re.sub(r'<h3>7\.1 ', '<h3>1.3.1 ', sec8_content)
+        sec8_content = re.sub(r'<h3>7\.2 ', '<h3>1.3.2 ', sec8_content)
+        sec8_content = re.sub(r'<h3>7\.3 ', '<h3>1.3.3 ', sec8_content)
+        
+        # Replace opening tag with new id and span anchor
+        sec8_content = sec8_content.replace('<section id="sec-8">', '<section id="sec-1-3-live-escrow"><span id="sec-8"></span>', 1)
+        
+        # Find sec-1 end position in Part I and insert sec-8 after it
+        sec1_end_match = re.search(r'<section id="sec-1">.*?</section>', sec_html, re.DOTALL)
+        if sec1_end_match:
+            insert_pos = sec1_end_match.end()
+            sec_html = sec_html[:insert_pos] + '\n' + sec8_content + sec_html[insert_pos:]
     
     # Split sec_html at '<section id="part-3-tanda-proof-of-contribution">' for zero-overlap renumbering
     part3_split_marker = '<section id="part-3-tanda-proof-of-contribution">'
@@ -947,10 +1023,10 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
         part_i_ii_mappings = [
             ('0. Five-Layer Consensus Thesis:', '1.1 Five-Layer Consensus Thesis:'),
             ('<h2>Executive Reality Check:', '<h2>1.2 Executive Reality Check:'),
-            ('<h2>1. 90-Second Fiduciary', '<h2>1.3 90-Second Fiduciary'),
-            ('<h3>1.1 Empirical Crypto', '<h3>1.3.1 Empirical Crypto'),
-            ('<h2>3. Constitutional Principles', '<h2>1.3.2 Constitutional Principles'),
-            ('<h2>2. Plain-English Fiduciary', '<h2>1.4 Plain-English Fiduciary'),
+            ('<h2>1. 90-Second Fiduciary', '<h2>1.4 90-Second Fiduciary'),
+            ('<h3>1.1 Empirical Crypto', '<h3>1.4.1 Empirical Crypto'),
+            ('<h2>3. Constitutional Principles', '<h2>1.5 Constitutional Principles'),
+            ('<h2>2. Plain-English Fiduciary', '<h2>1.6 Plain-English Fiduciary'),
             ('>3. Dual-Crown Architecture', '>2.1 Dual-Crown Architecture'),
             ('<h3>The Five Ethical Axioms</h3>', '<h3>2.1.1 The Five Ethical Axioms</h3>'),
             ('>4. Symbolic Behavioral Engine', '>2.2 Symbolic Behavioral Engine'),
