@@ -414,10 +414,10 @@ var I18N={
   "id": "Akademisi & Auditor",
 },
 "lens_note_all": {
-  "en": "Showing complete canonical v3.6 specification (Parts I to IV, 16 theorems, 46/46 proofs).",
-  "es": "Mostrando especificacion canonica completa v3.6 (Partes I a IV, 16 teoremas, 46/46 pruebas).",
-  "pt": "Mostrando especificacao canonica completa v3.6 (Partes I a IV, 16 teoremas, 46/46 provas).",
-  "id": "Menampilkan spesifikasi kanonik lengkap v3.6 (Bagian I hingga IV, 16 teorema, 46/46 bukti).",
+  "en": "Showing complete canonical v3.6 specification (Parts I to IV, 17 theorems, 50/50 proofs).",
+  "es": "Mostrando especificacion canonica completa v3.6 (Partes I a IV, 17 teoremas, 50/50 pruebas).",
+  "pt": "Mostrando especificacao canonica completa v3.6 (Partes I a IV, 17 teoremas, 50/50 provas).",
+  "id": "Menampilkan spesifikasi kanonik lengkap v3.6 (Bagian I hingga IV, 17 teorema, 50/50 bukti).",
 },
 "lens_note_human": {
   "en": "Plain-English view: 3-stage loop, axioms, ceilings, SVGs, and ramp.",

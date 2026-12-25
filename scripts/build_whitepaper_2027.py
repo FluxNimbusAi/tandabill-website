@@ -129,6 +129,9 @@ def build_standalone_verifier(raw_vectors_text: str, raw_epochs_text: str) -> st
     ).replace(
         "FluxNimbusAi/tanda@f00fa60eb84b",
         f"FluxNimbusAi/tanda@{TANDA_GIT_SHORT}"
+    ).replace(
+        "FluxNimbusAi/tanda@9c167b5727b8",
+        f"FluxNimbusAi/tanda@{TANDA_GIT_SHORT}"
     )
     template_content = template_content.replace(
         "38 stdlib proofs across T1 to T12",

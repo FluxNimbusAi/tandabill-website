@@ -40,15 +40,15 @@
     },
     "whitepaper/index.html": {
       "bytes": 403458,
-      "sha256": "52d10972eb19114e1b3ef1b6ba6457dbffc2c0a5e78bbde0fe30dfede6f1d3a0"
+      "sha256": "cb236275d983e26538696a10c11100edd0f4a70d9a2c24c26efbe420b717fa67"
     },
     "whitepaper/pot_poc_v54_vectors.json": {
       "bytes": 17630,
       "sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37"
     },
     "whitepaper/verify_whitepaper_theorems.py": {
-      "bytes": 150062,
-      "sha256": "b04c9da1252ea3f1edd582048427250d8c9517b64a6d5790afd87d13bcd4c5d4"
+      "bytes": 150136,
+      "sha256": "dbfde9be59c34c1de7ee1d1d83c2aea222f48ccde1ef4ba8a6a513ec8e95bcd6"
     },
     "whitepaper/wp_golden_vectors.json": {
       "bytes": 30606,
