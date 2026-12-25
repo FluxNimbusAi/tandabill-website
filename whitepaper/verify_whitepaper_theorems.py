@@ -1018,6 +1018,55 @@ EMBEDDED_EPOCHS_JSON = r'''{
         }
       ],
       "verified_community_leaves_count": 0
+    },
+    "epoch1_dogfood_rollup": {
+      "epoch_id": 1,
+      "vault_address": "0x7777777777777777777777777777777777777777",
+      "market_value_usd": 0,
+      "pii_bytes": 0,
+      "epoch_root": "0x5d6b4423c1a7682720d5d315ed1aa95b41388b25076fc08f500fbae1c3a539a8",
+      "genesis_zero_pin_burn": "0_claimable",
+      "internal_dogfood_count": 2,
+      "synthetic_sample_count": 0,
+      "verified_community_leaves_count": 0,
+      "leaves": [
+        {
+          "leaf_index": 0,
+          "claim_commitment": "0xcdf06d56d17802572ca2bc06096da7a4108cc2d7935e5fecd3a031ba399643f7",
+          "leaf_origin": "internal_swarm_dogfood",
+          "verified_community_poc": false,
+          "synthetic_genesis_sample": false
+        },
+        {
+          "leaf_index": 1,
+          "claim_commitment": "0x36650f8f5a67f86baa0edc92eaa420030a362eaffcd3ecb18442784d82b35ef9",
+          "leaf_origin": "internal_swarm_dogfood",
+          "verified_community_poc": false,
+          "synthetic_genesis_sample": false
+        }
+      ],
+      "proofs": [
+        {
+          "leaf_hash": "0x675aef875538b2c73ef4c4fc8124765e8faba3b51a20c0d258af1d4d4eedee6c",
+          "claim_commitment": "0x36650f8f5a67f86baa0edc92eaa420030a362eaffcd3ecb18442784d82b35ef9",
+          "non_empty_bitmap": [
+            {
+              "level": 255,
+              "hash": "0x7b46c4682c2913e8a560e9b440003887d13ec2d9a7c8fc5813b71c3eaa36b3a5"
+            }
+          ]
+        },
+        {
+          "leaf_hash": "0xc07ffe2cdb5bf271ae8eee53d8ad64674a207d9cfa864dd35915dbcd7afb8836",
+          "claim_commitment": "0xcdf06d56d17802572ca2bc06096da7a4108cc2d7935e5fecd3a031ba399643f7",
+          "non_empty_bitmap": [
+            {
+              "level": 255,
+              "hash": "0x0c31fdbbef2606f38727be1cf34b251b6dabe9f67527ca9599d97d9c04480c6c"
+            }
+          ]
+        }
+      ]
     }
   },
   "zero_pinned_exclusions_v34": [
@@ -1308,7 +1357,7 @@ EMBEDDED_EPOCHS_JSON = r'''{
           "floor_bp": 6800,
           "zero_tanda_pinned": true,
           "claimable_wei": "0",
-          "ready_heartbeat_digest": "0x0f9fe2b1c27fd5dc5e45e1271f7f377227136ddf9a2f6820ae4e2f04fef9dac0"
+          "ready_heartbeat_digest": "0x44c0bfc519e29b7c96c9676800dcd9e6d7fb2e34c3264666b08676df617ea017"
         }
       }
     }

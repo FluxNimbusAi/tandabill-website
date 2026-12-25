@@ -808,47 +808,106 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       }
 
       loadSmtEpochs().then(function(data){
-        var sample = data && data.smt_v2_rfc6962_chain480 && 
-                     data.smt_v2_rfc6962_chain480.epoch1_3steward_sample;
-        if(!sample || !sample.proofs){
+        // Search across BOTH epoch1_dogfood_rollup and epoch1_3steward_sample
+        var trees = [];
+        if(data && data.smt_v2_rfc6962_chain480){
+          if(data.smt_v2_rfc6962_chain480.epoch1_dogfood_rollup){
+            trees.push(data.smt_v2_rfc6962_chain480.epoch1_dogfood_rollup);
+          }
+          if(data.smt_v2_rfc6962_chain480.epoch1_3steward_sample){
+            trees.push(data.smt_v2_rfc6962_chain480.epoch1_3steward_sample);
+          }
+        }
+
+        if(trees.length === 0){
           if(smtResult) smtResult.innerHTML = '<p style="color:#ef4444;">No proof data available.</p>';
           return;
         }
 
-        // Find matching proof by claim_commitment
+        // Find matching proof by claim_commitment (case-insensitive)
         var matchedProof = null;
-        for(var i = 0; i < sample.proofs.length; i++){
-          if(sample.proofs[i].claim_commitment === commitment){
-            matchedProof = sample.proofs[i];
-            break;
+        var matchedTree = null;
+        for(var t = 0; t < trees.length; t++){
+          var tree = trees[t];
+          if(!tree.proofs) continue;
+          for(var i = 0; i < tree.proofs.length; i++){
+            if(tree.proofs[i].claim_commitment && 
+               tree.proofs[i].claim_commitment.toLowerCase() === commitment.toLowerCase()){
+              matchedProof = tree.proofs[i];
+              matchedTree = tree;
+              break;
+            }
           }
+          if(matchedProof) break;
         }
 
         if(!matchedProof){
           if(smtResult){
             smtResult.innerHTML = '<div style="padding:1rem;background:#fef2f2;border-radius:8px;">' +
               '<span style="display:inline-block;padding:4px 12px;background:#ef4444;color:white;border-radius:4px;font-weight:bold;">NOT FOUND</span>' +
-              '<p style="margin-top:8px;color:#94A3B8;">Claim commitment not in Epoch 1 sample proofs.</p></div>';
+              '<p style="margin-top:8px;color:#94A3B8;">Claim commitment not found in any epoch proofs.</p></div>';
           }
           return;
         }
 
+        // Read leaf_origin from matchedTree.leaves[] by lowercased claim_commitment
+        var leafOrigin = "unknown";
+        if(matchedTree.leaves){
+          for(var l = 0; l < matchedTree.leaves.length; l++){
+            var leaf = matchedTree.leaves[l];
+            if(leaf.claim_commitment && 
+               leaf.claim_commitment.toLowerCase() === commitment.toLowerCase()){
+              if(leaf.verified_community_poc){
+                leafOrigin = "verified_community_poc";
+              } else if(leaf.internal_swarm_dogfood){
+                leafOrigin = "internal_swarm_dogfood";
+              } else if(leaf.synthetic_genesis_sample){
+                leafOrigin = "synthetic_genesis_sample";
+              } else {
+                leafOrigin = leaf.leaf_origin || "unknown";
+              }
+              break;
+            }
+          }
+        }
+
+        // Read epochRoot from matchedTree.epoch_root || (matchedTree.smt && matchedTree.smt.epoch_root) || "N/A"
+        var epochRoot = matchedTree.epoch_root || 
+                        (matchedTree.smt && matchedTree.smt.epoch_root) || 
+                        "N/A";
+
         // Build result display with all required fields
         var leafHash = matchedProof.leaf_hash || "N/A";
-        var epochRoot = sample.epoch_root || "N/A";
         var bitmap = matchedProof.non_empty_bitmap || [];
-        var marketValue = sample.market_value_usd !== undefined ? sample.market_value_usd : 0;
-        var piiBytes = sample.pii_bytes !== undefined ? sample.pii_bytes : 0;
-        var leafOrigin = matchedProof.leaf_origin === "verified_community_poc" ? "verified_community_poc" : "synthetic_genesis_sample";
+        var marketValue = matchedTree.market_value_usd !== undefined ? matchedTree.market_value_usd : 0;
+        var piiBytes = matchedTree.pii_bytes !== undefined ? matchedTree.pii_bytes : 0;
 
         var html = '<div style="padding:1rem;background:#f0fdf4;border-radius:8px;">';
         html += '<span style="display:inline-block;padding:4px 12px;background:#10b981;color:white;border-radius:4px;font-weight:bold;">PASS</span>';
-        html += ' <span style="display:inline-block;padding:4px 12px;background:' + (leafOrigin === "synthetic_genesis_sample" ? "#fef3c7;color:#92400e" : "#d1fae5;color:#065f46") + ';border-radius:4px;font-weight:bold;">' + leafOrigin + '</span>';
+        
+        // Badge color based on leaf_origin
+        var badgeStyle = "";
+        if(leafOrigin === "internal_swarm_dogfood"){
+          badgeStyle = 'background:#dbeafe;color:#1e40af;';
+        } else if(leafOrigin === "synthetic_genesis_sample"){
+          badgeStyle = 'background:#fef3c7;color:#92400e;';
+        } else {
+          badgeStyle = 'background:#d1fae5;color:#065f46;';
+        }
+        
+        html += ' <span style="display:inline-block;padding:4px 12px;' + badgeStyle + ';border-radius:4px;font-weight:bold;">' + leafOrigin + '</span>';
         html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;">';
         html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">leaf_97b_hash</td>';
         html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;word-break:break-all;">' + leafHash + '</td></tr>';
         html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">epoch_root</td>';
         html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;word-break:break-all;">' + epochRoot + '</td></tr>';
+        
+        // Add genesis_zero_pin_burn row if present
+        if(matchedTree.genesis_zero_pin_burn){
+          html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">genesis_zero_pin_burn</td>';
+          html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;">' + matchedTree.genesis_zero_pin_burn + '</td></tr>';
+        }
+        
         html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">non_empty_bitmap</td>';
         html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;">' + JSON.stringify(bitmap) + '</td></tr>';
         html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">market_value_usd</td>';
