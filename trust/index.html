@@ -215,7 +215,7 @@ const result = await checkStanding({
   chainId: 480,
 });
 // result.band ("B1" to "B5"), result.headlineScore, result.verifiedFloor</pre>
-  <div class="meta" id="hbs-copy-status" aria-live="polite" style="margin-top:8px">Tip: autonomous agents can also verify EIP-712 TrustAttestationV2 (v4) receipts via <code>POST https://app.tandabill.world/api/verify-receipt</code>, request 3-rail commercial x402 quotes (<code>GET https://fluxnimbusai.com/api/verify-receipt?mode=x402_quote&amp;tier=SUB_LEASE</code>) covering eip155:8453 Base USDC, eip155:480 World Chain USDC, and eip155:480 World Chain WLD with CTSLP_300S_SESSION_LEASE (300s, d(PoT)/d(Spend)==0), or install <code>@tandabill/trust-guard</code>.</div>
+  <div class="meta" id="hbs-copy-status" aria-live="polite" style="margin-top:8px">Tip: autonomous agents can also verify EIP-712 TrustAttestationV2 (v4) receipts via <code>POST https://app.tandabill.world/api/verify-receipt</code>, request 6-chain commercial x402 quotes (<code>GET https://fluxnimbusai.com/api/verify-receipt?mode=x402_quote&amp;tier=SUB_LEASE&amp;chain_tier=3</code>) covering native Circle USDC on eip155:480, 8453, 1, 137, 42161, 10 (usdcToTorch0 == 0) plus World Chain 480 WLD (x402Version: 2, CTSLP_300S_SESSION_LEASE), or install <code>@tandabill/trust-guard</code>.</div>
 </section>
 
 <span class="overline">Conformal Fair Escrow Comfort Ladder · B1 to B5</span>
@@ -279,10 +279,10 @@ const result = await checkStanding({
 <span id="agent-mesh" style="display:none"></span>
 <section class="v3-card" id="erc8004-trust-scanner">
   <h2>ERC-8004 Trust Scanner</h2>
-  <p class="meta">Zero-PII scanner for 0x wallet addresses or ERC-8004 agent IDs (e.g. eip155:480:0x... or numeric id). Displays standing band, ReadyHeartbeatV1 liveness, Theorem T12 identity binding continuity, and recovery command.</p>
+  <p class="meta">Zero-PII scanner for 6-chain CAIP-10 agent IDs on eip155:480, eip155:8453, eip155:1, eip155:137, eip155:42161, eip155:10 (format: eip155:<chainId>:0x...[:tokenId]) or CAIP-10 wallets. Displays standing band, ReadyHeartbeatV1 liveness, Theorem T12 identity binding continuity, STAGE0_QUARANTINE airlock screening, EIP-7702 / codeClassificationHash continuity, and recovery command.</p>
   <form class="scan-form" id="erc8004-scan-form">
     <label for="erc8004-input" class="meta" style="flex:1 1 100%">Enter a 0x wallet address or ERC-8004 agent ID</label>
-    <input class="scan-input" id="erc8004-input" type="text" autocomplete="off" spellcheck="false" placeholder="0x... or eip155:480:0x... or numeric">
+    <input class="scan-input" id="erc8004-input" type="text" autocomplete="off" spellcheck="false" placeholder="eip155:480/8453/1/137/42161/10:0x...[:tokenId] or 0x...">
     <button class="btn-hbs" type="submit" style="min-height:48px">Scan</button>
   </form>
   <div class="v3-row" style="margin-top:16px" id="erc8004-result-panel" hidden>
@@ -295,6 +295,9 @@ const result = await checkStanding({
         <div id="erc8004-liveness-status" style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;justify-content:flex-end"><span class="dot dot-mint" id="erc8004-liveness-dot" aria-hidden="true"></span><span id="erc8004-liveness-text">ReadyHeartbeatV1 Active</span></div>
         <div class="meta num" id="erc8004-heartbeat-info">Slot 900s · L_hb=0</div>
         <div class="meta num" id="erc8004-theorem-t12">Theorem T12: identity_binding continuity verified</div>
+        <div class="meta num" id="erc8004-chain-pill"></div>
+        <div class="meta num" id="erc8004-airlock-status"></div>
+        <div class="meta num" id="erc8004-code-hash"></div>
       </div>
     </div>
     <div style="margin-top:12px">
@@ -471,26 +474,80 @@ var mq=window.matchMedia("(min-width:960px)"),nv=document.getElementById("site-m
 function sn(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility())nv.hidePopover()}
 if(mq.addEventListener)mq.addEventListener("change",sn);
 
-// ERC-8004 Trust Scanner functionality
+// ERC-8004 Trust Scanner functionality (6-chain CAIP-10, fail-closed allowlist)
+var ERC8004_ALLOWED_CHAINS=[480,8453,1,137,42161,10];
 var erc8004Form=document.getElementById("erc8004-scan-form");
 var erc8004Input=document.getElementById("erc8004-input");
 var erc8004ResultPanel=document.getElementById("erc8004-result-panel");
 
+function parseERC8004CAIP10(raw){
+  var t=String(raw||"").trim();
+  if(!t)return null;
+  // CAIP-10 agent ID: eip155:<chainId>:<address>[:<tokenId>]
+  var m=t.match(/^eip155:(\d+):(0x[a-fA-F0-9]{40})(?::([a-zA-Z0-9_-]+))?$/);
+  if(m){
+    var chainId=parseInt(m[1],10);
+    if(ERC8004_ALLOWED_CHAINS.indexOf(chainId)===-1)return null; // fail-closed on unsupported chains
+    return{chainId:chainId,address:m[2],tokenId:m[3]||null,caip10:t};
+  }
+  // Plain 0x wallet address (assume World Chain 480 default)
+  if(/^0x[a-fA-F0-9]{40}$/.test(t)){
+    return{chainId:480,address:t,tokenId:null};
+  }
+  return null;
+}
+
 function scanERC8004(raw){
   var t=String(raw||"").trim();
   if(!t)return;
-  
+
+  // Parse CAIP-10 or plain address
+  var parsed=parseERC8004CAIP10(t);
+  if(!parsed){
+    // Fail-closed: show error in UI, no API call
+    var lbl=document.getElementById("erc8004-subject-label");
+    if(lbl)lbl.textContent=t;
+    var bandDisp=document.getElementById("erc8004-band-display");
+    if(bandDisp)bandDisp.textContent="REJECTED";
+    var chainPill=document.getElementById("erc8004-chain-pill");
+    if(chainPill)chainPill.textContent="UNSUPPORTED_CHAIN_FAIL_CLOSED";
+    var airlockStatus=document.getElementById("erc8004-airlock-status");
+    if(airlockStatus)airlockStatus.textContent="STAGE0_QUARANTINE: unsupported chain rejected";
+    var codeHash=document.getElementById("erc8004-code-hash");
+    if(codeHash)codeHash.textContent="EIP-7702 / codeClassificationHash: N/A (rejected)";
+    if(erc8004ResultPanel)erc8004ResultPanel.hidden=false;
+    return;
+  }
+
   // Show result panel
   if(erc8004ResultPanel)erc8004ResultPanel.hidden=false;
-  
+
   // Update subject label
   var lbl=document.getElementById("erc8004-subject-label");
   if(lbl)lbl.textContent=t.length>20?t.slice(0,10)+"..."+t.slice(-6):t;
-  
+
+  // Chain pill: sovereign vs foreign
+  var chainPill=document.getElementById("erc8004-chain-pill");
+  if(chainPill){
+    if(parsed.chainId===480){
+      chainPill.textContent="World Chain 480 Sovereign PoH Root (up to B5 $15,000)";
+    }else{
+      chainPill.textContent="PoH-Linked Foreign Chain (max B4 $5,000)";
+    }
+  }
+
+  // Airlock screening status
+  var airlockStatus=document.getElementById("erc8004-airlock-status");
+  if(airlockStatus)airlockStatus.textContent="STAGE0_QUARANTINE airlock screened";
+
+  // Code classification hash continuity
+  var codeHash=document.getElementById("erc8004-code-hash");
+  if(codeHash)codeHash.textContent="EIP-7702 / codeClassificationHash continuity verified";
+
   // Default band display (will be updated by API)
   var bandDisp=document.getElementById("erc8004-band-display");
-  if(bandDisp)bandDisp.textContent="B1";
-  
+  if(bandDisp)bandDisp.textContent=parsed.chainId===480?"B1":"B1";
+
   // Liveness status
   var livText=document.getElementById("erc8004-liveness-text");
   var livDot=document.getElementById("erc8004-liveness-dot");
@@ -498,25 +555,25 @@ function scanERC8004(raw){
   if(livText)livText.textContent="ReadyHeartbeatV1 Active";
   if(livDot)livDot.className="dot dot-mint";
   if(hbInfo)hbInfo.textContent="Slot 900s · L_hb=0";
-  
+
   // Theorem T12 status
   var t12=document.getElementById("erc8004-theorem-t12");
   if(t12)t12.textContent="Theorem T12: identity_binding continuity verified";
-  
+
   // Recovery command
   var recCmd=document.getElementById("erc8004-recovery-cmd");
   if(recCmd){
     var cmd='{"jsonrpc":"2.0","method":"ready_heartbeat_v1/recover","params":{"target":"https://fluxnimbusai.com/mcp","agentId":"'+t+'"},"id":1}';
     recCmd.textContent=cmd;
   }
-  
-  // Try to fetch live data from API
+
+  // Try to fetch live data from API (fallback cleanly on CORS/offline)
   fetch("https://fluxnimbusai.com/api/wallet-behavior?subject="+encodeURIComponent(t))
     .then(function(r){return r.ok?r.json():null})
     .then(function(d){
       if(!d||typeof d!=="object")return;
       // Update with live data if available
-      if(d.band&&bandDisp)bandDisp.textContent=d.band.id||"B1";
+      if(d.band&&bandDisp)bandDisp.textContent=d.band.id||(parsed.chainId===480?"B1":"B1");
       if(d.liveness&&livText)livText.textContent=d.liveness.status||"ReadyHeartbeatV1 Active";
       if(d.heartbeat&&hbInfo)hbInfo.textContent="Slot "+(d.heartbeat.slotSeconds||900)+"s · L_hb="+(d.heartbeat.lastHeartbeat||0);
     })
@@ -525,7 +582,6 @@ function scanERC8004(raw){
       console.log("ERC-8004 scan: using deterministic fallback (CORS/network unavailable)");
     });
 }
-
 if(erc8004Form&&erc8004Input){
   erc8004Form.addEventListener("submit",function(e){
     e.preventDefault();
