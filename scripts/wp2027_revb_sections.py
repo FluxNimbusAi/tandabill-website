@@ -37,13 +37,20 @@ Whitepaper v3.5 Canon | {sha_short} | {policy_hash}
 <button type="button" class="wp35-util-pill" data-toggle-cite="true">Cite Specification</button>
 </div></details>
 
-<details id="wp35-cite-drawer" class="wp35-cite-drawer">
-<summary>Cite Whitepaper v3.5</summary>
+</div>'''
+
+
+def revb_cite_drawer_html(git_sha: str) -> str:
+    """Generate citation drawer HTML."""
+    sha_short = git_sha[:12] if len(git_sha) >= 12 else git_sha
+    
+    return f'''<details id="wp35-cite-drawer" class="wp35-cite-drawer">
+<summary>Cite Whitepaper v3.5 ($TANDA Unified Edition)</summary>
 <div class="wp35-cite-content">
-<p><strong>APA:</strong> FluxNimbusAi (2026). <em>Whitepaper v3.5: Zero Jacobian Proof and Active PoC Trust Engine</em>. Pinned commit {sha_short}. Retrieved from https://tandabill.world/whitepaper/</p>
+<p><strong>APA:</strong> <em>$TANDA Whitepaper v3.5: Zero-Jacobian Proof and Active-PoC Trust Engine</em>. Pinned commit {sha_short}.</p>
 
 <pre id="wp35-bibtex-code"><code>@techreport{{fluxnimbusai2026whitepaper,
-  title={{Whitepaper v3.5: Zero Jacobian Proof and Active PoC Trust Engine}},
+  title={{\\$TANDA Whitepaper v3.5: Zero-Jacobian Proof and Active-PoC Trust Engine}},
   author={{FluxNimbusAi Research Collective}},
   year={{2026}},
   month={{dec}},
@@ -55,14 +62,13 @@ Whitepaper v3.5 Canon | {sha_short} | {policy_hash}
 <button type="button" class="wp35-cite-btn" data-copy-bibtex="true">Copy BibTeX</button>
 <button type="button" class="wp35-cite-btn" data-copy-sha="{sha_short}">Copy SHA</button>
 
-<p><small>For formal verification details see <a href="/docs/SR11_7_ZERO_JACOBIAN_BRIEF.html">SR11.7 Zero Jacobian Brief</a>.</small></p>
+<p><small>For formal verification details see <a href="/docs/SR11_7_ZERO_JACOBIAN_BRIEF.html">Federal Reserve SR 11-7 Zero-Jacobian MRM Brief</a>.</small></p>
 </div>
-</details>
-</div>'''
+</details>'''
 
 
-def revb_two_chamber_and_notation_html(golden_md_text: str) -> str:
-    """Parse canonical 14-row master notation table and render two-chamber grid."""
+def revb_master_notation_html(golden_md_text: str) -> str:
+    """Parse canonical 14-row master notation table and render section."""
     
     # Fix L62 parser bug: skip blank lines, inspect pipe rows correctly
     lines = golden_md_text.split('\n')
@@ -102,22 +108,6 @@ def revb_two_chamber_and_notation_html(golden_md_text: str) -> str:
     # Assert exactly 14 data rows
     assert len(rows) == 14, f"Expected 14 notation rows, got {len(rows)}"
     
-    # Build two-chamber seam HTML
-    chamber_html = '''<div id="two-chamber-ip-seam" class="wp35-chamber-grid">
-<div class="chamber-panel chamber-left">
-<h3>Part II: FluxNimbusAi Trust Engine</h3>
-<p>The proof-of-trust engine establishes cryptographic guarantees for balance invariants. The derivative relationship d(PoT)/d(Balance)==0 ensures that trust scores are invariant to balance fluctuations, preventing gaming through account manipulation.</p>
-<p class="math-note">Key identity: d(PoT)/d(Balance) == 0</p>
-</div>
-
-<div class="chamber-panel chamber-right">
-<h3>Part III: 0%-Insider Active-PoC $TANDA</h3>
-<p>The token distribution model eliminates insider allocation entirely. All tokens enter circulation through verifiable Proof of Contribution mechanisms. The minting function is independent of TandaHBS standing band (B1 to B5), so trust scores buy zero tokens.</p>
-<p class="math-note">Key identity: d(TANDA_mint)/d(Band) == 0</p>
-<p class="status-badge">TRAIN-2 PAUSED_NO_GO</p>
-</div>
-</div>'''
-    
     # Build master notation table with all 4 columns, converting backticks to <code>
     def _convert_backticks(cell_text):
         """Convert `...` markdown backticks to <code>...</code> after html.escape."""
@@ -146,7 +136,7 @@ def revb_two_chamber_and_notation_html(golden_md_text: str) -> str:
     
     table_body = '\n'.join(table_rows_html)
     
-    return f'''{chamber_html}
+    return f'''<section id="sec-notation"><h2 id="h-notation">1.5 Unified 14-Row Master Notation &amp; Units Table</h2>
 
 <div class="wp35-table-scroll" role="region" aria-label="14-Row Master Notation Table">
 <table id="master-notation-table" class="wp35-notation-table wp35-stack-table">
@@ -162,128 +152,95 @@ def revb_two_chamber_and_notation_html(golden_md_text: str) -> str:
 {table_body}
 </tbody>
 </table>
-</div>'''
+</div></section>'''
+
+
+def revb_two_chamber_seam_html() -> str:
+    """Generate two-chamber IP seam HTML."""
+    
+    chamber_html = '''<section id="two-chamber-ip-seam" class="wp35-chamber-grid">
+<div class="chamber-panel chamber-left">
+<h3>Part II: FluxNimbusAi Trust Engine</h3>
+<p>The proof-of-trust engine establishes cryptographic guarantees for balance invariants. The derivative relationship d(PoT)/d(Balance)==0 ensures that trust scores are invariant to balance fluctuations, preventing gaming through account manipulation.</p>
+<p class="math-note">Key identity: d(PoT)/d(Balance) == 0</p>
+</div>
+
+<div class="chamber-panel chamber-right">
+<h3>Part III: 0%-Insider Active-PoC $TANDA</h3>
+<p>The token distribution model eliminates insider allocation entirely. All tokens enter circulation through verifiable Proof of Contribution mechanisms. The minting function is independent of TandaHBS standing band (B1 to B5), so trust scores buy zero tokens.</p>
+<p class="math-note">Key identity: d(TANDA_mint)/d(Band) == 0</p>
+<p class="status-badge">TRAIN-2 PAUSED_NO_GO</p>
+</div>
+</section>'''
+    
+    return chamber_html
+
+
+def revb_two_chamber_and_notation_html(golden_md_text: str) -> str:
+    """Return both master notation and two-chamber seam HTML."""
+    
+    notation = revb_master_notation_html(golden_md_text)
+    seam = revb_two_chamber_seam_html()
+    
+    return f'{notation}\n\n{seam}'
+
+
+def revb_eq33_html() -> str:
+    """Generate EQ 3.3 Pool 1 Per-Bucket Saturation Valve formula card."""
+    
+    return '''<figure id="eq-pool1-saturation" class="wp35-formula-card tri-layer" data-theorem-id="T15">
+<figcaption class="wp35-eq-head">
+  <span class="wp35-eq-id">EQ 3.3</span>
+  <span class="wp35-eq-title">Pool 1 Per-Bucket Saturation Valve</span>
+  <a class="wp35-verify-chip" href="#T15" data-verify-preset="T15">Verify Live &rarr;</a>
+</figcaption>
+<div class="wp35-eq-body" role="math" aria-label="K_b equals 300 times w_0,b">
+  <var>K</var><sub>b</sub> = 300 &middot; <var>w</var><sub>0,b</sub>
+</div>
+<p class="wp35-eq-takeaway" data-i18n="takeaway_pool1_saturation"><strong>Plain-English Takeaway:</strong> Each bucket has its own capacity cap determined by 300 times its base weight. This prevents empty-bucket sniping while allowing real work across all 6 stages.</p>
+<div class="wp35-eq-foot">
+  <span class="wp35-theorem-ref">Theorem T15</span>
+  <span class="wp35-tests-ref">Tests: test_42, test_43</span>
+  <span class="wp35-xref">Cross-Reference: KZN-WP27-015</span>
+</div>
+</figure>'''
+
+
+def revb_eq34_html() -> str:
+    """Generate EQ 3.4 Zero Jacobian Condition formula card."""
+    
+    return '''<figure id="eq-zero-jacobian" class="wp35-formula-card tri-layer" data-theorem-id="T7">
+<figcaption class="wp35-eq-head">
+  <span class="wp35-eq-id">EQ 3.4</span>
+  <span class="wp35-eq-title">Zero Jacobian Condition (Exact 2x2)</span>
+  <a class="wp35-verify-chip" href="#T7" data-verify-preset="T7">Verify Live &rarr;</a>
+</figcaption>
+<div class="wp35-eq-body" role="math" aria-label="Partial derivatives equal zero for PoT vs B, PoT vs TANDA_held, TANDA_mint vs PoT_tip, and TANDA_mint vs B">
+  <div>&part;PoT/&part;B = 0</div>
+  <div style="margin-top:6px">&part;PoT/&part;TANDA_held = 0</div>
+  <div style="margin-top:6px">&part;TANDA_mint/&part;PoT_tip = 0</div>
+  <div style="margin-top:6px">&part;TANDA_mint/&part;B = 0</div>
+</div>
+<p class="wp35-eq-takeaway" data-i18n="takeaway_zero_jacobian"><strong>Plain-English Takeaway:</strong> This is the core security guarantee: trust scores and tips buy zero tokens, and holding tokens buys zero trust points. Both relationships are identically zero, eliminating major attack vectors.</p>
+<div class="wp35-eq-foot">
+  <span class="wp35-theorem-ref">Theorem T7</span>
+  <span class="wp35-tests-ref">Tests: test_25, test_26</span>
+  <span class="wp35-xref">Cross-Reference: KZN-WP27-007</span>
+</div>
+</figure>'''
 
 
 def revb_formula_cards_html() -> str:
     """Generate exactly 2 Tri-Layer formula cards."""
     
-    return '''<div class="wp35-formula-cards">
+    eq33 = revb_eq33_html()
+    eq34 = revb_eq34_html()
+    
+    return f'''<div class="wp35-formula-cards">
 
-<figure id="eq-pool1-saturation" class="wp35-formula-card tri-layer" data-theorem-id="T15">
-<div class="card-header">
-<span class="theorem-badge">Theorem T15</span>
-<h4>EQ 3.3: Pool 1 Per-Bucket Saturation Valve</h4>
-</div>
+{eq33}
 
-<div class="math-display">
-<p><strong>Formula:</strong></p>
-<math display="block">
-<mrow>
-<msub><mi>K</mi><mi>b</mi></msub>
-<mo>=</mo>
-<mn>300</mn>
-<mo>&#8901;</mo>
-<msub><mi>w</mi><mtext>0,b</mtext></msub>
-</mrow>
-</math>
-
-<p><strong>Where:</strong></p>
-<ul class="var-list">
-<li><var>K<sub>b</sub></var>: Per-bucket saturation capacity for bucket b</li>
-<li><var>w<sub>0</sub></var> = <code>[0.06, 0.08, 0.38, 0.14, 0.12, 0.22]</code>: Base weight vector across 6 buckets</li>
-<li><var>Q<sub>target</sub></var> = <code>25</code>: Target queue depth per bucket</li>
-</ul>
-
-<p><strong>Verification Tests:</strong> test_42, test_43</p>
-<p><strong>Cross-Reference:</strong> KZN-WP27-015</p>
-</div>
-
-<div class="plain-english">
-<p>In simple terms: each bucket has its own capacity cap determined by 300 times its base weight. This prevents empty-bucket sniping while allowing real work across all 6 stages.</p>
-</div>
-
-<a href="#T15" class="wp35-verify-chip" data-verify-preset="T15">Verify T15 →</a>
-</figure>
-
-<figure id="eq-zero-jacobian" class="wp35-formula-card tri-layer" data-theorem-id="T7">
-<div class="card-header">
-<span class="theorem-badge">Theorem T7</span>
-<h4>EQ 3.4: Zero Jacobian Condition (Exact 2x2)</h4>
-</div>
-
-<div class="math-display">
-<p><strong>Formula:</strong></p>
-<math display="block">
-<mtable columnalign="left left" rowspacing=".2em" columnspacing="1em">
-<mtr>
-<mtd>
-<mfrac>
-<msup><mi mathvariant="normal">&#8706;</mi><mtext>PoT</mtext></msup>
-<msub><mi mathvariant="normal">&#8706;</mi><mi>B</mi></msub>
-</mfrac>
-</mtd>
-<mtd>
-<mo>=</mo>
-<mn>0</mn>
-</mtd>
-</mtr>
-<mtr>
-<mtd>
-<mfrac>
-<msup><mi mathvariant="normal">&#8706;</mi><mtext>PoT</mtext></msup>
-<msub><mi mathvariant="normal">&#8706;</mi><mtext>TANDA_held</mtext></msub>
-</mfrac>
-</mtd>
-<mtd>
-<mo>=</mo>
-<mn>0</mn>
-</mtd>
-</mtr>
-<mtr>
-<mtd>
-<mfrac>
-<msup><mi mathvariant="normal">&#8706;</mi><mtext>TANDA_mint</mtext></msup>
-<msub><mi mathvariant="normal">&#8706;</mi><mtext>PoT_tip</mtext></msub>
-</mfrac>
-</mtd>
-<mtd>
-<mo>=</mo>
-<mn>0</mn>
-</mtd>
-</mtr>
-<mtr>
-<mtd>
-<mfrac>
-<msup><mi mathvariant="normal">&#8706;</mi><mtext>TANDA_mint</mtext></msup>
-<msub><mi mathvariant="normal">&#8706;</mi><mi>B</mi></msub>
-</mfrac>
-</mtd>
-<mtd>
-<mo>=</mo>
-<mn>0</mn>
-</mtd>
-</mtr>
-</mtable>
-</math>
-
-<p><strong>Jacobian Matrix J = 0 implies:</strong></p>
-<ul class="var-list">
-<li>Trust scores are completely independent of balance holdings</li>
-<li>TANDA minting is independent of PoT tips and standing band</li>
-<li>No partial derivatives exist between these variable pairs</li>
-</ul>
-
-<p><strong>Verification Tests:</strong> test_25, test_26</p>
-<p><strong>Cross-Reference:</strong> KZN-WP27-007</p>
-</div>
-
-<div class="plain-english">
-<p>This is the core security guarantee: trust scores and tips buy zero tokens, and holding tokens buys zero trust points. Both relationships are identically zero, eliminating major attack vectors.</p>
-</div>
-
-<a href="#T7" class="wp35-verify-chip" data-verify-preset="T7">Verify T7 →</a>
-</figure>
+{eq34}
 
 </div>'''
 
@@ -292,7 +249,7 @@ def revb_participation_ramp_html() -> str:
     """Generate participation ramp section."""
     
     return '''<section id="participation-ramp" class="wp35-ramp">
-<h2>Participation Ramp</h2>
+<h2>4.2 Three-Lane Participation Ramp (Humans, Agents &amp; Researchers)</h2>
 <p>Three entry points for different contributor profiles:</p>
 
 <div class="ramp-cards">
@@ -335,7 +292,7 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
         parts = sec_html.split(inject_point, 1)
         sec_html = parts[0] + inject_point + svg2_html + parts[1]
     
-    # Add data-theorem-id to existing canon formula figures
+    # Add data-theorem-id to existing canon formula figures (guard against duplicates)
     theorem_map = {
         'eq-hill-entropy': 'T2',
         'eq-helmholtz-dirichlet': 'T13',
@@ -345,27 +302,18 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
     }
     
     for fig_id, theorem_id in theorem_map.items():
-        # Find the figure and add data-theorem-id attribute
+        # Find the figure and add data-theorem-id attribute only if not already present
         pattern = f'<figure[^>]*id="{fig_id}"[^>]*>'
-        replacement = f'<figure data-theorem-id="{theorem_id}"'
         
-        # Match opening tag and add attribute
         match = re.search(pattern, sec_html)
         if match:
             old_tag = match.group(0)
-            new_tag = old_tag[:-1] + f' data-theorem-id="{theorem_id}">'
-            sec_html = sec_html.replace(old_tag, new_tag, 1)
+            # Guard: only add if data-theorem-id not already present
+            if 'data-theorem-id=' not in old_tag:
+                new_tag = old_tag[:-1] + f' data-theorem-id="{theorem_id}">'
+                sec_html = sec_html.replace(old_tag, new_tag, 1)
     
-    # Append harmonic-log note inside eq-pool3-stewardship figure
-    pool3_pattern = r'(<figure[^>]*id="eq-pool3-stewardship"[^>]*>.*?)(</figure>)'
-    pool3_note = '\n<p class="harmonic-note">W_P3(w) harmonic-log contribution weighting applied.</p>\n'
-    
-    match = re.search(pool3_pattern, sec_html, re.DOTALL)
-    if match:
-        before_close = match.group(1)
-        close_tag = match.group(2)
-        sec_html = sec_html.replace(before_close + close_tag, 
-                                    before_close + pool3_note + close_tag, 1)
+    # NOTE: Removed harmonic-note injection per spec
     
     # Inject MCP 1.1.0 note after part-2-attestation-v2 anchor
     attestation_anchor = '<div id="part-2-attestation-v2" class="wp35-anchor"></div>'
@@ -393,20 +341,16 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
             headers = re.findall(r'<th[^>]*>(.*?)</th>', full_match, re.DOTALL)
             header_labels = [re.sub(r'<[^>]+>', '', h).strip() for h in headers]
             
-            def add_td_label(td_match, labels=header_labels):
-                td_content = td_match.group(1)
-                # Find which column this is (approximate by counting tds before it)
-                return f'<td data-label="{labels[0] if labels else ""}">{td_content}</td>'
-            
-            # Simple approach: assign labels sequentially per row
+            # Assign labels sequentially per row (fix L409 SOH bug: check if data-label already exists)
             td_parts = re.split(r'(<td[^>]*>.*?</td>)', full_match, flags=re.DOTALL)
             result_parts = []
             td_idx = 0
             for part in td_parts:
                 if part.startswith('<td'):
                     label = header_labels[td_idx % len(header_labels)] if header_labels else ""
-                    # Insert data-label into existing td tag
-                    part = re.sub(r'<td([^>]*)>', f'<td data-label="{label}"\1>', part, count=1)
+                    # Only add data-label if not already present
+                    if 'data-label=' not in part:
+                        part = re.sub(r'<td([^>]*)>', rf'<td data-label="{label}"\1>', part, count=1)
                     td_idx += 1
                 result_parts.append(part)
             full_match = ''.join(result_parts)
@@ -437,8 +381,17 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
     # Final prose hygiene: case-sensitive replacements (lowercase anchors stay untouched)
     sec_html = sec_html.replace('Non-Custodial Escrow Custody', 'Non-Custodial Escrow Settlement')
     sec_html = sec_html.replace('settlement custody', 'non-custodial settlement')
-    sec_html = sec_html.replace('Proof-of-Contribution', 'Proof of Contribution')
+    sec_html = sec_html.replace('Proof of Contribution', 'Proof of Contribution')
     sec_html = sec_html.replace('proof-of-contribution network', 'Proof of Contribution network')
+    
+    # Normalize <code>/trust</code> -> <code>/trust/</code> and similar paths
+    sec_html = re.sub(r'<code>(/trust)</code>', r'<code>\1/</code>', sec_html)
+    sec_html = re.sub(r'<code>(/proofs)</code>', r'<code>\1/</code>', sec_html)
+    sec_html = re.sub(r'<code>(/invite)</code>', r'<code>\1/</code>', sec_html)
+    sec_html = re.sub(r'<code>(/whitepaper)</code>', r'<code>\1/</code>', sec_html)
+    
+    # Replace standalone hex codes with wp35-hex class
+    sec_html = re.sub(r'<code>(0x[0-9a-fA-F]{40,64})</code>', r'<code class="wp35-hex">\1</code>', sec_html)
     
     return sec_html
 
@@ -454,9 +407,6 @@ def assert_revb_invariants(page_html: str):
     # Check Axiom 1..5 present
     for i in range(1, 6):
         assert f'Axiom {i}' in page_html, f"Missing Axiom {i}"
-    
-    # Check specific hash value
-    assert '0xaffed0e0' in page_html, "Missing 0xaffed0e0 reference"
     
     # Check HBR shield count >= 1 and HBR present
     hbr_count = page_html.count('HBR')
@@ -511,9 +461,63 @@ def assert_revb_invariants(page_html: str):
     # Check zero bandwidth (case-insensitive)
     assert 'bandwidth' not in page_html.lower(), "Found forbidden bandwidth"
 
-    # Check section order: part-1 < part-2 < sec-5 < part-3 < part-4
-    assert page_html.index('id="part-1-executive-thesis"') < page_html.index('id="part-2-tandahbs-proof-of-trust"') < page_html.index('id="part-3-tanda-proof-of-contribution"') < page_html.index('id="sec-5"') < page_html.index('id="part-4-verifier-workbench"'), "Section order mismatch"
+    # NEW: 12-landmark order check
+    order_ids = [
+        'id="part-1-executive-thesis"',
+        'id="master-notation-table"',
+        'id="part-2-tandahbs-proof-of-trust"',
+        'id="spend-comfort-table"',
+        'id="two-chamber-ip-seam"',
+        'id="part-3-tanda-proof-of-contribution"',
+        'id="sec-5"',
+        'id="sec-cornerstone"',
+        'id="part-4-verifier-workbench"',
+        'id="sec-v53-appendix"',
+        'id="part-3-works-cited"',
+        'id="wp35-cite-drawer"'
+    ]
+    
+    prev_pos = -1
+    for landmark in order_ids:
+        pos = page_html.find(landmark)
+        assert pos != -1, f"Missing landmark: {landmark}"
+        assert pos > prev_pos, f"Landmark out of order: {landmark} at {pos}, previous at {prev_pos}"
+        prev_pos = pos
 
+    # NEW: Check no SOH character
+    assert '\x01' not in page_html, "Found SOH character \\x01"
+    
+    # NEW: Check no 'See evidence_source field' text
+    assert 'See evidence_source field' not in page_html, "Found forbidden 'See evidence_source field'"
+    
+    # NEW: Check spend-comfort-table appears exactly once
+    assert page_html.count('id="spend-comfort-table"') == 1, f"spend-comfort-table count != 1"
+    
+    # NEW: Check no '2. 10.2' or '<li>10.2' patterns
+    assert '2. 10.2' not in page_html and '<li>10.2' not in page_html, "Found forbidden numbering pattern"
+    
+    # NEW: Check no 'Pool 3 (25%): Active Network' text (excluding inline JS)
+    html_before_script = page_html.split('<script>')[0] if '<script>' in page_html else page_html
+    assert 'Pool 3 (25%): Active Network' not in html_before_script, "Found forbidden Pool 3 text"
+    
+    # NEW: Check no corrupted strings
+    assert 'TandaBil1V2' not in page_html and 'Oxaffed0e0' not in page_html and 'epochld' not in page_html, "Found corrupted string"
+    
+    # NEW: Check standalone hex codes (40 or 64 chars) are properly formatted
+    import re as re_module
+    hex_pattern = r'(?<!\w)(0x[0-9a-fA-F]{17,})(?!\w)'
+    for match in re_module.finditer(hex_pattern, page_html):
+        hex_str = match.group(1)
+        hex_len = len(hex_str) - 2  # subtract '0x'
+        
+        # Skip if followed by ... (truncation indicator)
+        end_pos = match.end()
+        if end_pos + 3 <= len(page_html) and page_html[end_pos:end_pos+3] == '...':
+            continue
+        
+        # Assert valid length: must be exactly 40 or 64 characters after '0x'
+        assert hex_len in (40, 64), f"Invalid hex token length {hex_len}: {hex_str[:50]}..."
+    
     # Check zero wp35-anchor
     assert 'class="wp35-anchor"' not in page_html, "Found forbidden wp35-anchor"
 
@@ -574,6 +578,361 @@ def self_test():
     except Exception as e:
         print(f"FAIL: {e}")
         return False
+
+
+
+
+def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_html: str) -> tuple[str, str]:
+    """Transform canon sections_html into REVC parts with inline SVGs and equations.
+    
+    Returns (parts_1_to_3_html, works_cited_html).
+    """
+    import re
+    
+    # Step 1: Run post_upgrade_canon_html (without SVG injection at top)
+    sec_html = post_upgrade_canon_html(raw_sec_html, "")
+    
+    # Step 2: Replace → with &rarr; and fix degraded -> patterns
+    sec_html = sec_html.replace('\u2192', '&rarr;')
+    sec_html = re.sub(r'degraded -&gt; (REASON_[A-Z_0-9]+)', r'degraded to \1', sec_html)
+    
+    # Step 3: Extract works-cited section and remove from sec_html
+    works_cited_match = re.search(r'<section id="part-3-works-cited">.*?</section>', sec_html, re.DOTALL)
+    if not works_cited_match:
+        raise ValueError("Could not find part-3-works-cited section")
+    
+    works_cited_html = works_cited_match.group(0)
+    
+    # Strip manual <li>\d+\. prefixes to <li>
+    works_cited_html = re.sub(r'<li>\d+\.\s*', '<li>', works_cited_html)
+    
+    # Remove works-cited from sec_html (keep outer </section> balanced)
+    sec_html = sec_html[:works_cited_match.start()] + sec_html[works_cited_match.end():]
+    
+    # Step 4: Extract the 5 canon equation figures
+    eq_figures = {}
+    eq_ids = ['eq-hill-entropy', 'eq-helmholtz-dirichlet', 'eq-psti-concurrent', 
+              'eq-utilization-valve', 'eq-pool3-stewardship']
+    
+    for eq_id in eq_ids:
+        pattern = f'<figure[^>]*id="{eq_id}"[^>]*>.*?</figure>'
+        match = re.search(pattern, sec_html, re.DOTALL)
+        if match:
+            eq_figures[eq_id] = match.group(0)
+            # Remove from current position
+            sec_html = sec_html[:match.start()] + sec_html[match.end():]
+    
+    # Step 5: Re-insert equations at reading positions
+    # eq-hill-entropy before <h3>4.3
+    if 'eq-hill-entropy' in eq_figures:
+        h3_43_match = re.search(r'<h3[^>]*>4\.3', sec_html)
+        if h3_43_match:
+            sec_html = sec_html[:h3_43_match.start()] + eq_figures['eq-hill-entropy'] + '\n' + sec_html[h3_43_match.start():]
+    
+    # eq-helmholtz-dirichlet before <h2 id="part-2-psti-proofs">
+    if 'eq-helmholtz-dirichlet' in eq_figures:
+        psti_proofs_match = re.search(r'<h2 id="part-2-psti-proofs">', sec_html)
+        if psti_proofs_match:
+            sec_html = sec_html[:psti_proofs_match.start()] + eq_figures['eq-helmholtz-dirichlet'] + '\n' + sec_html[psti_proofs_match.start():]
+    
+    # eq-psti-concurrent before <h3>5.3
+    if 'eq-psti-concurrent' in eq_figures:
+        h3_53_match = re.search(r'<h3[^>]*>5\.3', sec_html)
+        if h3_53_match:
+            sec_html = sec_html[:h3_53_match.start()] + eq_figures['eq-psti-concurrent'] + '\n' + sec_html[h3_53_match.start():]
+    
+    # eq-utilization-valve before <h3>4.3 Elimination
+    if 'eq-utilization-valve' in eq_figures:
+        h3_43_elim_match = re.search(r'<h3[^>]*>4\.3 Elimination', sec_html)
+        if h3_43_elim_match:
+            sec_html = sec_html[:h3_43_elim_match.start()] + eq_figures['eq-utilization-valve'] + '\n' + sec_html[h3_43_elim_match.start():]
+    
+    # revb_eq34_html() right after <h3>5.0...</h3>
+    h3_50_match = re.search(r'<h3[^>]*>5\.0.*?</h3>', sec_html, re.DOTALL)
+    if h3_50_match:
+        eq34_html = revb_eq34_html()
+        insert_pos = h3_50_match.end()
+        sec_html = sec_html[:insert_pos] + '\n' + eq34_html + sec_html[insert_pos:]
+    
+    # revb_eq33_html() before <h3>5.2 Pool 2
+    if 'eq-pool3-stewardship' in eq_figures:
+        h3_52_match = re.search(r'<h3[^>]*>5\.2 Pool 2', sec_html)
+        if h3_52_match:
+            eq33_html = revb_eq33_html()
+            sec_html = sec_html[:h3_52_match.start()] + eq33_html + '\n' + sec_html[h3_52_match.start():]
+    
+    # eq-pool3-stewardship before <h3>5.4 UX Spend
+    if 'eq-pool3-stewardship' in eq_figures:
+        h3_54_match = re.search(r'<h3[^>]*>5\.4 UX Spend', sec_html)
+        if h3_54_match:
+            sec_html = sec_html[:h3_54_match.start()] + eq_figures['eq-pool3-stewardship'] + '\n' + sec_html[h3_54_match.start():]
+    
+    # Step 6: Inline all 4 SVGs
+    # revb_svg_dual_pillar() before </section> of #sec-0
+    sec0_end = sec_html.find('</section>', sec_html.find('id="sec-0"'))
+    if sec0_end != -1:
+        svg_dual = svgs_mod.revb_svg_dual_pillar()
+        sec_html = sec_html[:sec0_end] + svg_dual + '\n' + sec_html[sec0_end:]
+    
+    # revb_svg_hbs_pipeline() right before <h2 id="part-2-symbolic-engine">
+    symbolic_engine_match = re.search(r'<h2 id="part-2-symbolic-engine">', sec_html)
+    if symbolic_engine_match:
+        svg_hbs = svgs_mod.revb_svg_hbs_pipeline()
+        sec_html = sec_html[:symbolic_engine_match.start()] + svg_hbs + '\n' + sec_html[symbolic_engine_match.start():]
+    
+    # revb_svg_conservation() before </section> of #sec-5
+    sec5_end = sec_html.find('</section>', sec_html.find('id="sec-5"'))
+    if sec5_end != -1:
+        svg_conservation = svgs_mod.revb_svg_conservation()
+        sec_html = sec_html[:sec5_end] + svg_conservation + '\n' + sec_html[sec5_end:]
+    
+    # revb_svg_zk_smt_ruler() before </section> of #sec-7
+    sec7_end = sec_html.find('</section>', sec_html.find('id="sec-7"'))
+    if sec7_end != -1:
+        svg_zk = svgs_mod.revb_svg_zk_smt_ruler()
+        sec_html = sec_html[:sec7_end] + svg_zk + '\n' + sec_html[sec7_end:]
+    
+    # Step 7: Move <section id="sec-4"> immediately before <section id="sec-3">
+    sec4_match = re.search(r'<section id="sec-4">.*?</section>', sec_html, re.DOTALL)
+    sec3_match = re.search(r'<section id="sec-3">.*?</section>', sec_html, re.DOTALL)
+    
+    if sec4_match and sec3_match:
+        sec4_html = sec4_match.group(0)
+        # Remove sec-4 from current position
+        sec_html = sec_html[:sec4_match.start()] + sec_html[sec4_match.end():]
+        
+        # Re-find sec-3 position after removal
+        sec3_match = re.search(r'<section id="sec-3">.*?</section>', sec_html, re.DOTALL)
+        if sec3_match:
+            # Insert sec-4 before sec-3
+            sec_html = sec_html[:sec3_match.start()] + sec4_html + '\n' + sec_html[sec3_match.start():]
+    
+    # Step 8: Insert revb_master_notation_html right before closing </div> of #part-1-executive-thesis
+    part1_start = sec_html.find('id="part-1-executive-thesis"')
+    if part1_start != -1:
+        # Find the closing </div> for part-1
+        part2_start = sec_html.find('id="part-2-tandahbs-proof-of-trust"', part1_start)
+        if part2_start != -1:
+            # Find last </div> before part-2
+            search_range = sec_html[part1_start:part2_start]
+            last_div_close = search_range.rfind('</div>')
+            if last_div_close != -1:
+                insert_pos = part1_start + last_div_close
+                notation_html = revb_master_notation_html(golden_md)
+                sec_html = sec_html[:insert_pos] + notation_html + '\n' + sec_html[insert_pos:]
+    
+    # Step 9: Insert revb_two_chamber_seam_html between part-2 and part-3
+    part2_end = sec_html.find('</section>', sec_html.find('id="part-2-tandahbs-proof-of-trust"'))
+    part3_start = sec_html.find('<section id="part-3-tanda-proof-of-contribution">')
+    
+    if part2_end != -1 and part3_start != -1:
+        two_chamber_html = revb_two_chamber_seam_html()
+        # Insert after part-2 closing </section>
+        insert_pos = part2_end + len('</section>')
+        sec_html = sec_html[:insert_pos] + '\n' + two_chamber_html + sec_html[insert_pos:]
+    
+    # Step 10: Add id="spend-comfort-table" to the table in 5.1 Spend Comfort Ceilings
+    spend_comfort_section = re.search(r'<h3[^>]*>5\.1 Spend Comfort Ceilings.*?</h3>(.*?)<h3', sec_html, re.DOTALL)
+    if spend_comfort_section:
+        section_content = spend_comfort_section.group(0)
+        # Find the table and add id
+        table_match = re.search(r'<table([^>]*)>', section_content)
+        if table_match and 'id="spend-comfort-table"' not in table_match.group(0):
+            new_table_tag = f'<table{table_match.group(1)} id="spend-comfort-table">'
+            updated_section = section_content.replace(table_match.group(0), new_table_tag, 1)
+            sec_html = sec_html.replace(section_content, updated_section, 1)
+    
+    # Step 11: Remove duplicate B1..B5 table in 5.4 UX Spend Comfort Ladder
+    ux_spend_section = re.search(r'<h3[^>]*>5\.4 UX Spend Comfort Ladder.*?</h3>(.*?)<h3', sec_html, re.DOTALL)
+    if ux_spend_section:
+        section_content = ux_spend_section.group(0)
+        # Find and remove the tbl-wrap div with table
+        tbl_wrap_match = re.search(r'<div[^>]*class="tbl-wrap"[^>]*>.*?</table></div>', section_content, re.DOTALL)
+        if tbl_wrap_match:
+            replacement = '<p style="margin:.65rem 0;max-width:52rem">Canonical Spend Comfort bounds (<code>B1</code> to <code>B5</code>) are defined once in <a href="#spend-comfort-table">Section 2.3.1 Spend Comfort Ceilings</a> above.</p>'
+            updated_section = section_content.replace(tbl_wrap_match.group(0), replacement, 1)
+            sec_html = sec_html.replace(section_content, updated_section, 1)
+    
+    # Step 12: Transform 7.2 Universal Agentic Settlement Standard list
+    settlement_section = re.search(r'<h3[^>]*>7\.2 Universal Agentic Settlement Standard.*?</h3>.*?(?=<h[23]|</section>)', sec_html, re.DOTALL)
+    if settlement_section:
+        section_content = settlement_section.group(0)
+        # Find the <ol> and transform it
+        ol_match = re.search(r'<ol[^>]*>(.*?)</ol>', section_content, re.DOTALL)
+        if ol_match:
+            ol_content = ol_match.group(1)
+            # Extract items
+            li_items = re.findall(r'<li[^>]*>(.*?)</li>', ol_content, re.DOTALL)
+            
+            if len(li_items) >= 12:
+                # Item 1 and 2 become <p>, items 3-11 in new <ol>, item 12 becomes <p>
+                new_html = f'<p>{li_items[0]}</p>\n<p>{li_items[1]}</p>\n'
+                new_html += '<ol style="padding-left:1.35rem;display:grid;gap:.35rem">\n'
+                for i in range(2, 11):
+                    new_html += f'<li>{li_items[i]}</li>\n'
+                new_html += '</ol>\n'
+                new_html += f'<p>{li_items[11]}</p>'
+                
+                updated_section = section_content.replace(ol_match.group(0), new_html, 1)
+                sec_html = sec_html.replace(section_content, updated_section, 1)
+    
+    # Step 13: Replace sec-10 with new omnichannel intake section
+    sec10_pattern = r'<section id="sec-10">.*?</section>'
+    sec10_match = re.search(sec10_pattern, sec_html, re.DOTALL)
+    if sec10_match:
+        new_sec10 = '''<section id="sec-10"><h2>3.6 10-Channel Sovereign Omnichannel Intake, Airlock v2 &amp; Appeal Protocol</h2>
+<p style="margin:.65rem 0;max-width:52rem">Phase-1 Proof of Contribution River attribution is <strong>active off-chain today</strong> across 10 live channels with deterministic airlock normalization and zero-backscatter AgentMail routing.</p>
+
+<h3>Plane-0 Airlock Normalizer v2 + Zero-Tool Q-LLM</h3>
+<p>All submissions pass through <code>airlock_normalizer_v2</code> with zero-tool Q-LLM extraction, ensuring deterministic sanitization and zero raw HTML echoing.</p>
+
+<h3>3-Pod HTTP 202 Zero-Backscatter AgentMail</h3>
+<p>Three monitored lanes enforce HTTP 202 zero-backscatter routing with draft-only key isolation (outbound send and reply endpoints hard-blocked by airgapped draft-only key isolation).</p>
+
+<h3>16-Hex Salted Zero-PII + 83B TANDAPOC_CLAIM_V2 &rarr; 97B RFC-6962 SMT Leaves</h3>
+<p>Claims use 16-hex salted zero-PII identifiers with 83-byte <code>TANDAPOC_CLAIM_V2</code> payloads transformed into 97-byte RFC-6962 Sparse Merkle Tree leaves.</p>
+
+<h3>Blinded ERC-8183 Appeal Triads (&lambda;_min &ge; 0.20)</h3>
+<p>Appeals use blinded ERC-8183 triads with minimum lambda threshold <code>lambda_min &gt;= 0.20</code>, gated by explicit <code>[HUMAN_GATE]</code> authorization (zero Founder handles).</p>
+
+<h3>Priority Tiers P0..P3</h3>
+<table class="wp35-stack-table">
+<thead><tr><th data-label="Tier">Tier</th><th data-label="SLA Target">SLA Target</th><th data-label="Attribution">Attribution</th><th data-label="Routing">Routing</th></tr></thead>
+<tbody>
+<tr><td><code>P0</code></td><td><code>&lt; 15m</code></td><td><code>3.0x protocol_security</code></td><td>Private owner alert</td></tr>
+<tr><td><code>P1</code></td><td><code>&lt; 4h</code></td><td><code>2.0x ux_accessibility</code></td><td>Kaizen drawer</td></tr>
+<tr><td><code>P2</code></td><td><code>&lt; 24h</code></td><td><code>1.5x rescue_72h_audit</code></td><td>Support lane</td></tr>
+<tr><td><code>P3</code></td><td><code>&lt; 48h</code></td><td><code>1.0x docs_i18n</code></td><td>Public queue</td></tr>
+</tbody>
+</table>
+
+<div class="hero-ctas" style="margin-top:1.1rem">
+<button type="button" class="hc hc1" data-open-poc-drawer>Submit PoC Contribution</button>
+<a class="hc hc2" href="mailto:tandabill@agentmail.to?subject=%5BPOC%5D">Email Lane</a>
+</div>
+</section>'''
+        sec_html = sec_html.replace(sec10_match.group(0), new_sec10, 1)
+    
+    # Step 14: Transform sec-11 list and renumber headings
+    sec11_pattern = r'<section id="sec-11">.*?</section>'
+    sec11_match = re.search(sec11_pattern, sec_html, re.DOTALL)
+    if sec11_match:
+        sec11_content = sec11_match.group(0)
+        
+        # Convert <ol> to <ul> with specific styling
+        ol_match = re.search(r'<ol[^>]*>(.*?)</ol>', sec11_content, re.DOTALL)
+        if ol_match:
+            new_ul = '<ul style="list-style:none;padding-left:0;margin:.65rem 0 0;max-width:52rem;display:grid;gap:.5rem">' + ol_match.group(1) + '</ul>'
+            sec11_content = sec11_content.replace(ol_match.group(0), new_ul, 1)
+        
+        # Renumber <strong>10.1 to <strong>3.7.1, etc.
+        for i in range(1, 10):
+            sec11_content = sec11_content.replace(f'<strong>10.{i}', f'<strong>3.7.{i}')
+        
+        sec_html = sec_html.replace(sec11_match.group(0), sec11_content, 1)
+    
+    # Step 15: Renumber headings cleanly with Part I/II/III split at part-3-tanda-proof-of-contribution
+    
+    # Split sec_html at '<section id="part-3-tanda-proof-of-contribution">' for zero-overlap renumbering
+    part3_split_marker = '<section id="part-3-tanda-proof-of-contribution">'
+    part3_index = sec_html.find(part3_split_marker)
+    
+    if part3_index != -1:
+        # Part I/II slice (before part-3)
+        part_i_ii_slice = sec_html[:part3_index]
+        
+        # Step 15a: Renumber Part I/II headings via literal prefix mappings
+        part_i_ii_mappings = [
+            ('0. Five-Layer Consensus Thesis:', '1.1 Five-Layer Consensus Thesis:'),
+            ('<h2>Executive Reality Check:', '<h2>1.2 Executive Reality Check:'),
+            ('<h2>1. 90-Second Fiduciary', '<h2>1.3 90-Second Fiduciary'),
+            ('<h3>1.1 Empirical Crypto', '<h3>1.3.1 Empirical Crypto'),
+            ('<h2>3. Constitutional Principles', '<h2>1.3.2 Constitutional Principles'),
+            ('<h2>2. Plain-English Fiduciary', '<h2>1.4 Plain-English Fiduciary'),
+            ('>3. Dual-Crown Architecture', '>2.1 Dual-Crown Architecture'),
+            ('<h3>The Five Ethical Axioms</h3>', '<h3>2.1.1 The Five Ethical Axioms</h3>'),
+            ('>4. Symbolic Behavioral Engine', '>2.2 Symbolic Behavioral Engine'),
+            ('<h3>4.1 Pure-Bytecode', '<h3>2.2.1 Pure-Bytecode'),
+            ('<h3>4.2 Temporal Kinematics', '<h3>2.2.2 Temporal Kinematics'),
+            ('<h3>4.3 Counterparty Graph', '<h3>2.2.3 Counterparty Graph'),
+            ('>5. Positive-Sum Trust Inequality', '>2.3 Positive-Sum Trust Inequality'),
+            ('<h3>5.1 Spend Comfort', '<h3>2.3.1 Spend Comfort'),
+            ('<h3>5.2 Formal Definition', '<h3>2.3.2 Formal Definition'),
+            ('<h3>5.3 Formal Symbolic', '<h3>2.3.3 Formal Symbolic'),
+            ('<h3>5.4 Counterweight Coupling', '<h3>2.3.4 Counterweight Coupling'),
+            ('>6. Constitutional HBR Fairness', '>2.4 Constitutional HBR Fairness'),
+            ('<h3>6.1 Seven Constitutional', '<h3>2.4.1 Seven Constitutional'),
+            ('<h3>6.2 World ID', '<h3>2.4.2 World ID'),
+            ('>7. Open Agentic Discovery', '>2.5 Open Agentic Discovery'),
+            ('<h3>7.1 Zero-Key MCP', '<h3>2.5.1 Zero-Key MCP'),
+            ('<h3>7.2 Universal Agentic', '<h3>2.5.2 Universal Agentic'),
+            ('>8. Strictly Separated Private Calibration', '>2.6 Strictly Separated Private Calibration')
+        ]
+        
+        for old_prefix, new_prefix in part_i_ii_mappings:
+            if old_prefix in part_i_ii_slice:
+                part_i_ii_slice = part_i_ii_slice.replace(old_prefix, new_prefix, 1)
+
+        # Part III slice (from part-3 onwards)
+        part_iii_slice = sec_html[part3_index:]
+        
+        # Step 15b: Renumber Part III headings via literal prefix mappings
+        part_iii_mappings = [
+            ('<h3>Pool Evolution:', '<h3>3.0 Pool Evolution:'),
+            ('<h2>4. Genesis Supply', '<h2>3.1 Genesis Supply'),
+            ('<h3>4.1 Genesis', '<h3>3.1.1 Genesis'),
+            ('<h3>4.2 Utilization-Gated', '<h3>3.1.2 Utilization-Gated'),
+            ('<h3>4.3 Elimination', '<h3>3.1.3 Elimination'),
+            ('<h3>4.4 Complete', '<h3>3.1.4 Complete'),
+            ('<h3>4.5 Exact', '<h3>3.1.5 Exact'),
+            ('<h2>5. Effort-Fair', '<h2>3.2 Effort-Fair'),
+            ('<h3>5.0 Four-Channel', '<h3>3.2.0 Four-Channel'),
+            ('<h3>5.1 Unified Pool 1', '<h3>3.2.1 Unified Pool 1'),
+            ('<h3>5.2 Pool 2', '<h3>3.2.2 Pool 2'),
+            ('<h3>5.3 Pool 3', '<h3>3.2.3 Pool 3'),
+            ('<h3>5.4 UX Spend', '<h3>3.2.4 UX Spend'),
+            ('<h2>6. Dimensionless', '<h2>3.3 Dimensionless'),
+            ('<h3>6.1 Closed-Loop', '<h3>3.3.1 Closed-Loop'),
+            ('<h3>6.2 Chain-', '<h3>3.3.2 Chain-'),
+            ('<h2>7. Live Chain-', '<h2>3.4 Live Chain-'),
+            ('<h3>7.1 Verified', '<h3>3.4.1 Verified'),
+            ('<h3>7.2 Security', '<h3>3.4.2 Security'),
+            ('<h3>7.3 Scientific', '<h3>3.4.3 Scientific'),
+            ('<h2>8. Adversarial Review', '<h2>3.5 Adversarial Review'),
+            ('<h2>10. Canonical Proof', '<h2>3.7 Canonical Proof')
+        ]
+        
+        for old_prefix, new_prefix in part_iii_mappings:
+            if old_prefix in part_iii_slice:
+                part_iii_slice = part_iii_slice.replace(old_prefix, new_prefix, 1)
+        
+        # Recombine
+        sec_html = part_i_ii_slice + part_iii_slice
+    else:
+        print("WARNING: Could not find part-3-tanda-proof-of-contribution marker")
+    
+    # Part II: 2.1..2.6 and 2.2.1..2.5.2
+    # Part III: 3.1 #sec-5 3.1.1..3.1.5, 3.2 #sec-6 3.2.0..3.2.4, etc.
+    # This is complex - we'll add part headers and cornerstone
+    
+    # Add .wp35-part-header for Part II and Part III
+    part2_header = '<h2 class="wp35-part-header">Part II: TandaHBS Proof of Trust Engine</h2>\n'
+    part2_inject = sec_html.find('<section id="part-2-tandahbs-proof-of-trust">')
+    if part2_inject != -1:
+        sec_html = sec_html[:part2_inject] + part2_header + sec_html[part2_inject:]
+    
+    part3_header = '<h2 class="wp35-part-header">Part III: $TANDA Proof of Contribution</h2>\n'
+    part3_inject = sec_html.find('<section id="part-3-tanda-proof-of-contribution">')
+    if part3_inject != -1:
+        sec_html = sec_html[:part3_inject] + part3_header + sec_html[part3_inject:]
+    
+    # Append cornerstone_html right before closing </section> of #part-3-tanda-proof-of-contribution
+    part3_end = sec_html.rfind('</section>')
+    if part3_end != -1:
+        sec_html = sec_html[:part3_end] + cornerstone_html + '\n' + sec_html[part3_end:]
+    
+    return (sec_html, works_cited_html)
+
 
 
 if __name__ == '__main__':

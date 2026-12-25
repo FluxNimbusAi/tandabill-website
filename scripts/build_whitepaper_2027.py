@@ -47,9 +47,12 @@ OUT_HTML = ROOT / "whitepaper" / "index.html"
 OUT_LLMS_FULL = ROOT / "llms-full.txt"
 OUT_MANIFEST = ROOT / "whitepaper" / "manifest.sha256.json"
 
-TANDA_GIT_SHA = "2aa8bae173fd69ba421d2c9fe4b9aa1cb68bcd4c"
+TANDA_GIT_SHA = "892eda6e43bd75c588e8d647604fd8fb1ea88fae"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
-GCF_STATE_ROOT = "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679"
+GCF2_MERKLE_ROOT = re.search(r"GCF State Root:\s*`([0-9a-f]{64})`", GOLDEN_MD_PATH.read_text(encoding="utf-8")).group(1)
+HISTORICAL_CALIBRATION_GCF_ROOT = json.loads(VECTORS_SRC_PATH.read_text(encoding="utf-8"))["gcf_state_root"]
+GCF_STATE_ROOT = HISTORICAL_CALIBRATION_GCF_ROOT
+assert GCF2_MERKLE_ROOT != HISTORICAL_CALIBRATION_GCF_ROOT
 CHAMBER1_POLICY_HASH = "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992"
 VERIFY_CMD = "curl -fsSL -o verify_whitepaper_theorems.py https://tandabill.world/whitepaper/verify_whitepaper_theorems.py && sha256sum verify_whitepaper_theorems.py && python3 verify_whitepaper_theorems.py"
 
@@ -122,10 +125,10 @@ def build_standalone_verifier(raw_vectors_text: str, raw_epochs_text: str) -> st
     # Update pinned commit string and proof count in header
     template_content = template_content.replace(
         "FluxNimbusAi/tanda@46cb41729e58",
-        "FluxNimbusAi/tanda@bf773ff50299"
+        f"FluxNimbusAi/tanda@{TANDA_GIT_SHORT}"
     ).replace(
         "FluxNimbusAi/tanda@f00fa60eb84b",
-        "FluxNimbusAi/tanda@bf773ff50299"
+        f"FluxNimbusAi/tanda@{TANDA_GIT_SHORT}"
     )
     template_content = template_content.replace(
         "38 stdlib proofs across T1 to T12",
@@ -239,18 +242,7 @@ def wp27_extra_css() -> str:
         ".toc-chapters{padding:.25rem 0 .65rem;margin:0}"
         ".wp27-code-box{margin-top:.65rem;font-size:.76rem;line-height:1.45;color:#CBD5E1;background:#070A10;border:0;border-radius:12px;padding:.75rem .85rem;overflow-x:auto}"
         ".wp27-gap-list{margin:.4rem 0 0;padding-left:1.15rem;display:grid;gap:.25rem;font-size:var(--fs-small);color:#F5F7FA}"
-        "@media print{"
-        "html,body{background:#fff!important;color:#111!important;font-size:10.5pt;line-height:1.45}"
-        "header,nav,.skip-link,.toc,.toc-drawer,.hero-ctas,.phase-bar,.breadcrumb,dialog,button,.wp27-tabs,.wp27-cluster-bar,.wp27-controls,.wp27-cmd-row,.wp27-btn,.wp27-links{display:none!important}"
-        "main,article,section,.wp27-band,.wp27-well,.wp27-stat,.wp27-safe,.wp27-code-box,.thesis-4era,.thesis-era,pre,table{background:#fff!important;color:#111!important;border-color:#cbd5e1!important;box-shadow:none!important;max-width:100%!important;padding-left:0!important;padding-right:0!important}"
-        "h1,h2,h3,h4,strong,th,td,p,li,code,a,span,b,.wp27-sub,.wp27-val,.wp27-label,.wp27-kicker,.wp27-verdict,.wp27-pill{color:#111!important}"
-        ".wp27-safe{border-left:3px solid #111!important;padding-left:.7rem!important}"
-        ".wp27-svg rect{fill:#f8fafc!important;stroke:#cbd5e1!important}"
-        "table{border-collapse:collapse;width:100%;min-width:0!important;break-inside:auto}"
-        "th,td{border:1px solid #94a3b8!important;padding:4px 6px!important}"
-        ".wp27-row,.wp27-stat,.wp27-ch-item,tr,pre,blockquote,.wp27-safe{break-inside:avoid}"
-        "a{text-decoration:underline}"
-        "}"
+
     )
 
 
@@ -549,7 +541,7 @@ def build_quickstart_band(policy_hash: str, golden_vectors_sha256: str) -> str:
         f'<section id="reproducibility-band" class="wp27-band" data-testid="wp-reproducibility-band" data-golden-vectors-sha256="{esc(golden_vectors_sha256)}" aria-labelledby="h-quick">'
         '<span id="quickstart-band" data-testid="wp-quickstart-band" aria-hidden="true"></span>'
         '<span class="wp27-kicker">30-Second Dual-Audience Quickstart &amp; Verifier</span>'
-        '<h2 id="h-quick">Verify Pre-Payment Trust in Under 200 ms</h2>'
+        '<h2 id="h-quick">4.1 Verify Pre-Payment Trust in Under 200 ms</h2>'
         '<p class="wp27-sub">Public Canonical Specification <code>Tanda_Whitepaper_v3.5</code> (2027 Go-To-Market Cornerstone Edition). Built deterministically from <code>FluxNimbusAi/tanda@'
         + esc(TANDA_GIT_SHORT)
         + '</code> with zero private weights and zero runtime dependencies.</p>'
@@ -568,8 +560,9 @@ def build_quickstart_band(policy_hash: str, golden_vectors_sha256: str) -> str:
         '</div>'
         '<div class="wp27-grid">'
         f'<div class="wp27-row"><div class="wp27-label">Upstream Git Commit</div><div class="wp27-val wp27-mono"><a href="https://github.com/FluxNimbusAi/tanda/commit/{esc(TANDA_GIT_SHA)}" target="_blank" rel="noopener noreferrer" data-git-sha="{esc(TANDA_GIT_SHA)}">tanda@{esc(TANDA_GIT_SHORT)}</a></div></div>'
-        f'<div class="wp27-row"><div class="wp27-label">GCF State Root</div><div class="wp27-val wp27-mono" data-gcf-state-root="{esc(GCF_STATE_ROOT)}" title="{esc(GCF_STATE_ROOT)}">{esc(short_gcf)}</div></div>'
+        f'<div class="wp27-row"><div class="wp27-label">Calibration Vector Root</div><div class="wp27-val wp27-mono" data-gcf-state-root="{esc(GCF_STATE_ROOT)}" title="{esc(GCF_STATE_ROOT)}">{esc(short_gcf)}</div></div>'
         f'<div class="wp27-row"><div class="wp27-label">Chamber-1 policyHash (SHA-256)</div><div class="wp27-val wp27-mono" data-policy-hash="{esc(policy_hash)}" title="{esc(policy_hash)}">{esc(short_pol)}</div></div>'
+        f'<div class="wp27-row"><div class="wp27-label">GCF 2.0 Merkle Root</div><div class="wp27-val wp27-mono" data-gcf2-merkle-root="{esc(GCF2_MERKLE_ROOT)}" title="{esc(GCF2_MERKLE_ROOT)}">{esc(f"{GCF2_MERKLE_ROOT[:12]}...{GCF2_MERKLE_ROOT[-8:]}")}</div></div>'
         '<div class="wp27-row"><div class="wp27-label">Suite Coverage &amp; Phase Status</div><div class="wp27-val">46/46 stdlib proofs | Phase-1 Off-Chain Active | TRAIN-2 <code>PAUSED_NO_GO</code></div></div>'
         '</div>'
         '<div class="wp27-well">'
@@ -684,7 +677,7 @@ def build_cornerstone_section(vectors: dict) -> str:
     rows = []
     for key, tag, desc in specs:
         rows.append(
-            f'<div class="wp27-row" data-theorem-id="{esc(key)}">'
+            f'<div id="{esc(key)}" class="wp27-row" data-theorem-id="{esc(key)}">'
             f'<span class="wp27-pill">{esc(key)} &middot; {tag}</span>'
             f'<h3>{esc(html.unescape(t[key].get("name") or tag))}</h3>'
             f'<p class="wp27-sub" style="margin:0">{desc}</p>'
@@ -693,8 +686,8 @@ def build_cornerstone_section(vectors: dict) -> str:
     return (
         '<section id="sec-cornerstone" class="wp27-band" data-testid="wp-cornerstone-theorems" aria-labelledby="h-cornerstone">'
         '<span class="wp27-kicker">v3.5 Cornerstone Theorems (T1 to T16)</span>'
-        '<h2 id="h-cornerstone">16 Theorems (T1 to T16) in Golden Vectors</h2>'
-        '<p class="wp27-sub">Machine-verified against <code>scripts/wp_golden_vectors.json</code> and <code>whitepaper/verify_whitepaper_theorems.py</code> (46/46 stdlib numerical proofs). All genesis, conservation, and live Chain-480 specifications follow in Parts I to III below.</p>'
+        '<h2 id="h-cornerstone">3.8 Cornerstone Theorems (T1 to T16) in Golden Vectors</h2>'
+        '<p class="wp27-sub">Machine-verified against <code>scripts/wp_golden_vectors.json</code> and <code>whitepaper/verify_whitepaper_theorems.py</code> (46/46 stdlib numerical proofs). All genesis, conservation, and live Chain-480 specifications established across Parts I to III above feed into Part IV interactive verification below.</p>'
         f'<div class="wp27-grid">{"".join(rows)}</div>'
         '</section>'
     )
@@ -759,7 +752,7 @@ def build_falsification_lab() -> str:
     return (
         '<section id="falsification-lab" class="wp27-band" data-testid="wp-falsification-lab" aria-labelledby="h-lab">'
         '<span class="wp27-kicker">Zero-Backend Client-Side Simulator</span>'
-        '<h2 id="h-lab" data-i18n="wp_lab_heading">Attack the Protocol: Falsification Lab</h2>'
+        '<h2 id="h-lab">4.3 <span data-i18n="wp_lab_heading">Attack the Protocol: Falsification Lab</span></h2>'
         '<p class="wp27-sub" data-i18n="wp_lab_sub">Stress-test all 16 theorems (46 executable unit proofs) locally using embedded golden vectors and integer micro-USDC math. Zero network calls, zero server trust.</p>'
         + cluster_bar_html +
         tabs_html +
@@ -846,7 +839,7 @@ def build_kaizen_challenge_section(vectors: dict, challenges_doc: dict) -> str:
         '<section id="kaizen-river-challenge" class="wp27-band" data-testid="wp-kaizen-challenge" aria-labelledby="h-kaizen">'
         '<span id="contribute" aria-hidden="true"></span>'
         '<span class="wp27-kicker poc">Phase-1 Off-Chain Attribution &amp; Safe Harbor</span>'
-        '<h2 id="h-kaizen">Contribute to the <code>$TANDA</code> Kaizen River (Phase-1 Off-Chain Attribution &amp; Safe Harbor)</h2>'
+        '<h2 id="h-kaizen">4.4 Contribute to the <code>$TANDA</code> Kaizen River (Phase-1 Off-Chain Attribution &amp; Safe Harbor)</h2>'
         '<p class="wp27-sub">Reproducible falsification challenges route through Lane 1B (sealed-epoch MDL <code>Gov_Loss</code> deductible under disjoint lineage and a 24h open-registry sniper window). Self-heals collapse to Lane 1A Direct Build (70/15/15). Phase-1 records are active off-chain today (<code>TRAIN-2 PAUSED_NO_GO</code>, <code>$0</code> market value today).</p>'
         '<div class="wp27-safe" role="note"><strong>2026 CLARITY Act &amp; World App Store Safe-Harbor Disclosure:</strong> Phase-1 Proof of Contribution entries are non-transferable off-chain engineering and stewardship attribution records carrying <strong>$0 market value today</strong>. Nothing here constitutes an investment contract, securities solicitation, or expectation of profit. Everyday consumer bill splits on <code>app.tandabill.world</code> remain <code>$0.00</code> (<code>0 bps</code>) in canonical <code>USDC</code> and <code>WLD</code> with zero token requirement.</div>'
         '<div class="wp27-split">'
@@ -1057,15 +1050,15 @@ def build_v53_appendix_section(epochs_doc: dict) -> str:
     return (
         '<section id="sec-v53-appendix" data-testid="wp-v53-appendix">'
         '<span class="wp27-kicker">Appendix v5.3 &middot; Active Extension (Wave CEO-3E / v3.5.3)</span>'
-        '<h2>v5.3 Mechanism Extension: Cluster Quorum, 6-Stage Backpressure &amp; PoT/ePoST Split</h2>'
+        '<h2>Appendix A.1: v5.3 Mechanism Extension: Cluster Quorum, 6-Stage Backpressure &amp; PoT/ePoST Split</h2>'
         '<div class="wp27-card">'
         '<div class="wp27-row"><div class="wp27-label">Integer Bitwise Quorum</div><div class="wp27-val">Opt-in 15-min (<code>slot900s</code>) signed <code>ReadyHeartbeatV1</code> leases counted per distinct sponsor cluster (<code>F_t &gt;= 6000 bp</code>). If <code>M_ready &lt; 5</code> then <code>K = 0</code>; else <code>K(M_ready) = odd_min(15, 3 + 2 * floor_log2(max(1, M_ready // 6)), M_ready-2)</code> with <code>+2</code> commit-reveal standbys, <code>ceil(2K/3)</code> supermajority, and 1 Apprentice seat (<code>[4500..5999 bp]</code>) for <code>K &gt;= 5</code>.</div></div>'
         '<div class="wp27-row"><div class="wp27-label">Pool-1 6-Stage Controller</div><div class="wp27-val">Base weights <code>w_0 = [0.06, 0.08, 0.38, 0.14, 0.12, 0.22]</code> (Proposals, Votes, Solutions, Actions, Approvals, Remediations), <code>gamma = 0.35</code>, <code>Q_target = 25</code>, <code>|Delta w_b| &lt;= 0.05</code> slew cap, <code>80%</code> Stage 1/2 vest on Stage-5 Approval, <code>50%</code> 4-epoch defect escrow, and <code>1e-8</code> TANDA / <code>uint128</code> wei largest-remainder atoms (<code>0</code> drift across 2,600 epochs).</div></div>'
         '<div class="wp27-row"><div class="wp27-label">PoT vs. ePoST Firewall</div><div class="wp27-val"><strong>Zone A (Inside TandaHBS):</strong> <code>E_net(u) = max(0, cumulativeEarnedPoC(u)-cumulativeSlashedPoC(u))</code> with zero <code>balanceOf(u)</code> dependency (<code>d(PoT)/d(Balance) == 0</code>, <code>$0.00</code> USDC credit extrapolation). Uncertainty compresses only via Youden&rsquo;s <code>J = TPR+TNR-1 &gt;= 0.35</code> on <code>10%</code> defect canaries. <strong>Zone B (Post-<code>TRAIN-2</code> Pool-1 Quorum Draft only):</strong> <code>availableEarned(u) = min(balanceOf(u), E_net(u))-encumberedStake(u) &gt;= L_j</code>, atomically locking <code>encumberedStake(u) += L_j</code> with <code>activeSeats(u) &lt;= 3</code> and sortition weight <code>1 + 0.25 * ln(1 + availableEarned(u) / S_0)</code> (<code>S_0 = 100e18</code> wei).</div></div>'
         f'<div class="wp27-row"><div class="wp27-label">5% Anti-Ouroboros Root</div><div class="wp27-val"><code>epochPipelineRoot = sha256(&quot;TSE-P2-RT&quot; || readyQueueSmtRoot || pipeline6BucketSmtRoot || uint64(deltaVNetMicros))</code> = <code>{root}</code> (<code>C_infra &lt;= 0.05 * Delta_V_net</code>).</div></div>'
         '</div>'
-        '<span class="wp27-kicker" id="sec-v54-pot-poc-bridge" style="margin-top:1.15rem">Section 10.11 &middot; Unified PoT x PoC v5.4 Proof Chain (Wave CEO-4A.1 / v3.5.4)</span>'
-        '<h2>Unified PoT x PoC 8-Link Proof Chain &amp; TandaRiverVaultV2 Conservation</h2>'
+        '<span class="wp27-kicker" id="sec-v54-pot-poc-bridge" style="margin-top:1.15rem">Appendix A.2 &middot; Unified PoT x PoC v5.4 Proof Chain (Wave CEO-4A.1 / v3.5.4)</span>'
+        '<h2>Appendix A.2: Unified PoT x PoC 8-Link Proof Chain &amp; TandaRiverVaultV2 Conservation</h2>'
         '<div class="wp27-card" data-testid="wp-v54-pot-poc-bridge">'
         '<div class="wp27-row"><div class="wp27-label">Links 1 to 4 &middot; Signal Grounding</div><div class="wp27-val"><strong>Balance Orthogonality:</strong> <code>d(PoT)/d(Balance) == 0</code>, clean <code>economicScore = 50.0</code> (<code>0.0</code> quarantined). <strong>Hodge-Helmholtz:</strong> cyclic wash loops cancel to <code>0.0</code> net flow while anchored settlement preserves <code>120.0</code>. <strong>Screened Helmholtz-Dirichlet:</strong> dust ring and <code>K_5,5</code> collapse to <code>0.001599 &lt; 0.01</code> while newcomers retain <code>0.999329 &gt; 0.90</code>. <strong>NSMF Conductance:</strong> <code>1</code> human plus <code>100</code> bots = <code>1.0</code> max-flow; grounded cut <code>tanh(4 * 0.35) = 0.885352</code>.</div></div>'
         '<div class="wp27-row"><div class="wp27-label">Links 5 to 6 &middot; Ville, Youden &amp; Gram</div><div class="wp27-val"><strong>Ville Supermartingale:</strong> <code>M_12 = 14.551915 &gt;= 10.0</code> (<code>alpha = 0.10</code>) compresses <code>F_t</code> strictly when decayed beta-binomial Youden <code>J_hat &gt;= 0.35</code> on <code>10%</code> defect canaries (<code>gamma = 2^(-0.25)</code>, <code>psi_fp = 2.0</code>; skilled <code>0.76732</code> ALLOW vs. rubber-stamp <code>-0.01161</code> REVOKED). <strong>ERC-8183 Gram Determinant:</strong> <code>det(G) = 1.0</code> orthogonal triad ALLOW (<code>F_t &gt;= 6000 bp</code>) vs. <code>det(G) = 0.0</code> veto <code>ERR_COLLUSIVE_SPONSOR_RING</code>.</div></div>'
@@ -1156,7 +1149,7 @@ def build_two_phase_tanda_launch_section():
     return (
         '<section id="two-phase-tanda-launch" class="wp27-band" data-testid="wp-two-phase-launch">'
         '<span class="wp27-kicker">Regulatory Boundaries & Launch Gates</span>'
-        '<h2 id="h-two-phase" data-i18n="two_phase_heading">Two-Phase $TANDA Launch & Regulatory Boundaries</h2>'
+        '<h2 id="h-two-phase">4.5 <span data-i18n="two_phase_heading">Two-Phase $TANDA Launch &amp; Regulatory Boundaries</span></h2>'
         '<p class="wp27-sub">Non-custodial, zero-passive-return settlement rails on World Chain 480.</p>'
         '<div class="wp27-grid">'
         '<div class="wp27-row"><span class="wp27-pill cyan" data-i18n="two_phase_p1_title">Phase-1 LIVE TODAY</span><h3>Off-Chain PoC Attribution & $0.00 Splits</h3><p class="wp27-sub" style="margin:0" data-i18n="two_phase_p1_body">Depth-256 path-compressed Sparse Merkle Tree with 0 PII bytes, $0.00 market value, aligned with OCC 12 C.F.R. Part 15 (Jan 18, 2027 GENIUS Act Final Rule). Everyday consumer bill splits use non-custodial smart contracts in USDC and WLD at $0.00 (0 bps) protocol fee.</p></div>'
@@ -1165,12 +1158,8 @@ def build_two_phase_tanda_launch_section():
         '<div class="wp27-well">'
         '<div class="wp27-label">Gate G1 External Auditor Pack & x402 Quickstart</div>'
         '<p><strong>Gate G1 & OCC 12 C.F.R. Part 15:</strong> <a href="https://github.com/FluxNimbusAi/tanda/blob/main/docs/AUDIT_DOSSIER_V34.md">docs/AUDIT_DOSSIER_V34.md</a> and <code>scripts/run_g1_audit_suite.py</code> provide the external auditor pack for independent SMT audit with 0 Critical/High findings.</p>'
-        '<p><strong>A2A & HTTP x402 Developer Quickstart:</strong> @tandabill/trust-guard delivers sub-80ms pre-settlement checks via 12 zero-key MCP tools, KznEnvelopeV1, verifier_mcp_url https://fluxnimbusai.com/mcp, ERR_COUNTERPARTY_UNVERIFIED 2-minute ReadyHeartbeatV1 ping, dryRun:true pre-KV check, and <code>/.well-known/tanda-launch-gates.json</code>. Commercial settlement supports 3-rail x402 (eip155:8453 Base USDC 0x833589fCD6eDb6eDb6eDb6eDb6eDb6eDb6e, eip155:480 World Chain USDC, eip155:480 World Chain WLD) with CTSLP_300S_SESSION_LEASE (300s, d(PoT)/d(Spend)==0) and dead_mans_switch (poller_sla_threshold_sec: 900).</p>'
+        '<p><strong>A2A & HTTP x402 Developer Quickstart:</strong> @tandabill/trust-guard delivers sub-80ms pre-settlement checks via 12 zero-key MCP tools, KznEnvelopeV1, verifier_mcp_url https://fluxnimbusai.com/mcp, ERR_COUNTERPARTY_UNVERIFIED 2-minute ReadyHeartbeatV1 ping, dryRun:true pre-KV check, and <code>/.well-known/tanda-launch-gates.json</code>. Commercial settlement supports 6-chain 7-asset x402 V2: eip155:480 World Chain USDC 0x79A02482A880bCE3F13e09Da970dC34db4CD24d1 and WLD 0x2cFc85d8E48F8EAB294be644d9E25C3030863003, eip155:8453 Base USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, eip155:1 Ethereum USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48, eip155:137 Polygon USDC 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359, eip155:42161 Arbitrum USDC 0xaf88d065e77c8cC2239327C5EDb3A432268e5831, eip155:10 Optimism USDC 0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85 with CTSLP_300S_SESSION_LEASE (300s, d(PoT)/d(Spend)==0) and dead_mans_switch (poller_sla_threshold_sec: 900).</p>'
         '<p><strong>Browser SMT Verifier:</strong> 97-byte RFC-6962 path-compressed verifier live on <a href="/support/#smt-verifier">/support/#smt-verifier</a> for client-side proof validation.</p>'
-        '</div>'
-        '<div class="wp27-well">'
-        '<div class="wp27-label" data-i18n="pool3_heading">Pool 3 (25%): Active Network & Rescue Stewardship Pool</div>'
-        '<p data-i18n="pool3_body">Verified active network stewardship only. Passive or idle balances accrue strictly 0.000000 $TANDA forever under OCC Part 15. Non-PoH, HBA, and Sovereign Trinity wallets accrue 0.0.</p>'
         '</div>'
         '<div class="wp27-safe">'
         '<strong data-i18n="rescue_72h_heading">72-Hour Zero-Penalty Self-Rescue (refundExpired)</strong><br>'
@@ -1224,8 +1213,8 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         pathlib.Path(temp_path).unlink(missing_ok=True)
 
     import wp2027_revb_css, wp2027_svgs, wp2027_revb_sections
-    style_css = canon["style_css"] + wp27_extra_css() + wp2027_revb_css.revb_extra_css()
-    sections_html = wp2027_revb_sections.post_upgrade_canon_html(canon["sections_html"], wp2027_svgs.revb_svg_hbs_pipeline())
+    style_css = canon["style_css"] + wp27_extra_css() + wp2027_revb_css.revb_extra_css(TANDA_GIT_SHORT)
+    parts_1_to_3_html, works_cited_html = wp2027_revb_sections.build_revc_parts(canon["sections_html"], wp2027_svgs, golden_md, build_cornerstone_section(vectors))
 
     # Cowan 4+-1 primary navigation bar (exact 4 anchors)
     primary_toc_items = [
@@ -1251,7 +1240,6 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '<span class="wp27-pill cyan">46/46 Stdlib Proofs</span>'
         '<span class="wp27-pill pink">16 Falsification Bounties</span>'
         '</div>'
-        f'{wp2027_svgs.revb_svg_dual_pillar()}'
         '</section>'
     )
 
@@ -1280,6 +1268,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
     sidebar_toc_items = [
         ("#part-1-executive-thesis", "Part I: Executive Thesis"),
         ("#sec-0", "0. Five-Layer Consensus"),
+        ("#master-notation-table", "14-Row Notation Table"),
         ("#part-2-tandahbs-proof-of-trust", "Part II: TandaHBS Proof of Trust"),
         ("#part-2-ethical-axioms", "Ethical Axioms"),
         ("#part-2-symbolic-engine", "Symbolic Engine"),
@@ -1287,18 +1276,21 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         ("#part-2-hbr-recovery-dignity", "HBR Recovery Dignity"),
         ("#part-2-attestation-v2", "Attestation V2"),
         ("#part-2-private-calibration-boundary", "Private Calibration Boundary"),
-        ("#part-3-tanda-proof-of-contribution", "Part III: $TANDA Proof of Contribution"),
-        ("#poc-pool-evolution", "PoC Pool Evolution"),
-        ("#sec-v53-appendix", "Appendix: v5.3 &amp; v5.4 PoT x PoC"),
-        ("#part-4-verifier-workbench", "Part IV: Verifier Workbench"),
-        ("#falsification-lab", "Falsification Lab"),
-        ("#kaizen-river-challenge", "Kaizen River &amp; Safe Harbor"),
-        ("#epoch-launch-explorer", "Epoch &amp; Launch-Gate Explorer"),
-        ("#attack-tanda-live", "Attack $TANDA Live"),
-        ("#two-phase-tanda-launch", "Two-Phase $TANDA Launch"),
         ("#two-chamber-ip-seam", "Two-Chamber IP Seam"),
-        ("#master-notation-table", "14-Row Notation Table"),
+        ("#part-3-tanda-proof-of-contribution", "Part III: $TANDA Proof of Contribution"),
+        ("#sec-5", "Sec 5"),
+        ("#sec-cornerstone", "Cornerstone Theorems"),
+        ("#part-4-verifier-workbench", "Part IV: Verifier Workbench"),
+        ("#reproducibility-band", "Reproducibility Band"),
         ("#participation-ramp", "Participation Ramp"),
+        ("#falsification-lab", "Falsification Lab"),
+        ("#epoch-launch-explorer", "Epoch & Launch-Gate Explorer"),
+        ("#attack-tanda-live", "Attack $TANDA Live"),
+        ("#kaizen-river-challenge", "Kaizen River & Safe Harbor"),
+        ("#two-phase-tanda-launch", "Two-Phase $TANDA Launch"),
+        ("#sec-v53-appendix", "Appendix: v5.3 & v5.4 PoT x PoC"),
+        ("#part-3-works-cited", "Works Cited"),
+        ("#wp35-cite-drawer", "WP3.5 Cite Drawer"),
     ]
     sidebar_toc_html = "".join(f'<a href="{href}">{label}</a>' for href, label in sidebar_toc_items)
 
@@ -1385,23 +1377,20 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         "</section>\n"
         "<article>\n"
         f"{mental_model_hero}\n"
-        f"{sections_html}\n"
-        f"{build_v53_appendix_section(epochs_doc)}\n"
-        f'{wp2027_revb_sections.revb_two_chamber_and_notation_html(golden_md)}\n'
-        f'{wp2027_svgs.revb_svg_conservation()}\n'
-        f'{wp2027_revb_sections.revb_formula_cards_html()}\n'
-        f'{wp2027_svgs.revb_svg_zk_smt_ruler()}\n'
-        f'{wp2027_revb_sections.revb_theorem_anchors_html()}\n'
-        f'{wp2027_revb_sections.revb_participation_ramp_html()}\n'
+        f"{parts_1_to_3_html}\n"
         '<section id="part-4-verifier-workbench">\n'
+        '<h2 class="wp35-part-header">Part IV: Verifier Workbench, Falsification Lab &amp; Launch Gates</h2>\n'
         f"{build_quickstart_band(policy_hash, golden_vectors_sha256)}\n"
-        f"{build_cornerstone_section(vectors)}\n"
+        f"{wp2027_revb_sections.revb_participation_ramp_html()}\n"
         f"{build_falsification_lab()}\n"
-        f"{build_kaizen_challenge_section(vectors, challenges_doc)}\n"
         f"{build_epoch_launch_explorer_section()}\n"
         f"{build_attack_tanda_live_section()}\n"
+        f"{build_kaizen_challenge_section(vectors, challenges_doc)}\n"
         f"{build_two_phase_tanda_launch_section()}\n"
         '</section>\n'
+        f"{build_v53_appendix_section(epochs_doc)}\n"
+        f"{works_cited_html}\n"
+        f"{wp2027_revb_sections.revb_cite_drawer_html(TANDA_GIT_SHA)}\n"
         "</article>\n"
         # Close wp35-reader and wp35-shell (Wave DM-10)
         '  </div><!-- /.wp35-reader -->\n'
@@ -1456,7 +1445,7 @@ def build_manifest(files: dict[str, bytes]) -> str:
         "schema": "tanda-whitepaper-manifest/v2027.1",
         "version": "3.5",
         "tanda_git_sha": TANDA_GIT_SHA,
-        "gcf_state_root": GCF_STATE_ROOT,
+        "gcf_state_root": GCF2_MERKLE_ROOT,
     "historical_calibration_gcf_root": GCF_STATE_ROOT,
         "chamber1_policy_hash": CHAMBER1_POLICY_HASH,
         "proof_count": 46,
