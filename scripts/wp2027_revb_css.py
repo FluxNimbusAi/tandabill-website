@@ -180,17 +180,18 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
 }
 
 /* Identifier cells: wrap at spaces, keep single tokens intact (390px overflow fix) */
-.tbl-wrap td code,
-.tbl-wrap th code,
-.wp35-table-scroll td code,
-.wp35-notation-table td code {
-  white-space: normal;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
+.wp35-nowrap { white-space:nowrap !important; }
+
+code.wp35-id { font-family:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",ui-monospace,monospace; font-variant-numeric:slashed-zero; padding:0 0.08em; white-space:nowrap !important; word-break:keep-all !important; overflow-wrap:normal !important; hyphens:none !important; }
+td code.wp35-id, th code.wp35-id { font-size:0.76rem; }
+@media screen and (max-width:767px) { td code.wp35-id, th code.wp35-id { font-size:0.66rem !important; } }
+@media print { td code.wp35-id, th code.wp35-id { font-size:7.5pt !important; } }
+strong > code { font-weight:600 !important; }
 
 /* Stacked mobile card tables */
 @media screen and (max-width: 767px) {
+  table.wp35-stack-table { min-width:0 !important; width:100% !important; }
+  
   table.wp35-stack-table thead {
     display: none;
   }
@@ -219,6 +220,21 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
     word-break: keep-all;
     overflow-wrap: break-word;
   }
+  
+}
+
+/* Top-level code.wp35-addr42 base rule */
+code.wp35-addr42 { font-family:Consolas,"JetBrains Mono",Menlo,"Liberation Mono",monospace !important; font-variant-numeric:slashed-zero !important; white-space:nowrap !important; word-break:normal !important; overflow-wrap:normal !important; font-size:0.72rem; }
+
+@media screen and (max-width:767px) { code.wp35-addr42 { font-size:0.64rem !important; letter-spacing:-0.015em !important; white-space:nowrap !important; } }
+@media print { code.wp35-addr42 { font-size:8.5pt !important; letter-spacing:-0.01em !important; white-space:nowrap !important; } }
+
+/* Top-level code block wrapping - applies to all screens and print */
+pre, pre > code, pre.wp27-code-box, pre.wp27-code-box code, #wp35-bibtex-code, #wp35-bibtex-code code {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-all !important;
+  max-width: 100% !important;
 }
 
 /* Falsification Lab dark tabs, select, tools drawer */
@@ -326,17 +342,11 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
 }
 
 /* Ramp section */
-.wp35-ramp {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  padding: 24px 0;
-}
-@media (min-width: 900px) {
-  .wp35-ramp {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
+.wp35-ramp { display:block; padding:24px 0; },
+.ramp-cards { display:grid; grid-template-columns:1fr; gap:16px; margin-top:12px; },
+@media (min-width:900px) { .ramp-cards { grid-template-columns:repeat(3,minmax(0,1fr)); } },
+.ramp-card { background:#0F141F; border:1px solid rgba(56,189,248,0.2); border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; },
+.ramp-links { display:flex; flex-wrap:wrap; gap:8px; }
 
 .wp35-cta-pink {
   display: inline-flex;
@@ -409,20 +419,10 @@ section, h2, h3, [id^="T"] {
 }
 
 /* Typography and Code Styles */
-:not(pre) > code:not(.wp35-hex):not(.wp27-cmd) {
-  font-family: ui-monospace, "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  font-variant-numeric: slashed-zero;
-  white-space: normal;
-  overflow-wrap: break-word;
-  word-break: keep-all;
-}
+:not(pre) > code:not(.wp35-id):not(.wp35-addr42):not(.wp35-hash64):not(.wp35-hex64):not(.wp27-cmd) { font-family:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",ui-monospace,monospace; font-variant-numeric:slashed-zero; white-space:normal !important; word-break:normal !important; overflow-wrap:break-word !important; }
 
-code.wp35-hex {
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-all;
-  font-variant-numeric: slashed-zero;
-}
+code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:break-all !important; overflow-wrap:anywhere !important; font-variant-numeric:slashed-zero; }
+@media print { code.wp35-hash64, code.wp35-hex64 { font-size:6.8pt !important; } }
 
 /* === W3C PRINT STYLES === */
 @page {
@@ -459,6 +459,28 @@ code.wp35-hex {
 }
 
 @media print {
+  th { font-size:inherit !important; letter-spacing:0.01em !important; }
+  
+  table.wp35-contracts-table { table-layout:fixed !important; width:100% !important; min-width:0 !important; }
+  table.wp35-contracts-table th:nth-child(1), table.wp35-contracts-table td:nth-child(1) { width:22%; }
+  table.wp35-contracts-table th:nth-child(2), table.wp35-contracts-table td:nth-child(2) { width:44%; }
+  table.wp35-contracts-table th:nth-child(3), table.wp35-contracts-table td:nth-child(3) { width:34%; }
+  table.wp35-contracts-table td:nth-child(2) { white-space:nowrap !important; }
+  
+  table.wp35-regime-table { table-layout:fixed !important; width:98.5% !important; min-width:0 !important; font-size:6.4pt !important; line-height:1.24 !important; }
+  table.wp35-regime-table th, table.wp35-regime-table td { padding:2px 3px !important; word-break:normal !important; overflow-wrap:anywhere !important; }
+  table.wp35-regime-table th code, table.wp35-regime-table td code { font-size:6.0pt !important; white-space:normal !important; word-break:normal !important; overflow-wrap:anywhere !important; }
+  table.wp35-regime-table th:nth-child(1), table.wp35-regime-table td:nth-child(1) { width:19.5%; }
+  table.wp35-regime-table th:nth-child(2), table.wp35-regime-table td:nth-child(2) { width:7.5%; }
+  table.wp35-regime-table th:nth-child(3), table.wp35-regime-table td:nth-child(3) { width:7.5%; }
+  table.wp35-regime-table th:nth-child(4), table.wp35-regime-table td:nth-child(4) { width:7.5%; }
+  table.wp35-regime-table th:nth-child(5), table.wp35-regime-table td:nth-child(5) { width:7.5%; }
+  table.wp35-regime-table th:nth-child(6), table.wp35-regime-table td:nth-child(6) { width:12.5%; }
+  table.wp35-regime-table th:nth-child(7), table.wp35-regime-table td:nth-child(7) { width:13.5%; }
+  table.wp35-regime-table th:nth-child(8), table.wp35-regime-table td:nth-child(8) { width:11%; }
+  table.wp35-regime-table th:nth-child(9), table.wp35-regime-table td:nth-child(9) { width:13.5%; }
+  table.wp35-regime-table th { overflow-wrap:normal !important; word-break:normal !important; font-size:6.0pt !important; }
+  
   html, body {
     background: #ffffff !important;
     color: #0f172a !important;
@@ -531,21 +553,18 @@ code.wp35-hex {
   .wp35-svg-ink { fill: #0f172a !important; }
   .wp35-svg-muted { fill: #334155 !important; }
 
-  :not(pre) > code:not(.wp35-hex):not(.wp27-cmd) {
+  :not(pre) > code:not(.wp35-id):not(.wp35-addr42):not(.wp35-hash64):not(.wp35-hex64):not(.wp27-cmd) {
     white-space: normal !important;
-    word-break: keep-all !important;
+    word-break: normal !important;
     overflow-wrap: break-word !important;
     font-variant-numeric: slashed-zero !important;
   }
 
-  pre, pre > code, pre.wp27-code-box > code, .wp27-cmd, .wp27-code-box, code.wp35-hex {
+  pre, pre > code, pre.wp27-code-box, pre.wp27-code-box > code, #wp35-bibtex-code, #wp35-bibtex-code > code {
     white-space: pre-wrap !important;
-    word-break: break-word !important;
     overflow-wrap: anywhere !important;
+    word-break: break-word !important;
     max-width: 100% !important;
-    font-size: 7.2pt !important;
-    background: #f8fafc !important;
-    color: #0f172a !important;
   }
 
   .wp35-formula-card, .wp35-svg-card, .wp35-table-scroll, .wp35-callout-evo,
@@ -592,4 +611,44 @@ code.wp35-hex {
     color: #0f172a !important;
   }
 }
-""".replace("__GIT_SHORT__", git_short)
+
+/* Screen min-width:768px table rules */
+@media screen and (min-width:768px) {
+  table.wp35-contracts-table { width:100% !important; min-width:0 !important; table-layout:fixed !important; }
+  table.wp35-contracts-table th:nth-child(1), table.wp35-contracts-table td:nth-child(1) { width:24%; }
+  table.wp35-contracts-table th:nth-child(2), table.wp35-contracts-table td:nth-child(2) { width:44%; }
+  table.wp35-contracts-table th:nth-child(3), table.wp35-contracts-table td:nth-child(3) { width:32%; }
+  
+  table.wp35-regime-table { width:100% !important; min-width:0 !important; table-layout:fixed !important; font-size:0.68rem !important; }
+  table.wp35-regime-table th, table.wp35-regime-table td { padding:3px 3px !important; overflow-wrap:anywhere !important; word-break:normal !important; }
+  table.wp35-regime-table th code, table.wp35-regime-table td code { font-size:0.64rem !important; white-space:normal !important; overflow-wrap:anywhere !important; word-break:normal !important; }
+  table.wp35-regime-table th:nth-child(1), table.wp35-regime-table td:nth-child(1) { width:19.5%; }
+  table.wp35-regime-table th:nth-child(2), table.wp35-regime-table td:nth-child(2) { width:7.5%; }
+  table.wp35-regime-table th:nth-child(3), table.wp35-regime-table td:nth-child(3) { width:7.5%; }
+  table.wp35-regime-table th:nth-child(4), table.wp35-regime-table td:nth-child(4) { width:7.5%; }
+  table.wp35-regime-table th:nth-child(5), table.wp35-regime-table td:nth-child(5) { width:7.5%; }
+  table.wp35-regime-table th:nth-child(6), table.wp35-regime-table td:nth-child(6) { width:12.5%; }
+  table.wp35-regime-table th:nth-child(7), table.wp35-regime-table td:nth-child(7) { width:13.5%; }
+  table.wp35-regime-table th:nth-child(8), table.wp35-regime-table td:nth-child(8) { width:11%; }
+  table.wp35-regime-table th:nth-child(9), table.wp35-regime-table td:nth-child(9) { width:13.5%; }
+  table.wp35-regime-table th { font-size:0.62rem !important; overflow-wrap:normal !important; }
+}
+
+
+
+/* === TBW WP35-REV-D Additional Styles === */
+.wp27-row > .wp27-pill { display:block; margin-bottom:0.22rem; }
+.wp35-print-only { display:none; }
+@media print { 
+  .wp27-screen-only { display:none !important; }
+  .wp35-print-only { display:block !important; }
+  .wp35-lab-print-caption { font-size:8.0pt !important; font-style:italic !important; color:#334155 !important; margin:4px 0 8px !important; padding:4px 8px !important; border-left:2px solid #475569 !important; background:#f8fafc !important; }
+}
+.wp35-dollar { font-style:normal !important; font-family:Arial,Helvetica,sans-serif !important; font-weight:700; padding-right:0.03em; }
+
+@page @top-left { font-family:Arial,Helvetica,sans-serif; }
+@page @bottom-left { font-family:Arial,Helvetica,sans-serif; }
+@page @bottom-right { font-family:Arial,Helvetica,sans-serif; }
+@page @top-right { font-family:Consolas,Menlo,monospace; }
+
+@media print { html,body,h1,h2,h3,h4,.wp35-apa-cite { font-family:Arial,Helvetica,"Liberation Sans",sans-serif !important; } }""".replace("__GIT_SHORT__", git_short)

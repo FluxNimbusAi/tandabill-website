@@ -11,6 +11,36 @@ import re
 from pathlib import Path
 
 
+# Canonical web3 identifiers for validation (add as needed)
+CANONICAL_WEB3_IDENTIFIERS = (
+    "TandaToken.sol",
+    "TandaToken.burn()",
+    "FounderExcluded()",
+    "TandaBillV2",
+    "TandaBillFactory",
+    "TandaRouter",
+    "TandaRiverVaultV2",
+    "POLVault104",
+    "TandaGenesisSunsetRegistry",
+    "sponsorCommitment",
+    "delegationDepth",
+    "verifiedFloorBp",
+    "assuranceLowerBoundBp",
+    "isTombstoned",
+    "onAct2RomeoFinalSunset",
+    "CTSLP_300S_SESSION_LEASE",
+    "TANDAPOC_CLAIM_V2",
+    "claimWithCommitmentV2",
+    "0xaffed0e0",
+    "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "0x9a59fD7274084429fA11EA5575C509a7682062B3",
+    "0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1",
+    "0x3339c511143da4c1654d6a5210A1BBACFa10e1f3",
+    "0xb3d6c7745D84bCD845dbbc996994fE698Dd171F8",
+    "0x2cFc85d8E48F8EAB294be644d9E25C3030863003",
+)
+
+
 def revb_header_controls_html(git_sha: str, policy_hash: str) -> str:
     """Generate header controls with lens bar and utility strip."""
     sha_short = git_sha[:12] if len(git_sha) >= 12 else git_sha
@@ -47,7 +77,7 @@ def revb_cite_drawer_html(git_sha: str) -> str:
     return f'''<details id="wp35-cite-drawer" class="wp35-cite-drawer">
 <summary>Cite Whitepaper v3.5 ($TANDA Unified Edition)</summary>
 <div class="wp35-cite-content">
-<p><strong>APA:</strong> <em>$TANDA Whitepaper v3.5: Zero-Jacobian Proof and Active-PoC Trust Engine</em>. Pinned commit {sha_short}.</p>
+<p class="wp35-apa-cite"><strong>APA:</strong> FluxNimbusAi Research Collective. (2026). <em><span class="wp35-dollar">$</span>TANDA Whitepaper v3.5: Zero-Jacobian Proof and Active-PoC Trust Engine</em> (Commit {sha_short}). <a href="https://tandabill.world/whitepaper/">https://tandabill.world/whitepaper/</a></p>
 
 <pre id="wp35-bibtex-code"><code>@techreport{{fluxnimbusai2026whitepaper,
   title={{\\$TANDA Whitepaper v3.5: Zero-Jacobian Proof and Active-PoC Trust Engine}},
@@ -158,20 +188,7 @@ def revb_master_notation_html(golden_md_text: str) -> str:
 def revb_two_chamber_seam_html() -> str:
     """Generate two-chamber IP seam HTML."""
     
-    chamber_html = '''<section id="two-chamber-ip-seam" class="wp35-chamber-grid">
-<div class="chamber-panel chamber-left">
-<h3>Part II: FluxNimbusAi Trust Engine</h3>
-<p>The proof-of-trust engine establishes cryptographic guarantees for balance invariants. The derivative relationship d(PoT)/d(Balance)==0 ensures that trust scores are invariant to balance fluctuations, preventing gaming through account manipulation.</p>
-<p class="math-note">Key identity: d(PoT)/d(Balance) == 0</p>
-</div>
-
-<div class="chamber-panel chamber-right">
-<h3>Part III: 0%-Insider Active-PoC $TANDA</h3>
-<p>The token distribution model eliminates insider allocation entirely. All tokens enter circulation through verifiable Proof of Contribution mechanisms. The minting function is independent of TandaHBS standing band (B1 to B5), so trust scores buy zero tokens.</p>
-<p class="math-note">Key identity: d(TANDA_mint)/d(Band) == 0</p>
-<p class="status-badge">TRAIN-2 PAUSED_NO_GO</p>
-</div>
-</section>'''
+    chamber_html = '''<section id="two-chamber-ip-seam" class="wp35-seam-section"><h2 class="wp35-seam-heading">Two-Chamber IP &amp; Governance Boundary</h2><div class="wp35-chamber-grid"><div class="chamber-panel chamber-left"><h3>Chamber A (Proprietary Oracle): FluxNimbusAi TandaHBS Engine</h3><p>The Proof of Trust engine establishes cryptographic guarantees for balance invariants. The derivative relationship d(PoT)/d(Balance)==0 ensures trust scores stay invariant to balance fluctuations, preventing gaming through account manipulation.</p><p class="math-note">Key identity: <code>d(PoT)/d(Balance) == 0</code></p></div><div class="chamber-panel chamber-right"><h3>Chamber B (Community Protocol): 0%-Insider Active-PoC $TANDA</h3><p>The token distribution model eliminates insider allocation entirely. All tokens enter circulation through verifiable Proof of Contribution mechanisms. The minting function is independent of TandaHBS standing band (B1 to B5), so trust scores buy zero tokens.</p><p class="math-note">Key identity: <code>d($TANDA_mint)/d(Band) == 0</code></p><p class="status-badge">TRAIN-2 PAUSED_NO_GO</p></div></div></section>'''
     
     return chamber_html
 
@@ -216,10 +233,8 @@ def revb_eq34_html() -> str:
   <a class="wp35-verify-chip" href="#T7" data-verify-preset="T7">Verify Live &rarr;</a>
 </figcaption>
 <div class="wp35-eq-body" role="math" aria-label="Partial derivatives equal zero for PoT vs B, PoT vs TANDA_held, TANDA_mint vs PoT_tip, and TANDA_mint vs B">
-  <div>&part;PoT/&part;B = 0</div>
-  <div style="margin-top:6px">&part;PoT/&part;TANDA_held = 0</div>
-  <div style="margin-top:6px">&part;TANDA_mint/&part;PoT_tip = 0</div>
-  <div style="margin-top:6px">&part;TANDA_mint/&part;B = 0</div>
+  <div>&part;PoT / &part;Balance = 0, &emsp; &part;PoT / &part;$TANDA<sub>held</sub> = 0</div>
+  <div style="margin-top:6px">&part;$TANDA<sub>mint</sub> / &part;PoT<sub>tip</sub> = 0, &emsp; &part;$TANDA<sub>mint</sub> / &part;Band = 0</div>
 </div>
 <p class="wp35-eq-takeaway" data-i18n="takeaway_zero_jacobian"><strong>Plain-English Takeaway:</strong> This is the core security guarantee: trust scores and tips buy zero tokens, and holding tokens buys zero trust points. Both relationships are identically zero, eliminating major attack vectors.</p>
 <div class="wp35-eq-foot">
@@ -250,22 +265,40 @@ def revb_participation_ramp_html() -> str:
     
     return '''<section id="participation-ramp" class="wp35-ramp">
 <h2>4.2 Three-Lane Participation Ramp (Humans, Agents &amp; Researchers)</h2>
-<p>Three entry points for different contributor profiles:</p>
+<p class="wp27-sub">Three zero-gatekeeping entry points across live production surfaces, preserving <code>50/100 B1</code> newcomer dignity (<code>0</code> paid boosts, <code>0</code> invitation trust-transfer gates) and <code>$0.00</code> (<code>0 bps</code>) consumer checkout:</p>
 
 <div class="ramp-cards">
 <div class="ramp-card">
-<h3><a href="/invite/">Invite System</a></h3>
-<p>Community-driven onboarding with reputation-weighted invitations. Existing members extend trust capital to new participants.</p>
+<div>
+<h3><a href="/invite/">1. Verified Humans &amp; Group Splits</a></h3>
+<p><code>$0.00</code> (<code>0 bps</code>) non-custodial group splits in canonical <code>USDC</code> and <code>WLD</code> across <code>4</code> cultural presets (<code>EN</code>, <code>ES</code>, <code>PT</code>, <code>ID</code>) with live <code>EIP-6963</code> multi-wallet guest join, exact <code>BigInt</code> remainder preview, <code>50/100 B1</code> starter dignity, and unpausable <code>72h</code> <code>refundExpired()</code> self-rescue (<code>Delta_rescue = 0</code>).</p>
+</div>
+<div class="ramp-links">
+<a class="wp35-cta-blue" href="/invite/">Preview 4-Locale Split</a>
+<a class="wp35-cta-pink" href="https://app.tandabill.world" rel="noopener">Open World Mini App</a>
+</div>
 </div>
 
 <div class="ramp-card">
-<h3><a href="/agents.md">Agent Protocol</a></h3>
-<p>Autonomous agent integration specification. Machine-readable contract for AI participants in the Proof of Contribution network.</p>
+<div>
+<h3><a href="/agents.md">2. A2A Builders &amp; Autonomous Agents</a></h3>
+<p><code>5</code>-line <code>@tandabill/trust-guard/x402-v2</code> pre-payment counterparty check, <code>12</code> zero-key <code>MCP 1.1.0</code> tools, zero-gas <code>15</code>-minute (<code>slot900s</code>) <code>ReadyHeartbeatV1</code> leases, and <code>6</code>-chain native Circle <code>USDC</code> plus Chain-<code>480</code> <code>WLD</code> (<code class="wp35-hex wp35-addr42">0x2cFc85d8E48F8EAB294be644d9E25C3030863003</code>) settlement under <code>CTSLP_300S_SESSION_LEASE</code>.</p>
+</div>
+<div class="ramp-links">
+<a class="wp35-cta-blue" href="/agents.md">Read /agents.md</a>
+<a class="wp35-cta-pink" href="https://fluxnimbusai.com/mcp" rel="noopener">Connect MCP 1.1.0</a>
+</div>
 </div>
 
 <div class="ramp-card">
-<h3><a href="/trust/">Trust Dashboard</a></h3>
-<p>Real-time trust score visualization and historical trend analysis. Monitor your contribution impact across all layers.</p>
+<div>
+<h3><a href="/trust/#erc8004-trust-scanner">3. Researchers, Auditors &amp; SWE Falsifiers</a></h3>
+<p>Keyless <code>6</code>-chain <a href="/trust/#erc8004-trust-scanner"><code>#erc8004-trust-scanner</code></a>, live <a href="/trust/#pool1-opportunity-radar">Pool-1 <code>6</code>-Bucket Opportunity Radar</a>, <code>0.15s</code> <code>46</code>-proof standalone <a href="/whitepaper/verify_whitepaper_theorems.py">Python stdlib verifier</a>, and local-RAM <code>83</code>-byte <code>TANDAPOC_CLAIM_V2</code> Stage-0 Proof of Contribution submission on <a href="/support/"><code>/support/</code></a> (<code>0</code> PII bytes).</p>
+</div>
+<div class="ramp-links">
+<a class="wp35-cta-blue" href="/trust/#erc8004-trust-scanner">6-Chain Scanner &amp; Radar</a>
+<a class="wp35-cta-pink" href="/support/">Submit 83B Stage-0 PoC</a>
+</div>
 </div>
 </div>
 </section>'''
@@ -330,7 +363,7 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
         full_match = match.group(0)
         th_count = len(re.findall(r'<th[^>]*>', full_match))
         
-        if th_count <= 4:
+        if True:
             # Narrow table: add wp35-stack-table class and data-label attributes
             full_match = re.sub(
                 r'(<table)(\s+class="[^"]*")?', 
@@ -354,15 +387,11 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
                     td_idx += 1
                 result_parts.append(part)
             full_match = ''.join(result_parts)
-        else:
-            # Wide table: insert swipe-cue before table inside tbl-wrap
-            swipe_cue = '<div class="wp35-swipe-cue" aria-hidden="true">Swipe horizontally for all columns &rarr;</div>'
-            full_match = re.sub(
-                r'(<div[^>]*class="[^"]*tbl-wrap[^"]*"[^>]*>)\s*(<table)',
-                lambda m: m.group(1) + '\n' + swipe_cue + '\n' + m.group(2),
-                full_match, count=1
-            )
-        
+        # Add wp35-regime-table or wp35-contracts-table class based on content
+        if "baseline_organic_50yr" in full_match:
+            full_match = full_match.replace('class="wp35-stack-table"', 'class="wp35-stack-table wp35-regime-table"', 1)
+        elif "0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6" in full_match:
+            full_match = full_match.replace('class="wp35-stack-table"', 'class="wp35-stack-table wp35-contracts-table"', 1)
         return full_match
     
     sec_html = re.sub(
@@ -381,8 +410,14 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
     # Final prose hygiene: case-sensitive replacements (lowercase anchors stay untouched)
     sec_html = sec_html.replace('Non-Custodial Escrow Custody', 'Non-Custodial Escrow Settlement')
     sec_html = sec_html.replace('settlement custody', 'non-custodial settlement')
-    sec_html = sec_html.replace('Proof of Contribution', 'Proof of Contribution')
+    sec_html = sec_html.replace('Proof-of-Contribution', 'Proof of Contribution').replace('Proof-of-Trust', 'Proof of Trust')
     sec_html = sec_html.replace('proof-of-contribution network', 'Proof of Contribution network')
+    
+    # Nimbus Tier-B sec_html replacement BEFORE hex tagging
+    sec_html = sec_html.replace(
+        'and Nimbus Active Attester (<code>0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1</code>) remain hard-coded at <code>0 $TANDA</code> forever.',
+        'Nimbus Tier-A Sovereign Trinity Canary (<code>0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1</code>), and paired Tier-B Epoch-1 OracleKeyManifest runtime hot attester (<code>0x9a59fD7274084429fA11EA5575C509a7682062B3</code>, burn-and-replace operational signer) remain hard-coded at <code>0 $TANDA</code> forever.'
+    )
     
     # Normalize <code>/trust</code> -> <code>/trust/</code> and similar paths
     sec_html = re.sub(r'<code>(/trust)</code>', r'<code>\1/</code>', sec_html)
@@ -391,7 +426,15 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
     sec_html = re.sub(r'<code>(/whitepaper)</code>', r'<code>\1/</code>', sec_html)
     
     # Replace standalone hex codes with wp35-hex class
-    sec_html = re.sub(r'<code>(0x[0-9a-fA-F]{40,64})</code>', r'<code class="wp35-hex">\1</code>', sec_html)
+    # Split hex codes into 40-hex (addresses) and 64-hex (hashes)
+    sec_html = re.sub(r'<code>(0x[0-9a-fA-F]{40})</code>', r'<code class="wp35-hex wp35-addr42">\1</code>', sec_html)
+    sec_html = re.sub(r'<code>(0x[0-9a-fA-F]{64})</code>', r'<code class="wp35-hex wp35-hex64 wp35-hash64">\1</code>', sec_html)
+    # Tag plain <code>...</code> tokens (1-34 chars, no whitespace) as wp35-id
+    sec_html = re.sub(r'<code>([^<\s]{1,34})</code>', r'<code class="wp35-id">\1</code>', sec_html)
+    # Wrap ValueError in wp35-nowrap span
+    def wrap_valueerror(match):
+        return f'<span class="wp35-nowrap">{match.group(1)}</span>'
+    sec_html = re.sub(r'(<code class="wp35-id">ValueError</code>)', wrap_valueerror, sec_html)
     
     return sec_html
 
@@ -538,6 +581,65 @@ def assert_revb_invariants(page_html: str):
     td_matches = re.findall(r'<td[^>]*>(.*?)</td>', page_html, re.DOTALL)
     for td_content in td_matches:
         assert '`' not in td_content, f"Found literal backtick in <td>: {td_content[:50]}..."
+    
+    # NEW: Check zero forbidden patterns and no double-backslash corruption
+    html_before_script = page_html.split('<script>')[0] if '<script>' in page_html else page_html
+    
+    forbidden_patterns = [
+        "never write",
+        "hard-blocked by airgapped draft-only",
+        "reputation-weighted invitations",
+        "extend trust capital",
+        "Proof-of-Contribution",
+        "Proof-of-Trust",
+        "Part II: FluxNimbusAi TandaHBS Engine",
+        "\\\\1"  # literal double-backslash followed by digit (corruption indicator)
+    ]
+    
+    for pattern in forbidden_patterns:
+        assert pattern not in html_before_script, f"Found forbidden pattern '{pattern}' in page HTML"
+        assert pattern not in page_html, f"Found forbidden pattern '{pattern}' in full page HTML"
+
+
+def assert_web3_identifier_and_challenge_gate(page_html, llms_txt="", challenges_doc=None):
+    """Assert web3 identifier and challenge gate constraints."""
+    import re
+    
+    # Check for canonical web3 identifiers (if provided)
+    if CANONICAL_WEB3_IDENTIFIERS:
+        for ident in CANONICAL_WEB3_IDENTIFIERS:
+            assert ident in page_html, f"Missing canonical web3 identifier: {ident}"
+    
+    # Check for forbidden corrupt patterns
+    FORBIDDEN_CORRUPT_PATTERNS = [
+        r'\\\\[0-9]',  # double-backslash followed by digit (regex corruption)
+        r'<code>\\\\',  # code tag with literal backslash
+    ]
+    
+    for pattern in FORBIDDEN_CORRUPT_PATTERNS:
+        matches = re.findall(pattern, page_html)
+        assert len(matches) == 0, f"Found {len(matches)} matches for forbidden pattern '{pattern}'"
+    
+    # Check wp35-id class elements have <=34 chars and no whitespace in content
+    wp35_id_matches = re.findall(r'<code class="wp35-id">([^<]+)</code>', page_html)
+    for match in wp35_id_matches:
+        assert len(match) <= 34, f"wp35-id content exceeds 34 chars: {match}"
+        assert not any(c.isspace() for c in match), f"wp35-id contains whitespace: {repr(match)}"
+    
+    # Check challenges document if provided
+    if challenges_doc is not None:
+        # Unwrap if dict with "challenges" key
+        challenges_list = challenges_doc.get("challenges", []) if isinstance(challenges_doc, dict) else challenges_doc
+        
+        assert len(challenges_list) == 16, f"Expected 16 challenges, got {len(challenges_list)}"
+        
+        for idx, challenge in enumerate(challenges_list):
+            title = challenge.get("title", "")
+            claim_under_test = challenge.get("claim_under_test", "")
+            
+            # Check no leading ^T\d+\s+ prefix on title and claim_under_test
+            assert not re.match(r'^T\d+\s+', title), f"Challenge {idx} title has leading T-digit prefix: {title[:50]}"
+            assert not re.match(r'^T\d+\s+', claim_under_test), f"Challenge {idx} claim_under_test has leading T-digit prefix: {claim_under_test[:50]}"
 
 
 def self_test():
@@ -786,8 +888,8 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
 <h3>Plane-0 Airlock Normalizer v2 + Zero-Tool Q-LLM</h3>
 <p>All submissions pass through <code>airlock_normalizer_v2</code> with zero-tool Q-LLM extraction, ensuring deterministic sanitization and zero raw HTML echoing.</p>
 
-<h3>3-Pod HTTP 202 Zero-Backscatter AgentMail</h3>
-<p>Three monitored lanes enforce HTTP 202 zero-backscatter routing with draft-only key isolation (outbound send and reply endpoints hard-blocked by airgapped draft-only key isolation).</p>
+<h3>3-Pod Scoped AgentMail Keys &amp; Silent HTTP 202 Zero-Backscatter Quarantine</h3>
+<p>Three pod-isolated, least-privilege AgentMail API keys (physically separated from CI-only <code>valorcorp</code>) grant <code>inbox_read</code>, <code>message_read</code>, and poller-only <code>message_send</code> while fixing <code>label_spam_read</code>, <code>label_blocked_read</code>, and <code>label_unauthenticated_read</code> to <code>False</code>, omitting <code>message_delete</code>, and withholding quarantine-release rights. Outbound diagnostic replies enforce positive <code>SPF == pass</code>, <code>DKIM/DMARC == pass</code>, <code>Reply-To == From</code> alignment, <code>48h</code> <code>event_id</code> deduplication, and deterministic <code>Idempotency-Key</code> headers; unauthenticated or spoofed traffic enters silent <code>HTTP 202</code> quarantine (<code>0</code> bounce replies, <code>0</code> reflection backscatter).</p>
 
 <h3>16-Hex Salted Zero-PII + 83B TANDAPOC_CLAIM_V2 &rarr; 97B RFC-6962 SMT Leaves</h3>
 <p>Claims use 16-hex salted zero-PII identifiers with 83-byte <code>TANDAPOC_CLAIM_V2</code> payloads transformed into 97-byte RFC-6962 Sparse Merkle Tree leaves.</p>

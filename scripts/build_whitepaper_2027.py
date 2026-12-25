@@ -746,7 +746,7 @@ def build_falsification_lab() -> str:
             f'T{t}: {get_theorem_name(t)}</button>'
         )
     
-    tabs_html = ('<div class="wp27-label" style="margin:.55rem 0 .25rem;color:#94A3B8">Theorems in Selected Cluster</div>\n'
+    tabs_html = ('<div class="wp27-label wp27-screen-only" style="margin:.55rem 0 .25rem;color:#94A3B8">Theorems in Selected Cluster</div><p class="wp35-print-only wp35-lab-print-caption">Representative T1 Falsification Vector; interactive 16-theorem simulator available at https://tandabill.world/whitepaper/#falsification-lab</p>\n'
                  '        <div class="wp27-tabs" role="tablist" aria-label="Theorems in active cluster">' + "".join(tab_buttons) + '</div>')
     
     return (
@@ -1233,7 +1233,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '<div class="wp27-mental-grid">'
         '<div class="wp27-row"><span class="wp27-pill">1. Split &amp; Rescue</span><h3>$0 Non-Custodial Split &amp; 72h Auto-Rescue</h3><p class="wp27-sub" style="margin:0">Every bill split runs in an isolated non-custodial smart contract on World Chain 480 at $0.00 protocol fee. If a bill is not completed within 72 hours, any participant can trigger permissionless refundExpired() to return 100% of contributed USDC or WLD with zero TandaHBS standing penalty.</p></div>'
         '<div class="wp27-row"><span class="wp27-pill cyan">2. Portable Trust</span><h3>Portable TandaHBS Proof of Trust</h3><p class="wp27-sub" style="margin:0">Your behavioral trust score travels with you across 6 chains via zero-API verification. No key management, no API costs, no lock-in. The oracle validates wallet hygiene and Sybil bounds before every payment.</p></div>'
-        '<div class="wp27-row"><span class="wp27-pill pink">3. Earned Rewards</span><h3>Work-Earned $TANDA PoC with 0% Founder/VC Cut</h3><p class="wp27-sub" style="margin:0">$TANDA is mined exclusively through verified contributions (Proof-of-Contribution). No presale, no ICO, no paid boosts. Rewards are pull-claimed only and $TANDA is never required at checkout. 0% goes to founders or VCs.</p></div>'
+        '<div class="wp27-row"><span class="wp27-pill pink">3. Earned Rewards</span><h3>Work-Earned $TANDA PoC with 0% Founder/VC Cut</h3><p class="wp27-sub" style="margin:0">$TANDA is mined exclusively through verified contributions (Proof of Contribution). No presale, no ICO, no paid boosts. Rewards are pull-claimed only and $TANDA is never required at checkout. 0% goes to founders or VCs.</p></div>'
         '</div>'
         '<div class="wp27-hierarchy-bar">'
         '<span class="wp27-pill">16 Core Theorems (T1 to T16)</span>'
@@ -1276,7 +1276,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         ("#part-2-hbr-recovery-dignity", "HBR Recovery Dignity"),
         ("#part-2-attestation-v2", "Attestation V2"),
         ("#part-2-private-calibration-boundary", "Private Calibration Boundary"),
-        ("#two-chamber-ip-seam", "Two-Chamber IP Seam"),
+        ("#two-chamber-ip-seam", "Two-Chamber IP &amp; Governance Boundary"),
         ("#part-3-tanda-proof-of-contribution", "Part III: $TANDA Proof of Contribution"),
         ("#sec-5", "Sec 5"),
         ("#sec-cornerstone", "Cornerstone Theorems"),
@@ -1410,6 +1410,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
     ids = re.findall(r'(?<![-\w])id="([^"]+)"', page)
     assert len(ids) == len(set(ids)), f"Duplicate DOM IDs: {[x for x in ids if ids.count(x) > 1]}"
     wp2027_revb_sections.assert_revb_invariants(page)
+    wp2027_revb_sections.assert_web3_identifier_and_challenge_gate(page, "", challenges_doc)
     return page
 
 

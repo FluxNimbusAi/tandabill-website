@@ -35,15 +35,15 @@ def revb_svg_dual_pillar():
 
 
 def revb_svg_hbs_pipeline():
-    """SVG 2: Five-Stage TandaHBS Proof-of-Trust Pipeline."""
+    """SVG 2: Five-Stage TandaHBS Proof of Trust Pipeline."""
     return '''<figure class="wp35-svg-card">
 <svg id="svg-hbs-pipeline" viewBox="0 0 680 480" width="100%" style="display:block;width:100%;height:auto;min-height:170px;" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>TandaHBS Five-Stage Proof-of-Trust Pipeline</title>
+<title>TandaHBS Five-Stage Proof of Trust Pipeline</title>
 <desc>Five-stage TandaHBS pipeline: A3 pure-bytecode smart-account neutrality, Renyi-Hill q=1 diversity and C1 PCHIP curves, A1 Hodge netting and F3R Dirichlet grounding, Empirical-Bayes to 4-Strata Mondrian conformal gate, and EIP-712 TrustAttestationV2 under 80ms.</desc>
 <rect class="wp35-svg-bg" width="680" height="480" fill="#0B101B" stroke="#1E293B" stroke-width="1.5" rx="10"/>
 <rect class="wp35-svg-box" x="40" y="40" width="600" height="70" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="68" font-size="14" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">S1: [A3] Pure-Bytecode Smart-Account Neutrality</text>
-<text class="wp35-svg-muted" x="60" y="91" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Safe 0xaffed0e0, ERC-4337, EIP-1167 &amp; EIP-7702 parity (zero paymaster penalty)</text>
+<text class="wp35-svg-muted" x="60" y="91" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Safe <tspan font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-variant-numeric="slashed-zero">0xaffed0e0</tspan>, ERC-4337, EIP-1167 &amp; EIP-7702 parity (zero paymaster penalty)</text>
 <line x1="340" y1="110" x2="340" y2="125" stroke="#38BDF8" stroke-width="2"/>
 <polygon points="340,125 334,111 346,111" fill="#38BDF8"/>
 <rect class="wp35-svg-box" x="40" y="125" width="600" height="70" fill="#162236" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
