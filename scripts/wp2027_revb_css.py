@@ -2,9 +2,14 @@
 """TBW-10R Rev-B extra CSS (Matte Obsidian). Pure stdlib, UTF-8 LF."""
 
 
-def revb_extra_css() -> str:
+def revb_extra_css(git_short: str = "892eda6e43bd") -> str:
     return """
 /* === TBW-10R Rev-B Matte Obsidian Extra CSS === */
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
 
 :root {
   --wp35-bg-deep: #070A10;
@@ -174,18 +179,18 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
   }
 }
 
-/* Identifier cells: stop vertical-noodle breaking */
+/* Identifier cells: wrap at spaces, keep single tokens intact (390px overflow fix) */
 .tbl-wrap td code,
 .tbl-wrap th code,
 .wp35-table-scroll td code,
 .wp35-notation-table td code {
+  white-space: normal;
   word-break: keep-all;
-  overflow-wrap: normal;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 /* Stacked mobile card tables */
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   table.wp35-stack-table thead {
     display: none;
   }
@@ -211,6 +216,7 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
   }
   table.wp35-stack-table td code {
     white-space: normal;
+    word-break: keep-all;
     overflow-wrap: break-word;
   }
 }
@@ -272,8 +278,23 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
 .wp35-eq-body {
   padding: 16px;
   overflow-x: auto;
-  font-family: 'Courier New', monospace;
-  line-height: 1.6;
+  font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;
+  font-size: 1.06rem;
+  color: #F1F5F9;
+  line-height: 1.65;
+}
+.wp35-eq-body var {
+  font-style: normal;
+  font-weight: 600;
+}
+.wp35-sqrt {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.wp35-radicand {
+  border-top: 1.5px solid currentColor;
+  padding: 0 3px;
 }
 .wp35-eq-foot {
   padding: 12px 16px;
@@ -387,40 +408,188 @@ section, h2, h3, [id^="T"] {
   display: none;
 }
 
-/* === PRINT MEDIA === */
+/* Typography and Code Styles */
+:not(pre) > code:not(.wp35-hex):not(.wp27-cmd) {
+  font-family: ui-monospace, "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: slashed-zero;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+code.wp35-hex {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  font-variant-numeric: slashed-zero;
+}
+
+/* === W3C PRINT STYLES === */
+@page {
+  size: letter;
+  margin: 18mm 16mm 20mm 16mm;
+  @top-left {
+    content: "$TANDA Whitepaper v3.5";
+    font-size: 7.5pt;
+    color: #475569;
+  }
+  @top-right {
+    content: "__GIT_SHORT__ · Unified Monograph Edition";
+    font-size: 7.5pt;
+    color: #475569;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  @bottom-left {
+    content: "FluxNimbusAi Research · Non-Custodial Engineering Specification";
+    font-size: 7.5pt;
+    color: #475569;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: #0f172a;
+  }
+}
+
+@page :first {
+  margin-top: 16mm;
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
 @media print {
-  .wp35-print-stamp {
-    display: block;
-    padding: 16px;
-    background: #fff;
-    color: #000;
-    font-weight: 700;
-    text-align: center;
-    margin-bottom: 24px;
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 9.0pt !important;
+    line-height: 1.38 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  .wp35-svg-bg { fill: #fff !important; }
-  .wp35-svg-box { fill: #F8FAFC !important; stroke: #E2E8F0 !important; }
-  .wp35-svg-ink { fill: #090D16 !important; }
-  .wp35-svg-muted { fill: #334155 !important; }
-
-  aside,
-  .mobile-bar,
-  .wp35-lens-bar,
-  .wp35-utility-strip,
-  .wp35-ramp,
-  .wp35-controls {
+  header, footer, nav, aside, dialog, button, .skip-link, .breadcrumb, .toc, .toc-drawer, .hero-ctas, .phase-bar, .wp35-sidebar, .wp35-mobile-bar, .wp35-mobile-toc, #wp35-lens-bar, .wp35-lens-bar, #wp35-lens-status, .wp35-lens-note, .wp35-tools-drawer, #wp35-utility-strip, .wp35-utility-strip, .wp35-swipe-cue, .wp35-verify-chip, .wp35-kzn-chip, .wp35-t-anchors, .wp27-tabs, .wp27-cluster-bar, .wp27-controls, .wp27-cmd-row, .wp27-btn, .wp27-links, input[type="range"], select, .visually-hidden {
     display: none !important;
   }
 
-  body {
-    background: #fff;
-    color: #000;
+  #wp35-cite-drawer, .wp35-cite-drawer {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #f8fafc !important;
+    border: 1px solid #94a3b8 !important;
+    border-top: 2px solid #0f172a !important;
+    padding: 10px 12px !important;
+    margin-top: 14px !important;
+    break-inside: avoid !important;
   }
 
-  a {
-    color: #000;
-    text-decoration: underline;
+  #wp35-cite-drawer > summary, #wp35-cite-drawer > .wp35-cite-content {
+    display: block !important;
+    color: #0f172a !important;
+  }
+
+  .wp35-cite-btn {
+    display: none !important;
+  }
+
+  .wp35-shell, .wp35-reader, main, article, section {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .wp35-ramp {
+    display: block !important;
+  }
+
+  table, table.wp35-stack-table, table.wp35-notation-table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 7.6pt !important;
+  }
+
+  thead { display: table-header-group !important; }
+  tbody { display: table-row-group !important; }
+  tr { display: table-row !important; break-inside: avoid !important; }
+  th, td { display: table-cell !important; border: 1px solid #94a3b8 !important; padding: 3px 5px !important; color: #0f172a !important; }
+
+  table.wp35-stack-table td[data-label]::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .wp35-eq-body, .wp35-eq-body var, h1, h2, h3, h4, a { color: #0f172a !important; }
+  .wp35-svg-bg { fill: #ffffff !important; }
+  .wp35-svg-box { fill: #f8fafc !important; stroke: #475569 !important; }
+  .wp35-svg-ink { fill: #0f172a !important; }
+  .wp35-svg-muted { fill: #334155 !important; }
+
+  :not(pre) > code:not(.wp35-hex):not(.wp27-cmd) {
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+    font-variant-numeric: slashed-zero !important;
+  }
+
+  pre, pre > code, pre.wp27-code-box > code, .wp27-cmd, .wp27-code-box, code.wp35-hex {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    max-width: 100% !important;
+    font-size: 7.2pt !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+  }
+
+  .wp35-formula-card, .wp35-svg-card, .wp35-table-scroll, .wp35-callout-evo,
+  .chamber-panel, .ramp-card, .wp27-band, .wp27-card, .wp27-well, .wp27-stat, .wp27-safe {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  /* Print light-paper table & Era card fix */
+  .tbl-wrap, table, tbody, tr, td, .thesis-4era, .thesis-era, .wp27-hierarchy-bar .wp27-pill {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  thead, th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+  }
+
+  #lab-curve-svg rect {
+    fill: #f8fafc !important;
+    stroke: #cbd5e1 !important;
+  }
+
+  .wp35-formula-card, .wp35-svg-card {
+    break-inside: avoid !important;
+  }
+
+  .wp35-eq-head, .wp35-eq-foot, .wp35-eq-takeaway, .wp35-svg-card figcaption,
+  .card-header, .math-display, .plain-english {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  p, li, span, div, figcaption, small, strong, em, math, mrow, msub, msup,
+  mfrac, mi, mn, mo, mtext, .wp27-sub, .wp27-val, .wp27-label, .wp27-kicker,
+  .wp27-pill, .wp35-eq-id, .wp35-eq-title {
+    color: #0f172a !important;
   }
 }
-"""
+""".replace("__GIT_SHORT__", git_short)
