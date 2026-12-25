@@ -47,7 +47,7 @@ OUT_HTML = ROOT / "whitepaper" / "index.html"
 OUT_LLMS_FULL = ROOT / "llms-full.txt"
 OUT_MANIFEST = ROOT / "whitepaper" / "manifest.sha256.json"
 
-TANDA_GIT_SHA = "3ab6a0ae524a81619929fc1645ff16db4241cce6"
+TANDA_GIT_SHA = "2aa8bae173fd69ba421d2c9fe4b9aa1cb68bcd4c"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
 GCF_STATE_ROOT = "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679"
 CHAMBER1_POLICY_HASH = "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992"
@@ -197,7 +197,7 @@ def wp27_extra_css() -> str:
         ".wp27-links a{min-height:44px;display:inline-flex;align-items:center}"
         ".wp27-mental-grid{display:grid;grid-template-columns:1fr;gap:.4rem;margin:.4rem 0 .75rem;max-width:100%}"
         "@media(min-width:640px){.wp27-mental-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}"
-        ".wp27-hierarchy-bar{display:flex;flex-wrap:wrap;gap:.25rem;margin:.4rem 0 .75rem}"
+        ".wp27-hierarchy-bar{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0 .85rem}.wp27-hierarchy-bar .wp27-pill{background:#131A28;border:1px solid rgba(148,163,184,.24);border-radius:999px;padding:4px 10px}.wp35-part-badge{background:#070A10;border:1px solid rgba(56,189,248,.35);border-radius:999px;padding:2px 8px;font-size:11px;color:#38BDF8;margin-left:8px;white-space:nowrap}"
         ".lang-bar{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;margin:.5rem 0;padding:.25rem 0}"
         ".lang-btn{min-height:48px;min-width:48px;padding:.45rem .65rem;border:0;border-radius:10px;background:#0F141F;color:#CBD5E1;font:inherit;font-size:var(--fs-tiny);font-weight:700;cursor:pointer;white-space:nowrap}"
         ".lang-btn[aria-pressed=\"true\"]{background:#131A28;color:#38BDF8;border-bottom:2px solid #F7931A}"
@@ -330,7 +330,7 @@ def build_i18n_js() -> str:
             "id": "Fase 1 (AKTIF HARI INI): Atribusi PoC Off-Chain dan Patungan Non-Kustodial $0.00"
         },
         "two_phase_p1_body": {
-            "en": "Phase-1 Proof-of-Contribution entries live off-chain inside a depth-256 path-compressed Sparse Merkle Tree (TSE-P1-LF, 0 PII bytes). They are non-transferable accounting receipts carrying $0.00 market value and $0.00 extractable value today, aligned with OCC 12 C.F.R. Part 15 (Jan 18, 2027 GENIUS Act Final Rule). Everyday consumer bill splits on World Chain 480 run via non-custodial per-bill smart contracts in USDC and WLD at $0.00 (0 bps) protocol fee, with 0 $TANDA required at checkout forever.",
+            "en": "Phase-1 Proof of Contribution entries live off-chain inside a depth-256 path-compressed Sparse Merkle Tree (TSE-P1-LF, 0 PII bytes). They are non-transferable accounting receipts carrying $0.00 market value and $0.00 extractable value today, aligned with OCC 12 C.F.R. Part 15 (Jan 18, 2027 GENIUS Act Final Rule). Everyday consumer bill splits on World Chain 480 run via non-custodial per-bill smart contracts in USDC and WLD at $0.00 (0 bps) protocol fee, with 0 $TANDA required at checkout forever.",
             "es": "Los registros de Prueba de Contribucion de la Fase 1 operan fuera de cadena en un arbol Sparse Merkle comprimido de profundidad 256 (TSE-P1-LF, 0 bytes de datos personales). Son recibos contables intransferibles con $0.00 de valor de mercado y $0.00 de valor extraible hoy, alineados con OCC 12 C.F.R. Part 15 (Regla Final GENIUS Act del 18 de enero de 2027). Las divisiones cotidianas en World Chain 480 usan contratos inteligentes de escrow sin custodia por cuenta en USDC y WLD con tarifa de $0.00 (0 bps) y 0 $TANDA requeridos al pagar.",
             "pt": "Os registros de Prova de Contribuicao da Fase 1 ficam fora da cadeia em uma arvore Sparse Merkle comprimida de profundidade 256 (TSE-P1-LF, 0 bytes pessoais). Sao comprovantes contabeis intransferiveis com $0.00 de valor de mercado e $0.00 de valor resgatavel hoje, alinhados com OCC 12 C.F.R. Part 15 (Regra Final GENIUS Act de 18 de janeiro de 2027). As divisoes diarias na World Chain 480 usam contratos inteligentes de escrow sem custodia por conta em USDC e WLD com taxa de $0.00 (0 bps) e 0 $TANDA exigidos no pagamento.",
             "id": "Catatan Bukti Kontribusi Fase 1 berjalan off-chain dalam Sparse Merkle Tree terkompresi kedalaman 256 (TSE-P1-LF, 0 byte data pribadi). Catatan ini adalah bukti akuntansi tidak dapat dipindahtangankan dengan nilai pasar $0.00 dan nilai tarik $0.00 saat ini, selaras dengan OCC 12 C.F.R. Part 15 (Aturan Akhir GENIUS Act 18 Januari 2027). Patungan tagihan harian di World Chain 480 berjalan lewat kontrak pintar escrow non-kustodial per tagihan dalam USDC dan WLD dengan biaya protokol $0.00 (0 bps) dan 0 $TANDA saat pembayaran."
@@ -713,7 +713,7 @@ def build_falsification_lab() -> str:
     cluster_labels = {
         "A": "A: Core Economics",
         "B": "B: Sybil & Trust", 
-        "C": "C: Custody & Co-Mining",
+        "C": "C: Sunset & Co-Mining",
         "D": "D: Escrow, ZK & SMT",
     }
     
@@ -753,7 +753,8 @@ def build_falsification_lab() -> str:
             f'T{t}: {get_theorem_name(t)}</button>'
         )
     
-    tabs_html = '<div class="wp27-tabs" role="tablist" aria-label="Theorems in active cluster">' + "".join(tab_buttons) + '</div>'
+    tabs_html = ('<div class="wp27-label" style="margin:.55rem 0 .25rem;color:#94A3B8">Theorems in Selected Cluster</div>\n'
+                 '        <div class="wp27-tabs" role="tablist" aria-label="Theorems in active cluster">' + "".join(tab_buttons) + '</div>')
     
     return (
         '<section id="falsification-lab" class="wp27-band" data-testid="wp-falsification-lab" aria-labelledby="h-lab">'
@@ -833,11 +834,11 @@ def build_kaizen_challenge_section(vectors: dict, challenges_doc: dict) -> str:
         status = esc(ch["status"])
         items_html.append(
             f'<li class="wp27-ch-item">'
+            f'<div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">{claim}</div>'
             f'<div class="wp27-ch-head">'
             f'<span class="wp27-pill cyan wp27-mono">{cid} &middot; {thm} &middot; {status}</span>'
             f'<button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="{cid}" data-prefill-theorem="{thm}">Prefill {cid}</button>'
             f'</div>'
-            f'<p class="wp27-val" style="margin:.35rem 0 .2rem">{claim}</p>'
             f'<p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> {route}</p>'
             f'</li>'
         )
@@ -847,7 +848,7 @@ def build_kaizen_challenge_section(vectors: dict, challenges_doc: dict) -> str:
         '<span class="wp27-kicker poc">Phase-1 Off-Chain Attribution &amp; Safe Harbor</span>'
         '<h2 id="h-kaizen">Contribute to the <code>$TANDA</code> Kaizen River (Phase-1 Off-Chain Attribution &amp; Safe Harbor)</h2>'
         '<p class="wp27-sub">Reproducible falsification challenges route through Lane 1B (sealed-epoch MDL <code>Gov_Loss</code> deductible under disjoint lineage and a 24h open-registry sniper window). Self-heals collapse to Lane 1A Direct Build (70/15/15). Phase-1 records are active off-chain today (<code>TRAIN-2 PAUSED_NO_GO</code>, <code>$0</code> market value today).</p>'
-        '<div class="wp27-safe" role="note"><strong>2026 CLARITY Act &amp; World App Store Safe-Harbor Disclosure:</strong> Phase-1 Proof-of-Contribution entries are non-transferable off-chain engineering and stewardship attribution records carrying <strong>$0 market value today</strong>. Nothing here constitutes an investment contract, securities solicitation, or expectation of profit. Everyday consumer bill splits on <code>app.tandabill.world</code> remain <code>$0.00</code> (<code>0 bps</code>) in canonical <code>USDC</code> and <code>WLD</code> with zero token requirement.</div>'
+        '<div class="wp27-safe" role="note"><strong>2026 CLARITY Act &amp; World App Store Safe-Harbor Disclosure:</strong> Phase-1 Proof of Contribution entries are non-transferable off-chain engineering and stewardship attribution records carrying <strong>$0 market value today</strong>. Nothing here constitutes an investment contract, securities solicitation, or expectation of profit. Everyday consumer bill splits on <code>app.tandabill.world</code> remain <code>$0.00</code> (<code>0 bps</code>) in canonical <code>USDC</code> and <code>WLD</code> with zero token requirement.</div>'
         '<div class="wp27-split">'
         f'<div class="wp27-stat"><span class="wp27-label">Lane 1B Scout</span><b class="amber">{w_scout}%</b><span class="wp27-sub" style="margin:0">Reproducible break or vector</span></div>'
         f'<div class="wp27-stat"><span class="wp27-label">Lane 1B Healer</span><b class="cyan">{w_healer}%</b><span class="wp27-sub" style="margin:0">Disjoint PR clearing MDL gate</span></div>'
@@ -1077,45 +1078,80 @@ def build_v53_appendix_section(epochs_doc: dict) -> str:
 
 
 def build_epoch_launch_explorer_section():
-    """Build Epoch & Launch-Gate Explorer section."""
-    return """<section id="epoch-launch-explorer" class="wp27-band" data-testid="wp-epoch-launch-explorer">
-<h3>Epoch &amp; Launch-Gate Explorer</h3>
-<div class="wp27-controls">
-<label for="elp-epoch">Epoch (1..104): <input type="range" id="elp-epoch" min="1" max="104" value="52" style="min-width:44px;min-height:44px;"></label>
-<label for="elp-calls">Daily x402 calls (0..3000): <input type="range" id="elp-calls" min="0" max="3000" value="780" style="min-width:44px;min-height:44px;"></label>
-<label for="elp-band">Band: <select id="elp-band" style="min-width:44px;min-height:44px;"><option value="B1">B1</option><option value="B2">B2</option><option value="B3" selected>B3</option><option value="B4">B4</option><option value="B5">B5</option></select></label>
-<label for="elp-splits">Sybil k (1..64): <input type="range" id="elp-splits" min="1" max="64" value="8" style="min-width:44px;min-height:44px;"></label>
-<label for="elp-active">Active stewards N_t (0..20000): <input type="range" id="elp-active" min="0" max="20000" value="5000" style="min-width:44px;min-height:44px;"></label>
-<label for="elp-wld">Spot WLD (0.05..5.00): <input type="range" id="elp-wld" min="0.05" max="5.00" step="0.05" value="1.50" style="min-width:44px;min-height:44px;"></label>
-</div>
-<div id="elp-output" class="wp27-val wp27-mono"></div>
-</section>"""
-
+    return """
+    <section id="epoch-launch-explorer" class="wp27-section">
+        <h2>Epoch Launch Explorer</h2>
+        <div class="wp27-controls">
+            <div class="wp27-ctl">
+                <span>Epoch (1 to 104)</span>
+                <output id="elp-epoch-out" for="elp-epoch">52 / 104</output>
+                <input class="wp27-range" type="range" id="elp-epoch" min="1" max="104" value="52">
+            </div>
+            <div class="wp27-ctl">
+                <span>Daily x402 calls</span>
+                <output id="elp-calls-out" for="elp-calls">780 / day</output>
+                <input class="wp27-range" type="range" id="elp-calls" min="0" max="3000" value="780">
+            </div>
+            <div class="wp27-ctl">
+                <span>Standing Band</span>
+                <output id="elp-band-out" for="elp-band">B3 (eta=1.00)</output>
+                <select id="elp-band" class="wp27-select">
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                    <option value="B3" selected>B3</option>
+                    <option value="B4">B4</option>
+                    <option value="B5">B5</option>
+                </select>
+            </div>
+            <div class="wp27-ctl">
+                <span>Sybil splits k</span>
+                <output id="elp-splits-out" for="elp-splits">k = 8</output>
+                <input class="wp27-range" type="range" id="elp-splits" min="1" max="64" value="8">
+            </div>
+            <div class="wp27-ctl">
+                <span>Active stewards N_t</span>
+                <output id="elp-active-out" for="elp-active">5,000</output>
+                <input class="wp27-range" type="range" id="elp-active" min="0" max="20000" value="5000">
+            </div>
+            <div class="wp27-ctl">
+                <span>Spot WLD (USD)</span>
+                <output id="elp-wld-out" for="elp-wld">$1.50</output>
+                <input class="wp27-range" type="range" id="elp-wld" min="0.05" max="5.00" step="0.05" value="1.50">
+            </div>
+        </div>
+        <div class="wp27-well"><div id="elp-output" class="wp27-val wp27-mono"></div></div>
+    </section>
+    """
 
 def build_attack_tanda_live_section():
-    """Build Attack TANDA Live stress-lab section with 3 interactive controls."""
-    return (
-        '<section id="attack-tanda-live" class="wp27-band" data-testid="wp-attack-tanda-live">'
-        '<span class="wp27-kicker">Stress Lab</span>'
-        '<h2 id="h-atl" data-i18n="atl_heading">Attack $TANDA Live Stress Lab</h2>'
-        '<p class="wp27-sub">Analytic correlation-matrix Gram determinant, ERC-8004 mutation quarantine, and CTSLP concurrent-origin burst cap.</p>'
-        '<div class="wp27-controls">'
-        '<label for="atl-rij">|r_ij| 3x3 Viete Cosine Gram (0.00..0.99): '
-        '<input type="range" id="atl-rij" min="0.00" max="0.99" step="0.01" value="0.50" style="min-width:44px;min-height:44px;"></label>'
-        '<label for="atl-mutation">ERC-8004 Mutation: '
-        '<select id="atl-mutation" style="min-width:44px;min-height:44px;">'
-        '<option value="NONE">NONE</option>'
-        '<option value="M1_OWNER_TRANSFER">M1_OWNER_TRANSFER</option>'
-        '<option value="M2_SIGNER_ROTATION">M2_SIGNER_ROTATION</option>'
-        '<option value="M3_DOMAIN_MUTATION">M3_DOMAIN_MUTATION</option>'
-        '</select></label>'
-        '<label for="atl-ctslp">CTSLP 300s Concurrent-Origin Burst (1..60): '
-        '<input type="range" id="atl-ctslp" min="1" max="60" value="10" style="min-width:44px;min-height:44px;"></label>'
-        '</div>'
-        '<div id="atl-output" class="wp27-val wp27-mono"></div>'
-        '</section>'
-    )
-
+    return """
+    <section id="attack-tanda-live" class="wp27-section">
+        <h2>Attack Tanda Live</h2>
+        <div class="wp27-controls">
+            <div class="wp27-ctl">
+                <span>Rij</span>
+                <output id="atl-rij-out" for="atl-rij">0.50</output>
+                <input class="wp27-range" type="range" id="atl-rij" min="0" max="1" step="0.01" value="0.50">
+            </div>
+            <div class="wp27-ctl">
+                <span>Mutation</span>
+                <output id="atl-mutation-out" for="atl-mutation">NONE</output>
+                <select id="atl-mutation" class="wp27-select">
+                    <option value="NONE" selected>NONE</option>
+                    <option value="LOW">LOW</option>
+                    <option value="MED">MED</option>
+                    <option value="HIGH">HIGH</option>
+                </select>
+            </div>
+            <div class="wp27-ctl">
+                <span>CTSLP Slices</span>
+                <output id="atl-ctslp-out" for="atl-ctslp">10 slices ($1500)</output>
+                <input class="wp27-range" type="range" id="atl-ctslp" min="1" max="100" value="10">
+            </div>
+        </div>
+        <div class="wp27-well"><pre id="atl-output" class="wp27-code-box" style="margin:0"></pre></div>
+    </section>
+    """
 
 def build_two_phase_tanda_launch_section():
     """Build Two-Phase TANDA Launch section with full regulatory copy."""
@@ -1324,7 +1360,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '      <div class="wp35-progress-fill"></div>\n'
         '    </div>\n'
         '    <details class="wp35-mobile-toc">\n'
-        '      <summary>Whitepaper v3.5 Contents</summary>\n'
+        '      <summary><span>Whitepaper v3.5 Contents &middot; Tap for Chapters &#9662;</span><span id="wp35-mobile-part-badge" class="wp35-part-badge">Part I</span></summary>\n'
         '      <nav class="wp35-toc-list" aria-label="Mobile section navigation">\n'
         + sidebar_toc_html + '\n'
         '      </nav>\n'
@@ -1346,7 +1382,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '    \n'
         "  </div>\n"
         f'{wp2027_revb_sections.revb_header_controls_html(TANDA_GIT_SHA, CHAMBER1_POLICY_HASH)}\n'
-        f'  <nav class="toc" aria-label="Primary sections">{toc_html}</nav>\n'
+        f'\n'
         f'  \n'
         "</section>\n"
         "<article>\n"

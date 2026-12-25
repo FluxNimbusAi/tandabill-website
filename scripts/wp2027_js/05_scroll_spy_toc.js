@@ -88,6 +88,20 @@ function initScrollSpyToc() {
             item.element.removeAttribute('aria-current');
           }
         });
+        
+        // Update mobile part badge based on active section ID
+        var badge = document.getElementById('wp35-mobile-part-badge');
+        if (badge) {
+          if (sectionId.indexOf('part-1') === 0 || sectionId.indexOf('executive-thesis') >= 0) {
+            badge.textContent = 'Part I';
+          } else if (sectionId.indexOf('part-2') === 0 || sectionId.indexOf('tandahbs-proof-of-trust') >= 0) {
+            badge.textContent = 'Part II';
+          } else if (sectionId.indexOf('part-3') === 0 || sectionId.indexOf('tanda-proof-of-contribution') >= 0) {
+            badge.textContent = 'Part III';
+          } else if (sectionId.indexOf('part-4') === 0 || sectionId.indexOf('verifier-workbench') >= 0) {
+            badge.textContent = 'Part IV';
+          }
+        }
       }
     });
   }
@@ -253,10 +267,20 @@ function initScrollSpyToc() {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lens') === lens ? 'true' : 'false');
     });
 
-    // Update status text from I18N if available
+    // Update status text from I18N if available (resolve per-locale object)
     var statusEl = document.getElementById('wp35-lens-status');
-    if (statusEl && typeof I18N !== 'undefined' && I18N['lens_note_' + lens]) {
-      statusEl.textContent = I18N['lens_note_' + lens];
+    if (statusEl && typeof I18N !== 'undefined') {
+      var curLang = (document.documentElement && document.documentElement.lang) || 'en';
+      var lensKey = 'lens_note_' + lens;
+      var resolved = I18N[lensKey];
+      // If resolved is an object, pick the current locale or fall back to 'en'
+      if (resolved && typeof resolved === 'object') {
+        resolved = resolved[curLang] || resolved['en'] || '';
+      }
+      // Assert never contains object-stringification artifacts
+      if (resolved && String(resolved).indexOf('[' + 'object Object]') === -1) {
+        statusEl.textContent = resolved;
+      }
     }
 
     // Auto-open/close proof folds based on lens

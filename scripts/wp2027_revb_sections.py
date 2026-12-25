@@ -25,16 +25,17 @@ Whitepaper v3.5 Canon | {sha_short} | {policy_hash}
 <button type="button" class="wp35-lens-btn" data-set-lens="human" aria-pressed="false">Human Reader</button>
 <button type="button" class="wp35-lens-btn" data-set-lens="builder" aria-pressed="false">Builder</button>
 <button type="button" class="wp35-lens-btn" data-set-lens="academic" aria-pressed="false">Academic</button>
-<span id="wp35-lens-status" class="wp35-lens-note"></span>
 </div>
+<span id="wp35-lens-status" class="wp35-lens-note">Showing complete canonical v3.5 specification (Parts I to IV, 16 theorems, 46/46 proofs).</span>
 
+<details class="wp35-tools-drawer"><summary><span>Researcher &amp; Agent Tools</span><span aria-hidden="true">&#9662;</span></summary>
 <div id="wp35-utility-strip" class="wp35-utility-strip" role="toolbar" aria-label="Utility controls">
 <a href="/llms-full.txt" class="wp35-util-pill" download>Machine Corpus</a>
 <button type="button" class="wp35-util-pill" data-copy-verify-cmd="true">Copy 46 Proof Runner</button>
 <a href="/whitepaper/manifest.sha256.json" class="wp35-util-pill" download>SHA Manifest</a>
 <button type="button" class="wp35-util-pill" data-trigger-print="true">Print Academic PDF</button>
 <button type="button" class="wp35-util-pill" data-toggle-cite="true">Cite Specification</button>
-</div>
+</div></details>
 
 <details id="wp35-cite-drawer" class="wp35-cite-drawer">
 <summary>Cite Whitepaper v3.5</summary>
@@ -111,13 +112,25 @@ def revb_two_chamber_and_notation_html(golden_md_text: str) -> str:
 
 <div class="chamber-panel chamber-right">
 <h3>Part III: 0%-Insider Active-PoC $TANDA</h3>
-<p>The token distribution model eliminates insider allocation entirely. All tokens enter circulation through verifiable proof-of-contribution mechanisms. The minting function is independent of TandaHBS standing band (B1 to B5), so trust scores buy zero tokens.</p>
-<p class="math-note">Key identity: d(PoT)/d(Balance) == 0</p>
+<p>The token distribution model eliminates insider allocation entirely. All tokens enter circulation through verifiable Proof of Contribution mechanisms. The minting function is independent of TandaHBS standing band (B1 to B5), so trust scores buy zero tokens.</p>
+<p class="math-note">Key identity: d(TANDA_mint)/d(Band) == 0</p>
 <p class="status-badge">TRAIN-2 PAUSED_NO_GO</p>
 </div>
 </div>'''
     
-    # Build master notation table with all 4 columns
+    # Build master notation table with all 4 columns, converting backticks to <code>
+    def _convert_backticks(cell_text):
+        """Convert `...` markdown backticks to <code>...</code> after html.escape."""
+        escaped = html.escape(cell_text)
+        parts = re.split(r'`([^`]+)`', escaped)
+        result_parts = []
+        for i, part in enumerate(parts):
+            if i % 2 == 1:
+                result_parts.append(f'<code>{part}</code>')
+            else:
+                result_parts.append(part)
+        return ''.join(result_parts)
+    
     table_rows_html = []
     for row in rows:
         if len(row) < 4:
@@ -125,17 +138,18 @@ def revb_two_chamber_and_notation_html(golden_md_text: str) -> str:
         symbol, value_range, location, description = row[:4]
         
         table_rows_html.append(f'''<tr>
-<td>{html.escape(symbol)}</td>
-<td>{html.escape(value_range)}</td>
-<td>{html.escape(location)}</td>
-<td>{html.escape(description)}</td>
+<td data-label="Symbol">{_convert_backticks(symbol)}</td>
+<td data-label="Value / Range">{_convert_backticks(value_range)}</td>
+<td data-label="Location">{_convert_backticks(location)}</td>
+<td data-label="Description">{_convert_backticks(description)}</td>
 </tr>''')
     
     table_body = '\n'.join(table_rows_html)
     
     return f'''{chamber_html}
 
-<table id="master-notation-table" class="wp35-notation-table">
+<div class="wp35-table-scroll" role="region" aria-label="14-Row Master Notation Table">
+<table id="master-notation-table" class="wp35-notation-table wp35-stack-table">
 <thead>
 <tr>
 <th scope="col">Symbol</th>
@@ -147,7 +161,8 @@ def revb_two_chamber_and_notation_html(golden_md_text: str) -> str:
 <tbody>
 {table_body}
 </tbody>
-</table>'''
+</table>
+</div>'''
 
 
 def revb_formula_cards_html() -> str:
@@ -175,9 +190,9 @@ def revb_formula_cards_html() -> str:
 
 <p><strong>Where:</strong></p>
 <ul class="var-list">
-<li><var>K_b</var>: Per-bucket saturation capacity for bucket b</li>
-<li><var>w_0 = [0.06, 0.08, 0.38, 0.14, 0.12, 0.22]</var>: Base weight vector across 6 buckets</li>
-<li><var>Q_target = 25</var>: Target queue depth per bucket</li>
+<li><var>K<sub>b</sub></var>: Per-bucket saturation capacity for bucket b</li>
+<li><var>w<sub>0</sub></var> = <code>[0.06, 0.08, 0.38, 0.14, 0.12, 0.22]</code>: Base weight vector across 6 buckets</li>
+<li><var>Q<sub>target</sub></var> = <code>25</code>: Target queue depth per bucket</li>
 </ul>
 
 <p><strong>Verification Tests:</strong> test_42, test_43</p>
@@ -288,7 +303,7 @@ def revb_participation_ramp_html() -> str:
 
 <div class="ramp-card">
 <h3><a href="/agents.md">Agent Protocol</a></h3>
-<p>Autonomous agent integration specification. Machine-readable contract for AI participants in the proof-of-contribution network.</p>
+<p>Autonomous agent integration specification. Machine-readable contract for AI participants in the Proof of Contribution network.</p>
 </div>
 
 <div class="ramp-card">
@@ -303,7 +318,7 @@ def revb_theorem_anchors_html() -> str:
     """Generate theorem anchors T1..T16."""
     
     anchors = []
-    anchors.append('<div id="wp35-t-anchors" class="wp35-t-anchors">')
+    anchors.append('<div id="wp35-t-anchors" class="visually-hidden" aria-hidden="true">')
     for i in range(1, 17):
         anchors.append(f'<a id="T{i}" href="#wp27-tab-T{i}" data-verify-preset="T{i}">T{i}</a>')
     anchors.append('</div>')
@@ -361,6 +376,68 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
     if 'kaizen_fetch_next_challenge' not in sec_html:
         sec_html = sec_html.replace(attestation_anchor, 
                                     attestation_anchor + mcp_note, 1)
+    
+    # Transform tables inside tbl-wrap divs based on th count
+    def _transform_tbl_wrap(match):
+        full_match = match.group(0)
+        th_count = len(re.findall(r'<th[^>]*>', full_match))
+        
+        if th_count <= 4:
+            # Narrow table: add wp35-stack-table class and data-label attributes
+            full_match = re.sub(
+                r'(<table)(\s+class="[^"]*")?', 
+                lambda m: '<table class="wp35-stack-table"' + (m.group(2) or '') if not m.group(2) else m.group(0),
+                full_match, count=1
+            )
+            # Add data-label to each td using stripped header text from preceding th
+            headers = re.findall(r'<th[^>]*>(.*?)</th>', full_match, re.DOTALL)
+            header_labels = [re.sub(r'<[^>]+>', '', h).strip() for h in headers]
+            
+            def add_td_label(td_match, labels=header_labels):
+                td_content = td_match.group(1)
+                # Find which column this is (approximate by counting tds before it)
+                return f'<td data-label="{labels[0] if labels else ""}">{td_content}</td>'
+            
+            # Simple approach: assign labels sequentially per row
+            td_parts = re.split(r'(<td[^>]*>.*?</td>)', full_match, flags=re.DOTALL)
+            result_parts = []
+            td_idx = 0
+            for part in td_parts:
+                if part.startswith('<td'):
+                    label = header_labels[td_idx % len(header_labels)] if header_labels else ""
+                    # Insert data-label into existing td tag
+                    part = re.sub(r'<td([^>]*)>', f'<td data-label="{label}"\1>', part, count=1)
+                    td_idx += 1
+                result_parts.append(part)
+            full_match = ''.join(result_parts)
+        else:
+            # Wide table: insert swipe-cue before table inside tbl-wrap
+            swipe_cue = '<div class="wp35-swipe-cue" aria-hidden="true">Swipe horizontally for all columns &rarr;</div>'
+            full_match = re.sub(
+                r'(<div[^>]*class="[^"]*tbl-wrap[^"]*"[^>]*>)\s*(<table)',
+                lambda m: m.group(1) + '\n' + swipe_cue + '\n' + m.group(2),
+                full_match, count=1
+            )
+        
+        return full_match
+    
+    sec_html = re.sub(
+        r'<div[^>]*class="[^"]*tbl-wrap[^"]*"[^>]*>\s*<table[^>]*>.*?</table>\s*</div>',
+        _transform_tbl_wrap,
+        sec_html,
+        flags=re.DOTALL
+    )
+    
+    # Text replacements in sec_html
+    sec_html = sec_html.replace('<code>d eta_t / d Band == 0</code>', '<code>&part;&eta;<sub>t</sub> / &part;Band = 0</code>')
+    sec_html = sec_html.replace('"settlement custody"', '"non-custodial settlement"')
+    sec_html = sec_html.replace('"Non-Custodial Escrow Custody"', '"Non-Custodial Escrow Settlement"')
+    sec_html = sec_html.replace('"Proof-of-Contribution"', '"Proof of Contribution"')
+    
+    # Final prose hygiene: case-sensitive replacements (lowercase anchors stay untouched)
+    sec_html = sec_html.replace('settlement custody', 'non-custodial settlement')
+    sec_html = sec_html.replace('Proof-of-Contribution', 'Proof of Contribution')
+    sec_html = sec_html.replace('proof-of-contribution network', 'Proof of Contribution network')
     
     return sec_html
 
@@ -448,6 +525,14 @@ def assert_revb_invariants(page_html: str):
     # Check required references present
     for ref in ('SR 11-7', 'CIS-8004', 'RFC 6962', 'RFC 8785'):
         assert ref in page_html, f"Missing required reference: {ref}"
+    
+    # NEW: Check no [object Object] in page
+    assert "[object Object]" not in page_html, "Found [object Object] in page HTML"
+    
+    # NEW: Check zero literal backticks inside any <td>...</td> cell
+    td_matches = re.findall(r'<td[^>]*>(.*?)</td>', page_html, re.DOTALL)
+    for td_content in td_matches:
+        assert '`' not in td_content, f"Found literal backtick in <td>: {td_content[:50]}..."
 
 
 def self_test():
@@ -474,7 +559,7 @@ def self_test():
         assert data_rows == 14, f"Expected 14 data rows, got {data_rows}"
         
         # Check each row has 4 td cells
-        td_pattern = r'<td>'
+        td_pattern = r'<td[ >]'
         for i, row_match in enumerate(re.finditer(r'<tr>.*?</tr>', result_html, re.DOTALL)):
             if i == 0:  # Skip header
                 continue
