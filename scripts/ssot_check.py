@@ -162,6 +162,8 @@ def main() -> int:
         ("internal_drive_path", re.compile(r"(?:My\s+Drive|\b0[123]_(?:Ledger|Ethos|Comms)\b|MAILBOX\.md)", re.I)),
         ("retired_term", re.compile(r"(?:\bbistander\b|\bQuantile_0\.20\b|\bwld_x402_multiplier\b|\bPoH-unlocked\b|\bunlock(?:ed|s|ing)?\b|\bseamless(?:ly)?\b|\bdollar-WLD\b)", re.I)),
         ("part1_private_noun", re.compile(r"\b(?:enclave|enclaves|spline|splines|knot|knots)\b", re.I)),
+        ("prompt_leak", re.compile(r"(?:\bnever write\b|hard-blocked by airgapped draft-only|\breputation-weighted invitations\b|\bextend trust capital\b)", re.I)),
+
     ]
     prose_spaced_hyphen = re.compile(r" - ")
     double_comma_rx = re.compile(r"(?:,,|,\s*;)")
