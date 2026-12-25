@@ -23,14 +23,14 @@ def revb_svg_dual_pillar():
 <rect class="wp35-svg-box" x="175" y="220" width="330" height="60" fill="#162236" stroke="#F7931A" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="195" y="255" font-size="14" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">Theorem T7 Zero-Jacobian Gate (J = 0)</text>
 <rect class="wp35-svg-box" x="70" y="300" width="540" height="100" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
-<text class="wp35-svg-ink" x="92" y="332" font-size="15.5" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">33,000,000 Fixed-Cap $TANDA Active-PoC</text>
+<text class="wp35-svg-ink" x="92" y="332" font-size="15.5" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">33,000,000 Fixed-Cap <tspan font-family="Georgia, serif" font-weight="700">&#36;</tspan><tspan dx="1.2">TANDA</tspan> Active-PoC</text>
 <text class="wp35-svg-muted" x="92" y="358" font-size="13" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">98% River Vault | 2% 104-Epoch POL | 0% Insider (TRAIN-2 PAUSED_NO_GO)</text>
 <line x1="340" y1="280" x2="340" y2="300" stroke="#F7931A" stroke-width="2"/>
 <polygon points="340,300 334,286 346,286" fill="#F7931A"/>
 <rect x="542" y="368" width="52" height="22" rx="11" fill="#FF2E93"/>
 <text x="559" y="383" font-size="11" font-weight="700" fill="#0B101B" font-family="Inter, system-ui, sans-serif">T7</text>
 </svg>
-<figcaption>Dual-pillar architecture: $0.00 non-custodial consumer splits and TandaHBS Proof of Trust separated from work-earned $TANDA by the T7 Zero-Jacobian firewall.</figcaption>
+<figcaption>Dual-pillar architecture: $0.00 non-custodial consumer splits and TandaHBS Proof of Trust separated from work-earned <span class="wp35-dollar">&#36;</span>TANDA by the T7 Zero-Jacobian firewall.</figcaption>
 </figure>'''
 
 
@@ -43,7 +43,7 @@ def revb_svg_hbs_pipeline():
 <rect class="wp35-svg-bg" width="680" height="480" fill="#0B101B" stroke="#1E293B" stroke-width="1.5" rx="10"/>
 <rect class="wp35-svg-box" x="40" y="40" width="600" height="70" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="68" font-size="14" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">S1: [A3] Pure-Bytecode Smart-Account Neutrality</text>
-<text class="wp35-svg-muted" x="60" y="91" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Safe <tspan font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-variant-numeric="slashed-zero">0xaffed0e0</tspan>, ERC-4337, EIP-1167 &amp; EIP-7702 parity (zero paymaster penalty)</text>
+<text class="wp35-svg-muted" x="60" y="91" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Safe <tspan font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace">0xaffed0e0</tspan>, ERC-4337, EIP-1167 &amp; EIP-7702 parity (zero paymaster penalty)</text>
 <line x1="340" y1="110" x2="340" y2="125" stroke="#38BDF8" stroke-width="2"/>
 <polygon points="340,125 334,111 346,111" fill="#38BDF8"/>
 <rect class="wp35-svg-box" x="40" y="125" width="600" height="70" fill="#162236" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
@@ -79,7 +79,7 @@ def revb_svg_conservation():
 <desc>33,000,000 fixed-cap $TANDA conservation across 98% TandaRiverVaultV2 and 2% POLVault104, v5.4 60/15/25 Active-PoC pool attribution, and 4 burn sinks plus 50% False-Positive Appeal Remediation Buffer.</desc>
 <rect class="wp35-svg-bg" width="680" height="440" fill="#0B101B" stroke="#1E293B" stroke-width="1.5" rx="10"/>
 <rect class="wp35-svg-box" x="40" y="40" width="600" height="96" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
-<text class="wp35-svg-ink" x="60" y="70" font-size="15.5" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">Immutable 33,000,000 $TANDA Genesis Cap (0-Atom Drift)</text>
+<text class="wp35-svg-ink" x="60" y="70" font-size="15.5" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">Immutable 33,000,000 <tspan font-family="Georgia, serif" font-weight="700">&#36;</tspan><tspan dx="1.2">TANDA</tspan> Genesis Cap (0-Atom Drift)</text>
 <text class="wp35-svg-muted" x="60" y="96" font-size="13" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">98% TandaRiverVaultV2 (32.34M, tau=208w) | 2% POLVault104 (660k) | 0% Insider</text>
 <line x1="340" y1="136" x2="340" y2="158" stroke="#38BDF8" stroke-width="2"/>
 <polygon points="340,158 334,144 346,144" fill="#38BDF8"/>
@@ -107,17 +107,17 @@ def revb_svg_zk_smt_ruler():
 <desc>Zero-PII hash commitment mapping 83-byte TANDAPOC_CLAIM_V2 to 97-byte RFC 6962 0x00 Sparse Merkle leaf and claimedBitmap[epochId][idx &gt;&gt; 8] replay latch.</desc>
 <rect class="wp35-svg-bg" width="680" height="400" fill="#0B101B" stroke="#1E293B" stroke-width="1.5" rx="10"/>
 <rect class="wp35-svg-box" x="40" y="40" width="600" height="90" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
-<text class="wp35-svg-ink" x="60" y="70" font-size="15" font-weight="bold" fill="#F1F5F9" font-family="ui-monospace, Cascadia Mono, JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-variant-numeric="slashed-zero">83B TANDAPOC_CLAIM_V2 Preimage</text>
+<text class="wp35-svg-ink" x="60" y="70" font-size="15" font-weight="bold" fill="#F1F5F9" font-family="ui-monospace, Cascadia Mono, JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace">83B TANDAPOC_CLAIM_V2 Preimage</text>
 <text class="wp35-svg-muted" x="60" y="96" font-size="12.5" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">keccak256(prefix19 || secret32 || wallet20 || epochId8 || chainId4) (0 PII bytes)</text>
 <line x1="340" y1="130" x2="340" y2="150" stroke="#38BDF8" stroke-width="2"/>
 <polygon points="340,150 334,136 346,136" fill="#38BDF8"/>
 <rect class="wp35-svg-box" x="40" y="150" width="600" height="90" fill="#162236" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
-<text class="wp35-svg-ink" x="60" y="180" font-size="15" font-weight="bold" fill="#F1F5F9" font-family="ui-monospace, Cascadia Mono, JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-variant-numeric="slashed-zero">97B RFC 6962 0x00 Domain-Separated Leaf</text>
-<text class="wp35-svg-muted" x="60" y="206" font-size="12" fill="#94A3B8" font-family="ui-monospace, Cascadia Mono, JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-variant-numeric="slashed-zero">0x00 || chain4 || vault20 || epochId8 || idx16 || commit32 || wei16</text>
+<text class="wp35-svg-ink" x="60" y="180" font-size="15" font-weight="bold" fill="#F1F5F9" font-family="ui-monospace, Cascadia Mono, JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace">97B RFC 6962 0x00 Domain-Separated Leaf</text>
+<text class="wp35-svg-muted" x="60" y="206" font-size="12" fill="#94A3B8" font-family="ui-monospace, Cascadia Mono, JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace">0x00 || chain4 || vault20 || epochId8 || idx16 || commit32 || wei16</text>
 <line x1="340" y1="240" x2="340" y2="260" stroke="#FF2E93" stroke-width="2"/>
 <polygon points="340,260 334,246 346,246" fill="#FF2E93"/>
 <rect class="wp35-svg-box" x="40" y="260" width="600" height="106" fill="#162236" stroke="#F7931A" stroke-width="1.75" rx="8"/>
-<text class="wp35-svg-ink" x="60" y="290" font-size="15" font-weight="bold" fill="#F1F5F9" font-family="ui-monospace, Cascadia Mono, JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-variant-numeric="slashed-zero">claimedBitmap[epochId][idx &gt;&gt; 8]</text>
+<text class="wp35-svg-ink" x="60" y="290" font-size="15" font-weight="bold" fill="#F1F5F9" font-family="ui-monospace, Cascadia Mono, JetBrains Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace">claimedBitmap[epochId][idx &gt;&gt; 8]</text>
 <text class="wp35-svg-muted" x="60" y="316" font-size="13" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Depth-256 Sparse Merkle single-bit replay latch (1 &lt;&lt; (idx &amp; 255))</text>
 <text class="wp35-svg-muted" x="60" y="341" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Zero-PII Hash Commitment &amp; RFC 6962 Inclusion Proof</text>
 <rect x="556" y="48" width="72" height="22" rx="11" fill="#38BDF8"/>
