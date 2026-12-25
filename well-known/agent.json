@@ -81,7 +81,8 @@
     "support_center": "mailto:tandabill-support@agentmail.to",
     "badge_api": "https://tandabill.world/api/badge",
     "issuer_keys": "https://tandabill.world/.well-known/tandahbs-issuer-keys.json",
-    "poc_spec_alias": "https://tandabill.world/tandahbs-poc-v1.json"
+    "poc_spec_alias": "https://tandabill.world/tandahbs-poc-v1.json",
+    "x402_quote_url": "https://fluxnimbusai.com/api/verify-receipt?mode=x402_quote&tier=SUB_LEASE&chain_tier=3"
   },
   "governance": {
     "chain_id": 480,

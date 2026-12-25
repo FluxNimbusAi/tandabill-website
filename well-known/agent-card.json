@@ -56,6 +56,10 @@
     {
       "url": "https://tandabill.world/support/#smt-verifier",
       "rel": "smt-verifier"
+    },
+    {
+      "url": "https://fluxnimbusai.com/api/verify-receipt?mode=x402_quote&tier=SUB_LEASE&chain_tier=3",
+      "rel": "x402-quote"
     }
   ],
   "jws_verification": {
@@ -63,5 +67,6 @@
     "alg": "ES256K",
     "kid": "epoch1-attester",
     "signature_status": "PENDING_OFFLINE_FOUNDER_SIGN"
-  }
+  },
+  "x402_quote_url": "https://fluxnimbusai.com/api/verify-receipt?mode=x402_quote&tier=SUB_LEASE&chain_tier=3"
 }
