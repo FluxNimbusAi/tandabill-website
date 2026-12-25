@@ -1,11 +1,11 @@
 {
   "schema": "tanda-whitepaper-manifest/v2027.1",
   "version": "3.5",
-  "tanda_git_sha": "236d20be0e5c4a2deb3abab72f6cea1e5e7586ed",
+  "tanda_git_sha": "9c167b5727b88825b56e97ed046824d7e12c9569",
   "gcf_state_root": "9c221ca147161d08bca0d5e6f4b9318dacb258937b6ec8e7cf8bebf21c855c5b",
   "historical_calibration_gcf_root": "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679",
   "chamber1_policy_hash": "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992",
-  "proof_count": 46,
+  "proof_count": 50,
   "theorem_ids": [
     "T1",
     "T2",
@@ -22,7 +22,8 @@
     "T13",
     "T14",
     "T15",
-    "T16"
+    "T16",
+    "T17"
   ],
   "files": {
     ".well-known/tandapoc-epochs.json": {
@@ -30,28 +31,28 @@
       "sha256": "fc0410d3a1ebc398c6dab173edb937ff3ebc31ef5919ef95d809937d2968c192"
     },
     "llms-full.txt": {
-      "bytes": 124321,
-      "sha256": "f8341b1010be4c8267d3e620f87b34e947c29794008bc7d5046ed3f704726240"
+      "bytes": 126016,
+      "sha256": "0295849ebf95d607511619768423111899015c8c0229939f6d8a48c952f51cdf"
     },
     "well-known/kaizen-challenges.json": {
       "bytes": 13945,
       "sha256": "e2fe10504bba361dcdc07a0b3d651ff3fdd40a3228366bbc23c1132dcd21a5a4"
     },
     "whitepaper/index.html": {
-      "bytes": 399474,
-      "sha256": "d9929f304f29fd2a571efc046d9d9a09d4e96a1c0bcf48c04cccae22c119f1b7"
+      "bytes": 400494,
+      "sha256": "e5a2e59d954cb0357f841829c53d1fd80e02dfa9b0871c4a8b3189b9cc5f2577"
     },
     "whitepaper/pot_poc_v54_vectors.json": {
       "bytes": 17630,
       "sha256": "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37"
     },
     "whitepaper/verify_whitepaper_theorems.py": {
-      "bytes": 132784,
-      "sha256": "58f0cb6e812921187104696d152130406ee5bc5b56e040ea26632701ca2bcc85"
+      "bytes": 150062,
+      "sha256": "b04c9da1252ea3f1edd582048427250d8c9517b64a6d5790afd87d13bcd4c5d4"
     },
     "whitepaper/wp_golden_vectors.json": {
-      "bytes": 28911,
-      "sha256": "4d951163f6fac0a724f20a35d4baa1299181625527e2e696e471b8051b4c9a75"
+      "bytes": 30606,
+      "sha256": "5d4b228a406c8ebf554ed603be31a9fac577e1c1fd40ccd859f7e44206159ed9"
     }
   }
 }
