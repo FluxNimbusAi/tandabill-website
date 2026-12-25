@@ -476,6 +476,11 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
 }
 
 @media print {
+  :root { background: #ffffff !important; }
+  [data-i18n="wp_locale_notice"] { display: none !important; }
+  .wp27-cmd, #wp27-verify-cmd { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-all !important; }
+  #wp35-bibtex-code, #wp35-bibtex-code code { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
+
   th { font-size:inherit !important; letter-spacing:0.01em !important; }
   
   table.wp35-contracts-table { table-layout:fixed !important; width:100% !important; min-width:0 !important; }
