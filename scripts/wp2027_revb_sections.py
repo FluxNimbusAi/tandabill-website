@@ -435,6 +435,7 @@ def post_upgrade_canon_html(sec_html: str, svg2_html: str) -> str:
     sec_html = sec_html.replace('"Proof-of-Contribution"', '"Proof of Contribution"')
     
     # Final prose hygiene: case-sensitive replacements (lowercase anchors stay untouched)
+    sec_html = sec_html.replace('Non-Custodial Escrow Custody', 'Non-Custodial Escrow Settlement')
     sec_html = sec_html.replace('settlement custody', 'non-custodial settlement')
     sec_html = sec_html.replace('Proof-of-Contribution', 'Proof of Contribution')
     sec_html = sec_html.replace('proof-of-contribution network', 'Proof of Contribution network')
