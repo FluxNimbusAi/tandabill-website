@@ -6,7 +6,6 @@ function initAttackLab() {
     var mutSelect = document.getElementById('atl-mutation');
     var ctslpSlider = document.getElementById('atl-ctslp');
     var outputDiv = document.getElementById('atl-output');
-
     if (!rijSlider || !mutSelect || !ctslpSlider || !outputDiv) return;
 
     function update() {
@@ -66,6 +65,11 @@ function initAttackLab() {
         }
 
         outputDiv.textContent = lines.join('\n');
+      var atlRijOut=document.getElementById('atl-rij-out');if(atlRijOut)atlRijOut.textContent=r.toFixed(2);
+      var atlMutationOut=document.getElementById('atl-mutation-out');if(atlMutationOut)atlMutationOut.textContent=mutation;
+      var atlCtslpOut=document.getElementById('atl-ctslp-out');if(atlCtslpOut)atlCtslpOut.textContent=ctslpBurst+' slices ($'+requestedUsd+')';
+
+
     }
 
     rijSlider.addEventListener('input', update);

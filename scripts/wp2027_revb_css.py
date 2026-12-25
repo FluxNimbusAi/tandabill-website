@@ -141,6 +141,118 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
   border-top: 1px solid rgba(148, 163, 184, 0.1);
 }
 
+/* SVG screen-media fills (inline attributes win on screen; print overrides below) */
+.wp35-svg-bg { fill: #0B101B; }
+.wp35-svg-box { fill: #131A28; stroke: #38BDF8; stroke-width: 1.75; }
+.wp35-svg-ink { fill: #F1F5F9; }
+.wp35-svg-muted { fill: #94A3B8; }
+
+/* Responsive table scroll wrapper */
+.wp35-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 12px 8px;
+  box-sizing: border-box;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 12px;
+  background: #0F141F;
+  margin: 1rem 0;
+}
+.wp35-swipe-cue {
+  display: block;
+  font-size: 0.75rem;
+  color: #94A3B8;
+  padding: 6px 12px 0;
+}
+@media (min-width: 768px) {
+  .wp35-swipe-cue {
+    display: none;
+  }
+}
+
+/* Identifier cells: stop vertical-noodle breaking */
+.tbl-wrap td code,
+.tbl-wrap th code,
+.wp35-table-scroll td code,
+.wp35-notation-table td code {
+  word-break: keep-all;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+/* Stacked mobile card tables */
+@media (max-width: 767px) {
+  table.wp35-stack-table thead {
+    display: none;
+  }
+  table.wp35-stack-table tr {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 10px;
+    background: #131A28;
+  }
+  table.wp35-stack-table td {
+    display: block;
+  }
+  table.wp35-stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #38BDF8;
+    margin-bottom: 2px;
+  }
+  table.wp35-stack-table td code {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Falsification Lab dark tabs, select, tools drawer */
+.wp27-tab {
+  background: #131A28;
+  color: #F1F5F9;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+}
+.wp27-tab[aria-selected="true"] {
+  background: #17253B;
+  color: #38BDF8;
+  border: 2px solid #38BDF8;
+}
+.wp27-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #131A28;
+  color: #F1F5F9;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font: inherit;
+}
+.wp35-tools-drawer {
+  background: #0F141F;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  padding: 4px 12px;
+  margin: 10px 0;
+}
+.wp35-tools-drawer summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #CBD5E1;
+}
+
 /* Tri-Layer formula card */
 .wp35-formula-card {
   background: var(--wp35-elevated);
@@ -168,14 +280,17 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
   font-size: 0.875rem;
 }
 .wp35-verify-chip {
-  display: inline-block;
-  padding: 4px 12px;
-  background: rgba(247, 147, 26, 0.15);
-  color: var(--wp35-accent-amber);
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 14px;
   border-radius: 999px;
+  background: #131A28;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38BDF8;
   font-size: 0.75rem;
-  font-weight: 600;
-  margin-right: 8px;
+  font-weight: 700;
+  text-decoration: none;
 }
 .wp35-kzn-chip {
   display: inline-block;
@@ -282,10 +397,10 @@ section, h2, h3, [id^="T"] {
     margin-bottom: 24px;
   }
 
-  .wp35-svg-bg { fill: #fff; }
-  .wp35-svg-box { fill: #F8FAFC; stroke: #E2E8F0; }
-  .wp35-svg-ink { fill: #090D16; }
-  .wp35-svg-muted { fill: #334155; }
+  .wp35-svg-bg { fill: #fff !important; }
+  .wp35-svg-box { fill: #F8FAFC !important; stroke: #E2E8F0 !important; }
+  .wp35-svg-ink { fill: #090D16 !important; }
+  .wp35-svg-muted { fill: #334155 !important; }
 
   aside,
   .mobile-bar,
