@@ -1043,7 +1043,7 @@ def build_lab_js(policy_hash: str, golden_vectors_sha256: str) -> str:
         "var dlg=document.getElementById('poc-intake-dialog');"
         "var im=document.getElementById('poc-impact'),ti=document.getElementById('poc-title'),su=document.getElementById('poc-summary');"
         "if(im)im.value='protocol_security';"
-        "if(ti)ti.value=(challengeId?challengeId+' ':'')+'WP33 '+r.preset+' '+r.verdictCode;"
+        "if(ti)ti.value=(challengeId?challengeId+' ':'')+'WP36 '+r.preset+' '+r.verdictCode;"
         "var vec={challenge:challengeId||'CUSTOM',preset:r.preset,verdict:r.verdictCode,sliders:[Number(sEls[0].value),Number(sEls[1].value),Number(sEls[2].value)],git_sha:'" + TANDA_GIT_SHA + "',policy_hash:'" + policy_hash + "'};"
         "if(su)su.value='Reproducible falsification vector from tandabill.world/whitepaper/#falsification-lab: '+JSON.stringify(vec)+' | '+r.attackerText+' | '+r.honestText;"
         "var cidEl=document.getElementById('poc-challenge-id');if(cidEl)cidEl.value=challengeId||'';if(dlg){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}}"
