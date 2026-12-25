@@ -75,11 +75,13 @@
 }
 
 .wp35-lens-note {
+  display: block;
   font-size: 0.875rem;
   color: #94A3B8;
   padding: 8px 12px;
   background: rgba(15, 20, 31, 0.6);
   border-left: 3px solid var(--wp35-accent-blue);
+  border-radius: 8px;
   margin: 12px 0;
 }
 
@@ -169,7 +171,7 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
 
 /* SVG screen-media fills (inline attributes win on screen; print overrides below) */
 .wp35-svg-bg { fill: #0B101B; }
-.wp35-svg-box { fill: #131A28; stroke: #38BDF8; stroke-width: 1.75; }
+.wp35-svg-box { fill: #162236; stroke: #38BDF8; stroke-width: 1.75; }
 .wp35-svg-ink { fill: #F1F5F9; }
 .wp35-svg-muted { fill: #94A3B8; }
 
@@ -558,19 +560,19 @@ Whitepaper v3.5 Canon | 2aa8bae173fd | 0x1a36eef1bbff87463f9853de058ff32b586ba5e
 <title>Dual Pillar Map</title>
 <desc>Rail A infrastructure and TandaHBS trust layer with T7 verification and 33M token allocation split.</desc>
 <rect class="wp35-svg-bg" width="680" height="420" fill="#0B101B" stroke="#1E293B" stroke-width="1.5" rx="10"/>
-<rect class="wp35-svg-box" x="40" y="40" width="280" height="160" fill="#131A28" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="40" width="280" height="160" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="70" font-size="16" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">Rail A Infrastructure</text>
 <text class="wp35-svg-muted" x="60" y="95" font-size="14" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">$0 Cost 72h Deployment</text>
-<rect class="wp35-svg-box" x="360" y="40" width="280" height="160" fill="#131A28" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="360" y="40" width="280" height="160" fill="#162236" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="380" y="70" font-size="16" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">TandaHBS Trust Layer</text>
 <text class="wp35-svg-muted" x="380" y="95" font-size="14" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Human Behavior Score Protocol</text>
 <line x1="180" y1="200" x2="260" y2="220" stroke="#38BDF8" stroke-width="2"/>
 <polygon points="260,220 246,214 250,226" fill="#38BDF8"/>
 <line x1="500" y1="200" x2="420" y2="220" stroke="#FF2E93" stroke-width="2"/>
 <polygon points="420,220 434,214 430,226" fill="#FF2E93"/>
-<rect class="wp35-svg-box" x="200" y="220" width="280" height="60" fill="#131A28" stroke="#F7931A" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="200" y="220" width="280" height="60" fill="#162236" stroke="#F7931A" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="220" y="250" font-size="14" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">T7 Verification J=0</text>
-<rect class="wp35-svg-box" x="100" y="300" width="480" height="100" fill="#131A28" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="100" y="300" width="480" height="100" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="200" y="330" font-size="16" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">33M Token Allocation</text>
 <text class="wp35-svg-muted" x="200" y="355" font-size="14" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">98% River | 2% POL | 0% Insider (TRAIN-2 PAUSED_NO_GO)</text>
 <line x1="340" y1="280" x2="340" y2="300" stroke="#F7931A" stroke-width="2"/>
@@ -632,27 +634,27 @@ Whitepaper v3.5 Canon | 2aa8bae173fd | 0x1a36eef1bbff87463f9853de058ff32b586ba5e
 <title>HBS Pipeline</title>
 <desc>Five-stage Human Behavior Score pipeline from ABI encoding to EIP-712 v4 signature under 80ms.</desc>
 <rect class="wp35-svg-bg" width="680" height="480" fill="#0B101B" stroke="#1E293B" stroke-width="1.5" rx="10"/>
-<rect class="wp35-svg-box" x="40" y="40" width="600" height="70" fill="#131A28" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="40" width="600" height="70" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="70" font-size="14" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">S1 [A3] ABI Encoding</text>
 <text class="wp35-svg-muted" x="60" y="92" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Standardized input serialization</text>
 <line x1="340" y1="110" x2="340" y2="125" stroke="#38BDF8" stroke-width="2"/>
 <polygon points="340,125 334,111 346,111" fill="#38BDF8"/>
-<rect class="wp35-svg-box" x="40" y="125" width="600" height="70" fill="#131A28" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="125" width="600" height="70" fill="#162236" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="155" font-size="14" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">S2 Hill q=1 &amp; C1 Commitment</text>
 <text class="wp35-svg-muted" x="60" y="177" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Hill climbing optimization with commitment scheme</text>
 <line x1="340" y1="195" x2="340" y2="210" stroke="#FF2E93" stroke-width="2"/>
 <polygon points="340,210 334,196 346,196" fill="#FF2E93"/>
-<rect class="wp35-svg-box" x="40" y="210" width="600" height="70" fill="#131A28" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="210" width="600" height="70" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="240" font-size="14" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">S3 [A1] Hodge + F3R Fusion</text>
 <text class="wp35-svg-muted" x="60" y="262" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Hodge decomposition with F3R consensus</text>
 <line x1="340" y1="280" x2="340" y2="295" stroke="#38BDF8" stroke-width="2"/>
 <polygon points="340,295 334,281 346,281" fill="#38BDF8"/>
-<rect class="wp35-svg-box" x="40" y="295" width="600" height="70" fill="#131A28" stroke="#F7931A" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="295" width="600" height="70" fill="#162236" stroke="#F7931A" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="325" font-size="14" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">S4 EB to 4-Strata Mondrian</text>
 <text class="wp35-svg-muted" x="60" y="347" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Evidence block to four-strata classification</text>
 <line x1="340" y1="350" x2="340" y2="380" stroke="#F7931A" stroke-width="2"/>
 <polygon points="340,380 334,366 346,366" fill="#F7931A"/>
-<rect class="wp35-svg-box" x="40" y="380" width="600" height="70" fill="#131A28" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="380" width="600" height="70" fill="#162236" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="410" font-size="14" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">S5 EIP-712 v4 &lt;80ms</text>
 <text class="wp35-svg-muted" x="60" y="432" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Typed structured data signing under 80 milliseconds</text>
 <rect x="560" y="40" width="72" height="22" rx="11" fill="#F7931A"/>
@@ -663,7 +665,7 @@ Whitepaper v3.5 Canon | 2aa8bae173fd | 0x1a36eef1bbff87463f9853de058ff32b586ba5e
 <h2 id="part-2-ethical-axioms">3. Dual-Crown Architecture &amp; Five Constitutional Ethical Axioms</h2>
 <p style="margin:.65rem 0;max-width:52rem">TandaHBS enforces a hard architectural partition between <strong>non-custodial settlement</strong> and <strong>behavioral trust intelligence</strong>:</p>
 <ol style="padding-left:1.35rem;display:grid;gap:.45rem">
-<li><strong>Non-Custodial Escrow Custody (<code>TandaRouter</code> / <code>TandaBillFactory</code> / <code>TandaBillV2</code> on World Chain <code>480</code>):</strong> Holds user <code>USDC</code>/<code>WLD</code> solely inside deterministic <code>45 B</code> minimal bill clones using single-use bounded <code>PERMIT2</code> transfers (<code>MAX_TTL = 300 s</code>), pull-based settlement claims (<code>claimSettlement()</code>), and permissionless <code>72h</code> exit (<code>refundExpired()</code>). Neither admins nor router code hold arbitrary sweep privileges over user escrow principal.</li>
+<li><strong>Non-Custodial Escrow Settlement (<code>TandaRouter</code> / <code>TandaBillFactory</code> / <code>TandaBillV2</code> on World Chain <code>480</code>):</strong> Holds user <code>USDC</code>/<code>WLD</code> solely inside deterministic <code>45 B</code> minimal bill clones using single-use bounded <code>PERMIT2</code> transfers (<code>MAX_TTL = 300 s</code>), pull-based settlement claims (<code>claimSettlement()</code>), and permissionless <code>72h</code> exit (<code>refundExpired()</code>). Neither admins nor router code hold arbitrary sweep privileges over user escrow principal.</li>
 <li><strong>Sovereign Behavioral Trust Oracle (<code>TandaHBS</code>):</strong> Synthesizes read-only cross-chain hygiene (<strong>Part I</strong>) and verifiable World Chain cooperative escrow reliability (<strong>Part II</strong>) under deterministic scoring and AI-verified calibration (<code>human_score_override_possible = false</code>, <code>paid_boosts_possible = false</code>).</li>
 </ol>
 <h3>The Five Ethical Axioms</h3>
@@ -1136,17 +1138,17 @@ v3.3 [40,35,25] base vs v5.4 [60,15,25] Active-PoC effective attribution.
 <title>Tanda Conservation</title>
 <desc>33M token conservation showing initial distribution, pool allocation, and triple burn mechanism.</desc>
 <rect class="wp35-svg-bg" width="680" height="440" fill="#0B101B" stroke="#1E293B" stroke-width="1.5" rx="10"/>
-<rect class="wp35-svg-box" x="40" y="40" width="600" height="100" fill="#131A28" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="40" width="600" height="100" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="70" font-size="16" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">Initial 33M Distribution</text>
 <text class="wp35-svg-muted" x="60" y="95" font-size="14" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">98% River Rewards | 2% POL | 0% VC</text>
 <line x1="340" y1="140" x2="340" y2="160" stroke="#38BDF8" stroke-width="2"/>
 <polygon points="340,160 334,146 346,146" fill="#38BDF8"/>
-<rect class="wp35-svg-box" x="40" y="160" width="600" height="100" fill="#131A28" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="160" width="600" height="100" fill="#162236" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="190" font-size="16" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">Pool Allocation 60/15/25</text>
 <text class="wp35-svg-muted" x="60" y="215" font-size="14" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">60% Pool 1 Build &amp; Kaizen | 15% Pool 2 Diverse Escrow | 25% Pool 3 Stewardship</text>
 <line x1="340" y1="260" x2="340" y2="280" stroke="#FF2E93" stroke-width="2"/>
 <polygon points="340,280 334,266 346,266" fill="#FF2E93"/>
-<rect class="wp35-svg-box" x="40" y="280" width="600" height="120" fill="#131A28" stroke="#F7931A" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="280" width="600" height="120" fill="#162236" stroke="#F7931A" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="310" font-size="16" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">Triple Burn + FP Appeal</text>
 <text class="wp35-svg-muted" x="60" y="335" font-size="14" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Triple burn mechanism with 50% Fair Proof appeal reserve</text>
 <text class="wp35-svg-muted" x="60" y="360" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Ensures long-term tokenomics sustainability</text>
@@ -1278,17 +1280,17 @@ v3.3 [40,35,25] base vs v5.4 [60,15,25] Active-PoC effective attribution.
 <title>ZK SMT Ruler</title>
 <desc>Zero-knowledge sparse Merkle tree ruler mapping 83-byte TANDAPOC_CLAIM_V2 to RFC-6962 leaf format.</desc>
 <rect class="wp35-svg-bg" width="680" height="400" fill="#0B101B" stroke="#1E293B" stroke-width="1.5" rx="10"/>
-<rect class="wp35-svg-box" x="40" y="40" width="600" height="90" fill="#131A28" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="40" width="600" height="90" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="70" font-size="16" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">83B TANDAPOC_CLAIM_V2</text>
 <text class="wp35-svg-muted" x="60" y="95" font-size="14" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Original claim vector format</text>
 <line x1="340" y1="130" x2="340" y2="150" stroke="#38BDF8" stroke-width="2"/>
 <polygon points="340,150 334,136 346,136" fill="#38BDF8"/>
-<rect class="wp35-svg-box" x="40" y="150" width="600" height="90" fill="#131A28" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="150" width="600" height="90" fill="#162236" stroke="#FF2E93" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="180" font-size="16" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">97B RFC-6962 0x00 Leaf</text>
 <text class="wp35-svg-muted" x="60" y="205" font-size="14" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">RFC-6962 compliant leaf with zero prefix</text>
 <line x1="340" y1="240" x2="340" y2="260" stroke="#FF2E93" stroke-width="2"/>
 <polygon points="340,260 334,246 346,246" fill="#FF2E93"/>
-<rect class="wp35-svg-box" x="40" y="260" width="600" height="100" fill="#131A28" stroke="#F7931A" stroke-width="1.75" rx="8"/>
+<rect class="wp35-svg-box" x="40" y="260" width="600" height="100" fill="#162236" stroke="#F7931A" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="290" font-size="16" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">claimedBitmap[epochId][idx&gt;&gt;8]</text>
 <text class="wp35-svg-muted" x="60" y="315" font-size="14" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Sparse Merkle tree bitmap indexing by epoch and index</text>
 <text class="wp35-svg-muted" x="60" y="340" font-size="12" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">Efficient zero-knowledge proof verification</text>
@@ -1359,8 +1361,8 @@ v3.3 [40,35,25] base vs v5.4 [60,15,25] Active-PoC effective attribution.
         return {&quot;ok&quot;: &quot;0x&quot; + run.hex() == smt[&quot;epoch_root&quot;].lower(), &quot;n_info&quot;: row[&quot;n_info&quot;], &quot;excluded&quot;: False}
     except (KeyError, TypeError, ValueError, OverflowError, AttributeError): return {&quot;ok&quot;: False, &quot;n_info&quot;: 0, &quot;reason&quot;: &quot;invalid_proof&quot;}</code></pre><ul class="wp27-ch-list"><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">Rail A keeps a $0.00 P2P split fee forever</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-001 &middot; T1 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-001" data-prefill-theorem="T1">Prefill KZN-WP27-001</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any merged contract or governance action setting a nonzero Rail A P2P split fee</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">J_hat stays at or above 0.35 under the stake-weighted burn-gated beta-binomial estimator</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-002 &middot; T2 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-002" data-prefill-theorem="T2">Prefill KZN-WP27-002</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any sealed evaluation batch reporting J_hat below 0.35 or a Hodge 4-cluster triad cancellation failure</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">Sleeper-burst scale jumps stay inside the clamp with sponsor-shared CTSLP</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-003 &middot; T3 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-003" data-prefill-theorem="T3">Prefill KZN-WP27-003</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any observed unclamped scale jump or CTSLP sponsor-share drift in a settled epoch</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">Gov_Loss deductible is sealed-epoch MDL with Scout, Healer, Evaluator at 25, 60, 15</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-004 &middot; T4 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-004" data-prefill-theorem="T4">Prefill KZN-WP27-004</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any deductible computation outside a sealed epoch or any weight deviation from 25/60/15</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">The agentic node singularity ratchet advances through exactly 3 checkpoints</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-005 &middot; T5 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-005" data-prefill-theorem="T5">Prefill KZN-WP27-005</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any ratchet regression or a 4th checkpoint appearing without PoH release</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">Bilateral actuarial margin holds with 72-hour refundExpired() returning 100% of deposits at zero reputation penalty</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-006 &middot; T6 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-006" data-prefill-theorem="T6">Prefill KZN-WP27-006</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any merged contract or governance action shortening refundExpired() below 72h, charging a refund penalty, or breaking the bilateral actuarial margin bound</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">PoT and PoC reward gradients are strictly orthogonal (zero-Jacobian 2x2) so neither stream can leak into the other</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-007 &middot; T7 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-007" data-prefill-theorem="T7">Prefill KZN-WP27-007</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any measured nonzero Jacobian in the 2x2 PoT/PoC gradient matrix or any reward leak between streams</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">Pool 1 splits 95/5 generational co-mining while the 6-bucket ledger conserves exactly 33,000,000 TANDA with zero drift</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-008 &middot; T8 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-008" data-prefill-theorem="T8">Prefill KZN-WP27-008</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any Pool 1 split drift from 95/5, any 6-bucket conservation violation of the 33M cap, or any non-zero drift_wei</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">Zone-B encumberedStake is isolated and capped at a maximum of 3 seats</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-009 &middot; T9 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-009" data-prefill-theorem="T9">Prefill KZN-WP27-009</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any encumberedStake exceeding 3 seats in Zone-B or leakage across the isolation boundary</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">Phase-1 Off-Chain Active-PoC SMT Ledger to Phase-2 TandaRiverVaultV2 Claim Isomorphism</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-010 &middot; T10 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-010" data-prefill-theorem="T10">Prefill KZN-WP27-010</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> See evidence_source field</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">A2A Economic Cold-Start Viability &amp; Strictly Negative Sybil Cartel Expected Value</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-011 &middot; T11 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-011" data-prefill-theorem="T11">Prefill KZN-WP27-011</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> See evidence_source field</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">T12 ERC-8004 Identity-Binding &amp; OCC Part 15 Compliance</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-012 &middot; T12 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-012" data-prefill-theorem="T12">Prefill KZN-WP27-012</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> See evidence_source field</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">T13 Viete 3x3 Cosine Gram lambda_min &gt;= 0.20</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-013 &middot; T13 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-013" data-prefill-theorem="T13">Prefill KZN-WP27-013</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any eigenvalue computation showing lambda_min &lt; 0.20 or Gram matrix singularity</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">T14 Pool-3 Harmonic-Log Active Stewardship</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-014 &middot; T14 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-014" data-prefill-theorem="T14">Prefill KZN-WP27-014</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any reward distribution deviating from harmonic-log formula or passive accumulation detected</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">T15 Pool-1 Michaelis-Menten Saturation &amp; 95/5 Co-Mining</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-015 &middot; T15 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-015" data-prefill-theorem="T15">Prefill KZN-WP27-015</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any saturation curve deviation or 95/5 split drift beyond tolerance</p></li><li class="wp27-ch-item"><div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">T16 Monte Carlo Gauntlet Convergence</div><div class="wp27-ch-head"><span class="wp27-pill cyan wp27-mono">KZN-WP27-016 &middot; T16 &middot; open</span><button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="KZN-WP27-016" data-prefill-theorem="T16">Prefill KZN-WP27-016</button></div><p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> Any proof failure or regime divergence beyond tolerance</p></li></ul><div class="wp27-cmd-row" style="margin-top:.85rem"><button type="button" class="wp27-btn wp27-btn-pink" id="wp27-submit-challenge">Submit Kaizen Challenge Receipt</button><a class="wp27-btn wp27-btn-cyan" href="/.well-known/kaizen-challenges.json">Inspect Challenges JSON</a><a class="wp27-btn wp27-btn-cyan" href="/.well-known/tandapoc-epochs.json">Inspect Epochs SMT JSON</a></div></section>
 
-    <section id="epoch-launch-explorer" class="wp27-section">
-        <h2>Epoch Launch Explorer</h2>
+    <section id="epoch-launch-explorer" class="wp27-band">
+        <h3>Epoch &amp; Launch-Gate Explorer</h3>
         <div class="wp27-controls">
             <div class="wp27-ctl">
                 <span>Epoch (1 to 104)</span>
@@ -1403,28 +1405,26 @@ v3.3 [40,35,25] base vs v5.4 [60,15,25] Active-PoC effective attribution.
     </section>
     
 
-    <section id="attack-tanda-live" class="wp27-section">
-        <h2>Attack Tanda Live</h2>
+    <section id="attack-tanda-live" class="wp27-band">
+        <span class="wp27-kicker">Stress Lab</span>
+        <h2 id="h-atl" data-i18n="atl_heading">Attack $TANDA Live Stress Lab</h2>
         <div class="wp27-controls">
             <div class="wp27-ctl">
-                <span>Rij</span>
-                <output id="atl-rij-out" for="atl-rij">0.50</output>
-                <input class="wp27-range" type="range" id="atl-rij" min="0" max="1" step="0.01" value="0.50">
+                <label for="atl-rij"><span>Rij</span><output id="atl-rij-out" for="atl-rij">0.50</output></label>
+                <input class="wp27-range" type="range" id="atl-rij" min="0" max="0.99" step="0.01" value="0.50">
             </div>
             <div class="wp27-ctl">
-                <span>Mutation</span>
-                <output id="atl-mutation-out" for="atl-mutation">NONE</output>
+                <label for="atl-mutation"><span>Mutation</span><output id="atl-mutation-out" for="atl-mutation">NONE</output></label>
                 <select id="atl-mutation" class="wp27-select">
                     <option value="NONE" selected>NONE</option>
-                    <option value="LOW">LOW</option>
-                    <option value="MED">MED</option>
-                    <option value="HIGH">HIGH</option>
+                    <option value="M1_OWNER_TRANSFER">M1_OWNER_TRANSFER</option>
+                    <option value="M2_SIGNER_ROTATION">M2_SIGNER_ROTATION</option>
+                    <option value="M3_DOMAIN_MUTATION">M3_DOMAIN_MUTATION</option>
                 </select>
             </div>
             <div class="wp27-ctl">
-                <span>CTSLP Slices</span>
-                <output id="atl-ctslp-out" for="atl-ctslp">10 slices ($1500)</output>
-                <input class="wp27-range" type="range" id="atl-ctslp" min="1" max="100" value="10">
+                <label for="atl-ctslp"><span>CTSLP Slices</span><output id="atl-ctslp-out" for="atl-ctslp">10 slices ($1500)</output></label>
+                <input class="wp27-range" type="range" id="atl-ctslp" min="1" max="60" value="10">
             </div>
         </div>
         <div class="wp27-well"><pre id="atl-output" class="wp27-code-box" style="margin:0"></pre></div>
@@ -1459,13 +1459,13 @@ if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener
 setPreset(resolveHashPreset()||'T1');
 }
 function initEpochLaunchExplorer(){var e=document.getElementById('elp-epoch'),c=document.getElementById('elp-calls'),b=document.getElementById('elp-band'),k=document.getElementById('elp-splits'),na=document.getElementById('elp-active'),w=document.getElementById('elp-wld'),o=document.getElementById('elp-output');
-if(!o)return;function u(){var t=Number(e?e.value:52),calls=Number(c?c.value:780),band=b?b.value:'B3',sp=Number(k?k.value:8),activeN=Number(na?na.value:5000),spotWld=Number(w?w.value:1.50);var rem=(32340000*Math.pow(2,-t/208)).toFixed(0);var viable=calls>=780?'NET_NODE_VIABLE':(calls>=741?'GROSS_741_VIABLE':'BELOW_741_BREAKEVEN');var sybEv=(-0.002*sp).toFixed(4);var gN=(activeN/(activeN+5000)).toFixed(6);var pEff=Math.max(0.01,Math.min(1.50,spotWld)).toFixed(4);o.textContent='Epoch '+t+'/104 | Vault '+rem+' TANDA | Pools 60/15/25 | Band '+band+' (eta=1.00, dPoT/dBal=0) | x402 '+calls+'/d ('+viable+') | Sybil k='+sp+' EV='+sybEv+' USD (<0) | N_t='+activeN+' g(N)='+gN+' | WLD spot=$'+spotWld.toFixed(2)+' P_eff=$'+pEff+' | Phase-1 ACTIVE ($0), TRAIN-2 PAUSED (G1..G5)'}[e,c,b,k,na,w].forEach(function(x){if(x){x.addEventListener('input',u);x.addEventListener('change',u)}});u()}      var elpEpochOut=document.getElementById('elp-epoch-out');if(elpEpochOut)elpEpochOut.textContent=t+' / 104';
-      var elpCallsOut=document.getElementById('elp-calls-out');if(elpCallsOut)elpCallsOut.textContent=calls+' / day';
-      var elpBandOut=document.getElementById('elp-band-out');if(elpBandOut)elpBandOut.textContent=band+' (eta=1.00)';
-      var elpSpotsOut=document.getElementById('elp-splits-out');if(elpSpotsOut)elpSpotsOut.textContent='k = '+sp;
-      var elpActiveOut=document.getElementById('elp-active-out');if(elpActiveOut)elpActiveOut.textContent=activeN.toLocaleString();
-      var elpWldOut=document.getElementById('elp-wld-out');if(elpWldOut)elpWldOut.textContent='$'+spotWld.toFixed(2);
-
+if(!o)return;function u(){var t=Number(e?e.value:52),calls=Number(c?c.value:780),band=b?b.value:'B3',sp=Number(k?k.value:8),activeN=Number(na?na.value:5000),spotWld=Number(w?w.value:1.50);var rem=(32340000*Math.pow(2,-t/208)).toFixed(0);var viable=calls>=780?'NET_NODE_VIABLE':(calls>=741?'GROSS_741_VIABLE':'BELOW_741_BREAKEVEN');var sybEv=(-0.002*sp).toFixed(4);var gN=(activeN/(activeN+5000)).toFixed(6);var pEff=Math.max(0.01,Math.min(1.50,spotWld)).toFixed(4);o.textContent='Epoch '+t+'/104 | Vault '+rem+' TANDA | Pools 60/15/25 | Band '+band+' (eta=1.00, dPoT/dBal=0) | x402 '+calls+'/d ('+viable+') | Sybil k='+sp+' EV='+sybEv+' USD (<0) | N_t='+activeN+' g(N)='+gN+' | WLD spot=$'+spotWld.toFixed(2)+' P_eff=$'+pEff+' | Phase-1 ACTIVE ($0), TRAIN-2 PAUSED (G1..G5)';
+var elpEpochOut=document.getElementById('elp-epoch-out');if(elpEpochOut)elpEpochOut.textContent=t+' / 104';
+var elpCallsOut=document.getElementById('elp-calls-out');if(elpCallsOut)elpCallsOut.textContent=calls+' / day';
+var elpBandOut=document.getElementById('elp-band-out');if(elpBandOut)elpBandOut.textContent=band+' (eta=1.00)';
+var elpSpotsOut=document.getElementById('elp-splits-out');if(elpSpotsOut)elpSpotsOut.textContent='k = '+sp;
+var elpActiveOut=document.getElementById('elp-active-out');if(elpActiveOut)elpActiveOut.textContent=activeN.toLocaleString();
+var elpWldOut=document.getElementById('elp-wld-out');if(elpWldOut)elpWldOut.textContent='$'+spotWld.toFixed(2)}[e,c,b,k,na,w].forEach(function(x){if(x){x.addEventListener('input',u);x.addEventListener('change',u)}});u()}
 var I18N={
 "wp_kicker": {
   "en": "Brought to you by FluxNimbusAi · 2027 Go-To-Market Cornerstone Edition",

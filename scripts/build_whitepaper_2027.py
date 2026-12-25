@@ -1079,8 +1079,8 @@ def build_v53_appendix_section(epochs_doc: dict) -> str:
 
 def build_epoch_launch_explorer_section():
     return """
-    <section id="epoch-launch-explorer" class="wp27-section">
-        <h2>Epoch Launch Explorer</h2>
+    <section id="epoch-launch-explorer" class="wp27-band">
+        <h3>Epoch &amp; Launch-Gate Explorer</h3>
         <div class="wp27-controls">
             <div class="wp27-ctl">
                 <span>Epoch (1 to 104)</span>
@@ -1125,28 +1125,26 @@ def build_epoch_launch_explorer_section():
 
 def build_attack_tanda_live_section():
     return """
-    <section id="attack-tanda-live" class="wp27-section">
-        <h2>Attack Tanda Live</h2>
+    <section id="attack-tanda-live" class="wp27-band">
+        <span class="wp27-kicker">Stress Lab</span>
+        <h2 id="h-atl" data-i18n="atl_heading">Attack $TANDA Live Stress Lab</h2>
         <div class="wp27-controls">
             <div class="wp27-ctl">
-                <span>Rij</span>
-                <output id="atl-rij-out" for="atl-rij">0.50</output>
-                <input class="wp27-range" type="range" id="atl-rij" min="0" max="1" step="0.01" value="0.50">
+                <label for="atl-rij"><span>Rij</span><output id="atl-rij-out" for="atl-rij">0.50</output></label>
+                <input class="wp27-range" type="range" id="atl-rij" min="0" max="0.99" step="0.01" value="0.50">
             </div>
             <div class="wp27-ctl">
-                <span>Mutation</span>
-                <output id="atl-mutation-out" for="atl-mutation">NONE</output>
+                <label for="atl-mutation"><span>Mutation</span><output id="atl-mutation-out" for="atl-mutation">NONE</output></label>
                 <select id="atl-mutation" class="wp27-select">
                     <option value="NONE" selected>NONE</option>
-                    <option value="LOW">LOW</option>
-                    <option value="MED">MED</option>
-                    <option value="HIGH">HIGH</option>
+                    <option value="M1_OWNER_TRANSFER">M1_OWNER_TRANSFER</option>
+                    <option value="M2_SIGNER_ROTATION">M2_SIGNER_ROTATION</option>
+                    <option value="M3_DOMAIN_MUTATION">M3_DOMAIN_MUTATION</option>
                 </select>
             </div>
             <div class="wp27-ctl">
-                <span>CTSLP Slices</span>
-                <output id="atl-ctslp-out" for="atl-ctslp">10 slices ($1500)</output>
-                <input class="wp27-range" type="range" id="atl-ctslp" min="1" max="100" value="10">
+                <label for="atl-ctslp"><span>CTSLP Slices</span><output id="atl-ctslp-out" for="atl-ctslp">10 slices ($1500)</output></label>
+                <input class="wp27-range" type="range" id="atl-ctslp" min="1" max="60" value="10">
             </div>
         </div>
         <div class="wp27-well"><pre id="atl-output" class="wp27-code-box" style="margin:0"></pre></div>

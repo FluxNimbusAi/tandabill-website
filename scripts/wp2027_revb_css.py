@@ -49,11 +49,13 @@ def revb_extra_css() -> str:
 }
 
 .wp35-lens-note {
+  display: block;
   font-size: 0.875rem;
   color: #94A3B8;
   padding: 8px 12px;
   background: rgba(15, 20, 31, 0.6);
   border-left: 3px solid var(--wp35-accent-blue);
+  border-radius: 8px;
   margin: 12px 0;
 }
 
@@ -143,7 +145,7 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
 
 /* SVG screen-media fills (inline attributes win on screen; print overrides below) */
 .wp35-svg-bg { fill: #0B101B; }
-.wp35-svg-box { fill: #131A28; stroke: #38BDF8; stroke-width: 1.75; }
+.wp35-svg-box { fill: #162236; stroke: #38BDF8; stroke-width: 1.75; }
 .wp35-svg-ink { fill: #F1F5F9; }
 .wp35-svg-muted { fill: #94A3B8; }
 
