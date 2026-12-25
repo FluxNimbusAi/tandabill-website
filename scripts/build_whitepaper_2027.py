@@ -140,14 +140,16 @@ def build_standalone_verifier(raw_vectors_text: str, raw_epochs_text: str) -> st
 def wp27_extra_css() -> str:
     return (
         ".wp35-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0 auto;max-width:100%}"
-        "@media(min-width:1024px){.wp35-shell{grid-template-columns:280px minmax(0,760px);gap:48px;max-width:1120px}}"
+        "@media(min-width:1024px){.wp35-shell{align-items:start;grid-template-columns:280px minmax(0,760px);gap:48px;max-width:1120px}}"
         ".wp35-sidebar{display:none}"
-        "@media(min-width:1024px){.wp35-sidebar{display:block;position:sticky;top:80px;max-height:85dvh;overflow-y:auto}}"
-        ".wp35-mobile-bar{position:sticky;top:0;z-index:40;background:#131A28;min-height:48px;display:flex;align-items:center;padding:.5rem}"
+        "@media(min-width:1024px){.wp35-sidebar{align-self:start;display:block;max-height:85dvh;overflow-y:auto;width:280px}}"
+        ".wp35-mobile-bar{position:sticky;top:0;z-index:40;background:#131A28;height:48px;display:flex;align-items:center;padding:0 .5rem;box-sizing:border-box;flex-wrap:wrap}"
         "@media(min-width:1024px){.wp35-mobile-bar{display:none}}"
-        ".wp35-progress-track{width:100%;height:4px;background:#0F141F;border-radius:2px;overflow:hidden}"
+        ".wp35-progress-track{position:absolute;top:0;left:0;right:0;height:3px;background:#0F141F;border-radius:2px;overflow:hidden}"
         ".wp35-progress-fill{height:100%;background:#38BDF8;width:0%;transition:width .3s ease}"
-        ".wp35-mobile-toc summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:.5rem;cursor:pointer;font-size:var(--fs-tiny);font-weight:700;color:#38BDF8}"
+        ".wp35-mobile-toc{width:100%;margin:0}"
+        ".wp35-mobile-toc:not([open]){height:48px;overflow:hidden}"
+        ".wp35-mobile-toc summary{height:48px;min-height:48px;padding:0 .5rem;margin:0;box-sizing:border-box;line-height:1.2;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:var(--fs-tiny);font-weight:700;color:#38BDF8}"
         ".wp35-toc-list a{display:block;min-height:44px;padding:.5rem .75rem;color:#CBD5E1;text-decoration:none;border-left:3px solid transparent}"
         "@media(min-width:1024px){.wp35-toc-list a{min-height:48px}}"
         ".wp35-toc-list a[aria-current=\"true\"]{color:#38BDF8;border-left-color:#38BDF8}"
@@ -1129,7 +1131,7 @@ def build_two_phase_tanda_launch_section():
         '<div class="wp27-well">'
         '<div class="wp27-label">Gate G1 External Auditor Pack & x402 Quickstart</div>'
         '<p><strong>Gate G1 & OCC 12 C.F.R. Part 15:</strong> <a href="https://github.com/FluxNimbusAi/tanda/blob/main/docs/AUDIT_DOSSIER_V34.md">docs/AUDIT_DOSSIER_V34.md</a> and <code>scripts/run_g1_audit_suite.py</code> provide the external auditor pack for independent SMT audit with 0 Critical/High findings.</p>'
-        '<p><strong>A2A & HTTP x402 Developer Quickstart:</strong> @tandabill/trust-guard delivers sub-80ms pre-settlement checks via 12 zero-key MCP tools, KznEnvelopeV1, verifier_mcp_url https://fluxnimbusai.com/mcp, ERR_COUNTERPARTY_UNVERIFIED 2-minute ReadyHeartbeatV1 ping, dryRun:true pre-KV check, and <code>/.well-known/tanda-launch-gates.json</code>.</p>'
+        '<p><strong>A2A & HTTP x402 Developer Quickstart:</strong> @tandabill/trust-guard delivers sub-80ms pre-settlement checks via 12 zero-key MCP tools, KznEnvelopeV1, verifier_mcp_url https://fluxnimbusai.com/mcp, ERR_COUNTERPARTY_UNVERIFIED 2-minute ReadyHeartbeatV1 ping, dryRun:true pre-KV check, and <code>/.well-known/tanda-launch-gates.json</code>. Commercial settlement supports 3-rail x402 (eip155:8453 Base USDC 0x833589fCD6eDb6eDb6eDb6eDb6eDb6eDb6e, eip155:480 World Chain USDC, eip155:480 World Chain WLD) with CTSLP_300S_SESSION_LEASE (300s, d(PoT)/d(Spend)==0) and dead_mans_switch (poller_sla_threshold_sec: 900).</p>'
         '<p><strong>Browser SMT Verifier:</strong> 97-byte RFC-6962 path-compressed verifier live on <a href="/support/#smt-verifier">/support/#smt-verifier</a> for client-side proof validation.</p>'
         '</div>'
         '<div class="wp27-well">'
