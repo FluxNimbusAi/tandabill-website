@@ -28,7 +28,8 @@
   "files": {
     ".well-known/tandapoc-epochs.json": {
       "bytes": 13716,
-      "sha256": "fc0410d3a1ebc398c6dab173edb937ff3ebc31ef5919ef95d809937d2968c192"
+      "sha256": "d0fca5548b962e7049be49f372216dc002bf06d466042500fe8fe6bcdf06e9f6",
+      "size": 15579
     },
     "llms-full.txt": {
       "bytes": 131495,
@@ -48,7 +49,8 @@
     },
     "whitepaper/verify_whitepaper_theorems.py": {
       "bytes": 150136,
-      "sha256": "dbfde9be59c34c1de7ee1d1d83c2aea222f48ccde1ef4ba8a6a513ec8e95bcd6"
+      "sha256": "68881ec155c52b40e2a63a6ff77011ef597fdd4283ceab8b7f67f48105530fdf",
+      "size": 151998
     },
     "whitepaper/wp_golden_vectors.json": {
       "bytes": 30606,
