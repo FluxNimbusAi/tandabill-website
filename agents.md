@@ -40,5 +40,11 @@ Full verifiable matrix & JSON-LD: `https://tandabill.world/proofs/` and `https:/
 - **Trust Console (`/trust`):** https://tandabill.world/trust/
 - **Escrow Proofs (`/proofs`):** https://tandabill.world/proofs/
 - **Protected QR Invite Hub (`/invite`):** https://tandabill.world/invite/
-- **$TANDA WhitePaper v3.5 (`/whitepaper`):** https://tandabill.world/whitepaper/
+- **$TANDA Whitepaper v3.6 (`/whitepaper`, 17 Theorems, 50/50 Proofs):** https://tandabill.world/whitepaper/
 - **TandaHBS Part 2 (Unified WhitePaper):** https://tandabill.world/whitepaper/#part-2-tandahbs-proof-of-trust
+
+## 6. Trust Guard SDK Install Fallback (`@tandabill/trust-guard`)
+Public npmjs.org publishing is staged at [HUMAN_GATE]. Until then, install from source:
+```bash
+git clone https://github.com/FluxNimbusAi/tanda.git && npm pack ./tanda/packages/trust-guard && npm install ./tandabill-trust-guard-0.1.0.tgz
+```

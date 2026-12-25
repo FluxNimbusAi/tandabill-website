@@ -193,7 +193,7 @@
     {
       "id": "tandahbs_plan_standing_and_river_utility",
       "name": "Plan TandaHBS Standing and Community River Utility",
-      "description": "Map 33M fixed-cap $TANDA TandaNomics v3.5 rules (40% Kaizen, 35% Diverse Escrow, 25% TandaSave, 0% Founder via FounderExcluded(), TRAIN-2 PAUSED_NO_GO) and $0.00 checkout separation.",
+      "description": "Map 33M fixed-cap $TANDA TandaNomics v3.6 rules (40% Kaizen, 35% Diverse Escrow, 25% TandaSave, 0% Founder via FounderExcluded(), TRAIN-2 PAUSED_NO_GO) and $0.00 checkout separation.",
       "tags": [
         "poc",
         "tanda-river",

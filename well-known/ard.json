@@ -72,7 +72,7 @@
     },
     {
       "identifier": "urn:air:tandabill.world:docs:whitepaper",
-      "displayName": "$TANDA WhitePaper v3.5 and Four-Era Consensus Thesis",
+      "displayName": "$TANDA Whitepaper v3.6 and Four-Era Consensus Thesis",
       "type": "text/html",
       "url": "https://tandabill.world/whitepaper/",
       "description": "Canonical specification uniting the Four-Era Consensus Thesis (PoW to PoS to PoH to PoC) with TandaNomics v5.4.1 (40% Kaizen, 35% Diverse Escrow, 25% TandaSave, 0% Founder).",
