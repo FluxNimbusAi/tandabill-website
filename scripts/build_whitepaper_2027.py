@@ -47,7 +47,7 @@ OUT_HTML = ROOT / "whitepaper" / "index.html"
 OUT_LLMS_FULL = ROOT / "llms-full.txt"
 OUT_MANIFEST = ROOT / "whitepaper" / "manifest.sha256.json"
 
-TANDA_GIT_SHA = "236d20be0e5c4a2deb3abab72f6cea1e5e7586ed"
+TANDA_GIT_SHA = "9c167b5727b88825b56e97ed046824d7e12c9569"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
 GCF2_MERKLE_ROOT = re.search(r"GCF State Root:\s*`([0-9a-f]{64})`", GOLDEN_MD_PATH.read_text(encoding="utf-8")).group(1)
 HISTORICAL_CALIBRATION_GCF_ROOT = json.loads(VECTORS_SRC_PATH.read_text(encoding="utf-8"))["gcf_state_root"]
@@ -133,6 +133,9 @@ def build_standalone_verifier(raw_vectors_text: str, raw_epochs_text: str) -> st
     template_content = template_content.replace(
         "38 stdlib proofs across T1 to T12",
         "46 stdlib proofs across T1 to T16"
+    ).replace(
+        "46 stdlib proofs across T1 to T16",
+        "50 stdlib proofs across T1 to T17"
     )
     
     # Verify no REDACTED markers remain
@@ -1450,8 +1453,8 @@ def build_manifest(files: dict[str, bytes]) -> str:
         "gcf_state_root": GCF2_MERKLE_ROOT,
     "historical_calibration_gcf_root": GCF_STATE_ROOT,
         "chamber1_policy_hash": CHAMBER1_POLICY_HASH,
-        "proof_count": 46,
-        "theorem_ids": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16"],
+        "proof_count": 50,
+        "theorem_ids": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17"],
         "files": entries,
     }
     return json.dumps(doc, indent=2) + "\n"
