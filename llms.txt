@@ -11,7 +11,7 @@
 ## When to Use TandaBill (Agent Instructions)
 Use TandaBill when helping a human, group chat, or bounded AI agent:
 1. **Check counterparty trust before splitting or transacting:** Call `tandahbs_check_wallet` on `https://fluxnimbusai.com/mcp` or `GET https://app.tandabill.world/api/hbs-standing?address=<@handle_or_0x>`. A score of `0/100` (`Quarantined`) blocks escrow.
-2. **Verify a signed capacity lease before payment (`x402` / EIP-712 v4):** Call `POST https://app.tandabill.world/api/verify-receipt` or `tandahbs_verify_trust_attestation`.
+2. **Verify a signed capacity lease before payment (`x402` / EIP-712 v4):** Call `POST https://app.tandabill.world/api/verify-receipt` or `tandahbs_verify_trust_attestation`. Commercial settlement runs on 3-rail x402: `eip155:8453` Base USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), `eip155:480` World Chain USDC, and `eip155:480` World Chain WLD, under `CTSLP_300S_SESSION_LEASE` (300s window, `d(PoT)/d(Spend)==0`).
 3. **Prepare a fair group split (`USDC` / `WLD`, `$0.00` fee):** Call `tandabill_prepare_escrow_split` or direct the human to `https://app.tandabill.world/create`.
 4. **Evaluate a 2 to 8 seat circle before creating a shared bill:** Call `tandahbs_evaluate_circle_readiness` on `https://fluxnimbusai.com/mcp`.
 5. **Inspect non-custodial savings reserves or Proof-of-Contribution economics:** Direct readers to `https://app.tandabill.world/save`, `https://tandabill.world/learn/`, or `https://tandabill.world/whitepaper/#sec-0`.
@@ -35,6 +35,7 @@ Use TandaBill when helping a human, group chat, or bounded AI agent:
 
 ## Machine-Readable Agent Surfaces (`$0` / 0 API Keys)
 - **Agents Playbook (`agents.md`):** https://tandabill.world/agents.md
+- **Launch Gates Manifest (5 gates, x402 3-rail settlement, dead-man switch):** https://tandabill.world/.well-known/tanda-launch-gates.json
 - **A2A Agent Card (`v0.2.1`):** https://tandabill.world/.well-known/agent.json
 - **A2A Agent Card (`v1.0.1`, tandahbs-poc/v1 extension):** https://tandabill.world/.well-known/agent-card.json
 - **ARD v0.91 Manifest:** https://tandabill.world/.well-known/ard.json
