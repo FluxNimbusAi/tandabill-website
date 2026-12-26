@@ -1745,12 +1745,20 @@ The seam between these chambers is enforced by strict Key Isolation (Chamber 2) 
       "vault_address": "0x7777777777777777777777777777777777777777",
       "market_value_usd": 0,
       "pii_bytes": 0,
-      "epoch_root": "0x1c287ddf3a30ec9839ce56d20fdc5b6de795db6e75e81ab44f9638a069e0b5cc",
+      "epoch_root": "0x75ae3de7cd893c60e5f653f7fe14f0173b6939cdc2992801c5b2c97eab4580f0",
       "genesis_zero_pin_burn": "0_claimable",
       "internal_dogfood_count": 4,
       "synthetic_sample_count": 0,
       "verified_community_leaves_count": 0,
       "leaves": [
+        {
+          "claim_commitment": "0x329ea89156c50e80b9aa2fe78a6be24e23cabc177664ab84f74b02ee3500688a",
+          "leaf_hash": "0xfff3bb8d68e47279076c40854013f5a1785ee700a47fe20fc01e93317d1c055a",
+          "market_value_usd": 0,
+          "pii_bytes": 0,
+          "leaf_origin": "internal_swarm_dogfood",
+          "flags": 2
+        },
         {
           "claim_commitment": "0x36650f8f5a67f86baa0edc92eaa420030a362eaffcd3ecb18442784d82b35ef9",
           "leaf_hash": "0x7954180c3c89ed7f1b7b84f0d8c47c08d594661f7384e0331dbebb617f58543a",
@@ -1770,14 +1778,6 @@ The seam between these chambers is enforced by strict Key Isolation (Chamber 2) 
         {
           "claim_commitment": "0xcdf06d56d17802572ca2bc06096da7a4108cc2d7935e5fecd3a031ba399643f7",
           "leaf_hash": "0x4debc41a3969e7918d6095b6da435ffee9a2d11a919a3348e0e528c43a700198",
-          "market_value_usd": 0,
-          "pii_bytes": 0,
-          "leaf_origin": "internal_swarm_dogfood",
-          "flags": 2
-        },
-        {
-          "claim_commitment": "0xf3c6c64270d449aff687bf6160b60e25f320e27585e1e41fe8b73b3e0b35d6c6",
-          "leaf_hash": "0x75bc4c1c3a4f2b119426a2ef4f66e27b8d1e6caf68b87ae2c49311e4f61f2909",
           "market_value_usd": 0,
           "pii_bytes": 0,
           "leaf_origin": "internal_swarm_dogfood",
@@ -1786,16 +1786,38 @@ The seam between these chambers is enforced by strict Key Isolation (Chamber 2) 
       ],
       "proofs": [
         {
-          "leaf_hash": "0x7954180c3c89ed7f1b7b84f0d8c47c08d594661f7384e0331dbebb617f58543a",
-          "claim_commitment": "0x36650f8f5a67f86baa0edc92eaa420030a362eaffcd3ecb18442784d82b35ef9",
+          "leaf_hash": "0xfff3bb8d68e47279076c40854013f5a1785ee700a47fe20fc01e93317d1c055a",
+          "claim_commitment": "0x329ea89156c50e80b9aa2fe78a6be24e23cabc177664ab84f74b02ee3500688a",
           "non_empty_bitmap": [
+            {
+              "level": 250,
+              "hash": "0x08c949871b95eb1bf07f3382b3dd8df565ea056b07be3127adce16d1488a928f"
+            },
             {
               "level": 254,
               "hash": "0x04d0025df735fea55eaaf0296fd82617451893b7e8acf6b82be60428d785b528"
             },
             {
               "level": 255,
-              "hash": "0xd9598fd784432678a6ec0163224b799eaabfbadd033ccca9a3379c5acfc38efb"
+              "hash": "0x90f59f2435893f45f33938fc01a35f11049bfee81528b759d554b15b8606d1d8"
+            }
+          ]
+        },
+        {
+          "leaf_hash": "0x7954180c3c89ed7f1b7b84f0d8c47c08d594661f7384e0331dbebb617f58543a",
+          "claim_commitment": "0x36650f8f5a67f86baa0edc92eaa420030a362eaffcd3ecb18442784d82b35ef9",
+          "non_empty_bitmap": [
+            {
+              "level": 250,
+              "hash": "0x5aa0afe06548bbcf5525b1618f51145fda03b4ba7889f0ea5c8afd519dd65ed3"
+            },
+            {
+              "level": 254,
+              "hash": "0x04d0025df735fea55eaaf0296fd82617451893b7e8acf6b82be60428d785b528"
+            },
+            {
+              "level": 255,
+              "hash": "0x90f59f2435893f45f33938fc01a35f11049bfee81528b759d554b15b8606d1d8"
             }
           ]
         },
@@ -1805,11 +1827,11 @@ The seam between these chambers is enforced by strict Key Isolation (Chamber 2) 
           "non_empty_bitmap": [
             {
               "level": 254,
-              "hash": "0xb55ac7b84c5492ce5c739b948ec5e0c664176fcd443ef057fa5821623abbcfcf"
+              "hash": "0xa8c02e830ec1b87c0b113a86a9b777c1b408881c531fb4f8bf7574236e3a0ff6"
             },
             {
               "level": 255,
-              "hash": "0xd9598fd784432678a6ec0163224b799eaabfbadd033ccca9a3379c5acfc38efb"
+              "hash": "0x90f59f2435893f45f33938fc01a35f11049bfee81528b759d554b15b8606d1d8"
             }
           ]
         },
@@ -1818,26 +1840,8 @@ The seam between these chambers is enforced by strict Key Isolation (Chamber 2) 
           "claim_commitment": "0xcdf06d56d17802572ca2bc06096da7a4108cc2d7935e5fecd3a031ba399643f7",
           "non_empty_bitmap": [
             {
-              "level": 253,
-              "hash": "0x2d7892d14c7d6b6205a5358957c6106bdf516584e55dde899954c86a47cd58ab"
-            },
-            {
               "level": 255,
-              "hash": "0xad8070123793bdc15aca8a70f5f30241d859e35bbb42f0d2045d0f8cde2f8032"
-            }
-          ]
-        },
-        {
-          "leaf_hash": "0x75bc4c1c3a4f2b119426a2ef4f66e27b8d1e6caf68b87ae2c49311e4f61f2909",
-          "claim_commitment": "0xf3c6c64270d449aff687bf6160b60e25f320e27585e1e41fe8b73b3e0b35d6c6",
-          "non_empty_bitmap": [
-            {
-              "level": 253,
-              "hash": "0x019e3624bd4b803bf2e3dd33d4ca157cbbb2b3af2bb1ac325edd34db4bbe1859"
-            },
-            {
-              "level": 255,
-              "hash": "0xad8070123793bdc15aca8a70f5f30241d859e35bbb42f0d2045d0f8cde2f8032"
+              "hash": "0xfa6c5016328669d58a5306a49424450e5d6aeb9084c469faaf2543aa2c217212"
             }
           ]
         }
@@ -1846,7 +1850,7 @@ The seam between these chambers is enforced by strict Key Isolation (Chamber 2) 
         "depth": 256,
         "leaf_tag": "RFC6962-LEAF-00",
         "node_tag": "RFC6962-NODE-01",
-        "epoch_root": "0x1c287ddf3a30ec9839ce56d20fdc5b6de795db6e75e81ab44f9638a069e0b5cc"
+        "epoch_root": "0x75ae3de7cd893c60e5f653f7fe14f0173b6939cdc2992801c5b2c97eab4580f0"
       },
       "verified_community_count": 0
     }
