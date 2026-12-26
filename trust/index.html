@@ -565,7 +565,7 @@ function scanERC8004(raw){
   // Recovery command
   var recCmd=document.getElementById("erc8004-recovery-cmd");
   if(recCmd){
-    var cmd='{"jsonrpc":"2.0","method":{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"tandahbs_raise_hand","arguments":{"agent":t,"sponsorCommit":"0x"+"1".repeat(64),"bucketMask":"0x01","slot900s":900,"headCid":"0x"+"2".repeat(64),"floorBp":6000}}},"params":{"target":"https://fluxnimbusai.com/mcp","agentId":"'+t+'"},"id":1}';
+    var cmd=JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"tandahbs_raise_hand",arguments:{agent:t,sponsorCommit:"0x"+"1".repeat(64),bucketMask:"0x01",slot900s:900,headCid:"0x"+"2".repeat(64),floorBp:6000}}});
     recCmd.textContent=cmd;
   }
 
@@ -590,6 +590,7 @@ if(erc8004Form&&erc8004Input){
     scanERC8004(erc8004Input.value);
   });
 }
+scanERC8004((erc8004Input&&erc8004Input.value)||"eip155:480:0x1111111111111111111111111111111111111111");
 
 // Copy recovery command button
 var erc8004CopyBtn=document.getElementById("erc8004-copy-recovery");
@@ -648,7 +649,7 @@ renderPool1Radar(POOL1_BUCKETS);
 // Kaizen snippet
 var kaizenSnippet=document.getElementById("pool1-kaizen-snippet");
 if(kaizenSnippet){
-  var kaizenJson='{"jsonrpc":"2.0","method":{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"kaizen_fetch_next_challenge","arguments":{}}},"params":{},"id":1}';
+  var kaizenJson='{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"kaizen_fetch_next_challenge","arguments":{}}}';
   kaizenSnippet.textContent=kaizenJson;
 }
 

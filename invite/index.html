@@ -199,14 +199,6 @@ function computeGuestSplit(totalMicroUSDC, seats) {
 }
 
 function updateGuestSplitPreview() {
-    if (totalMicroUSDC === null) return;
-    
-    // BigInt formatting for per-seat display
-    const wholeDollars = totalMicroUSDC / 1000000n;
-    const remainder = totalMicroUSDC % 1000000n;
-    const cents = (remainder * 100n) / 1000000n;
-    const perSeatFormatted = "$" + wholeDollars.toString() + "." + cents.toString().padStart(2, "0") + " USDC";
-    document.getElementById("gl-per-seat").textContent = perSeatFormatted;
   var totalInput = document.getElementById('gl-total-usd');
   var seatsInput = document.getElementById('gl-seats');
   
@@ -221,10 +213,17 @@ function updateGuestSplitPreview() {
     }
     
     var totalMicroUSDC = parseUSDToMicroUSDC(totalStr);
+    if (totalMicroUSDC === null) return;
+    
     var result = computeGuestSplit(totalMicroUSDC, BigInt(seats));
     
-    // Update display
-    document.getElementById('gl-per-seat').textContent = result.baseShare.toString();
+    // Format per-seat share as USD
+    var wholeDollars = result.baseShare / 1000000n;
+    var remainder = result.baseShare % 1000000n;
+    var cents = (remainder * 100n) / 1000000n;
+    var perSeatFormatted = "$" + wholeDollars.toString() + "." + cents.toString().padStart(2, "0") + " USDC";
+    
+    document.getElementById('gl-per-seat').textContent = perSeatFormatted;
     document.getElementById('gl-remainder').textContent = result.extraSeats.toString();
     document.getElementById('gl-sum-check').textContent = result.sumCheck ? '✓ exact' : '✗ drift';
     
@@ -286,6 +285,18 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   
   // Initial calculation
+  // Prefill from URL params
+  const params = new URLSearchParams(window.location.search);
+  
+  if (params.has('total')) {
+    const totalInput = document.getElementById('gl-total-usd');
+    if (totalInput) totalInput.value = params.get('total');
+  }
+  
+  if (params.has('seats')) {
+    const seatsInput = document.getElementById('gl-seats');
+    if (seatsInput) seatsInput.value = params.get('seats');
+  }
   updateGuestSplitPreview();
   
   // Start countdown timer (update every second)
@@ -293,34 +304,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 })();
-document.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    
-    if (params.has('total')) {
-        const totalInput = document.getElementById('gl-total-usd');
-        if (totalInput) totalInput.value = params.get('total');
-    }
-    
-    if (params.has('seats')) {
-        const seatsInput = document.getElementById('gl-seats');
-        if (seatsInput) seatsInput.value = params.get('seats');
-    }
-});
 </script>
-<script type="module" src="/assets/eip6963_guest_portal.js">
-document.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    
-    if (params.has('total')) {
-        const totalInput = document.getElementById('gl-total-usd');
-        if (totalInput) totalInput.value = params.get('total');
-    }
-    
-    if (params.has('seats')) {
-        const seatsInput = document.getElementById('gl-seats');
-        if (seatsInput) seatsInput.value = params.get('seats');
-    }
-});
-</script>
+<script type="module" src="/assets/eip6963_guest_portal.js"></script>
 </body>
 </html>
