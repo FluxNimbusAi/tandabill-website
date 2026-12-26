@@ -2,6 +2,9 @@
 
 # Explicit binary and text overrides for known file types
 *.json text eol=lf
+whitepaper/*.json text eol=lf
+.well-known/*.json text eol=lf
+well-known/*.json text eol=lf
 *.py text eol=lf
 *.md text eol=lf
 *.html text eol=lf
@@ -11,3 +14,6 @@
 *.yml text eol=lf
 *.mjs text eol=lf
 *.css text eol=lf
+*.webmanifest text eol=lf
+*.svg text eol=lf
+*.csv text eol=lf
