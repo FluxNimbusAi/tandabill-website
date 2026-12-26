@@ -46,5 +46,5 @@ Full verifiable matrix & JSON-LD: `https://tandabill.world/proofs/` and `https:/
 ## 6. Trust Guard SDK Install Fallback (`@tandabill/trust-guard`)
 Public npmjs.org publishing is staged at [HUMAN_GATE]. Until then, install from source:
 ```bash
-git clone https://github.com/FluxNimbusAi/tanda.git && npm pack ./tanda/packages/trust-guard && npm install ./tandabill-trust-guard-0.1.0.tgz
+npm install https://github.com/FluxNimbusAi/tanda/releases/download/trust-guard-v3.6.0/tandabill-trust-guard-3.6.0.tgz && npx trust-guard selftest
 ```
