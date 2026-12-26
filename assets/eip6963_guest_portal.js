@@ -11,7 +11,7 @@ export const PERMIT2_APPROVE_SELECTOR = "0x87517c45";
 export const MAX_PERMIT2_TTL_SEC = 300;
 export const FUND_FROM_SELECTOR = "0x35308cc2";
 export const EXPIRES_AT_SELECTOR = "0x8622a689";
-export const REFUND_EXPIRED_SELECTOR = "0x590e1ae3";
+export const REFUND_EXPIRED_SELECTOR = "0xfd0661c4";
 export const VERIFY_RECEIPT_ENDPOINT = "https://fluxnimbusai.com/api/verify-receipt";
 export const WORLDCHAIN_480_RPC = "https://worldchain-mainnet.g.alchemy.com/public";
 export const MCP_ENDPOINT = "https://fluxnimbusai.com/mcp";
@@ -342,8 +342,7 @@ async function mountTrustBinder() {
       params: {
         name: "tandahbs_raise_hand",
         arguments: {
-          action: "ready_heartbeat_v1",
-          sponsorAddrLc: activeMandateState.sponsorAddrLc,
+          signerAddress: activeMandateState.sponsorAddrLc,
           agent: agentInput,
           sponsorCommit: activeMandateState.sponsorCommitment,
           bucketMask: "0x01",
