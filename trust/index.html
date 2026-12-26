@@ -208,14 +208,15 @@ footer.sig a{color:var(--v3-zima)}
   </div>
   <pre class="code-well" id="hbs-md-snippet">[![TandaHBS Standing](https://app.tandabill.world/api/badge/vitalik.eth)](https://app.tandabill.world/trust/vitalik.eth)</pre>
   <pre class="code-well" id="hbs-html-snippet">&lt;a href="https://app.tandabill.world/trust/vitalik.eth"&gt;&lt;img src="https://app.tandabill.world/api/badge/vitalik.eth" width="380" height="88" alt="TandaHBS Standing" /&gt;&lt;/a&gt;</pre>
-  <pre class="code-well" id="hbs-sdk-snippet" data-testid="companion-trust-guard-snippet">import { checkStanding } from "@tandabill/trust-guard";
+  <pre class="code-well" id="hbs-sdk-snippet" data-testid="companion-trust-guard-snippet">// Install: npm install https://github.com/FluxNimbusAi/tanda/releases/download/trust-guard-v3.6.0/tandabill-trust-guard-3.6.0.tgz && npx trust-guard selftest
+import { checkStanding } from "@tandabill/trust-guard";
 
 const result = await checkStanding({
   subject: "vitalik.eth",
   chainId: 480,
 });
 // result.band ("B1" to "B5"), result.headlineScore, result.verifiedFloor</pre>
-  <div class="meta" id="hbs-copy-status" aria-live="polite" style="margin-top:8px">Tip: autonomous agents can also verify EIP-712 TrustAttestationV2 (v4) receipts via <code>POST https://app.tandabill.world/api/verify-receipt</code>, request 6-chain commercial x402 quotes (<code>GET https://fluxnimbusai.com/api/verify-receipt?mode=x402_quote&amp;tier=SUB_LEASE&amp;chain_tier=3</code>) covering native Circle USDC on eip155:480, 8453, 1, 137, 42161, 10 (usdcToTorch0 == 0) plus World Chain 480 WLD (x402Version: 2, CTSLP_300S_SESSION_LEASE), or install <code>@tandabill/trust-guard</code>.</div>
+  <div class="meta" id="hbs-copy-status" aria-live="polite" style="margin-top:8px">Tip: autonomous agents can also verify EIP-712 TrustAttestationV2 (v4) receipts via <code>POST https://app.tandabill.world/api/verify-receipt</code>, request 6-chain commercial x402 quotes (<code>GET https://fluxnimbusai.com/api/verify-receipt?mode=x402_quote&amp;tier=SUB_LEASE&amp;chain_tier=3</code>) covering native Circle USDC on eip155:480, 8453, 1, 137, 42161, 10 (usdcToTorch0 == 0) plus World Chain 480 WLD (x402Version: 2, CTSLP_300S_SESSION_LEASE), or install <code>@tandabill/trust-guard</code> from the pinned GitHub Release v3.6.0 tarball: <code>https://github.com/FluxNimbusAi/tanda/releases/download/trust-guard-v3.6.0/tandabill-trust-guard-3.6.0.tgz</code>.</div>
 </section>
 
 <span class="overline">Conformal Fair Escrow Comfort Ladder · B1 to B5</span>
