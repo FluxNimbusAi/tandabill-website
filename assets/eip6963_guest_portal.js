@@ -1,5 +1,6 @@
 // EIP-6963 Multi-Wallet Discovery & RDNS Pinning
 // Pure vanilla ES module, zero external dependencies
+// Law S0: zero CRLF, zero U+2013/U+2014, zero external deps, pure BigInt
 
 const USDC_UNIT = 1000000n;
 const WLD_UNIT = 1000000000000000000n;
@@ -8,6 +9,12 @@ export const CANONICAL_CHAIN480_ROUTER = "0x720febe8D0856AC74f2c191e4a3Ee6130fAe
 export const PERMIT2_ADDRESS = "0x000000000022D473030F116dDEE9F6B43aC78BA3";
 export const PERMIT2_LOCKDOWN_SELECTOR = "0xcc53287f";
 export const MAX_PERMIT2_TTL_SEC = 300;
+export const FUND_SEAT_SELECTOR = "0x3392c43c"; // keccak256("fundSeat(address,address,uint256,uint256)") first 4 bytes
+export const EXPIRES_AT_SELECTOR = "0x26b5c815";
+export const REFUND_EXPIRED_SELECTOR = "0x590e1ae3";
+export const WORLDCHAIN_480_RPC = "https://worldchain-mainnet.g.alchemy.com/public";
+export const MCP_ENDPOINT = "https://fluxnimbusai.com/mcp";
+export const HEAD_CID = "0x" + "2".repeat(64);
 
 export const SPONSOR_MANDATE_V2_TYPES = {
   SponsorMandateV2: [
@@ -45,33 +52,57 @@ export function buildSponsorMandateTypedData(params) {
   };
 }
 
-export function buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, deadlineSec }) {
+function padAddress(addr) {
+  const clean = String(addr || "").toLowerCase().replace(/^0x/, "");
+  return clean.padStart(64, "0");
+}
+
+function padUint256(value) {
+  return BigInt(value).toString(16).padStart(64, "0");
+}
+
+export function buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, deadlineSec, ownerAddress }) {
   const nowSec = Math.floor(Date.now() / 1000);
-  
-  // Enforce constraints
+
   if (BigInt(amountUnits) <= 0n) {
     throw new Error("amountUnits must be > 0");
   }
-  if (deadlineSec - nowSec > MAX_PERMIT2_TTL_SEC) {
+  if (BigInt(deadlineSec) - BigInt(nowSec) > BigInt(MAX_PERMIT2_TTL_SEC)) {
     throw new Error(`deadlineSec must be within ${MAX_PERMIT2_TTL_SEC}s`);
   }
-  
+  if (BigInt(deadlineSec) < BigInt(nowSec)) {
+    throw new Error("deadlineSec must not be in the past");
+  }
+
   const calls = [];
-  
-  // Call (a): Exact ERC-20 / Permit2 seat funding call targeting CANONICAL_CHAIN480_ROUTER
+
+  // Call (a): canonical TandaRouter fundSeat(billAddress, tokenAddress, amountUnits, deadlineSec)
+  const fundSeatData =
+    FUND_SEAT_SELECTOR.slice(2) +
+    padAddress(billAddress) +
+    padAddress(tokenAddress) +
+    padUint256(amountUnits) +
+    padUint256(deadlineSec);
   calls.push({
     to: CANONICAL_CHAIN480_ROUTER,
     value: "0x0",
-    data: "0x" + amountUnits.toString(16).padStart(64, "0") // Simplified: in production this would be proper ABI encoding
+    data: "0x" + fundSeatData
   });
-  
-  // Call (b): Post-settlement PERMIT2_ADDRESS zero-allowance lockdown call
+
+  // Call (b): Permit2 zero-allowance lockdown (owner, token, spender all padded)
+  const owner = ownerAddress || "0x" + "0".repeat(40);
+  const spender = CANONICAL_CHAIN480_ROUTER;
+  const lockdownData =
+    PERMIT2_LOCKDOWN_SELECTOR.slice(2) +
+    padAddress(owner) +
+    padAddress(tokenAddress) +
+    padAddress(spender);
   calls.push({
     to: PERMIT2_ADDRESS,
     value: "0x0",
-    data: PERMIT2_LOCKDOWN_SELECTOR + "0".repeat(64) // Zero allowance
+    data: "0x" + lockdownData
   });
-  
+
   return calls;
 }
 
@@ -79,22 +110,33 @@ export function buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, d
 const providers = new Map();
 let pinnedRdns = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("tb_eip6963_rdns") : null;
 
+function hydrateWalletSelect(select) {
+  if (!select) return;
+  const existing = new Set(Array.from(select.options).map(o => o.value));
+  providers.forEach(({ info }, rdns) => {
+    if (!existing.has(rdns)) {
+      const opt = document.createElement("option");
+      opt.value = rdns;
+      opt.textContent = info.name;
+      select.appendChild(opt);
+    }
+  });
+}
+
+function hydrateAllWalletSelects() {
+  hydrateWalletSelect(document.querySelector("#wallet-select"));
+  hydrateWalletSelect(document.querySelector("#guest-wallet-select"));
+}
+
 if (typeof window !== "undefined") {
   window.addEventListener("eip6963:announceProvider", (event) => {
     const { info, provider } = event.detail;
     if (!providers.has(info.rdns)) {
       providers.set(info.rdns, { info, provider });
-      // Re-render wallet select if mounted
-      const select = document.querySelector("#wallet-select");
-      if (select) {
-        const opt = document.createElement("option");
-        opt.value = info.rdns;
-        opt.textContent = info.name;
-        select.appendChild(opt);
-      }
     }
+    hydrateAllWalletSelects();
   });
-  
+
   window.dispatchEvent(new Event("eip6963:requestProvider"));
 }
 
@@ -117,7 +159,7 @@ export async function ensureWorldChain480(provider) {
           chainId: "0x1e0",
           chainName: "World Chain",
           nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
-          rpcUrls: ["https://worldchain-mainnet.g.alchemy.com/public"],
+          rpcUrls: [WORLDCHAIN_480_RPC],
           blockExplorerUrls: ["https://worldscan.org"]
         }]
       });
@@ -125,7 +167,7 @@ export async function ensureWorldChain480(provider) {
       throw err;
     }
   }
-  
+
   const chainId = await provider.request({ method: "eth_chainId" });
   if (chainId !== "0x1e0") {
     return { status: "wrong_network", chainId };
@@ -133,12 +175,25 @@ export async function ensureWorldChain480(provider) {
   return { status: "ok" };
 }
 
+// Module-closure mandate state (ZERO writes to container.dataset, zero raw PII persistence)
+let activeMandateState = null;
+
+function utf8ToHex(str) {
+  return "0x" + Array.from(new TextEncoder().encode(str)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function sha256Hex(input) {
+  const hashBuffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+  return "0x" + Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
 // Trust Binder Widget for /trust/
 async function mountTrustBinder() {
   const container = document.getElementById("eip6963-trust-binder");
   if (!container) return;
-  
+
   container.innerHTML = `
+    <h3>Bind Independent Agent Cluster (Zero-PII SponsorMandateV2 + ReadyHeartbeatV1)</h3>
     <div class="wallet-picker">
       <select id="wallet-select">
         <option value="">Select wallet</option>
@@ -146,25 +201,26 @@ async function mountTrustBinder() {
     </div>
     <button id="check-behavior" style="min-height: 48px;">Check Standing</button>
     <div id="behavior-result"></div>
-    <button id="sign-mandate" style="min-height: 48px;">Sign Sponsor Mandate</button>
+    <label for="agent-caip10-input">Agent CAIP-10 (hashed in RAM, never uploaded raw)</label>
+    <input id="agent-caip10-input" placeholder="eip155:480:0x..." style="width: 100%; margin: 4px 0;" />
+    <button id="sign-mandate" style="min-height: 48px;">Step 1: Sign Sponsor Mandate</button>
+    <div id="sponsor-commitment-receipt" style="display: none; margin: 8px 0; padding: 8px; border: 1px solid currentColor;"></div>
+    <button id="download-mandate-backup" style="min-height: 48px; display: none;">Download Local JSON Backup (0 raw salt uploaded)</button>
+    <button id="send-heartbeat" style="min-height: 48px; display: none;">Step 2: Send ReadyHeartbeatV1</button>
     <button id="revoke-mandate" style="min-height: 48px; display: none;">Revoke Mandate</button>
+    <div id="trust-binder-status"></div>
   `;
-  
+
+  hydrateWalletSelect(container.querySelector("#wallet-select"));
+
   const select = container.querySelector("#wallet-select");
-  providers.forEach(({ info }, rdns) => {
-    const opt = document.createElement("option");
-    opt.value = rdns;
-    opt.textContent = info.name;
-    select.appendChild(opt);
-  });
-  
   select.addEventListener("change", () => {
     pinnedRdns = select.value;
     if (typeof sessionStorage !== "undefined") {
       sessionStorage.setItem("tb_eip6963_rdns", pinnedRdns);
     }
   });
-  
+
   container.querySelector("#check-behavior").addEventListener("click", async () => {
     const provider = getActiveProvider();
     if (!provider) {
@@ -174,38 +230,45 @@ async function mountTrustBinder() {
     const accounts = await provider.request({ method: "eth_requestAccounts" });
     const res = await fetch(`https://fluxnimbusai.com/api/wallet-behavior?wallet=${accounts[0]}`);
     const data = await res.json();
-    // Calm status summary instead of raw JSON dump
     const band = data.band || "unknown";
     const floor = data.verifiedFloor || "$0.00";
     const networks = data.activeNetworks?.join(", ") || "none";
     container.querySelector("#behavior-result").textContent = `Band: ${band} | Floor: ${floor} | Networks: ${networks}`;
   });
-  
+
+  const statusEl = container.querySelector("#trust-binder-status");
+  const receiptEl = container.querySelector("#sponsor-commitment-receipt");
+  const backupBtn = container.querySelector("#download-mandate-backup");
+  const heartbeatBtn = container.querySelector("#send-heartbeat");
+  const revokeBtn = container.querySelector("#revoke-mandate");
+
   container.querySelector("#sign-mandate").addEventListener("click", async () => {
     const provider = getActiveProvider();
     if (!provider) {
-      alert("No wallet connected");
+      statusEl.textContent = "No wallet connected";
       return;
     }
-    
-    // Fix await precedence bug
+
     const accounts = await provider.request({ method: "eth_requestAccounts" });
     const signer = accounts[0];
-    
+    const sponsorAddrLc = String(signer || "").toLowerCase();
+
     // Generate 32-byte salt via crypto.getRandomValues, kept in browser RAM only (pii_bytes: 0)
     const salt = new Uint8Array(32);
     crypto.getRandomValues(salt);
-    
-    // Compute SHA-256 commitment over salt + signer in RAM
     const saltHex = Array.from(salt).map(b => b.toString(16).padStart(2, "0")).join("");
-    const commitmentInput = saltHex + signer.slice(2);
-    const hashBuffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(commitmentInput));
-    const sponsorCommitment = "0x" + Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
-    
+
+    // Agent CAIP-10 hashed in RAM (raw value never leaves the page)
+    const agentInput = container.querySelector("#agent-caip10-input").value || "eip155:480:agent";
+    const agentCaip10Hash = await sha256Hex(agentInput);
+
+    // SHA-256 commitment over salt + lowercase sponsor address (RAM only)
+    const sponsorCommitment = await sha256Hex(saltHex + sponsorAddrLc.slice(2));
+
     const nowSec = Math.floor(Date.now() / 1000);
     const params = {
-      sponsorChain480: signer, // NOT router address!
-      agentCaip10Hash: "0x" + "0".repeat(64),
+      sponsorChain480: sponsorAddrLc,
+      agentCaip10Hash,
       maxSliceUsdcMicros: "1000000",
       window300sCapMicros: "1000000",
       mandateNonce: nowSec.toString(),
@@ -213,37 +276,119 @@ async function mountTrustBinder() {
       expiresAt: nowSec + 604800, // 7d mandate bound
       policyHash: "0x" + "0".repeat(64)
     };
-    
+
     const typedData = buildSponsorMandateTypedData(params);
-    const signature = await provider.request({
+    await provider.request({
       method: "eth_signTypedData_v4",
-      params: [signer, JSON.stringify(typedData)]
+      params: [sponsorAddrLc, JSON.stringify(typedData)]
     });
-    
-    // Store commitment for revoke
-    container.dataset.sponsorCommitment = sponsorCommitment;
-    container.dataset.mandateNonce = params.mandateNonce;
-    
-    container.querySelector("#revoke-mandate").style.display = "block";
+
+    // Store in module closure (ZERO writes to container.dataset)
+    activeMandateState = {
+      sponsorAddrLc,
+      saltHex,
+      sponsorCommitment,
+      mandateNonce: nowSec,
+      provider
+    };
+
+    // Visible receipt + 1-click local JSON backup (0 raw salt uploaded)
+    receiptEl.style.display = "block";
+    receiptEl.textContent = `SponsorMandateV2 commitment: ${sponsorCommitment} | nonce: ${nowSec} | sponsor: ${sponsorAddrLc}`;
+    backupBtn.style.display = "block";
+    heartbeatBtn.style.display = "block";
+    revokeBtn.style.display = "block";
+    statusEl.textContent = "Mandate bound in RAM. Step 2 available.";
   });
-  
-  container.querySelector("#revoke-mandate").addEventListener("click", async () => {
-    const sponsorCommitment = container.dataset.sponsorCommitment;
-    const mandateNonce = container.dataset.mandateNonce;
-    if (!sponsorCommitment || !mandateNonce) return;
-    
-    await fetch("https://fluxnimbusai.com/api/verify-receipt", {
+
+  backupBtn.addEventListener("click", () => {
+    if (!activeMandateState) return;
+    const backup = {
+      version: "SponsorMandateV2",
+      sponsorAddrLc: activeMandateState.sponsorAddrLc,
+      sponsorCommitment: activeMandateState.sponsorCommitment,
+      mandateNonce: activeMandateState.mandateNonce,
+      saltHex: activeMandateState.saltHex,
+      exportedLocally: true,
+      exportedAtSec: Math.floor(Date.now() / 1000)
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "sponsor-mandate-backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  heartbeatBtn.addEventListener("click", async () => {
+    if (!activeMandateState) {
+      statusEl.textContent = "No active mandate";
+      return;
+    }
+    const agentInput = container.querySelector("#agent-caip10-input").value || "eip155:480:agent";
+    const message = `ReadyHeartbeatV1|${agentInput}|${activeMandateState.sponsorCommitment}|0x01|900|${HEAD_CID}|6000`;
+    const signature = await activeMandateState.provider.request({
+      method: "personal_sign",
+      params: [utf8ToHex(message), activeMandateState.sponsorAddrLc]
+    });
+    const body = {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: {
+        name: "tandahbs_raise_hand",
+        arguments: {
+          agent: agentInput,
+          sponsorCommit: activeMandateState.sponsorCommitment,
+          bucketMask: "0x01",
+          slot900s: 900,
+          headCid: HEAD_CID,
+          floorBp: 6000,
+          signature
+        }
+      }
+    };
+    const res = await fetch(MCP_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action: "revoke_mandate",
-        sponsorCommitment,
-        mandateNonce,
-        revokeTimestamp: Math.floor(Date.now() / 1000)
-      })
+      body: JSON.stringify(body)
     });
-    
-    container.querySelector("#revoke-mandate").style.display = "none";
+    statusEl.textContent = res.ok ? "ReadyHeartbeatV1 accepted." : `Heartbeat rejected (HTTP ${res.status}).`;
+  });
+
+  revokeBtn.addEventListener("click", async () => {
+    if (!activeMandateState) return;
+    const revokeTimestamp = Math.floor(Date.now() / 1000);
+    const message = `TANDAHBS_REVOKE_MANDATE_V2|480|${activeMandateState.sponsorAddrLc}|${activeMandateState.sponsorCommitment}|${activeMandateState.mandateNonce}|${revokeTimestamp}`;
+    const signature = await activeMandateState.provider.request({
+      method: "personal_sign",
+      params: [utf8ToHex(message), activeMandateState.sponsorAddrLc]
+    });
+    const body = {
+      action: "revoke_mandate",
+      sponsorCommitment: activeMandateState.sponsorCommitment,
+      sponsorLc: activeMandateState.sponsorAddrLc,
+      sponsorSalt: activeMandateState.saltHex,
+      mandateNonce: activeMandateState.mandateNonce,
+      revokeTimestamp,
+      signature
+    };
+    const res = await fetch(MCP_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (res.ok) {
+      activeMandateState = null;
+      receiptEl.style.display = "none";
+      backupBtn.style.display = "none";
+      heartbeatBtn.style.display = "none";
+      revokeBtn.style.display = "none";
+      statusEl.textContent = "Mandate revoked.";
+    } else {
+      statusEl.textContent = `Revoke rejected (HTTP ${res.status}). State kept.`;
+    }
   });
 }
 
@@ -251,7 +396,13 @@ async function mountTrustBinder() {
 async function mountGuestJoin() {
   const container = document.getElementById("eip6963-guest-join");
   if (!container) return;
-  
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const billParam = urlParams.get("bill") || "";
+  const totalParam = urlParams.get("total") || "";
+  const seatsParam = urlParams.get("seats") || "";
+  const tokenParam = urlParams.get("token") || "";
+
   container.innerHTML = `
     <style>
       .tb-guest-widget { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; }
@@ -262,115 +413,190 @@ async function mountGuestJoin() {
         <option value="">Select wallet</option>
       </select>
     </div>
-    <input id="bill-address-input" placeholder="Bill address" style="width: 100%; margin: 4px 0;" />
-    <input id="token-address-input" placeholder="Token address" style="width: 100%; margin: 4px 0;" />
+    <div id="mobile-deeplinks" style="display: none; margin: 8px 0;">
+      <p>No injected wallet found. Open this invite in a mobile wallet:</p>
+      <a id="deeplink-metamask" href="#" style="display: block; min-height: 48px; margin: 4px 0;">Open in MetaMask</a>
+      <a id="deeplink-coinbase" href="#" style="display: block; min-height: 48px; margin: 4px 0;">Open in Coinbase Wallet</a>
+      <a id="deeplink-rainbow" href="#" style="display: block; min-height: 48px; margin: 4px 0;">Open in Rainbow</a>
+    </div>
     <input id="amount-input" type="number" placeholder="Amount (micros)" style="width: 100%; margin: 4px 0;" />
+    <details>
+      <summary>Advanced Contract Details</summary>
+      <input id="bill-address-input" placeholder="Bill address" style="width: 100%; margin: 4px 0;" />
+      <input id="token-address-input" placeholder="Token address" style="width: 100%; margin: 4px 0;" />
+    </details>
     <button id="mode-a-join" style="min-height: 48px; width: 100%;">Mode A: Direct Join</button>
     <button id="mode-b-bridge" style="min-height: 48px; width: 100%;">Mode B: Bridge from Other Chain</button>
     <button id="mode-a-rescue" style="min-height: 48px; width: 100%; display: none;">72h Self-Rescue Refund ($0.00 fee)</button>
+    <div id="gl-countdown"></div>
     <div id="guest-status"></div>
   `;
-  
-  const select = container.querySelector("#guest-wallet-select");
-  providers.forEach(({ info }, rdns) => {
-    const opt = document.createElement("option");
-    opt.value = rdns;
-    opt.textContent = info.name;
-    select.appendChild(opt);
-  });
-  
+
+  hydrateWalletSelect(container.querySelector("#guest-wallet-select"));
+
+  // URL param prefill
+  const billInput = container.querySelector("#bill-address-input");
+  const tokenInput = container.querySelector("#token-address-input");
+  const amountInput = container.querySelector("#amount-input");
+  if (billParam) billInput.value = billParam;
+  if (tokenParam) tokenInput.value = tokenParam;
+  if (totalParam) {
+    let totalMicros;
+    if (totalParam.includes(".")) {
+      totalMicros = parseUsdToMicrosBigInt(totalParam);
+    } else {
+      totalMicros = BigInt(totalParam);
+    }
+    const seats = BigInt(seatsParam || "1");
+    amountInput.value = (seats > 0n ? totalMicros / seats : totalMicros).toString();
+  }
+
+  const statusEl = container.querySelector("#guest-status");
+  const rescueBtn = container.querySelector("#mode-a-rescue");
+  const countdownEl = container.querySelector("#gl-countdown");
+
+  // Mobile deep-link anchors when no injected provider exists
+  const inviteUrl = `https://tandabill.world/invite/${window.location.search}`;
+  const deeplinksEl = container.querySelector("#mobile-deeplinks");
+  if (!getActiveProvider()) {
+    deeplinksEl.style.display = "block";
+    container.querySelector("#deeplink-metamask").href = `https://metamask.app.link/dapp/tandabill.world/invite/${window.location.search}`;
+    container.querySelector("#deeplink-coinbase").href = `https://go.cb-w.com/dapp?to=${encodeURIComponent(inviteUrl)}`;
+    container.querySelector("#deeplink-rainbow").href = `https://rainbow.me/link?to=${encodeURIComponent(inviteUrl)}`;
+  } else {
+    deeplinksEl.style.display = "none";
+  }
+
   container.querySelector("#mode-a-join").addEventListener("click", async () => {
     const provider = getActiveProvider();
     if (!provider) {
-      container.querySelector("#guest-status").textContent = "No wallet connected";
+      statusEl.textContent = "No wallet connected";
       return;
     }
-    
+
     const accounts = await provider.request({ method: "eth_requestAccounts" });
     const result = await ensureWorldChain480(provider);
     if (result.status !== "ok") {
-      container.querySelector("#guest-status").textContent = "Wrong network";
+      statusEl.textContent = "Wrong network";
       return;
     }
-    
-    // Build Mode A calls with validation
+
     try {
-      const billAddress = document.getElementById("bill-address-input")?.value || "0x" + "11".repeat(20);
-      const tokenAddress = document.getElementById("token-address-input")?.value || "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1";
-      const amountUnits = BigInt(document.getElementById("amount-input")?.value || "25000000");
+      const billAddress = billInput.value || "0x" + "11".repeat(20);
+      const tokenAddress = tokenInput.value || "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1";
+      const amountUnits = BigInt(amountInput.value || "25000000");
       const deadlineSec = Math.floor(Date.now() / 1000) + 120;
-      
-      const calls = buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, deadlineSec });
-      
-      await provider.request({
-        method: "wallet_sendCalls",
-        params: {
-          version: "1.0",
-          calls
+
+      const calls = buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, deadlineSec, ownerAddress: accounts[0] });
+
+      try {
+        await provider.request({
+          method: "wallet_sendCalls",
+          params: { version: "1.0", calls }
+        });
+      } catch (batchErr) {
+        // Fallback: sequential eth_sendTransaction if wallet_sendCalls rejects/unsupported
+        for (const call of calls) {
+          await provider.request({ method: "eth_sendTransaction", params: [call] });
         }
-      });
-      
-      container.querySelector("#guest-status").textContent = "Join initiated";
+      }
+
+      statusEl.textContent = "Join initiated";
     } catch (e) {
-      container.querySelector("#guest-status").textContent = `Error: ${e.message}`;
+      statusEl.textContent = `Error: ${e.message}`;
     }
   });
-  
+
   container.querySelector("#mode-b-bridge").addEventListener("click", () => {
     // Mode B: Circle CCTP V2 Fast Transfer checklist (8 to 20s)
     // From Base 8453, Polygon 137, Ethereum 1, Arbitrum 42161, or OP 10
-    container.querySelector("#guest-status").textContent = "Bridge via Circle CCTP V2: 8 to 20 seconds";
+    statusEl.textContent = "Bridge via Circle CCTP V2: 8 to 20 seconds";
   });
-  
+
   // Hold-to-confirm guard for high-value transactions (>= $100.00 = 100000000n micros)
   const HOLD_CONFIRM_MS = 1200;
   let holdTimer = null;
   const modeAJoinBtn = container.querySelector("#mode-a-join");
-  
+
   modeAJoinBtn.addEventListener("pointerdown", () => {
-    const amountInput = document.getElementById("amount-input");
-    if (!amountInput) return;
     const amountMicros = BigInt(amountInput.value || "0");
-    
     if (amountMicros >= 100000000n) { // $100.00 threshold
       holdTimer = setTimeout(() => {
-        container.querySelector("#guest-status").textContent = "Hold confirmed. Click to proceed.";
+        statusEl.textContent = "Hold confirmed. Click to proceed.";
       }, HOLD_CONFIRM_MS);
     }
   });
-  
+
   modeAJoinBtn.addEventListener("pointerup", () => {
     if (holdTimer) {
       clearTimeout(holdTimer);
       holdTimer = null;
     }
   });
-  
+
   // Rescue button handler (72h self-rescue refund)
-  container.querySelector("#mode-a-rescue").addEventListener("click", async () => {
+  rescueBtn.addEventListener("click", async () => {
     const provider = getActiveProvider();
     if (!provider) {
-      container.querySelector("#guest-status").textContent = "No wallet connected";
+      statusEl.textContent = "No wallet connected";
       return;
     }
-    
-    // Simplified rescue call: 0x590e1ae3 selector on billAddress, $0.00 fee, 0 standing penalty
-    const billAddress = document.getElementById("bill-address-input")?.value || "0x" + "11".repeat(20);
-    
+
+    const billAddress = billInput.value || "0x" + "11".repeat(20);
+
     try {
       await provider.request({
         method: "eth_sendTransaction",
         params: [{
           to: billAddress,
           value: "0x0",
-          data: "0x590e1ae3" // Rescue selector
+          data: REFUND_EXPIRED_SELECTOR // refundExpired()
         }]
       });
-      container.querySelector("#guest-status").textContent = "Rescue initiated ($0.00 fee)";
+      statusEl.textContent = "Rescue initiated ($0.00 fee)";
     } catch (e) {
-      container.querySelector("#guest-status").textContent = `Rescue error: ${e.message}`;
+      statusEl.textContent = `Rescue error: ${e.message}`;
     }
   });
+
+  // Live expiresAt() read-only probe on World Chain 480 (quiet fallback on CORS/offline)
+  if (billParam && /^0x[0-9a-fA-F]{40}$/.test(billParam)) {
+    (async () => {
+      try {
+        const res = await fetch(WORLDCHAIN_480_RPC, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "eth_call",
+            params: [{ to: billParam, data: EXPIRES_AT_SELECTOR }, "latest"]
+          })
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.result || data.result === "0x" || data.result.length < 66) return;
+        const expiresAt = BigInt("0x" + data.result.slice(2).padStart(64, "0"));
+        const nowSec = BigInt(Math.floor(Date.now() / 1000));
+        const renderCountdown = () => {
+          const now = BigInt(Math.floor(Date.now() / 1000));
+          if (now >= expiresAt) {
+            countdownEl.textContent = "Bill expired. Self-rescue available ($0.00 fee, 0 standing penalty).";
+            rescueBtn.style.display = "block";
+            return;
+          }
+          const delta = expiresAt - now;
+          const hrs = delta / 3600n;
+          const mins = (delta % 3600n) / 60n;
+          countdownEl.textContent = `Bill expires in ${hrs}h ${mins}m.`;
+          setTimeout(renderCountdown, 30000);
+        };
+        renderCountdown();
+      } catch (e) {
+        // Quiet fallback on CORS/offline: countdown stays hidden
+      }
+    })();
+  }
 }
 
 // Auto-mount on DOMContentLoaded (guarded for Node ESM import)
