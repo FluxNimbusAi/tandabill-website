@@ -31,12 +31,12 @@
       "sha256": "e1fdd323c4bdb828bfbf799f5770225cd08daf8a7e940e785e749ff1e067eb2b"
     },
     "llms-full.txt": {
-      "bytes": 135967,
-      "sha256": "73330f0c010d8d3f9a063dcbc10321bbbc776e949ca3536d0f765197ec249d56"
+      "bytes": 138066,
+      "sha256": "12c6f687fceffde7015c0b988c72caea013e4d75f6d3ad89ca1345c18242dfc6"
     },
     "well-known/kaizen-challenges.json": {
-      "bytes": 15789,
-      "sha256": "cf5fad03bfa1221bdb7b9bc43ab99ce5cd20134ed04abfa9204af2627359ca0a"
+      "bytes": 17888,
+      "sha256": "a4f68f7b1a4c2dff1b5deb9b4f76dea28d7ee7da2356487cbcbf74d5166d4dfa"
     },
     "whitepaper/index.html": {
       "bytes": 404039,
