@@ -603,7 +603,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     try {
       var _sp = new URLSearchParams(location.search);
       var _cid = (_sp.get("challenge") || "").trim();
-      if (/^KZN-(?:WP27-\d{3}|START-00[1-5])$/.test(_cid)) {
+      if (/^KZN-(?:WP27-(?:00[1-9]|01[0-7])|START-00[1-5])$/.test(_cid)) {
         payload.challenge_id = _cid;
         var _titleEl = document.getElementById("f-title");
         if (_titleEl && !_titleEl.value) _titleEl.value = _cid;

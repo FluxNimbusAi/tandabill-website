@@ -7,11 +7,12 @@ const WLD_UNIT = 1000000000000000000n;
 
 export const CANONICAL_CHAIN480_ROUTER = "0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6";
 export const PERMIT2_ADDRESS = "0x000000000022D473030F116dDEE9F6B43aC78BA3";
-export const PERMIT2_LOCKDOWN_SELECTOR = "0xcc53287f";
+export const PERMIT2_APPROVE_SELECTOR = "0x87517c45";
 export const MAX_PERMIT2_TTL_SEC = 300;
-export const FUND_SEAT_SELECTOR = "0x3392c43c"; // keccak256("fundSeat(address,address,uint256,uint256)") first 4 bytes
-export const EXPIRES_AT_SELECTOR = "0x26b5c815";
+export const FUND_FROM_SELECTOR = "0x35308cc2";
+export const EXPIRES_AT_SELECTOR = "0x8622a689";
 export const REFUND_EXPIRED_SELECTOR = "0x590e1ae3";
+export const VERIFY_RECEIPT_ENDPOINT = "https://fluxnimbusai.com/api/verify-receipt";
 export const WORLDCHAIN_480_RPC = "https://worldchain-mainnet.g.alchemy.com/public";
 export const MCP_ENDPOINT = "https://fluxnimbusai.com/mcp";
 export const HEAD_CID = "0x" + "2".repeat(64);
@@ -62,45 +63,33 @@ function padUint256(value) {
 }
 
 export function buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, deadlineSec, ownerAddress }) {
-  const nowSec = Math.floor(Date.now() / 1000);
-
-  if (BigInt(amountUnits) <= 0n) {
-    throw new Error("amountUnits must be > 0");
-  }
-  if (BigInt(deadlineSec) - BigInt(nowSec) > BigInt(MAX_PERMIT2_TTL_SEC)) {
-    throw new Error(`deadlineSec must be within ${MAX_PERMIT2_TTL_SEC}s`);
-  }
-  if (BigInt(deadlineSec) < BigInt(nowSec)) {
-    throw new Error("deadlineSec must not be in the past");
-  }
+  const amt = BigInt(amountUnits);
+  const exp = BigInt(deadlineSec);
+  if (!(amt > 0n && amt < (1n << 160n) - 1n)) throw new Error("amt out of range");
+  const nowSec = BigInt(Math.floor(Date.now() / 1000));
+  if (!(nowSec <= exp && exp <= nowSec + BigInt(MAX_PERMIT2_TTL_SEC) && exp <= (1n << 48n) - 1n)) throw new Error("exp out of range");
 
   const calls = [];
 
-  // Call (a): canonical TandaRouter fundSeat(billAddress, tokenAddress, amountUnits, deadlineSec)
-  const fundSeatData =
-    FUND_SEAT_SELECTOR.slice(2) +
-    padAddress(billAddress) +
-    padAddress(tokenAddress) +
-    padUint256(amountUnits) +
-    padUint256(deadlineSec);
-  calls.push({
-    to: CANONICAL_CHAIN480_ROUTER,
-    value: "0x0",
-    data: "0x" + fundSeatData
-  });
-
-  // Call (b): Permit2 zero-allowance lockdown (owner, token, spender all padded)
-  const owner = ownerAddress || "0x" + "0".repeat(40);
-  const spender = CANONICAL_CHAIN480_ROUTER;
-  const lockdownData =
-    PERMIT2_LOCKDOWN_SELECTOR.slice(2) +
-    padAddress(owner) +
-    padAddress(tokenAddress) +
-    padAddress(spender);
+  // Leg 1: Permit2 approve to router (exact amount, expiring at exp)
   calls.push({
     to: PERMIT2_ADDRESS,
     value: "0x0",
-    data: "0x" + lockdownData
+    data: "0x" + PERMIT2_APPROVE_SELECTOR.slice(2) + padAddress(tokenAddress) + padAddress(CANONICAL_CHAIN480_ROUTER) + padUint256(amt) + padUint256(exp)
+  });
+
+  // Leg 2: fundFrom on router (pulls USDC from sponsor via Permit2 allowance)
+  calls.push({
+    to: CANONICAL_CHAIN480_ROUTER,
+    value: "0x0",
+    data: "0x" + FUND_FROM_SELECTOR.slice(2) + padAddress(billAddress) + padAddress(tokenAddress) + padUint256(amt)
+  });
+
+  // Leg 3: reset Permit2 allowance to zero (no residual approval)
+  calls.push({
+    to: PERMIT2_ADDRESS,
+    value: "0x0",
+    data: "0x" + PERMIT2_APPROVE_SELECTOR.slice(2) + padAddress(tokenAddress) + padAddress(CANONICAL_CHAIN480_ROUTER) + padUint256(0n) + padUint256(0n)
   });
 
   return calls;
@@ -187,6 +176,20 @@ async function sha256Hex(input) {
   return "0x" + Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+function hexToBytes(hex) {
+  const clean = hex.startsWith("0x") ? hex.slice(2) : hex;
+  const bytes = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < clean.length; i += 2) {
+    bytes[i / 2] = parseInt(clean.substring(i, i + 2), 16);
+  }
+  return bytes;
+}
+
+async function sha256BytesHex(bytes) {
+  const buf = await crypto.subtle.digest("SHA-256", bytes);
+  return "0x" + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
 // Trust Binder Widget for /trust/
 async function mountTrustBinder() {
   const container = document.getElementById("eip6963-trust-binder");
@@ -230,9 +233,9 @@ async function mountTrustBinder() {
     const accounts = await provider.request({ method: "eth_requestAccounts" });
     const res = await fetch(`https://fluxnimbusai.com/api/wallet-behavior?wallet=${accounts[0]}`);
     const data = await res.json();
-    const band = data.band || "unknown";
-    const floor = data.verifiedFloor || "$0.00";
-    const networks = data.activeNetworks?.join(", ") || "none";
+    const band = data.band?.id ?? data.preview_band ?? "B1";
+    const floor = typeof data.verified_floor_bp === "number" ? `${data.verified_floor_bp} bp` : (data.verifiedFloor || "$0.00");
+    const networks = Array.isArray(data.activeNetworks) ? data.activeNetworks.join(", ") : (typeof data.multichain_scan?.chains_active === "number" ? `${data.multichain_scan.chains_active}/6 active` : "none");
     container.querySelector("#behavior-result").textContent = `Band: ${band} | Floor: ${floor} | Networks: ${networks}`;
   });
 
@@ -263,7 +266,7 @@ async function mountTrustBinder() {
     const agentCaip10Hash = await sha256Hex(agentInput);
 
     // SHA-256 commitment over salt + lowercase sponsor address (RAM only)
-    const sponsorCommitment = await sha256Hex(saltHex + sponsorAddrLc.slice(2));
+    const sponsorCommitment = await sha256BytesHex(hexToBytes(saltHex + sponsorAddrLc.replace(/^0x/, "")));
 
     const nowSec = Math.floor(Date.now() / 1000);
     const params = {
@@ -339,6 +342,8 @@ async function mountTrustBinder() {
       params: {
         name: "tandahbs_raise_hand",
         arguments: {
+          action: "ready_heartbeat_v1",
+          sponsorAddrLc: activeMandateState.sponsorAddrLc,
           agent: agentInput,
           sponsorCommit: activeMandateState.sponsorCommitment,
           bucketMask: "0x01",
@@ -354,7 +359,13 @@ async function mountTrustBinder() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body)
     });
-    statusEl.textContent = res.ok ? "ReadyHeartbeatV1 accepted." : `Heartbeat rejected (HTTP ${res.status}).`;
+    const mcpJson = await res.json().catch(() => ({}));
+    if (res.ok && !mcpJson?.error && !mcpJson?.result?.isError && mcpJson?.result?.structuredContent?.eligible === true) {
+      statusEl.textContent = "ReadyHeartbeatV1 accepted (READY_OK).";
+    } else {
+      const code = mcpJson?.code || mcpJson?.error || mcpJson?.result?.code || "?";
+      statusEl.textContent = `HTTP ${res.status} (${code}).`;
+    }
   });
 
   revokeBtn.addEventListener("click", async () => {
@@ -374,11 +385,16 @@ async function mountTrustBinder() {
       revokeTimestamp,
       signature
     };
-    const res = await fetch(MCP_ENDPOINT, {
+    const res = await fetch(VERIFY_RECEIPT_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body)
     });
+    const rJson = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      statusEl.textContent = `Revoke status HTTP ${res.status} (${rJson.code || rJson.error || "held"}). State kept.`;
+      return;
+    }
     if (res.ok) {
       activeMandateState = null;
       receiptEl.style.display = "none";
@@ -427,7 +443,7 @@ async function mountGuestJoin() {
     </details>
     <button id="mode-a-join" style="min-height: 48px; width: 100%;">Mode A: Direct Join</button>
     <button id="mode-b-bridge" style="min-height: 48px; width: 100%;">Mode B: Bridge from Other Chain</button>
-    <button id="mode-a-rescue" style="min-height: 48px; width: 100%; display: none;">72h Self-Rescue Refund ($0.00 fee)</button>
+    <button id="mode-a-rescue" style="min-height: 48px; width: 100%;">72h Self-Rescue Refund ($0.00 fee)</button>
     <div id="gl-countdown"></div>
     <div id="guest-status"></div>
   `;
