@@ -1739,6 +1739,116 @@ The seam between these chambers is enforced by strict Key Isolation (Chamber 2) 
         }
       ],
       "verified_community_leaves_count": 0
+    },
+    "epoch1_dogfood_rollup": {
+      "epoch_id": 1,
+      "vault_address": "0x7777777777777777777777777777777777777777",
+      "market_value_usd": 0,
+      "pii_bytes": 0,
+      "epoch_root": "0x1c287ddf3a30ec9839ce56d20fdc5b6de795db6e75e81ab44f9638a069e0b5cc",
+      "genesis_zero_pin_burn": "0_claimable",
+      "internal_dogfood_count": 4,
+      "synthetic_sample_count": 0,
+      "verified_community_leaves_count": 0,
+      "leaves": [
+        {
+          "claim_commitment": "0x36650f8f5a67f86baa0edc92eaa420030a362eaffcd3ecb18442784d82b35ef9",
+          "leaf_hash": "0x7954180c3c89ed7f1b7b84f0d8c47c08d594661f7384e0331dbebb617f58543a",
+          "market_value_usd": 0,
+          "pii_bytes": 0,
+          "leaf_origin": "internal_swarm_dogfood",
+          "flags": 2
+        },
+        {
+          "claim_commitment": "0x6f75f385d04c243c0eb1231ff944f707fafa84d2d732c26f2d0a81a81bdb60c7",
+          "leaf_hash": "0x30199fde1282b75445f3142874fccbd82c21e669ce9ea81b25912e153e6fffd5",
+          "market_value_usd": 0,
+          "pii_bytes": 0,
+          "leaf_origin": "internal_swarm_dogfood",
+          "flags": 2
+        },
+        {
+          "claim_commitment": "0xcdf06d56d17802572ca2bc06096da7a4108cc2d7935e5fecd3a031ba399643f7",
+          "leaf_hash": "0x4debc41a3969e7918d6095b6da435ffee9a2d11a919a3348e0e528c43a700198",
+          "market_value_usd": 0,
+          "pii_bytes": 0,
+          "leaf_origin": "internal_swarm_dogfood",
+          "flags": 2
+        },
+        {
+          "claim_commitment": "0xf3c6c64270d449aff687bf6160b60e25f320e27585e1e41fe8b73b3e0b35d6c6",
+          "leaf_hash": "0x75bc4c1c3a4f2b119426a2ef4f66e27b8d1e6caf68b87ae2c49311e4f61f2909",
+          "market_value_usd": 0,
+          "pii_bytes": 0,
+          "leaf_origin": "internal_swarm_dogfood",
+          "flags": 2
+        }
+      ],
+      "proofs": [
+        {
+          "leaf_hash": "0x7954180c3c89ed7f1b7b84f0d8c47c08d594661f7384e0331dbebb617f58543a",
+          "claim_commitment": "0x36650f8f5a67f86baa0edc92eaa420030a362eaffcd3ecb18442784d82b35ef9",
+          "non_empty_bitmap": [
+            {
+              "level": 254,
+              "hash": "0x04d0025df735fea55eaaf0296fd82617451893b7e8acf6b82be60428d785b528"
+            },
+            {
+              "level": 255,
+              "hash": "0xd9598fd784432678a6ec0163224b799eaabfbadd033ccca9a3379c5acfc38efb"
+            }
+          ]
+        },
+        {
+          "leaf_hash": "0x30199fde1282b75445f3142874fccbd82c21e669ce9ea81b25912e153e6fffd5",
+          "claim_commitment": "0x6f75f385d04c243c0eb1231ff944f707fafa84d2d732c26f2d0a81a81bdb60c7",
+          "non_empty_bitmap": [
+            {
+              "level": 254,
+              "hash": "0xb55ac7b84c5492ce5c739b948ec5e0c664176fcd443ef057fa5821623abbcfcf"
+            },
+            {
+              "level": 255,
+              "hash": "0xd9598fd784432678a6ec0163224b799eaabfbadd033ccca9a3379c5acfc38efb"
+            }
+          ]
+        },
+        {
+          "leaf_hash": "0x4debc41a3969e7918d6095b6da435ffee9a2d11a919a3348e0e528c43a700198",
+          "claim_commitment": "0xcdf06d56d17802572ca2bc06096da7a4108cc2d7935e5fecd3a031ba399643f7",
+          "non_empty_bitmap": [
+            {
+              "level": 253,
+              "hash": "0x2d7892d14c7d6b6205a5358957c6106bdf516584e55dde899954c86a47cd58ab"
+            },
+            {
+              "level": 255,
+              "hash": "0xad8070123793bdc15aca8a70f5f30241d859e35bbb42f0d2045d0f8cde2f8032"
+            }
+          ]
+        },
+        {
+          "leaf_hash": "0x75bc4c1c3a4f2b119426a2ef4f66e27b8d1e6caf68b87ae2c49311e4f61f2909",
+          "claim_commitment": "0xf3c6c64270d449aff687bf6160b60e25f320e27585e1e41fe8b73b3e0b35d6c6",
+          "non_empty_bitmap": [
+            {
+              "level": 253,
+              "hash": "0x019e3624bd4b803bf2e3dd33d4ca157cbbb2b3af2bb1ac325edd34db4bbe1859"
+            },
+            {
+              "level": 255,
+              "hash": "0xad8070123793bdc15aca8a70f5f30241d859e35bbb42f0d2045d0f8cde2f8032"
+            }
+          ]
+        }
+      ],
+      "smt": {
+        "depth": 256,
+        "leaf_tag": "RFC6962-LEAF-00",
+        "node_tag": "RFC6962-NODE-01",
+        "epoch_root": "0x1c287ddf3a30ec9839ce56d20fdc5b6de795db6e75e81ab44f9638a069e0b5cc"
+      },
+      "verified_community_count": 0
     }
   },
   "zero_pinned_exclusions_v34": [
@@ -2029,7 +2139,7 @@ The seam between these chambers is enforced by strict Key Isolation (Chamber 2) 
           "floor_bp": 6800,
           "zero_tanda_pinned": true,
           "claimable_wei": "0",
-          "ready_heartbeat_digest": "0x0f9fe2b1c27fd5dc5e45e1271f7f377227136ddf9a2f6820ae4e2f04fef9dac0"
+          "ready_heartbeat_digest": "0x44c0bfc519e29b7c96c9676800dcd9e6d7fb2e34c3264666b08676df617ea017"
         }
       }
     }
