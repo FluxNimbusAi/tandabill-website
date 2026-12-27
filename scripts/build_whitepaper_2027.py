@@ -151,7 +151,7 @@ def wp27_extra_css() -> str:
         ".wp35-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0 auto;max-width:100%}"
         "@media(min-width:1024px){.wp35-shell{align-items:start;grid-template-columns:280px minmax(0,760px);gap:48px;max-width:1120px}}"
         ".wp35-sidebar{display:none}"
-        "@media(min-width:1024px){.wp35-sidebar{align-self:start;display:block;max-height:85dvh;overflow-y:auto;width:280px}}"
+        "@media(min-width:1024px){.wp35-sidebar{position:sticky;top:72px;align-self:start;display:block;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,0.22) transparent;width:280px}.wp35-sidebar::-webkit-scrollbar{width:6px}.wp35-sidebar::-webkit-scrollbar-track{background:transparent}.wp35-sidebar::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.22);border-radius:3px}}"
         ".wp35-mobile-bar{position:sticky;top:0;z-index:40;background:#131A28;height:48px;display:flex;align-items:center;padding:0 .5rem;box-sizing:border-box;flex-wrap:wrap}"
         "@media(min-width:1024px){.wp35-mobile-bar{display:none}}"
         ".wp35-progress-track{position:absolute;top:0;left:0;right:0;height:3px;background:#0F141F;border-radius:2px;overflow:hidden}"
@@ -1314,8 +1314,12 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         ("#part-2-private-calibration-boundary", "Private Calibration Boundary"),
         ("#two-chamber-ip-seam", "Two-Chamber IP &amp; Governance Boundary"),
         ("#part-3-tanda-proof-of-contribution", "Part III: $TANDA Proof of Contribution"),
-        ("#sec-5", "Sec 5"),
-        ("#sec-cornerstone", "Cornerstone Theorems"),
+        ("#sec-5", "3.1 Genesis Supply &amp; Conservation"),
+        ("#sec-6", "3.2 Effort-Fair 3-Pool Shapley PoC"),
+        ("#sec-7", "3.3 Burn Controllers &amp; Pull-Claims"),
+        ("#sec-10", "3.4 10-Channel Omnichannel Intake"),
+        ("#sec-3-4-sunset", "3.5 Two-Act Cryptographic Sunset"),
+        ("#sec-cornerstone", "3.6 Cornerstone Theorems (T1 to T17)"),
         ("#part-4-verifier-workbench", "Part IV: Verifier Workbench"),
         ("#reproducibility-band", "Reproducibility Band"),
         ("#participation-ramp", "Participation Ramp"),
