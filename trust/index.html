@@ -572,7 +572,7 @@ function scanERC8004(raw){
   }
 
   // Try to fetch live data from API (fallback cleanly on CORS/offline)
-  fetch("https://fluxnimbusai.com/api/wallet-behavior?subject="+encodeURIComponent(t))
+  fetch("https://fluxnimbusai.com/api/wallet-behavior?address="+encodeURIComponent(parsed.address))
     .then(function(r){return r.ok?r.json():null})
     .then(function(d){
       if(!d||typeof d!=="object")return;

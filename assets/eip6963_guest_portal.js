@@ -651,7 +651,24 @@ async function mountGuestJoin() {
       }
       const deadlineSec = Math.floor(Date.now() / 1000) + 240; // <= MAX_PERMIT2_TTL_SEC (300)
 
-      const calls = buildModeAGuestCalls({ billAddress, tokenAddress: tokenMeta.address, amountUnits, deadlineSec, ownerAddress: accounts[0] });
+      const baseCalls = buildModeAGuestCalls({ billAddress, tokenAddress: tokenMeta.address, amountUnits, deadlineSec, ownerAddress: accounts[0] });
+      const ownerPrecheck = accounts[0];
+      let needErc20Approve = false;
+      try {
+        const allowanceDataPrecheck = "0x" + ERC20_ALLOWANCE_SELECTOR.slice(2) + padAddress(ownerPrecheck) + padAddress(PERMIT2_ADDRESS);
+        const allowanceResPrecheck = await provider.request({
+          method: "eth_call",
+          params: [{ to: tokenMeta.address, data: allowanceDataPrecheck }, "latest"]
+        });
+        const allowanceVal = BigInt(allowanceResPrecheck && allowanceResPrecheck !== "0x" ? allowanceResPrecheck : "0x0");
+        needErc20Approve = allowanceVal < amountUnits;
+      } catch (e) {
+        // eth_call unsupported or failed: skip prepend, rely on sequential fallback
+      }
+      const calls = needErc20Approve ? [
+        { from: ownerPrecheck, to: tokenMeta.address, value: "0x0", data: "0x" + ERC20_APPROVE_SELECTOR.slice(2) + padAddress(PERMIT2_ADDRESS) + padUint256(amountUnits) },
+        ...baseCalls
+      ] : baseCalls;
 
       try {
         await provider.request({
@@ -673,17 +690,19 @@ async function mountGuestJoin() {
           const approveTx = await provider.request({ method: "eth_sendTransaction", params: [{ from: owner, to: tokenMeta.address, value: "0x0", data: approveData }] });
           await waitForTxReceipt(provider, approveTx);
         }
-        const fundTx = await provider.request({ method: "eth_sendTransaction", params: [calls[1]] });
+        const permit2ApproveTx = await provider.request({ method: "eth_sendTransaction", params: [baseCalls[0]] });
+        await waitForTxReceipt(provider, permit2ApproveTx);
+        const fundTx = await provider.request({ method: "eth_sendTransaction", params: [baseCalls[1]] });
         await waitForTxReceipt(provider, fundTx);
         try {
-          const resetTx = await provider.request({ method: "eth_sendTransaction", params: [calls[2]] });
+          const resetTx = await provider.request({ method: "eth_sendTransaction", params: [baseCalls[2]] });
           await waitForTxReceipt(provider, resetTx);
         } catch (resetErr) {
           // Leg 3 failure after successful funding: offer manual revoke (Leg 1 reset call)
           revokeBtn.style.display = "block";
           revokeBtn.onclick = async () => {
             try {
-              const tx = await provider.request({ method: "eth_sendTransaction", params: [calls[2]] });
+              const tx = await provider.request({ method: "eth_sendTransaction", params: [baseCalls[2]] });
               await waitForTxReceipt(provider, tx);
               revokeBtn.style.display = "none";
               statusEl.textContent = "Permit2 allowance revoked";
@@ -725,9 +744,10 @@ async function mountGuestJoin() {
     } catch (e) {
       return;
     }
-    if (isHighStakesAmount(amountUnits, tokenMeta)) {
+    if (isHighStakesAmount(amountUnits, tokenMeta) && !highStakesHoldConfirmed) {
       highStakesHoldConfirmed = false;
       holdTimer = setTimeout(() => {
+        holdTimer = null;
         highStakesHoldConfirmed = true;
         statusEl.textContent = "Hold confirmed. Click to proceed.";
       }, HOLD_CONFIRM_MS);
@@ -738,8 +758,8 @@ async function mountGuestJoin() {
     if (holdTimer) {
       clearTimeout(holdTimer);
       holdTimer = null;
+      highStakesHoldConfirmed = false;
     }
-    highStakesHoldConfirmed = false; // interrupted hold never counts
   });
 
   modeAJoinBtn.addEventListener("pointercancel", () => {
