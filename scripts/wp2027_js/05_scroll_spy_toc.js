@@ -149,23 +149,7 @@ function initScrollSpyToc() {
     const updateProgress = () => {
       const now = Date.now();
       
-      // Throttle updates per spec (120ms)
-      if (now - lastUpdateTime < PROGRESS_UPDATE_THROTTLE_MS) {
-        return;
-      }
-      lastUpdateTime = now;
-      
-      if (!progressFillElement) return;
-      
-      // Calculate scroll percentage
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      
-      // Update progress fill width
-      progressFillElement.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
-
-      // Deterministically compute active landmark for mobile badge
+      // Deterministically compute active landmark for mobile badge (before throttle)
       const landmarks = [
         ['part-1-executive-thesis', 'Part I'],
         ['part-2-tandahbs-proof-of-trust', 'Part II'],
@@ -175,6 +159,9 @@ function initScrollSpyToc() {
         ['part-3-works-cited', 'References']
       ];
       
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      
       const threshold = window.innerHeight * 0.32;
       let activeLandmark = null;
       
@@ -182,14 +169,25 @@ function initScrollSpyToc() {
         const el = document.getElementById(id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
+        
+        // Special checks for References and Appendix A at higher thresholds
+        if (id === 'sec-v53-appendix' && rect.top <= window.innerHeight * 0.55) {
+          activeLandmark = 'Appendix A';
+          break;
+        }
+        if (id === 'part-3-works-cited' && rect.top <= window.innerHeight * 0.65) {
+          activeLandmark = 'References';
+          break;
+        }
+        
         if (rect.top <= threshold && rect.bottom > 0) {
           activeLandmark = label;
           break;
         }
       }
       
-      // When within 80px of bottom, force References
-      if (docHeight - scrollTop < 80) {
+      // When within 120px of bottom, force References
+      if ((window.innerHeight + scrollTop) >= document.documentElement.scrollHeight - 120) {
         activeLandmark = 'References';
       }
       
@@ -197,6 +195,20 @@ function initScrollSpyToc() {
       if (badge && activeLandmark) {
         badge.textContent = activeLandmark;
       }
+      
+      // Throttle progress bar updates per spec (120ms)
+      if (now - lastUpdateTime < PROGRESS_UPDATE_THROTTLE_MS) {
+        return;
+      }
+      lastUpdateTime = now;
+      
+      if (!progressFillElement) return;
+      
+      // Calculate scroll percentage
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      
+      // Update progress fill width
+      progressFillElement.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
     };
     
     // Use passive listener for performance
