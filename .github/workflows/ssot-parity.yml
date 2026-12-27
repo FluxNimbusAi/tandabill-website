@@ -18,3 +18,11 @@ jobs:
         with: { python-version: "3.12" }
       - name: SSOT parity check (fail-closed)
         run: python scripts/ssot_check.py
+
+      - name: Verify canonical claims and zero-leak
+        run: python scripts/verify_canonical_claims_and_zeroleak.py
+
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Guest portal launch verifier (fail-closed)
+        run: node scripts/verify_guest_portal_launch.mjs

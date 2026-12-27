@@ -1,0 +1,123 @@
+// DML8 Part B launch verifier: pure Node stdlib, no deps, fail-closed.
+// Tests the 6 guest-portal invariants against assets/eip6963_guest_portal.js.
+import { readFileSync } from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import path from "node:path";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const jsPath = path.resolve(here, "..", "assets", "eip6963_guest_portal.js");
+const src = readFileSync(jsPath, "utf8");
+
+let failures = 0;
+function check(name, cond, detail) {
+  if (cond) {
+    console.log(`PASS ${name}`);
+  } else {
+    failures += 1;
+    console.log(`FAIL ${name}${detail ? ` :: ${detail}` : ""}`);
+  }
+}
+
+const mod = await import(pathToFileURL(jsPath).href);
+
+// --- Invariant 1: CHAIN480_TOKENS + resolveAllowedChain480Token ---
+check("1a USDC meta", mod.CHAIN480_TOKENS.USDC.decimals === 6 &&
+  mod.CHAIN480_TOKENS.USDC.address === "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1");
+check("1b WLD meta", mod.CHAIN480_TOKENS.WLD.decimals === 18 &&
+  mod.CHAIN480_TOKENS.WLD.address === "0x2cFc85d8E48F8EAB294be644d9E25C3030863003");
+check("1c resolve by symbol (case-insensitive)", mod.resolveAllowedChain480Token("usdc").address === "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1");
+check("1d resolve by address", mod.resolveAllowedChain480Token("0x2cfc85d8e48f8eab294be644d9e25c3030863003").symbol === "WLD");
+let threw = null;
+try { mod.resolveAllowedChain480Token("DAI"); } catch (e) { threw = e; }
+check("1e unknown token throws ERR_TOKEN_NOT_ALLOWED_CHAIN480", threw && threw.message === "ERR_TOKEN_NOT_ALLOWED_CHAIN480");
+
+// --- Invariant 2: pure BigInt decimal parsing/formatting + prefill ---
+check("2a parse 5 -> 5e18", mod.parseDecimalToAtomicBigInt("5", 18) === 5n * 10n ** 18n);
+check("2b parse 5.0 -> 5e18", mod.parseDecimalToAtomicBigInt("5.0", 18) === 5n * 10n ** 18n);
+check("2c parse 5.00 -> 5e18", mod.parseDecimalToAtomicBigInt("5.00", 18) === 5n * 10n ** 18n);
+check("2d parse 12.00 USDC -> 12000000n", mod.parseDecimalToAtomicBigInt("12.00", 6) === 12000000n);
+check("2e format 12000000n/6 -> 12", mod.formatAtomicToHumanDecimal(12000000n, 6) === "12");
+check("2f format 5e18/18 -> 5", mod.formatAtomicToHumanDecimal(5n * 10n ** 18n, 18) === "5");
+check("2g parseUsdToMicrosBigInt still exported", typeof mod.parseUsdToMicrosBigInt === "function" &&
+  mod.parseUsdToMicrosBigInt("1.5") === 1500000n);
+check("2h prefill 48.00/4 USDC -> 12.00", mod.prefillShareHumanDecimal("48.00", "4", mod.CHAIN480_TOKENS.USDC) === "12.00");
+check("2i prefill 10.00/2 WLD -> 5.00", mod.prefillShareHumanDecimal("10.00", "2", mod.CHAIN480_TOKENS.WLD) === "5.00");
+check("2j amount input is text+decimal", /id="amount-input"\s+type="text"\s+inputmode="decimal"/.test(src));
+check("2k no type=number amount input", !/id="amount-input"[^>]*type="number"/.test(src));
+
+// --- Invariant 3: from on every leg + deadlineSec 240 + EIP-5792 params ---
+const callsNoOwner = mod.buildModeAGuestCalls({
+  billAddress: "0x" + "11".repeat(20),
+  tokenAddress: mod.CHAIN480_TOKENS.USDC.address,
+  amountUnits: 1000000n,
+  deadlineSec: Math.floor(Date.now() / 1000) + 240
+});
+check("3a three legs", callsNoOwner.length === 3);
+check("3b no from when ownerAddress absent", callsNoOwner.every(c => !("from" in c)));
+const owner = "0x" + "ab".repeat(20);
+const callsOwner = mod.buildModeAGuestCalls({
+  billAddress: "0x" + "11".repeat(20),
+  tokenAddress: mod.CHAIN480_TOKENS.USDC.address,
+  amountUnits: 1000000n,
+  deadlineSec: Math.floor(Date.now() / 1000) + 240,
+  ownerAddress: owner
+});
+check("3c from on each leg when ownerAddress given", callsOwner.every(c => c.from === owner));
+check("3d 5792 params shape in source", src.includes('params: [{ version: "1.0", chainId: "0x1e0", from: accounts[0], atomicRequired: true, calls }]'));
+check("3e deadlineSec = now + 240 in source", src.includes("Math.floor(Date.now() / 1000) + 240"));
+check("3f deadline stays within 300s cap", 240 <= mod.MAX_PERMIT2_TTL_SEC);
+
+// --- Invariant 4: isUnsupportedBatchError + fallback shape ---
+check("4a 4001 not unsupported", mod.isUnsupportedBatchError({ code: 4001, message: "User rejected" }) === false);
+check("4b 4100 not unsupported", mod.isUnsupportedBatchError({ code: 4100, message: "Unauthorized" }) === false);
+check("4c -32601 unsupported", mod.isUnsupportedBatchError({ code: -32601, message: "Method not found" }) === true);
+check("4d -32602 unsupported", mod.isUnsupportedBatchError({ code: -32602, message: "Invalid params" }) === true);
+check("4e 5700 unsupported", mod.isUnsupportedBatchError({ code: 5700 }) === true);
+check("4f 5710 unsupported", mod.isUnsupportedBatchError({ code: 5710 }) === true);
+check("4g unsupported-method message", mod.isUnsupportedBatchError({ code: 0, message: "Unsupported method: wallet_sendCalls" }) === true);
+check("4h allowance selector 0xdd62ed3e", mod.ERC20_ALLOWANCE_SELECTOR === "0xdd62ed3e");
+check("4i approve selector 0x095ea7b3", mod.ERC20_APPROVE_SELECTOR === "0x095ea7b3");
+check("4j fallback uses allowance precheck", src.includes("ERC20_ALLOWANCE_SELECTOR.slice(2) + padAddress(owner) + padAddress(PERMIT2_ADDRESS)"));
+check("4k fallback exact approve leg", src.includes("ERC20_APPROVE_SELECTOR.slice(2) + padAddress(PERMIT2_ADDRESS) + padUint256(amountUnits)"));
+check("4l fallback waits receipts", src.includes("waitForTxReceipt(provider, approveTx)") &&
+  src.includes("waitForTxReceipt(provider, fundTx)") && src.includes("waitForTxReceipt(provider, resetTx)"));
+check("4m revoke row shown only on leg-3 failure", src.includes("revokeBtn.style.display = \"block\";") &&
+  src.includes('id="mode-a-revoke-permit2"'));
+
+// --- Invariant 5: isHighStakesAmount + 1200ms hold gate ---
+check("5a USDC >= 100e6 high stakes", mod.isHighStakesAmount(100000000n, mod.CHAIN480_TOKENS.USDC) === true);
+check("5b USDC < 100e6 not high stakes", mod.isHighStakesAmount(99999999n, mod.CHAIN480_TOKENS.USDC) === false);
+const wldThreshold = mod.mulDivUp(100000000n, 10n ** 18n, 1500000n);
+check("5c WLD threshold at $1.50 fallback = 66666666666666666667n (66.67 WLD wei)", wldThreshold === 66666666666666666667n);
+check("5d WLD at threshold is high stakes", mod.isHighStakesAmount(66666666666666666667n, mod.CHAIN480_TOKENS.WLD) === true);
+check("5e WLD below threshold not high stakes", mod.isHighStakesAmount(66666666666666666666n, mod.CHAIN480_TOKENS.WLD) === false);
+check("5f custom wldUsdMicros honored", mod.isHighStakesAmount(mod.mulDivUp(100000000n, 10n ** 18n, 3000000n), mod.CHAIN480_TOKENS.WLD, 3000000n) === true);
+check("5g 1200ms hold constant", src.includes("HOLD_CONFIRM_MS = 1200"));
+check("5h join blocked without confirmed hold", src.includes("if (!highStakesHoldConfirmed)") &&
+  src.includes("hold the join button for 1.2s to confirm"));
+check("5i continuous hold required (pointerup cancels)", /pointerup[\s\S]*?highStakesHoldConfirmed = false/.test(src));
+
+// --- Invariant 6: countdown rename, rescue gating, Coinbase cb_url, announce debounce ---
+check("6a guest-bill-countdown present", src.includes('id="guest-bill-countdown"'));
+check("6b no gl-countdown remains", !src.includes("gl-countdown"));
+check("6c rescue hidden by default", /id="mode-a-rescue"[^>]*display: none/.test(src));
+check("6d rescue shown only at expiry", src.includes("if (now >= expiresAt)") &&
+  src.includes('rescueBtn.style.display = "block"'));
+check("6e rescue wired with eth_requestAccounts", /rescueBtn\.addEventListener[\s\S]*?eth_requestAccounts/.test(src));
+check("6f rescue wired with ensureWorldChain480", /rescueBtn\.addEventListener[\s\S]*?ensureWorldChain480\(provider\)/.test(src));
+check("6g chain gate BigInt 480n", src.includes("BigInt(chainIdHex) !== 480n"));
+check("6h 4902 add-chain path", src.includes("err.code === 4902"));
+check("6i rescue tx carries from", /rescueBtn\.addEventListener[\s\S]*?from: accounts\[0\]/.test(src));
+check("6j Coinbase cb_url link", src.includes("https://go.cb-w.com/dapp?cb_url=${encodeURIComponent(inviteUrl)}"));
+check("6k 250ms debounced announce hide", src.includes("}, 250);") &&
+  /announceProvider[\s\S]*?mobile-deeplinks[\s\S]*?display = "none"/.test(src));
+
+// --- Law S0 hygiene on the edited file ---
+check("S0 no CRLF", !src.includes("\r"));
+check("S0 no en/em dash", !src.includes("\u2013") && !src.includes("\u2014"));
+
+if (failures > 0) {
+  console.log(`\n${failures} check(s) FAILED`);
+  process.exit(1);
+}
+console.log("\nALL GUEST PORTAL LAUNCH CHECKS PASSED");

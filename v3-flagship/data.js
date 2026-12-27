@@ -139,13 +139,13 @@ window.V3_FLAGSHIP_DATA = {
         id: "Eksploitasi taruhan sponsor 10%"
       },
       vector: {
-        en: "Sponsor rotates cheap clean expiries to milk stake yield above B3 HBA limit (150 USDC).",
+        en: "Sponsor rotates cheap clean expiries to milk stake capacity above B3 HBA limit (150 USDC).",
         es: "Un patrocinador rota cierres rápidos para farmear sobre el límite B3 HBA (150 USDC).",
         pt: "Patrocinador gira expirações limpas para lucrar além do limite B3 HBA (150 USDC).",
         id: "Sponsor memutar kedaluwarsa bersih di atas batas B3 HBA (150 USDC)."
       },
       defense: {
-        en: "Stake risk applies only on breach, capped at min(mandateCap 300, bandCol 150) = 150 USDC with A2 proportionate redemption so clean expiries yield zero extra extraction.",
+        en: "Stake risk applies only on breach, capped at min(mandateCap 300, bandCol 150) = 150 USDC with A2 proportionate redemption so clean expiries produce zero extra extraction.",
         es: "El riesgo del aval aplica solo en incumplimiento y se limita a 150 USDC con redención proporcional A2; expiraciones limpias no multiplican retorno.",
         pt: "O risco da garantia só incide em violação e limita-se a 150 USDC com resgate proporcional A2; expirações limpas geram zero multiplicação.",
         id: "Risiko taruhan hanya berlaku saat pelanggaran, dibatasi 150 USDC dengan penebusan proporsional A2 sehingga kedaluwarsa bersih tidak memberi keuntungan berlipat."

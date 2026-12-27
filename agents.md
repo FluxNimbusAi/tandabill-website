@@ -19,6 +19,7 @@
 
 ## 2. Verified World Chain Mainnet (`480`) Contracts
 - **TandaRouter:** `0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6`
+- **Guest Portal Safety:** zero login timers, zero silent auto-reconnect; EIP-6963 multi-wallet discovery, human-decimal share input, and batched World Chain 480 guest joins at https://tandabill.world/invite/.
 - **TandaBillFactory:** `0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691`
 - **TandaBillV2 Implementation:** `0x783661CB862b5044Ad9F0BE8a4AFb4E91041d95a`
 - **Permit2:** `0x000000000022D473030F116dDEE9F6B43aC78BA3`
@@ -31,7 +32,7 @@ Full verifiable matrix & JSON-LD: `https://tandabill.world/proofs/` and `https:/
 ## 4. Zero-Auth MCP Integration (`$0` / 0 API Keys)
 - **Endpoint:** `POST https://fluxnimbusai.com/mcp` (`GET` returns server card JSON or Markdown)
 - **Server Card:** `https://fluxnimbusai.com/.well-known/mcp/server-card.json`
-- **12 Zero-Key Read-Only MCP 1.1.0 Tools:** `tandahbs_check_wallet`, `tandahbs_compare_wallets`, `tandabill_prepare_escrow_split`, `tandabill_code_is_code_facts`, `tandabill_cyoa_quest_invite`, `tandahbs_plan_standing_and_river_utility`, `tandahbs_evaluate_circle_readiness`, `tandahbs_verify_trust_attestation`, `evaluate_erc8183_triad`.
+- **12 Zero-Key Read-Only MCP 1.1.0 Tools:** `tandahbs_check_wallet`, `tandahbs_compare_wallets`, `tandabill_prepare_escrow_split`, `tandabill_code_is_code_facts`, `tandabill_cyoa_quest_invite`, `tandahbs_plan_standing_and_river_utility`, `tandahbs_evaluate_circle_readiness`, `tandahbs_verify_trust_attestation`, `evaluate_erc8183_triad`, `tandabill_submit_feedback`, `tandahbs_raise_hand`, `kaizen_fetch_next_challenge`.
 - **Quick HTTP Status Check:** `GET https://tandabill.world/api/live`
 - **Zero-Wallet Walkthrough:** `https://app.tandabill.world/learn?invited=1` (legacy `/welcome` and `/try` redirect `308` here)
 - **Support (24h Builder Reply):** `mailto:tandabill-support@agentmail.to` (`tandabill-support@agentmail.to`)
@@ -46,5 +47,5 @@ Full verifiable matrix & JSON-LD: `https://tandabill.world/proofs/` and `https:/
 ## 6. Trust Guard SDK Install Fallback (`@tandabill/trust-guard`)
 Public npmjs.org publishing is staged at [HUMAN_GATE]. Until then, install from source:
 ```bash
-npm install https://github.com/FluxNimbusAi/tanda/releases/download/trust-guard-v3.6.0/tandabill-trust-guard-3.6.0.tgz && npx trust-guard selftest
+npm install https://github.com/FluxNimbusAi/tanda/releases/download/trust-guard-v3.6.1/tandabill-trust-guard-3.6.1.tgz && npx trust-guard selftest
 ```
