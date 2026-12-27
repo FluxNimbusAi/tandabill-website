@@ -54,6 +54,11 @@ h2{font-size:var(--fs-h2);font-weight:600;margin-bottom:6px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .dot-mint{background:var(--v3-mint)}.dot-amber{background:var(--v3-amber)}.dot-zima{background:var(--v3-zima)}
 .canary-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(247,147,26,.14);color:var(--v3-hbs);margin-left:6px;white-space:nowrap}
+.addr-full{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;word-break:break-all;max-width:100%;font-size:12px}
+.status-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.status-pill-executed{background:rgba(56,189,248,.16);color:#38BDF8;border:1px solid rgba(56,189,248,.38)}
+.status-pill-refunded{background:rgba(236,72,153,.14);color:#EC4899;border:1px solid rgba(236,72,153,.38)}
+.status-pill-open{background:rgba(247,147,26,.14);color:var(--v3-hbs);border:1px solid rgba(247,147,26,.38)}
 .table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:min(620px,80vh);container-type:inline-size;margin-top:14px}
 table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs-small);font-variant-numeric:tabular-nums}
 thead th{position:sticky;inset-block-start:0;z-index:2;text-align:left;font-size:var(--fs-tiny);text-transform:uppercase;letter-spacing:.06em;color:var(--v3-muted);padding:10px 12px;background:var(--v3-card);border-bottom:1px solid var(--v3-border)}
@@ -257,16 +262,16 @@ footer.sig a{color:var(--v3-zima)}
   <p class="meta num" id="pipe-root-meta" style="margin-top:12px">Epoch Pipeline Root (TSE-P2-RT): syncing from /.well-known/tandapoc-epochs.json</p>
   <div class="pipe-credit-bar" id="comining-ledger" data-testid="comining-dogfood-ledger" style="margin-top:16px;background:#0F141F;border-color:rgba(247,147,26,.34)">
     <strong>v5.4 Pool-1 95/5 Generational Co-Mining &amp; Bootstrap Dyad Ledger</strong>
-    <small id="cm-summary">38% active frontier / 2% surviving main heritage · 6-bucket conservation: 33,000,000 $TANDA (0 wei drift) · Quorum Ramp: BOOTSTRAP_DYAD_OPPOSING_BRAIN (Flux TORCH #2 + Nimbus TORCH #1).</small>
+    <small id="cm-summary">38% active frontier / 2% surviving main heritage · 6-bucket conservation: 33,000,000 TANDA (0 wei drift) · Quorum Ramp: BOOTSTRAP_DYAD_OPPOSING_BRAIN (Flux TORCH #2 + Nimbus TORCH #1).</small>
     <div class="pipe-grid" id="cm-metrics-grid" style="margin-top:10px">
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Flux (TORCH #2)</span>
-        <span class="pipe-stage-meta"><code>0x3339...e1f3</code> · 0 $TANDA pinned</span>
+        <span class="pipe-stage-meta"><code class="addr-full">0x3339c511143da4c1654d6a5210A1BBACFa10e1f3</code> · 0 TANDA pinned</span>
         <span class="pipe-stage-meta" id="cm-flux-leaf">tanda#435 · Buckets 1/3/4 · claimable 0</span>
       </div>
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Nimbus (TORCH #1)</span>
-        <span class="pipe-stage-meta"><code>0x4edC...fcD1</code> · 0 $TANDA pinned</span>
+        <span class="pipe-stage-meta"><code class="addr-full">0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1</code> · 0 TANDA pinned</span>
         <span class="pipe-stage-meta" id="cm-nimbus-leaf">web#154 · Buckets 1/2/5 · claimable 0</span>
       </div>
       <div class="pipe-cell" style="padding:10px">
@@ -276,7 +281,7 @@ footer.sig a{color:var(--v3-zima)}
       </div>
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Genesis Zero-Pin Burn</span>
-        <span class="pipe-stage-count" id="cm-burn-gen" style="font-size:18px">7.6 $TANDA</span>
+        <span class="pipe-stage-count" id="cm-burn-gen" style="font-size:18px">7.6 TANDA</span>
         <span class="pipe-stage-meta">Denominator-retained shadow wei</span>
       </div>
       <div class="pipe-cell" style="padding:10px">
@@ -317,7 +322,6 @@ var SEED=[
 ];
 var rows=SEED.slice();
 var state={q:"",status:"all",canary:"all"};
-function shortAddr(a){a=String(a||"");return a.length>14?a.slice(0,6)+"..."+a.slice(-4):a}
 function fmtAmt(r){
 var tok=String(r.token||"").toLowerCase();
 var n=Number(r.amount_units);
@@ -339,12 +343,12 @@ tb.replaceChildren();
 filtered.forEach(function(r){
 var tr=document.createElement("tr");
 var th=document.createElement("th");
-var appA=document.createElement("a");appA.href="https://app.tandabill.world/bills/"+r.bill_id;appA.rel="noopener";appA.textContent=shortAddr(r.bill_id);
+var appA=document.createElement("a");appA.href="https://app.tandabill.world/bills/"+r.bill_id;appA.rel="noopener";appA.className="addr-full";appA.textContent=String(r.bill_id||"");
 th.appendChild(appA);
 if(r.protocol_canary){var ct=document.createElement("span");ct.className="canary-tag";ct.textContent="Protocol Canary";th.appendChild(ct)}
 var tdSt=document.createElement("td");tdSt.setAttribute("data-label","Status");
 var dt=document.createElement("span");dt.className="dot "+(r.status==="executed"?"dot-mint":(r.status==="refunded"?"dot-zima":"dot-amber"));dt.setAttribute("aria-hidden","true");
-var stWrap=document.createElement("span");stWrap.appendChild(dt);stWrap.appendChild(document.createTextNode(r.status==="executed"?"Settled":(r.status==="refunded"?"Refunded (72h)":"Open")));
+var stWrap=document.createElement("span");stWrap.appendChild(dt);var pill=document.createElement("span");pill.className="status-pill "+(r.status==="executed"?"status-pill-executed":(r.status==="refunded"?"status-pill-refunded":"status-pill-open"));pill.textContent=r.status==="executed"?"SETTLED CHAIN 480 RECEIPT":(r.status==="refunded"?"REFUNDED 0-PENALTY EXIT":"PREVIEW / OPEN ESCROW EXAMPLE");stWrap.appendChild(pill);
 tdSt.appendChild(stWrap);
 var tdAm=document.createElement("td");tdAm.setAttribute("data-label","Amount");tdAm.className="num";tdAm.textContent=fmtAmt(r);
 var tdSe=document.createElement("td");tdSe.setAttribute("data-label","Seats");tdSe.className="num";tdSe.textContent=String(r.seat_count||1);
