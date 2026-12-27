@@ -16,6 +16,29 @@ export const VERIFY_RECEIPT_ENDPOINT = "https://fluxnimbusai.com/api/verify-rece
 export const WORLDCHAIN_480_RPC = "https://worldchain-mainnet.g.alchemy.com/public";
 export const MCP_ENDPOINT = "https://fluxnimbusai.com/mcp";
 export const HEAD_CID = "0x" + "2".repeat(64);
+export const ERC20_ALLOWANCE_SELECTOR = "0xdd62ed3e";
+export const ERC20_APPROVE_SELECTOR = "0x095ea7b3";
+
+// Chain 480 allowlisted tokens (USDC 6 decimals, WLD 18 decimals)
+export const CHAIN480_TOKENS = {
+  USDC: { symbol: "USDC", decimals: 6, address: "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1" },
+  WLD: { symbol: "WLD", decimals: 18, address: "0x2cFc85d8E48F8EAB294be644d9E25C3030863003" }
+};
+export const DEFAULT_WLD_USD_MICROS = 1_500_000n; // $1.50 fallback price
+export const HIGH_STAKES_USDC_MICROS = 100_000_000n; // >= $100.00 USDC
+
+export function resolveAllowedChain480Token(tokenOrSym) {
+  const key = String(tokenOrSym || "").trim();
+  const upper = key.toUpperCase();
+  if (Object.prototype.hasOwnProperty.call(CHAIN480_TOKENS, upper)) {
+    return { ...CHAIN480_TOKENS[upper] };
+  }
+  const lower = key.toLowerCase();
+  for (const meta of Object.values(CHAIN480_TOKENS)) {
+    if (meta.address.toLowerCase() === lower) return { ...meta };
+  }
+  throw new Error("ERR_TOKEN_NOT_ALLOWED_CHAIN480");
+}
 
 export const SPONSOR_MANDATE_V2_TYPES = {
   SponsorMandateV2: [
@@ -36,6 +59,83 @@ export function parseUsdToMicrosBigInt(str) {
   if (parts.length === 1) return whole;
   let frac = parts[1].padEnd(6, "0").slice(0, 6);
   return whole + BigInt(frac);
+}
+
+// Pure BigInt human-decimal parsing/formatting (token-agnostic decimals)
+export function parseDecimalToAtomicBigInt(raw, decimals) {
+  const dec = BigInt(decimals);
+  const str = String(raw).trim();
+  const m = str.match(/^(\d+)(?:\.(\d+))?$/);
+  if (!m) throw new Error("ERR_INVALID_DECIMAL");
+  const whole = BigInt(m[1]);
+  let frac = m[2] || "";
+  if (frac.length > Number(dec)) throw new Error("ERR_TOO_MANY_DECIMAL_PLACES");
+  frac = frac.padEnd(Number(dec), "0");
+  const unit = 10n ** dec;
+  return whole * unit + (frac === "" ? 0n : BigInt(frac));
+}
+
+export function formatAtomicToHumanDecimal(units, decimals) {
+  const u = BigInt(units);
+  const dec = Number(decimals);
+  const neg = u < 0n;
+  const abs = neg ? -u : u;
+  const unit = 10n ** BigInt(dec);
+  const whole = abs / unit;
+  const fracRaw = dec > 0 ? (abs % unit).toString().padStart(dec, "0") : "";
+  const frac = fracRaw.replace(/0+$/, "");
+  const body = dec > 0 && frac !== "" ? `${whole}.${frac}` : `${whole}`;
+  return neg ? `-${body}` : body;
+}
+
+// URL prefill: human-decimal per-seat share with minimum 2 decimal places
+// (?total=48.00&seats=4 USDC -> "12.00"; ?total=10.00&seats=2 WLD -> "5.00")
+export function prefillShareHumanDecimal(totalParam, seatsParam, tokenMeta) {
+  const dec = Number(tokenMeta.decimals);
+  const totalUnits = parseDecimalToAtomicBigInt(String(totalParam).trim(), dec);
+  const seatsRaw = String(seatsParam || "1").trim() || "1";
+  if (!/^\d+$/.test(seatsRaw)) throw new Error("ERR_INVALID_SEATS");
+  const seats = BigInt(seatsRaw);
+  if (seats <= 0n) throw new Error("ERR_INVALID_SEATS");
+  const share = totalUnits / seats;
+  const unit = 10n ** BigInt(dec);
+  const whole = share / unit;
+  let frac = (share % unit).toString().padStart(dec, "0").replace(/0+$/, "");
+  while (frac.length < 2) frac += "0";
+  return `${whole}.${frac}`;
+}
+
+// mulDivUp for ceiling division (pure BigInt)
+export function mulDivUp(a, b, d) {
+  const A = BigInt(a), B = BigInt(b), D = BigInt(d);
+  if (D <= 0n) throw new Error("ERR_DIV_BY_ZERO");
+  return (A * B + D - 1n) / D;
+}
+
+// High-stakes gate: >= 100 USDC micros, or WLD-equivalent value at the
+// $1.50 fallback price (mulDivUp(100e6, 1e18, wldUsdMicros) = 66666666666666667n)
+export function isHighStakesAmount(amountUnits, tokenMeta, wldUsdMicros) {
+  const amt = BigInt(amountUnits);
+  if (!tokenMeta || typeof tokenMeta.decimals !== "number") throw new Error("ERR_TOKEN_META_REQUIRED");
+  const wldUsd = BigInt(wldUsdMicros || DEFAULT_WLD_USD_MICROS);
+  if (tokenMeta.symbol === "USDC") return amt >= HIGH_STAKES_USDC_MICROS;
+  if (tokenMeta.symbol === "WLD") {
+    const threshold = mulDivUp(HIGH_STAKES_USDC_MICROS, 10n ** 18n, wldUsd);
+    return amt >= threshold;
+  }
+  throw new Error("ERR_TOKEN_NOT_ALLOWED_CHAIN480");
+}
+
+// Batch error classification for wallet_sendCalls fallback policy
+export function isUnsupportedBatchError(err) {
+  if (!err) return false;
+  const code = Number(err.code);
+  if (code === 4001 || code === 4100) return false; // user abort: stop, NO fallback
+  if (code === -32601 || code === -32602 || code === 5700 || code === 5710) return true;
+  const msg = String(err.message || "").toLowerCase();
+  if (msg.includes("unsupported-method") || msg.includes("unsupported method") || msg.includes("not supported") ||
+      msg.includes("method not found") || msg.includes("wallet_sendcalls is not")) return true;
+  return false;
 }
 
 export function buildSponsorMandateTypedData(params) {
@@ -70,16 +170,19 @@ export function buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, d
   if (!(nowSec <= exp && exp <= nowSec + BigInt(MAX_PERMIT2_TTL_SEC) && exp <= (1n << 48n) - 1n)) throw new Error("exp out of range");
 
   const calls = [];
+  const fromField = ownerAddress ? { from: String(ownerAddress) } : {};
 
   // Leg 1: Permit2 approve to router (exact amount, expiring at exp)
   calls.push({
+    ...fromField,
     to: PERMIT2_ADDRESS,
     value: "0x0",
     data: "0x" + PERMIT2_APPROVE_SELECTOR.slice(2) + padAddress(tokenAddress) + padAddress(CANONICAL_CHAIN480_ROUTER) + padUint256(amt) + padUint256(exp)
   });
 
-  // Leg 2: fundFrom on router (pulls USDC from sponsor via Permit2 allowance)
+  // Leg 2: fundFrom on router (pulls token from sponsor via Permit2 allowance)
   calls.push({
+    ...fromField,
     to: CANONICAL_CHAIN480_ROUTER,
     value: "0x0",
     data: "0x" + FUND_FROM_SELECTOR.slice(2) + padAddress(billAddress) + padAddress(tokenAddress) + padUint256(amt)
@@ -87,6 +190,7 @@ export function buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, d
 
   // Leg 3: reset Permit2 allowance to zero (no residual approval)
   calls.push({
+    ...fromField,
     to: PERMIT2_ADDRESS,
     value: "0x0",
     data: "0x" + PERMIT2_APPROVE_SELECTOR.slice(2) + padAddress(tokenAddress) + padAddress(CANONICAL_CHAIN480_ROUTER) + padUint256(0n) + padUint256(0n)
@@ -118,12 +222,19 @@ function hydrateAllWalletSelects() {
 }
 
 if (typeof window !== "undefined") {
+  let announceHideTimer = null;
   window.addEventListener("eip6963:announceProvider", (event) => {
     const { info, provider } = event.detail;
     if (!providers.has(info.rdns)) {
       providers.set(info.rdns, { info, provider });
     }
     hydrateAllWalletSelects();
+    // A live wallet announced: hide mobile deeplinks after 250ms debounce
+    if (announceHideTimer) clearTimeout(announceHideTimer);
+    announceHideTimer = setTimeout(() => {
+      const deeplinks = document.getElementById("mobile-deeplinks");
+      if (deeplinks) deeplinks.style.display = "none";
+    }, 250);
   });
 
   window.dispatchEvent(new Event("eip6963:requestProvider"));
@@ -157,9 +268,9 @@ export async function ensureWorldChain480(provider) {
     }
   }
 
-  const chainId = await provider.request({ method: "eth_chainId" });
-  if (chainId !== "0x1e0") {
-    return { status: "wrong_network", chainId };
+  const chainIdHex = await provider.request({ method: "eth_chainId" });
+  if (BigInt(chainIdHex) !== 480n) {
+    return { status: "wrong_network", chainId: chainIdHex };
   }
   return { status: "ok" };
 }
@@ -407,6 +518,17 @@ async function mountTrustBinder() {
   });
 }
 
+// Sequential-fallback receipt waiter (polls eth_getTransactionReceipt)
+async function waitForTxReceipt(provider, txHash, timeoutMs = 60000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const receipt = await provider.request({ method: "eth_getTransactionReceipt", params: [txHash] });
+    if (receipt && receipt.status) return receipt;
+    await new Promise(r => setTimeout(r, 1000));
+  }
+  throw new Error("ERR_TX_RECEIPT_TIMEOUT");
+}
+
 // Guest Join Widget for /invite/
 async function mountGuestJoin() {
   const container = document.getElementById("eip6963-guest-join");
@@ -434,7 +556,7 @@ async function mountGuestJoin() {
       <a id="deeplink-coinbase" href="#" style="display: block; min-height: 48px; margin: 4px 0;">Open in Coinbase Wallet</a>
       <a id="deeplink-rainbow" href="#" style="display: block; min-height: 48px; margin: 4px 0;">Open in Rainbow</a>
     </div>
-    <input id="amount-input" type="number" placeholder="Amount (micros)" style="width: 100%; margin: 4px 0;" />
+    <input id="amount-input" type="text" inputmode="decimal" placeholder="Amount per seat (e.g. 12.00)" style="width: 100%; margin: 4px 0;" />
     <details>
       <summary>Advanced Contract Details</summary>
       <input id="bill-address-input" placeholder="Bill address" style="width: 100%; margin: 4px 0;" />
@@ -442,8 +564,9 @@ async function mountGuestJoin() {
     </details>
     <button id="mode-a-join" style="min-height: 48px; width: 100%;">Mode A: Direct Join</button>
     <button id="mode-b-bridge" style="min-height: 48px; width: 100%;">Mode B: Bridge from Other Chain</button>
-    <button id="mode-a-rescue" style="min-height: 48px; width: 100%;">72h Self-Rescue Refund ($0.00 fee)</button>
-    <div id="gl-countdown"></div>
+    <button id="mode-a-rescue" style="display: none; min-height: 48px; width: 100%;">72h Self-Rescue Refund ($0.00 fee)</button>
+    <div id="guest-bill-countdown"></div>
+    <button id="mode-a-revoke-permit2" style="display: none; min-height: 48px; width: 100%;">Revoke Permit2 Allowance</button>
     <div id="guest-status"></div>
   `;
 
@@ -456,19 +579,18 @@ async function mountGuestJoin() {
   if (billParam) billInput.value = billParam;
   if (tokenParam) tokenInput.value = tokenParam;
   if (totalParam) {
-    let totalMicros;
-    if (totalParam.includes(".")) {
-      totalMicros = parseUsdToMicrosBigInt(totalParam);
-    } else {
-      totalMicros = BigInt(totalParam);
+    try {
+      const tokenMeta = resolveAllowedChain480Token(tokenParam || "USDC");
+      amountInput.value = prefillShareHumanDecimal(totalParam, seatsParam, tokenMeta);
+    } catch (e) {
+      // unknown token or malformed total: leave input empty, user types manually
     }
-    const seats = BigInt(seatsParam || "1");
-    amountInput.value = (seats > 0n ? totalMicros / seats : totalMicros).toString();
   }
 
   const statusEl = container.querySelector("#guest-status");
   const rescueBtn = container.querySelector("#mode-a-rescue");
-  const countdownEl = container.querySelector("#gl-countdown");
+  const revokeBtn = container.querySelector("#mode-a-revoke-permit2");
+  const countdownEl = container.querySelector("#guest-bill-countdown");
 
   // Mobile deep-link anchors when no injected provider exists
   const inviteUrl = `https://tandabill.world/invite/${window.location.search}`;
@@ -476,7 +598,7 @@ async function mountGuestJoin() {
   if (!getActiveProvider()) {
     deeplinksEl.style.display = "block";
     container.querySelector("#deeplink-metamask").href = `https://metamask.app.link/dapp/tandabill.world/invite/${window.location.search}`;
-    container.querySelector("#deeplink-coinbase").href = `https://go.cb-w.com/dapp?to=${encodeURIComponent(inviteUrl)}`;
+    container.querySelector("#deeplink-coinbase").href = `https://go.cb-w.com/dapp?cb_url=${encodeURIComponent(inviteUrl)}`;
     container.querySelector("#deeplink-rainbow").href = `https://rainbow.me/link?to=${encodeURIComponent(inviteUrl)}`;
   } else {
     deeplinksEl.style.display = "none";
@@ -498,21 +620,61 @@ async function mountGuestJoin() {
 
     try {
       const billAddress = billInput.value || "0x" + "11".repeat(20);
-      const tokenAddress = tokenInput.value || "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1";
-      const amountUnits = BigInt(amountInput.value || "25000000");
-      const deadlineSec = Math.floor(Date.now() / 1000) + 120;
+      const tokenMeta = resolveAllowedChain480Token(tokenInput.value || "USDC");
+      const amountUnits = parseDecimalToAtomicBigInt(amountInput.value || "0", tokenMeta.decimals);
+      if (amountUnits <= 0n) {
+        statusEl.textContent = "Enter a positive share amount";
+        return;
+      }
+      if (isHighStakesAmount(amountUnits, tokenMeta)) {
+        if (!highStakesHoldConfirmed) {
+          statusEl.textContent = "High-stakes amount: hold the join button for 1.2s to confirm";
+          return;
+        }
+        highStakesHoldConfirmed = false;
+      }
+      const deadlineSec = Math.floor(Date.now() / 1000) + 240; // <= MAX_PERMIT2_TTL_SEC (300)
 
-      const calls = buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, deadlineSec, ownerAddress: accounts[0] });
+      const calls = buildModeAGuestCalls({ billAddress, tokenAddress: tokenMeta.address, amountUnits, deadlineSec, ownerAddress: accounts[0] });
 
       try {
         await provider.request({
           method: "wallet_sendCalls",
-          params: { version: "1.0", calls }
+          params: [{ version: "1.0", chainId: "0x1e0", from: accounts[0], atomicRequired: true, calls }]
         });
       } catch (batchErr) {
-        // Fallback: sequential eth_sendTransaction if wallet_sendCalls rejects/unsupported
-        for (const call of calls) {
-          await provider.request({ method: "eth_sendTransaction", params: [call] });
+        if (!isUnsupportedBatchError(batchErr)) throw batchErr; // 4001/4100 abort: NO fallback
+        // Sequential fallback: allowance precheck, then per-leg with receipt waits
+        const owner = accounts[0];
+        const allowanceData = "0x" + ERC20_ALLOWANCE_SELECTOR.slice(2) + padAddress(owner) + padAddress(PERMIT2_ADDRESS);
+        const allowanceRes = await provider.request({
+          method: "eth_call",
+          params: [{ to: tokenMeta.address, data: allowanceData }, "latest"]
+        });
+        const allowance = BigInt(allowanceRes && allowanceRes !== "0x" ? allowanceRes : "0x0");
+        if (allowance < amountUnits) {
+          const approveData = "0x" + ERC20_APPROVE_SELECTOR.slice(2) + padAddress(PERMIT2_ADDRESS) + padUint256(amountUnits);
+          const approveTx = await provider.request({ method: "eth_sendTransaction", params: [{ from: owner, to: tokenMeta.address, value: "0x0", data: approveData }] });
+          await waitForTxReceipt(provider, approveTx);
+        }
+        const fundTx = await provider.request({ method: "eth_sendTransaction", params: [calls[1]] });
+        await waitForTxReceipt(provider, fundTx);
+        try {
+          const resetTx = await provider.request({ method: "eth_sendTransaction", params: [calls[2]] });
+          await waitForTxReceipt(provider, resetTx);
+        } catch (resetErr) {
+          // Leg 3 failure after successful funding: offer manual revoke (Leg 1 reset call)
+          revokeBtn.style.display = "block";
+          revokeBtn.onclick = async () => {
+            try {
+              const tx = await provider.request({ method: "eth_sendTransaction", params: [calls[2]] });
+              await waitForTxReceipt(provider, tx);
+              revokeBtn.style.display = "none";
+              statusEl.textContent = "Permit2 allowance revoked";
+            } catch (e2) {
+              statusEl.textContent = `Revoke error: ${e2.message}`;
+            }
+          };
         }
       }
 
@@ -528,15 +690,29 @@ async function mountGuestJoin() {
     statusEl.textContent = "Bridge via Circle CCTP V2: 8 to 20 seconds";
   });
 
-  // Hold-to-confirm guard for high-value transactions (>= $100.00 = 100000000n micros)
+  // Hold-to-confirm guard: continuous 1200ms hold required for high-stakes amounts
   const HOLD_CONFIRM_MS = 1200;
   let holdTimer = null;
+  let highStakesHoldConfirmed = false;
   const modeAJoinBtn = container.querySelector("#mode-a-join");
 
   modeAJoinBtn.addEventListener("pointerdown", () => {
-    const amountMicros = BigInt(amountInput.value || "0");
-    if (amountMicros >= 100000000n) { // $100.00 threshold
+    let tokenMeta;
+    try {
+      tokenMeta = resolveAllowedChain480Token(tokenInput.value || "USDC");
+    } catch (e) {
+      return; // unknown token: no hold state
+    }
+    let amountUnits;
+    try {
+      amountUnits = parseDecimalToAtomicBigInt(amountInput.value || "0", tokenMeta.decimals);
+    } catch (e) {
+      return;
+    }
+    if (isHighStakesAmount(amountUnits, tokenMeta)) {
+      highStakesHoldConfirmed = false;
       holdTimer = setTimeout(() => {
+        highStakesHoldConfirmed = true;
         statusEl.textContent = "Hold confirmed. Click to proceed.";
       }, HOLD_CONFIRM_MS);
     }
@@ -547,9 +723,18 @@ async function mountGuestJoin() {
       clearTimeout(holdTimer);
       holdTimer = null;
     }
+    highStakesHoldConfirmed = false; // interrupted hold never counts
   });
 
-  // Rescue button handler (72h self-rescue refund)
+  modeAJoinBtn.addEventListener("pointercancel", () => {
+    if (holdTimer) {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+    }
+    highStakesHoldConfirmed = false;
+  });
+
+  // Rescue button handler (72h self-rescue refund), shown only after expiry
   rescueBtn.addEventListener("click", async () => {
     const provider = getActiveProvider();
     if (!provider) {
@@ -560,9 +745,16 @@ async function mountGuestJoin() {
     const billAddress = billInput.value || "0x" + "11".repeat(20);
 
     try {
+      const accounts = await provider.request({ method: "eth_requestAccounts" });
+      const chain = await ensureWorldChain480(provider);
+      if (chain.status !== "ok") {
+        statusEl.textContent = "Wrong network";
+        return;
+      }
       await provider.request({
         method: "eth_sendTransaction",
         params: [{
+          from: accounts[0],
           to: billAddress,
           value: "0x0",
           data: REFUND_EXPIRED_SELECTOR // refundExpired()
@@ -597,7 +789,7 @@ async function mountGuestJoin() {
           const now = BigInt(Math.floor(Date.now() / 1000));
           if (now >= expiresAt) {
             countdownEl.textContent = "Bill expired. Self-rescue available ($0.00 fee, 0 standing penalty).";
-            rescueBtn.style.display = "block";
+            rescueBtn.style.display = "block"; // hidden until now >= expiresAt
             return;
           }
           const delta = expiresAt - now;

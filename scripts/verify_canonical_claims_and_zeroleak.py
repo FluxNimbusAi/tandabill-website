@@ -19,8 +19,9 @@ PINS = [
      "ba04717756a1de7030d2a5cdc9a5c6bfb776e37d37cd8fd9252d048bd61dbc37"),
 ]
 
-KAIZEN_PIN = (".well-known/kaizen-challenges.json", 17888,
-              "a4f68f7b1a4c2dff1b5deb9b4f76dea28d7ee7da2356487cbcbf4c5166d4dfa")
+KAIZEN_PIN_SHA = "a4f68f7b1a4c2dff1b5deb9b4f76dea28d7ee7da2356487cbcbf74d5166d4dfa"
+KAIZEN_PIN_SIZE = 17888
+KAIZEN_PATHS = (".well-known/kaizen-challenges.json", "well-known/kaizen-challenges.json")
 
 ALLOWLIST = {"scripts/ssot_check.py", "scripts/verify_canonical_claims_and_zeroleak.py"}
 FROZEN = {"whitepaper/index.html", "scripts/build_whitepaper_2027.py", 
@@ -48,16 +49,23 @@ for path, size, expected_sha in PINS:
     if actual_sha != expected_sha:
         errors.append(f"SHA MISMATCH {path}: expected {expected_sha[:16]}..., got {actual_sha[:16]}...")
 
-# Check kaizen challenges count (17 actual, card says 17+5=22 but file has 17)
-k_path = ROOT / KAIZEN_PIN[0]
-if k_path.exists():
-    import json
-    data = json.loads(k_path.read_text(encoding="utf-8"))
-    challenge_count = len(data.get("challenges", []))
-    if challenge_count != 17:
-        errors.append(f"KAIZEN CHALLENGE COUNT: expected 17, got {challenge_count}")
-else:
-    errors.append("MISSING kaizen-challenges.json")
+# Kaizen challenges: pinned SHA-256 on BOTH copies, combined count must be 22 (17 + 5)
+import json
+for k_rel in KAIZEN_PATHS:
+    k_path = ROOT / k_rel
+    if not k_path.exists():
+        errors.append(f"MISSING kaizen challenges file: {k_rel}")
+        continue
+    k_bytes = k_path.read_bytes()
+    if len(k_bytes) != KAIZEN_PIN_SIZE:
+        errors.append(f"KAIZEN SIZE MISMATCH {k_rel}: expected {KAIZEN_PIN_SIZE}, got {len(k_bytes)}")
+    k_sha = hashlib.sha256(k_bytes).hexdigest()
+    if k_sha != KAIZEN_PIN_SHA:
+        errors.append(f"KAIZEN SHA MISMATCH {k_rel}: expected {KAIZEN_PIN_SHA[:16]}..., got {k_sha[:16]}...")
+    k_data = json.loads(k_bytes.decode("utf-8"))
+    total_challenges = len(k_data.get("challenges", [])) + len(k_data.get("constructive_starter_challenges", []))
+    if total_challenges != 22:
+        errors.append(f"KAIZEN CHALLENGE COUNT {k_rel}: expected 22 (challenges + constructive_starter_challenges), got {total_challenges}")
 
 # Zero-leak scan: no dbvis or 45u5ai in tracked files outside allowlist
 import subprocess
