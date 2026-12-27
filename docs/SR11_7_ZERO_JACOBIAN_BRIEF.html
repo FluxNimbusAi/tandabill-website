@@ -32,14 +32,14 @@ a:hover { border-bottom-style: solid; }
 <body>
 
 <h1>SR 11-7 Zero-Jacobian MRM Brief <span class="badge">Engineering Audit Aid</span></h1>
-<p style="color: var(--muted); margin-bottom: 1.5rem;">Federal Reserve SR 11-7-style Model Risk Management analysis for live TandaBill non-custodial settlement rails (TandaRouter / TandaBillV2 on World Chain 480) and paused Phase-2 $TANDA Active-PoC (TRAIN-2 PAUSED_NO_GO). This document is an engineering audit aid, not legal advice.</p>
+<p style="color: var(--muted); margin-bottom: 1.5rem;">Federal Reserve SR 11-7-style Model Risk Management analysis for live TandaBill non-custodial settlement rails (TandaRouter / TandaBillV2 on World Chain 480) and paused Phase-2 TANDA Active-PoC (TRAIN-2 PAUSED_NO_GO). This document is an engineering audit aid, not legal advice.</p>
 
 <div class="disclaimer">
 <strong>Disclaimer:</strong> This brief provides technical model risk mapping for internal engineering review and external auditor reference. It does not constitute legal counsel, regulatory compliance certification, or investment advice. All regulatory interpretations should be validated by qualified counsel under OCC 12 C.F.R. Part 15 (GENIUS Act Final Rule, Jan 18, 2027).
 </div>
 
 <h2>1. Zero-Jacobian Property: Eight Partial Derivatives</h2>
-<p>The TandaBill non-custodial settlement stack (orthogonal to paused Phase-2 $TANDA Active-PoC) exhibits a zero-Jacobian structure across four critical state variables. This ensures that no single parameter can unilaterally alter fund custody or fee extraction because TandaRouter and TandaBillV2 contain zero admin or multisig custody or fee override selectors.</p>
+<p>The TandaBill non-custodial settlement stack (orthogonal to paused Phase-2 TANDA Active-PoC) exhibits a zero-Jacobian structure across eight partial derivatives. This ensures that no single parameter can unilaterally alter fund custody or fee extraction because TandaRouter and TandaBillV2 contain zero admin or multisig custody or fee override selectors.</p>
 
 <div class="table-wrap">
 <table>
@@ -58,8 +58,12 @@ a:hover { border-bottom-style: solid; }
 <tr><th>Partial Derivative</th><th>State Variable</th><th>Value</th><th>Rationale</th></tr>
 <tr><td><code>d(PoT)/d(Balance)</code></td><td>Proof of Trust (TandaHBS behavioral standing) vs wallet balance</td><td>0</td><td>Transfer settlement is independent of wallet balance state; no feedback loop exists.</td></tr>
 <tr><td><code>d(HBS)/d(Tip)</code></td><td>HBS score vs tip amount</td><td>0</td><td>Standing score updates are decoupled from tip magnitude; tipping cannot inflate reputation.</td></tr>
-<tr><td><code>d(TANDA)/d(Tip)</code></td><td>$TANDA supply vs tip volume</td><td>0</td><td>Token issuance is fixed by schedule; tips do not mint or burn supply.</td></tr>
-<tr><td><code>d(PoC)/d(Band)</code></td><td>Active Proof of Contribution ($TANDA attribution) vs TandaHBS Spend Comfort Standing Band (B1 to B5)</td><td>0</td><td>Active-PoC work attribution does not vary with Spend Comfort band; trust bands buy zero token multipliers.</td></tr>
+<tr><td><code>d(TANDA)/d(Tip)</code></td><td>TANDA supply vs tip volume</td><td>0</td><td>Token issuance is fixed by schedule; tips do not mint or burn supply.</td></tr>
+<tr><td><code>d(PoC)/d(Band)</code></td><td>Active Proof of Contribution (TANDA attribution) vs TandaHBS Spend Comfort Standing Band (B1 to B5)</td><td>0</td><td>Active-PoC work attribution does not vary with Spend Comfort band; trust bands buy zero token multipliers.</td></tr>
+
+<tr><td>d(PoT)/d(Spend) = 0</td><td>Zero Jacobian-PoT invariant to spend perturbations</td></tr>
+<tr><td>d(PoC)/d(Spend) = 0</td><td>Zero Jacobian-PoC invariant to spend perturbations</td></tr>
+<tr><td>usdcToTorch0 = 0</td><td>Plain TANDA conversion boundary, Law S0 clean</td></tr>
 </table>
 </div>
 
@@ -95,7 +99,7 @@ a:hover { border-bottom-style: solid; }
 </ul>
 
 <div class="footer">
-<p><strong>FluxNimbusAi Engineering Audit Aid</strong> | Not legal advice | Last updated: 2026-12-24<br>
+<p><strong>FluxNimbusAi Engineering Audit Aid</strong> | Not legal advice | Last updated: 2026-12-27<br>
 Aligned with OCC 12 C.F.R. Part 15 (GENIUS Act Final Rule, Jan 18, 2027) and Federal Reserve SR 11-7 Model Risk Management standards.</p>
 </div>
 
