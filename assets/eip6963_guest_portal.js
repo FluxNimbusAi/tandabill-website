@@ -303,6 +303,14 @@ async function sha256BytesHex(bytes) {
 
 // Trust Binder Widget for /trust/
 async function mountTrustBinder() {
+  // Night Ledger tap-floor style (LP-VIS-03/04)
+  if (!document.getElementById("eip6963-night-ledger-trust-style")) {
+    var __s = document.createElement("style");
+    __s.id = "eip6963-night-ledger-trust-style";
+    __s.textContent = "#eip6963-trust-binder select,#eip6963-trust-binder input{min-height:48px;box-sizing:border-box;width:100%;max-width:100%;padding:11px 14px;margin:6px 0;border-radius:12px;background:#131A28;color:#F1F5F9;border:1px solid rgba(255,255,255,.14);font-family:inherit;font-size:16px}#eip6963-trust-binder button{min-height:48px;padding:11px 16px;margin:6px 0;border-radius:12px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.35);font-weight:700;cursor:pointer}";
+    document.head.appendChild(__s);
+  }
+
   const container = document.getElementById("eip6963-trust-binder");
   if (!container) return;
 
@@ -531,6 +539,14 @@ async function waitForTxReceipt(provider, txHash, timeoutMs = 60000) {
 
 // Guest Join Widget for /invite/
 async function mountGuestJoin() {
+  // Night Ledger tap-floor style (LP-VIS-03/04)
+  if (!document.getElementById("eip6963-night-ledger-join-style")) {
+    var __s = document.createElement("style");
+    __s.id = "eip6963-night-ledger-join-style";
+    __s.textContent = "#eip6963-guest-join select,#eip6963-guest-join input{min-height:48px;box-sizing:border-box;width:100%;max-width:100%;padding:11px 14px;margin:6px 0;border-radius:12px;background:#131A28;color:#F1F5F9;border:1px solid rgba(255,255,255,.14);font-family:inherit;font-size:16px}#eip6963-guest-join button{min-height:48px;width:100%;padding:11px 16px;margin:6px 0;border-radius:12px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.35);font-weight:700;cursor:pointer}#eip6963-guest-join #mode-a-join{background:#EC4899;color:#070A10;border-color:#EC4899}#eip6963-guest-join summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:#CBD5E1;font-weight:600}";
+    document.head.appendChild(__s);
+  }
+
   const container = document.getElementById("eip6963-guest-join");
   if (!container) return;
 
