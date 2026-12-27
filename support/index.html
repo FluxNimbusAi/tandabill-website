@@ -21,7 +21,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 main{max-width:960px;margin:0 auto;padding:1.1rem 1rem 3rem}
 header{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:.35rem 0 1rem;border-bottom:1px solid var(--line)}
 .brand{font-weight:800;font-size:1.05rem;color:var(--ink);letter-spacing:.01em}
-nav{display:flex;flex-wrap:wrap;gap:.85rem;font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;gap:.85rem;font-size:.9rem} .nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 6px} .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:.45rem 0} .starter-chip{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(56,189,248,.35);background:#131A28;color:#38BDF8;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer} .starter-chip[aria-pressed="true"]{background:#38BDF8;color:#070A10}
 h1{font-size:clamp(1.65rem,4.5vw,2.35rem);line-height:1.15;margin:1.25rem 0 .45rem}
 h2{font-size:1.2rem;margin:0 0 .5rem}
 p{color:var(--muted);margin:.35rem 0 .85rem}
@@ -139,7 +139,56 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         <option value="locale-community">Localization / Community</option>
       </select>
 
-      <label for="f-title" data-i18n="lbl_title">Subject / Title (3 to 80 chars)</label>
+      <div id="kzn-starter-box">
+      <label for="f-challenge-id">Optional Kaizen Challenge ID (KZN-START or KZN-WP27)</label>
+      <select id="f-challenge-id" name="challenge_id">
+        <option value="">None (general intake)</option>
+        <optgroup label="KZN-START">
+          <option value="KZN-START-001">KZN-START-001: Basic claim kit generation</option>
+          <option value="KZN-START-002">KZN-START-002: Salt binding verification</option>
+          <option value="KZN-START-003">KZN-START-003: Epoch alignment check</option>
+          <option value="KZN-START-004">KZN-START-004: headCid pre-binding</option>
+          <option value="KZN-START-005">KZN-START-005: SHA-256 leaf hashing</option>
+        </optgroup>
+        <optgroup label="KZN-WP27">
+          <option value="KZN-WP27-001">KZN-WP27-001</option>
+          <option value="KZN-WP27-002">KZN-WP27-002</option>
+          <option value="KZN-WP27-003">KZN-WP27-003</option>
+          <option value="KZN-WP27-004">KZN-WP27-004</option>
+          <option value="KZN-WP27-005">KZN-WP27-005</option>
+          <option value="KZN-WP27-006">KZN-WP27-006</option>
+          <option value="KZN-WP27-007">KZN-WP27-007</option>
+          <option value="KZN-WP27-008">KZN-WP27-008</option>
+          <option value="KZN-WP27-009">KZN-WP27-009</option>
+          <option value="KZN-WP27-010">KZN-WP27-010</option>
+          <option value="KZN-WP27-011">KZN-WP27-011</option>
+          <option value="KZN-WP27-012">KZN-WP27-012</option>
+          <option value="KZN-WP27-013">KZN-WP27-013</option>
+          <option value="KZN-WP27-014">KZN-WP27-014</option>
+          <option value="KZN-WP27-015">KZN-WP27-015</option>
+          <option value="KZN-WP27-016">KZN-WP27-016</option>
+          <option value="KZN-WP27-017">KZN-WP27-017</option>
+        </optgroup>
+      </select>
+      <div class="chip-row">
+        <button type="button" class="starter-chip" data-starter-id="KZN-START-001" aria-pressed="false">START-001</button>
+        <button type="button" class="starter-chip" data-starter-id="KZN-START-002" aria-pressed="false">START-002</button>
+        <button type="button" class="starter-chip" data-starter-id="KZN-START-003" aria-pressed="false">START-003</button>
+        <button type="button" class="starter-chip" data-starter-id="KZN-START-004" aria-pressed="false">START-004</button>
+        <button type="button" class="starter-chip" data-starter-id="KZN-START-005" aria-pressed="false">START-005</button>
+      </div>
+      <p id="claimer-signer-note" style="font-size:.82rem;color:#F7931A;margin:.4rem 0">Tip: Enter a 42-char 0x wallet address in handle above for claimerSigner binding. Non-0x handles use the zero placeholder for Stage-0 only; Phase-2 TandaRiverVaultV2 claims require a real 20-byte 0x signer.</p>
+      <button type="button" class="btn sec" id="lock-claim-kit-btn">Generate &amp; Lock 83-Byte Claim Kit</button>
+      <div id="locked-kit-panel" style="display:none;margin:.55rem 0;padding:.75rem;border-radius:10px;background:#0B101A;border:1px solid rgba(56,189,248,.35);overflow-wrap:anywhere">
+        <code id="locked-claim-commitment"></code>
+        <a id="locked-kit-download" class="btn sec" style="margin-top:.45rem">Download Claim Kit JSON</a>
+      </div>
+      <p id="start005-leaf-note" style="font-size:.82rem;color:#CBD5E1;margin:.45rem 0">KZN-START-005 note: Stage-1 seeded_leaf_hashes use SHA-256 compile_verified_community_leaf (0x00 || sha256("tanda-stage1-capability-v1") || commitment || receipt), distinct from the Chain-480 Keccak-256 97B SMT leaf.</p>
+      <label for="f-solution">Optional Starter Code or JSON Solution Payload (max 12,288 bytes, raw ASCII &lt; and &gt; preserved)</label>
+      <textarea id="f-solution" name="solution_payload" maxlength="12288" placeholder="Paste Python evaluate_x402_vector code or JSON fixture after locking your 83-byte Claim Kit above."></textarea>
+    </div>
+    
+    <label for="f-title" data-i18n="lbl_title">Subject / Title (3 to 80 chars)</label>
       <input id="f-title" name="title" type="text" minlength="3" maxlength="80" required placeholder="Short factual summary">
 
       <label for="f-evidence" data-i18n="lbl_evidence">Optional Evidence URL, Bill Address, or PR Reference</label>
@@ -186,11 +235,11 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       <pre id="result-json" class="verify-pre"></pre>
     </div>
     <div class="stage-progression" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#fef3c7;color:#92400e;font-weight:600">STAGE0_QUARANTINE</span>
+      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#F7931A;border:1px solid rgba(247,147,26,.35);font-weight:600">STAGE0_QUARANTINE</span>
       <span style="color:#9ca3af">&rarr;</span>
-      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#dbeafe;color:#1e40af;font-weight:600">STAGE1_TRIAGED</span>
+      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.35);font-weight:600">STAGE1_TRIAGED</span>
       <span style="color:#9ca3af">&rarr;</span>
-      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#d1fae5;color:#065f46;font-weight:600">STAGE2_MERGED_POC_ELIGIBLE</span>
+      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.45);font-weight:600">STAGE2_MERGED_POC_ELIGIBLE</span>
     </div>
     <p style="margin-top:8px;font-size:13px;color:#94A3B8">Deterministic progression: every verified RFC-6962 97B proof advances through quarantine, triage, and merge eligibility. Leaf origin badge shown on verified proofs below.</p>
     <p style="margin-top:8px;font-size:13px"><a href="/trust/#erc8004-trust-scanner">ERC-8004 Trust Scanner</a> &middot; <a href="/trust/#pool1-opportunity-radar">Pool 1 Opportunity Radar</a> &middot; MCP tool #12: <code>kaizen_fetch_next_challenge</code></p>
@@ -206,11 +255,11 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       <button type="button" class="btn" id="smt-verify-btn">Verify Inclusion</button>
     </div>
     <div class="stage-progression" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#fef3c7;color:#92400e;font-weight:600">STAGE0_QUARANTINE</span>
+      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#F7931A;border:1px solid rgba(247,147,26,.35);font-weight:600">STAGE0_QUARANTINE</span>
       <span style="color:#9ca3af">&rarr;</span>
-      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#dbeafe;color:#1e40af;font-weight:600">STAGE1_TRIAGED</span>
+      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.35);font-weight:600">STAGE1_TRIAGED</span>
       <span style="color:#9ca3af">&rarr;</span>
-      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#d1fae5;color:#065f46;font-weight:600">STAGE2_MERGED_POC_ELIGIBLE</span>
+      <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.45);font-weight:600">STAGE2_MERGED_POC_ELIGIBLE</span>
     </div>
     <p style="margin-top:8px;font-size:13px;color:#94A3B8">Verified RFC-6962 97B proofs render a deterministic leaf_origin badge: synthetic_genesis_sample or verified_community_poc.</p>
     <div id="smt-result" class="receipt" aria-live="polite"></div>
@@ -585,6 +634,116 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   }
   btns.forEach(function(b){ b.addEventListener("click", function(){ selectLane(b.getAttribute("data-lane") || "P2"); }); });
 
+  var lockedKit = null;
+  
+  // Wire lock-claim-kit-btn click handler
+  var lockBtn = document.getElementById("lock-claim-kit-btn");
+  if(lockBtn){
+    lockBtn.addEventListener("click", async function(){
+      try{
+        var salt32 = new Uint8Array(32);
+        crypto.getRandomValues(salt32);
+        var epochId = 1;
+        try {
+          var smtData = await loadSmtEpochs();
+          var chain480 = smtData && smtData.smt_v2_rfc6962_chain480;
+          if (chain480) {
+            if (chain480.epoch1_3steward_sample && chain480.epoch1_3steward_sample.epoch_id != null) {
+              epochId = chain480.epoch1_3steward_sample.epoch_id;
+            } else if (chain480.current_epoch_id != null) {
+              epochId = chain480.current_epoch_id;
+            } else if (chain480.epochs && chain480.epochs.length > 0) {
+              epochId = chain480.epochs[chain480.epochs.length - 1].epoch_id || 1;
+            }
+          }
+        } catch(e) { /* offline fallback */ }
+        
+        var handle = (document.getElementById("f-handle").value || "").trim();
+        var claimerHex = /^0x[0-9a-fA-F]{40}$/.test(handle) ? handle : ("0x" + "00".repeat(20));
+        var commitment = deriveClaimCommitmentV2(epochId, claimerHex, salt32);
+        
+        lockedKit = {
+          salt32: salt32,
+          claim_commitment: commitment,
+          claimerHex: claimerHex,
+          epochId: epochId
+        };
+        
+        var panel = document.getElementById("locked-kit-panel");
+        var commitEl = document.getElementById("locked-claim-commitment");
+        var downloadLink = document.getElementById("locked-kit-download");
+        
+        if(panel && commitEl){
+          commitEl.textContent = commitment;
+          panel.style.display = "block";
+        }
+        
+        if(downloadLink){
+          var kitJson = {
+            schema: "tandapoc-claim-kit/v2",
+            claim_commitment: commitment,
+            claimer_placeholder: claimerHex,
+            salt32_hex: bytesToHex(salt32),
+            epoch_id: epochId,
+            receipt_sha256: "",
+            note: "Keep locally; never send salt32 to intake."
+          };
+          var blob = new Blob([JSON.stringify(kitJson, null, 2)], {type: "application/json"});
+          downloadLink.href = URL.createObjectURL(blob);
+          downloadLink.download = "tandapoc-claim-kit-v2.json";
+        }
+      }catch(_err){ /* silent fail */ }
+    });
+  }
+  
+  // Wire starter chip clicks
+  var chips = document.querySelectorAll(".starter-chip");
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var starterId = chip.getAttribute("data-starter-id");
+      var selectEl = document.getElementById("f-challenge-id");
+      if(selectEl){
+        selectEl.value = starterId;
+      }
+      
+      // Toggle aria-pressed on all chips
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", "true");
+      
+      // Prefill title if empty
+      var titleEl = document.getElementById("f-title");
+      if(titleEl && !titleEl.value){
+        titleEl.value = starterId;
+      }
+    });
+  });
+  
+  // Read URL ?challenge= into f-challenge-id on load
+  try {
+    var sp = new URLSearchParams(location.search);
+    var cid = (sp.get("challenge") || "").trim();
+    if (/^KZN-(?:WP27-(?:00[1-9]|01[0-7])|START-00[1-5])$/.test(cid)) {
+      var selectEl = document.getElementById("f-challenge-id");
+      if(selectEl) selectEl.value = cid;
+    }
+  } catch(_e) {}
+  
+  // Update claimer-signer-note on f-handle input
+  var handleInput = document.getElementById("f-handle");
+  var signerNote = document.getElementById("claimer-signer-note");
+  if(handleInput && signerNote){
+    handleInput.addEventListener("input", function(){
+      var val = (handleInput.value || "").trim();
+      if(/^0x[0-9a-fA-F]{40}$/.test(val)){
+        signerNote.style.color = "#38BDF8";
+        signerNote.textContent = "Valid 42-char 0x address detected. claimerSigner will bind to this signer for Phase-2 TandaRiverVaultV2 claims.";
+      } else {
+        signerNote.style.color = "#F7931A";
+        signerNote.textContent = "Tip: Enter a 42-char 0x wallet address in handle above for claimerSigner binding. Non-0x handles use the zero placeholder for Stage-0 only; Phase-2 TandaRiverVaultV2 claims require a real 20-byte 0x signer.";
+      }
+    });
+  }
+  
   form.addEventListener("submit", async function(ev){
     ev.preventDefault();
     var apiLane = lane === "P0" ? "SEC" : (lane === "P1" ? "SUP" : (lane === "P3" ? "ADV" : "KZN"));
@@ -598,6 +757,30 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       evidence: (document.getElementById("f-evidence").value || "").trim(),
       summary: (document.getElementById("f-summary").value || "").trim()
     };
+    
+    // Read challenge_id from select if valid
+    var challengeSelect = document.getElementById("f-challenge-id");
+    if(challengeSelect){
+      var cid = challengeSelect.value;
+      if(/^KZN-(?:WP27-(?:00[1-9]|01[0-7])|START-00[1-5])$/.test(cid)){
+        payload.challenge_id = cid;
+      }
+    }
+    
+    // Read solution_payload (preserve raw, do not trim)
+    var solutionEl = document.getElementById("f-solution");
+    if(solutionEl){
+      var solVal = solutionEl.value;
+      if(solVal && solVal.length > 0){
+        payload.solution_payload = solVal;
+      }
+    }
+    
+    // Set claimer_signer if handle is valid 0x address
+    var handleVal = (document.getElementById("f-handle").value || "").trim();
+    if(/^0x[0-9a-fA-F]{40}$/.test(handleVal)){
+      payload.claimer_signer = handleVal;
+    }
 
     // KZN-WP27 challenge prefill from URL ?challenge=KZN-WP27-NNN
     try {
@@ -615,25 +798,36 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     var claimKitBlobUrl = null;
     if(apiLane === "KZN"){
       try{
-        var salt32 = new Uint8Array(32);
-        crypto.getRandomValues(salt32);
-        var epochId = 1; // Fallback if offline
-        try {
-          var smtData = await loadSmtEpochs();
-          var chain480 = smtData && smtData.smt_v2_rfc6962_chain480;
-          if (chain480) {
-            if (chain480.epoch1_3steward_sample && chain480.epoch1_3steward_sample.epoch_id != null) {
-              epochId = chain480.epoch1_3steward_sample.epoch_id;
-            } else if (chain480.current_epoch_id != null) {
-              epochId = chain480.current_epoch_id;
-            } else if (chain480.epochs && chain480.epochs.length > 0) {
-              epochId = chain480.epochs[chain480.epochs.length - 1].epoch_id || 1;
+        var salt32, epochId, claimerHex, commitment;
+        
+        // Reuse lockedKit if exists, otherwise generate new
+        if(lockedKit){
+          salt32 = lockedKit.salt32;
+          commitment = lockedKit.claim_commitment;
+          claimerHex = lockedKit.claimerHex;
+          epochId = lockedKit.epochId;
+        } else {
+          salt32 = new Uint8Array(32);
+          crypto.getRandomValues(salt32);
+          epochId = 1; // Fallback if offline
+          try {
+            var smtData = await loadSmtEpochs();
+            var chain480 = smtData && smtData.smt_v2_rfc6962_chain480;
+            if (chain480) {
+              if (chain480.epoch1_3steward_sample && chain480.epoch1_3steward_sample.epoch_id != null) {
+                epochId = chain480.epoch1_3steward_sample.epoch_id;
+              } else if (chain480.current_epoch_id != null) {
+                epochId = chain480.current_epoch_id;
+              } else if (chain480.epochs && chain480.epochs.length > 0) {
+                epochId = chain480.epochs[chain480.epochs.length - 1].epoch_id || 1;
+              }
             }
-          }
-        } catch(e) { /* offline fallback to epochId=1 */ }
-        var handle = (document.getElementById("f-handle").value || "").trim();
-        var claimerHex = /^0x[0-9a-fA-F]{40}$/.test(handle) ? handle : ("0x" + "00".repeat(20));
-        var commitment = deriveClaimCommitmentV2(epochId, claimerHex, salt32);
+          } catch(e) { /* offline fallback to epochId=1 */ }
+          var handle = (document.getElementById("f-handle").value || "").trim();
+          claimerHex = /^0x[0-9a-fA-F]{40}$/.test(handle) ? handle : ("0x" + "00".repeat(20));
+          commitment = deriveClaimCommitmentV2(epochId, claimerHex, salt32);
+        }
+        
         payload.claim_commitment_version = "v2";
         payload.claim_commitment = commitment; // Already 0x+64 hex from deriveClaimCommitmentV2
 
@@ -665,9 +859,9 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         var kitData = {
           schema: "tandapoc-claim-kit/v2",
           claim_commitment: payload.claim_commitment,
-          claimer_placeholder: claimerHex,
-          salt32_hex: bytesToHex(salt32),
-          epoch_id: epochId,
+          claimer_placeholder: (lockedKit && lockedKit.claimerHex) || claimerHex,
+          salt32_hex: bytesToHex((lockedKit && lockedKit.salt32) || salt32),
+          epoch_id: (lockedKit && lockedKit.epochId) || epochId,
           receipt_sha256: data.receipt_sha256 || "",
           note: "Keep locally; never send salt32 to intake."
         };
@@ -786,7 +980,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
           var firstLeaf = sample.leaves[0];
           if(smtInput) smtInput.value = firstLeaf.claim_commitment || "";
           if(smtResult){
-            smtResult.innerHTML = '<p style="color:#10b981;">Loaded steward #1: ' + 
+            smtResult.innerHTML = '<p style="color:#38BDF8;">Loaded steward #1: ' + 
               (firstLeaf.claim_commitment || "").substring(0, 18) + '...</p>';
           }
         }
@@ -883,16 +1077,16 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         var piiBytes = matchedTree.pii_bytes !== undefined ? matchedTree.pii_bytes : 0;
 
         var html = '<div style="padding:1rem;background:#f0fdf4;border-radius:8px;">';
-        html += '<span style="display:inline-block;padding:4px 12px;background:#10b981;color:white;border-radius:4px;font-weight:bold;">PASS</span>';
+        html += '<span style="display:inline-block;padding:4px 12px;background:#38BDF8;color:#070A10;border-radius:4px;font-weight:bold;">PASS</span>';
         
         // Badge color based on leaf_origin
         var badgeStyle = "";
         if(leafOrigin === "internal_swarm_dogfood"){
-          badgeStyle = 'background:#dbeafe;color:#1e40af;';
+          badgeStyle = 'background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.35);';
         } else if(leafOrigin === "synthetic_genesis_sample"){
-          badgeStyle = 'background:#fef3c7;color:#92400e;';
+          badgeStyle = 'background:#131A28;color:#F7931A;border:1px solid rgba(247,147,26,.35);';
         } else {
-          badgeStyle = 'background:#d1fae5;color:#065f46;';
+          badgeStyle = 'background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.45);';
         }
         
         html += ' <span style="display:inline-block;padding:4px 12px;' + badgeStyle + ';border-radius:4px;font-weight:bold;">' + leafOrigin + '</span>';
