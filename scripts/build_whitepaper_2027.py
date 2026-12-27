@@ -850,16 +850,21 @@ def build_kaizen_challenge_section(vectors: dict, challenges_doc: dict) -> str:
     for st in challenges_doc.get("constructive_starter_challenges", []):
         sid = esc(st["id"])
         st_title = esc(st.get("title") or st.get("claim_under_test") or sid)
-        st_deliverable = esc(st.get("deliverable") or st.get("falsification_route") or st.get("summary") or "")
+        rel_str = esc(", ".join(st.get("related") or ["T4"]))
+        lane_str = esc(st.get("lane") or "1A_STARTER")
+        grader_str = esc(st.get("grader") or "poc_sandbox_grader")
+        dedup_str = esc(st.get("dedup") or "alpha_normalized_ast_sha256")
+        tsec = esc(st.get("timeout_sec") or 5.0)
         st_status = esc(st.get("status") or "OPEN_STARTER")
+        st_thm = esc((st.get("related") or ["T4"])[0])
         items_html.append(
             f'<li class="wp27-ch-item">'
             f'<div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">{st_title}</div>'
             f'<div class="wp27-ch-head">'
-            f'<span class="wp27-pill cyan wp27-mono">{sid} &middot; T4 &middot; {st_status}</span>'
-            f'<button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="{sid}" data-prefill-theorem="T4">Prefill {sid}</button>'
+            f'<span class="wp27-pill cyan wp27-mono">{sid} &middot; {st_thm} &middot; {st_status}</span>'
+            f'<button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="{sid}" data-prefill-theorem="{st_thm}">Prefill {sid}</button>'
             f'</div>'
-            f'<p class="wp27-sub" style="margin:0"><strong>Deliverable:</strong> {st_deliverable}</p>'
+            f'<p class="wp27-sub" style="margin:0"><strong>Verification gate:</strong> Lane <code>{lane_str}</code> &middot; Grader <code>{grader_str}</code> (<code>{tsec}s</code> cap, <code>{dedup_str}</code>) &middot; Related theorems: <code>{rel_str}</code></p>'
             f'</li>'
         )
     return (
