@@ -349,7 +349,7 @@ tdSt.appendChild(stWrap);
 var tdAm=document.createElement("td");tdAm.setAttribute("data-label","Amount");tdAm.className="num";tdAm.textContent=fmtAmt(r);
 var tdSe=document.createElement("td");tdSe.setAttribute("data-label","Seats");tdSe.className="num";tdSe.textContent=String(r.seat_count||1);
 var tdLk=document.createElement("td");tdLk.setAttribute("data-label","Verify");
-var ws=document.createElement("a");ws.href="https://worldscan.org/address/"+r.bill_id;ws.rel="noopener";ws.textContent="Worldscan";
+var ws=document.createElement("a");ws.href="https://worldscan.org/address/"+r.bill_id;ws.rel="noopener";ws.style.cssText="min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border-radius:10px;background:#131A28;border:1px solid rgba(56,189,248,.28);font-weight:600";ws.textContent="Worldscan";
 tdLk.appendChild(ws);
 tr.appendChild(th);tr.appendChild(tdSt);tr.appendChild(tdAm);tr.appendChild(tdSe);tr.appendChild(tdLk);
 tb.appendChild(tr);
