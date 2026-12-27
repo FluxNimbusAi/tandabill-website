@@ -74,6 +74,7 @@ function initScrollSpyToc() {
   /**
    * IntersectionObserver callback: update active TOC link when section enters viewport
    */
+  let lastCenteredSection = null;
   function handleIntersection(entries) {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -84,6 +85,16 @@ function initScrollSpyToc() {
           if (item.targetId === sectionId) {
             item.element.setAttribute('aria-current', 'true');
             currentActiveSection = sectionId;
+            if (lastCenteredSection !== sectionId) {
+              const sb = item.element.closest && item.element.closest('.wp35-sidebar');
+              if (sb && window.innerWidth >= 1024 && sb.scrollHeight > sb.clientHeight) {
+                const itemRect = item.element.getBoundingClientRect();
+                const sbRect = sb.getBoundingClientRect();
+                const targetScroll = sb.scrollTop + (itemRect.top - sbRect.top) - (sb.clientHeight / 2) + (itemRect.height / 2);
+                sb.scrollTo({ top: Math.max(0, targetScroll), behavior: 'smooth' });
+              }
+              lastCenteredSection = sectionId;
+            }
           } else {
             item.element.removeAttribute('aria-current');
           }
@@ -209,6 +220,8 @@ function initScrollSpyToc() {
       
       // Update progress fill width
       progressFillElement.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
+
+
     };
     
     // Use passive listener for performance

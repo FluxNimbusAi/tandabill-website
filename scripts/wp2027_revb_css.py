@@ -719,13 +719,13 @@ main ul:not(.wp27-ch-list) { padding-left: 1.75rem !important; box-sizing: borde
 [id], section[id], h2[id], h3[id], li[id] { scroll-margin-top: 84px !important; }
 
 /* Unified responsive footer grid */
-.tb-site-footer { margin-top: 2.5rem; padding: 2.5rem 0 2.25rem; border-top: 1px solid rgba(148, 163, 184, 0.18); color: #94A3B8; font-size: 0.84rem; width: 100%; box-sizing: border-box; }
-.tb-foot-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; line-height: 1.4; }
-.tb-foot-brand a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: #38BDF8; font-weight: 600; text-decoration: none; }
-.tb-foot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; width: 100%; }
-@media screen and (min-width: 768px) { .tb-foot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.tb-foot-grid a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; background: #0F141F; border: 1px solid rgba(148, 163, 184, 0.18); color: #CBD5E1; font-weight: 600; text-decoration: none; box-sizing: border-box; line-height: 1.25; }
-.tb-foot-grid a:hover { border-color: #38BDF8; color: #38BDF8; }
+.tb-site-footer { margin-top: 3rem; padding: 2rem 0 2.25rem; background: transparent !important; border: 0; border-top: 1px solid rgba(148, 163, 184, 0.14); border-radius: 0; box-shadow: none; color: #94A3B8; font-size: 0.85rem; width: 100%; box-sizing: border-box; }
+.tb-foot-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 0.75rem; color: #94A3B8; font-size: 0.85rem; line-height: 1.4; text-align: left; }
+.tb-foot-brand a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border: 0; background: transparent; border-radius: 0; box-shadow: none; color: #94A3B8; font-weight: 600; text-decoration: none; }
+.tb-foot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 18px; width: 100%; max-width: none; margin: 0; }
+@media screen and (min-width: 768px) { .tb-foot-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; } }
+.tb-foot-grid a { display: inline-flex; align-items: center; justify-content: flex-start; min-height: 44px; padding: 0; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: #94A3B8; font-size: 0.85rem; font-weight: 500; text-decoration: none; text-align: left; line-height: 1.25; }
+.tb-foot-grid a:hover { border: 0 !important; background: transparent !important; color: #F8FAFC; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Print card-break and narrow-card wrap fixes */
 @media print {

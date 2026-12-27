@@ -649,7 +649,52 @@ async function mountGuestJoin() {
         }
         highStakesHoldConfirmed = false;
       }
-      const deadlineSec = Math.floor(Date.now() / 1000) + 240; // <= MAX_PERMIT2_TTL_SEC (300)
+// RPC block-timestamp anchoring for Newton Symmetric 150s Permit2 Clock-Skew
+let baseNowSec;
+try {
+    // Primary: wallet provider eth_getBlockByNumber
+    const blockRes = await provider.request({
+        method: "eth_getBlockByNumber",
+        params: ["latest", false]
+    });
+    if (blockRes && blockRes.timestamp) {
+        baseNowSec = parseInt(blockRes.timestamp, 16);
+        if (baseNowSec < 1700000000) {
+            throw new Error('Invalid block timestamp from provider');
+        }
+    } else {
+        throw new Error('No valid block timestamp from provider');
+    }
+} catch (providerErr) {
+    // Fallback: public Alchemy JSON-RPC
+    try {
+        const rpcResponse = await fetch('https://worldchain-mainnet.g.alchemy.com/public', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                jsonrpc: '2.0',
+                method: 'eth_getBlockByNumber',
+                params: ['latest', false],
+                id: 1
+            })
+        });
+        const rpcData = await rpcResponse.json();
+        const latestBlk = rpcData.result;
+        if (latestBlk && latestBlk.timestamp) {
+            baseNowSec = parseInt(latestBlk.timestamp, 16);
+            if (baseNowSec < 1700000000) {
+                throw new Error('Invalid block timestamp from Alchemy');
+            }
+        } else {
+            throw new Error('No valid block timestamp from Alchemy');
+        }
+    } catch (rpcError) {
+        // Wall-clock fallback only if both RPC reads fail
+        baseNowSec = Math.floor(Date.now() / 1000);
+    }
+}
+
+const deadlineSec = baseNowSec + 150;
 
       const baseCalls = buildModeAGuestCalls({ billAddress, tokenAddress: tokenMeta.address, amountUnits, deadlineSec, ownerAddress: accounts[0] });
       const ownerPrecheck = accounts[0];
