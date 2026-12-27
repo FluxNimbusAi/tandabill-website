@@ -92,7 +92,13 @@ function initScrollSpyToc() {
         // Update mobile part badge based on active section ID
         var badge = document.getElementById('wp35-mobile-part-badge');
         if (badge) {
-          if (sectionId.indexOf('part-1') === 0 || sectionId.indexOf('executive-thesis') >= 0) {
+          if (sectionId === 'part-3-works-cited') {
+            badge.textContent = 'References';
+          } else if (sectionId === 'sec-v53-appendix') {
+            badge.textContent = 'Appendix A';
+          } else if (sectionId === 'wp35-cite-drawer') {
+            badge.textContent = 'Citation';
+          } else if (sectionId.indexOf('part-1') === 0 || sectionId.indexOf('executive-thesis') >= 0) {
             badge.textContent = 'Part I';
           } else if (sectionId.indexOf('part-2') === 0 || sectionId.indexOf('tandahbs-proof-of-trust') >= 0) {
             badge.textContent = 'Part II';
@@ -158,6 +164,39 @@ function initScrollSpyToc() {
       
       // Update progress fill width
       progressFillElement.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
+
+      // Deterministically compute active landmark for mobile badge
+      const landmarks = [
+        ['part-1-executive-thesis', 'Part I'],
+        ['part-2-tandahbs-proof-of-trust', 'Part II'],
+        ['part-3-tanda-proof-of-contribution', 'Part III'],
+        ['part-4-verifier-workbench', 'Part IV'],
+        ['sec-v53-appendix', 'Appendix A'],
+        ['part-3-works-cited', 'References']
+      ];
+      
+      const threshold = window.innerHeight * 0.32;
+      let activeLandmark = null;
+      
+      for (const [id, label] of landmarks) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= threshold && rect.bottom > 0) {
+          activeLandmark = label;
+          break;
+        }
+      }
+      
+      // When within 80px of bottom, force References
+      if (docHeight - scrollTop < 80) {
+        activeLandmark = 'References';
+      }
+      
+      const badge = document.getElementById('wp35-mobile-part-badge');
+      if (badge && activeLandmark) {
+        badge.textContent = activeLandmark;
+      }
     };
     
     // Use passive listener for performance

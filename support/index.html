@@ -52,6 +52,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 .lang-btn[aria-pressed="true"]{background:#131A28;border-color:#38BDF8;color:#F5F7FA}
 .verify-wrap{display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem}
 .verify-pre{background:#070A10;color:#38BDF8;overflow-wrap:anywhere;white-space:pre-wrap}
+.tb-site-footer{background:#0F141F;border-top:1px solid rgba(255,255,255,.08);padding:2rem 1rem;margin-top:3rem}.tb-foot-brand{text-align:center;font-size:.85rem;color:#94A3B8;margin-bottom:1.25rem}.tb-foot-brand a{color:#38BDF8;text-decoration:none}.tb-foot-brand a:hover{text-decoration:underline}.tb-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;max-width:600px;margin:0 auto}@media(min-width:640px){.tb-foot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}.tb-foot-grid a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .75rem;font-size:.85rem;font-weight:600;color:#CBD5E1;text-decoration:none;border-radius:8px;text-align:center}.tb-foot-grid a:hover{background:#131A28;color:#F5F7FA}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Support &amp; 4-Lane Intake | tandabill.world">
@@ -267,10 +268,19 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     <div id="smt-result" class="receipt" aria-live="polite"></div>
   </section>
 
-<footer>
-    <span>FluxNimbusAi &middot; Everyday Chain-480 splits stay $0.00 (0 bps) forever &middot; </span>
-    <a href="/whitepaper/manifest.sha256.json" data-carry-lang>Whitepaper Manifest</a>
-  </footer>
+<footer class="tb-site-footer sig" data-testid="page-signature-footer">
+<div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi</a></div>
+<nav class="tb-foot-grid" aria-label="Footer navigation">
+<a href="/">Overview</a>
+<a href="/trust/">Trust Scanner</a>
+<a href="/invite/">Split &amp; Invite</a>
+<a href="/whitepaper/">Whitepaper v3.6.1</a>
+<a href="/learn/">Learn &amp; Try</a>
+<a href="/proofs/">Live Proofs</a>
+<a href="/support/">Developers &amp; Docs</a>
+<a href="mailto:tandabill-support@agentmail.to">Email Support</a>
+</nav>
+</footer>
 </main>
 <script>
 (function(){

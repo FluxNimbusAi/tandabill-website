@@ -443,7 +443,7 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
   size: letter;
   margin: 14mm 16mm 15mm 16mm;
   @top-left {
-    content: "TANDA Protocol Whitepaper v3.6";
+    content: "TANDA Protocol Whitepaper v3.6.1";
     font-family: Arial, Helvetica, sans-serif;
     font-size: 7.5pt;
     color: #475569;
@@ -705,4 +705,31 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
   .wp27-label, .wp27-kicker { text-transform:none !important; }
   h2, h3, h4 { break-after:avoid !important; page-break-after:avoid !important; break-inside:avoid !important; }
   .wp27-legend, pre.wp27-code-box, #atl-output { background:#f8fafc !important; color:#0f172a !important; border:1px solid #cbd5e1 !important; }
-}""".replace("__GIT_SHORT__", git_short)
+}
+/* Mobile list gutter alignment */
+main ol:not(.breadcrumb ol), .wp35-reader ol, #part-3-works-cited ol, .wp27-gap-list { padding-left: 2.5rem !important; box-sizing: border-box !important; }
+main ul:not(.wp27-ch-list) { padding-left: 1.75rem !important; box-sizing: border-box !important; }
+
+/* Sticky mobile bar full-container occlusion */
+@media screen and (max-width: 1023px) {
+  header.site { position: relative !important; top: auto !important; }
+  .wp35-mobile-bar { position: sticky !important; top: 0 !important; z-index: 60 !important; width: calc(100% + 3rem) !important; margin-left: -1.5rem !important; margin-right: -1.5rem !important; padding: 0 1.5rem !important; min-height: 48px !important; height: auto !important; background: #131A28 !important; border-bottom: 1px solid rgba(56, 189, 248, 0.28) !important; box-shadow: 0 -6px 0 #131A28, 0 8px 18px rgba(7, 10, 16, 0.98) !important; }
+  .wp35-mobile-toc[open] .wp35-toc-list { max-height: 70vh; overflow-y: auto; background: #0F141F; padding-bottom: 12px; border-bottom: 1px solid rgba(56, 189, 248, 0.28); }
+}
+[id], section[id], h2[id], h3[id], li[id] { scroll-margin-top: 84px !important; }
+
+/* Unified responsive footer grid */
+.tb-site-footer { margin-top: 2.5rem; padding: 2.5rem 0 2.25rem; border-top: 1px solid rgba(148, 163, 184, 0.18); color: #94A3B8; font-size: 0.84rem; width: 100%; box-sizing: border-box; }
+.tb-foot-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; line-height: 1.4; }
+.tb-foot-brand a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: #38BDF8; font-weight: 600; text-decoration: none; }
+.tb-foot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; width: 100%; }
+@media screen and (min-width: 768px) { .tb-foot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tb-foot-grid a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; background: #0F141F; border: 1px solid rgba(148, 163, 184, 0.18); color: #CBD5E1; font-weight: 600; text-decoration: none; box-sizing: border-box; line-height: 1.25; }
+.tb-foot-grid a:hover { border-color: #38BDF8; color: #38BDF8; }
+
+/* Print card-break and narrow-card wrap fixes */
+@media print {
+  .wp35-theorem-card, .wp27-row, .wp27-stat, .wp27-safe, .wp27-well, .thesis-4era, .thesis-era, .ramp-card, .chamber-panel, pre, pre.wp27-code-box { break-inside: avoid !important; page-break-inside: avoid !important; }
+  .wp27-grid code.wp35-addr42, .wp27-row code.wp35-addr42, .ramp-card code.wp35-addr42, .chamber-panel code.wp35-addr42 { white-space: normal !important; overflow-wrap: anywhere !important; word-break: break-all !important; }
+}
+""".replace("__GIT_SHORT__", git_short)
