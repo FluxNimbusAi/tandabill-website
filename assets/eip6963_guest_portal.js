@@ -649,7 +649,35 @@ async function mountGuestJoin() {
         }
         highStakesHoldConfirmed = false;
       }
-      const deadlineSec = Math.floor(Date.now() / 1000) + 240; // <= MAX_PERMIT2_TTL_SEC (300)
+// RPC block-timestamp anchoring for Newton Symmetric 150s Permit2 Clock-Skew
+let baseNowSec;
+try {
+    const rpcResponse = await fetch('https://worldchain-mainnet.g.alchemy.com/v2/demo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            jsonrpc: '2.0',
+            method: 'eth_getBlockByNumber',
+            params: [['latest', false], 1],
+            id: 1
+        })
+    });
+    const rpcData = await rpcResponse.json();
+    const latestBlk = rpcData.result;
+    if (latestBlk && latestBlk.timestamp) {
+        baseNowSec = parseInt(latestBlk.timestamp, 16);
+        if (baseNowSec < 1700000000) {
+            throw new Error('Invalid block timestamp');
+        }
+    } else {
+        throw new Error('No valid block timestamp');
+    }
+} catch (rpcError) {
+    // Wall-clock fallback only if RPC read fails
+    baseNowSec = Math.floor(Date.now() / 1000);
+}
+
+const deadlineSec = baseNowSec + 150;
 
       const baseCalls = buildModeAGuestCalls({ billAddress, tokenAddress: tokenMeta.address, amountUnits, deadlineSec, ownerAddress: accounts[0] });
       const ownerPrecheck = accounts[0];

@@ -64,7 +64,13 @@ const callsOwner = mod.buildModeAGuestCalls({
 });
 check("3c from on each leg when ownerAddress given", callsOwner.every(c => c.from === owner));
 check("3d 5792 params shape in source", src.includes('params: [{ version: "1.0", chainId: "0x1e0", from: accounts[0], atomicRequired: true, calls }]'));
-check("3e deadlineSec = now + 240 in source", src.includes("Math.floor(Date.now() / 1000) + 240"));
+check("3e deadline uses RPC block-timestamp anchoring with +150", () => {
+    // Verify the source code uses RPC block-timestamp anchoring with +150 deadline
+    const hasRpcAnchoring = src.includes('eth_getBlockByNumber') && 
+                            src.includes('baseNowSec') && 
+                            src.includes('+ 150');
+    assert(hasRpcAnchoring, "source must use eth_getBlockByNumber with baseNowSec + 150");
+});
 check("3f deadline stays within 300s cap", 240 <= mod.MAX_PERMIT2_TTL_SEC);
 
 // --- Invariant 4: isUnsupportedBatchError + fallback shape ---
