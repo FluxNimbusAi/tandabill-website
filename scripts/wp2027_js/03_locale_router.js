@@ -6,10 +6,10 @@ var I18N={
   "id": "Dipersembahkan oleh FluxNimbusAi · Edisi Utama 2027",
 },
 "wp_title": {
-  "en": "$TANDA Whitepaper v3.6",
-  "es": "Documento tecnico $TANDA v3.6",
-  "pt": "Documento tecnico $TANDA v3.6",
-  "id": "Dokumen teknis $TANDA v3.6",
+  "en": "$TANDA Whitepaper v3.6.1",
+  "es": "Documento tecnico $TANDA v3.6.1",
+  "pt": "Documento tecnico $TANDA v3.6.1",
+  "id": "Dokumen teknis $TANDA v3.6.1",
 },
 "wp_proof_badge": {
   "en": "17 Theorems (T1 to T17) · 50/50 Executable Stdlib Proofs",
@@ -306,10 +306,10 @@ var I18N={
   "id": "Panggilan Evolusi",
 },
 "evo_kicker": {
-  "en": "From v3.4 to v3.6: Unified Monograph Integration",
-  "es": "De v3.4 a v3.6: Integracion de Monografia Unificada",
-  "pt": "De v3.4 para v3.6: Integracao de Monografia Unificada",
-  "id": "Dari v3.4 ke v3.6: Integrasi Monografi Terpadu",
+  "en": "From v3.4 to v3.6.1: Unified Monograph Integration",
+  "es": "De v3.4 a v3.6.1: Integracion de Monografia Unificada",
+  "pt": "De v3.4 para v3.6.1: Integracao de Monografia Unificada",
+  "id": "Dari v3.4 ke v3.6.1: Integrasi Monografi Terpadu",
 },
 "eq_22a_takeaway": {
   "en": "Aggregate concurrent exposure PSTI ensures no single lineage can exceed its earned standing headroom.",
@@ -414,10 +414,10 @@ var I18N={
   "id": "Akademisi & Auditor",
 },
 "lens_note_all": {
-  "en": "Showing complete canonical v3.6 specification (Parts I to IV, 17 theorems, 50/50 proofs).",
-  "es": "Mostrando especificacion canonica completa v3.6 (Partes I a IV, 17 teoremas, 50/50 pruebas).",
-  "pt": "Mostrando especificacao canonica completa v3.6 (Partes I a IV, 17 teoremas, 50/50 provas).",
-  "id": "Menampilkan spesifikasi kanonik lengkap v3.6 (Bagian I hingga IV, 17 teorema, 50/50 bukti).",
+  "en": "Showing complete canonical v3.6.1 specification (Parts I to IV, 17 theorems, 50/50 proofs).",
+  "es": "Mostrando especificacion canonica completa v3.6.1 (Partes I a IV, 17 teoremas, 50/50 pruebas).",
+  "pt": "Mostrando especificacao canonica completa v3.6.1 (Partes I a IV, 17 teoremas, 50/50 provas).",
+  "id": "Menampilkan spesifikasi kanonik lengkap v3.6.1 (Bagian I hingga IV, 17 teorema, 50/50 bukti).",
 },
 "lens_note_human": {
   "en": "Plain-English view: 3-stage loop, axioms, ceilings, SVGs, and ramp.",

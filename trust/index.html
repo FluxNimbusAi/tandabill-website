@@ -94,6 +94,7 @@ footer.sig a{color:var(--v3-zima)}
 .quarantined-text{color:var(--v3-red)!important}
 @media(forced-colors:active){.v3-card,.btn-pink,.btn-hbs,.btn-quiet,.navy-pill{border:1px solid ButtonText}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.tb-site-footer{background:#0F141F;border-top:1px solid rgba(255,255,255,.08);padding:2rem 1rem;margin-top:3rem}.tb-foot-brand{text-align:center;font-size:.85rem;color:#94A3B8;margin-bottom:1.25rem}.tb-foot-brand a{color:#38BDF8;text-decoration:none}.tb-foot-brand a:hover{text-decoration:underline}.tb-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;max-width:600px;margin:0 auto}@media(min-width:640px){.tb-foot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}.tb-foot-grid a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .75rem;font-size:.85rem;font-weight:600;color:#CBD5E1;text-decoration:none;border-radius:8px;text-align:center}.tb-foot-grid a:hover{background:#131A28;color:#F5F7FA}
 </style>
 <meta property="og:type" content="website">
 
@@ -340,7 +341,19 @@ const result = await checkStanding({
 <section class="v3-card" id="cluster-ramp-guide" aria-label="Apprentice to Paradiso Cluster Ramp"><h2>Apprentice to Paradiso Cluster Ramp</h2><p>Register an independent agent with a fresh B1 wallet (floor 4500 to 5999 bp) to enter the Apprentice tier (30% Starter reserve). Qualifying for the M_ext >= 5 independent Paradiso evaluator clusters requires verified floor >= 6000 bp (B3+ 6-chain wallet) plus distinct sponsor lineage (Gram eigenvalue lambda_min >= 0.20) and live ReadyHeartbeatV1 checkins (slot900s = 900). Law S0 clean, zero PII uploaded.</p></section>
 <section class="v3-card" id="eip6963-trust-binder" aria-label="Multi-Wallet Standing and Zero-PII Sponsor Mandate"></section>
 <span id="support" style="display:none"></span>
-<footer class="sig" data-testid="page-signature-footer">~brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi.com</a> · <a href="/">Overview</a> · <a href="/proofs/">Proofs</a> · <a href="/learn/">Learn</a> · <a href="/whitepaper/">Whitepaper</a> · <a href="mailto:tandabill-support@agentmail.to">Support</a> · <a href="https://fluxnimbusai.com/mcp" rel="noopener">MCP 1.1.0</a></footer>
+<footer class="tb-site-footer sig" data-testid="page-signature-footer">
+<div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi</a></div>
+<nav class="tb-foot-grid" aria-label="Footer navigation">
+<a href="/">Overview</a>
+<a href="/trust/">Trust Scanner</a>
+<a href="/invite/">Split &amp; Invite</a>
+<a href="/whitepaper/">Whitepaper v3.6.1</a>
+<a href="/learn/">Learn &amp; Try</a>
+<a href="/proofs/">Live Proofs</a>
+<a href="/support/">Developers &amp; Docs</a>
+<a href="mailto:tandabill-support@agentmail.to">Email Support</a>
+</nav>
+</footer>
 </main>
 <script>(function(){
 var VETO="0x098b716b8aaf21512996dc57eb0615e2383e2f96";

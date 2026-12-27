@@ -47,7 +47,7 @@ def revb_header_controls_html(git_sha: str, policy_hash: str) -> str:
     
     return f'''<div class="wp35-header-controls">
 <div class="wp35-print-stamp" aria-hidden="true">
-Whitepaper v3.6 Canon | {sha_short} | {policy_hash}
+Whitepaper v3.6.1 Canon | {sha_short} | {policy_hash}
 </div>
 
 <div id="wp35-lens-bar" class="wp35-lens-bar" role="toolbar" aria-label="Lens controls">
@@ -56,7 +56,7 @@ Whitepaper v3.6 Canon | {sha_short} | {policy_hash}
 <button type="button" class="wp35-lens-btn" data-set-lens="builder" aria-pressed="false">Builder</button>
 <button type="button" class="wp35-lens-btn" data-set-lens="academic" aria-pressed="false">Academic</button>
 </div>
-<span id="wp35-lens-status" class="wp35-lens-note">Showing complete canonical v3.6 specification (Parts I to IV, 17 theorems, 50/50 proofs).</span>
+<span id="wp35-lens-status" class="wp35-lens-note">Showing complete canonical v3.6.1 specification (Parts I to IV, 17 theorems, 50/50 proofs).</span>
 
 <details class="wp35-tools-drawer"><summary><span>Researcher &amp; Agent Tools</span><span aria-hidden="true">&#9662;</span></summary>
 <div id="wp35-utility-strip" class="wp35-utility-strip" role="toolbar" aria-label="Utility controls">
@@ -75,12 +75,12 @@ def revb_cite_drawer_html(git_sha: str) -> str:
     sha_short = git_sha[:12] if len(git_sha) >= 12 else git_sha
     
     return f'''<details id="wp35-cite-drawer" class="wp35-cite-drawer">
-<summary>Cite Whitepaper v3.6 ($TANDA Unified Edition)</summary>
+<summary>Cite Whitepaper v3.6.1 ($TANDA Unified Edition)</summary>
 <div class="wp35-cite-content">
-<p class="wp35-apa-cite"><strong>APA:</strong> FluxNimbusAi Research Collective. (2026). <em><span class="wp35-dollar">$</span>TANDA Whitepaper v3.6: Zero-Jacobian Proof and Active-PoC Trust Engine</em> (Commit {sha_short}). <a href="https://tandabill.world/whitepaper/">https://tandabill.world/whitepaper/</a></p>
+<p class="wp35-apa-cite"><strong>APA:</strong> FluxNimbusAi Research Collective. (2026). <em><span class="wp35-dollar">$</span>TANDA Whitepaper v3.6.1: Zero-Jacobian Proof and Active-PoC Trust Engine</em> (Commit {sha_short}). <a href="https://tandabill.world/whitepaper/">https://tandabill.world/whitepaper/</a></p>
 
 <pre id="wp35-bibtex-code"><code>@techreport{{fluxnimbusai2026whitepaper,
-  title={{\\$TANDA Whitepaper v3.6: Zero-Jacobian Proof and Active-PoC Trust Engine}},
+  title={{\\$TANDA Whitepaper v3.6.1: Zero-Jacobian Proof and Active-PoC Trust Engine}},
   author={{FluxNimbusAi Research Collective}},
   year={{2026}},
   month={{dec}},
@@ -931,7 +931,7 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
     sec10_pattern = r'<section id="sec-10">.*?</section>'
     sec10_match = re.search(sec10_pattern, sec_html, re.DOTALL)
     if sec10_match:
-        new_sec10 = '''<section id="sec-10"><h2>3.6 10-Channel Sovereign Omnichannel Intake, Airlock v2 &amp; Appeal Protocol</h2>
+        new_sec10 = '''<section id="sec-10"><span id="sec-3-4-omnichannel"></span><h2>3.4 10-Channel Sovereign Omnichannel Intake, Airlock v2 &amp; Appeal Protocol</h2>
 <p style="margin:.65rem 0;max-width:52rem">Phase-1 Proof of Contribution River attribution is <strong>active off-chain today</strong> across 10 live channels with deterministic airlock normalization and zero-backscatter AgentMail routing.</p>
 
 <h3>Plane-0 Airlock Normalizer v2 + Zero-Tool Q-LLM</h3>
@@ -969,7 +969,7 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
     sec11_match = re.search(sec11_pattern, sec_html, re.DOTALL)
     if sec11_match:
         # Replace with Two-Act Cryptographic Genesis Key Tombstone & Sovereign Sunset section
-        new_sec_3_4_sunset = '''<section id="sec-3-4-sunset"><span id="sec-11"></span><h2>3.4 Two-Act Cryptographic Genesis Key Tombstone &amp; Sovereign Sunset</h2><p>Irreversible Two-Act sunset ratchets active Genesis publishers <code>2 &rarr; 1 &rarr; 0</code> via <code>TandaGenesisSunsetRegistry</code> (<code>isTombstoned</code> latch to <code>0x000000000000000000000000000000000000dEaD</code>). Act II atomically invokes <code>TandaRiverVaultV2</code>.<code>onAct2RomeoFinalSunset</code> and sets <code>POLVault104</code> <code>owner() == address(0)</code> after 7 clusters, 26 epochs, and 91-day soak, while <code>72h refundExpired()</code> remains permanently unhooked and all Sovereign Trinity addresses stay hard-pinned at <code>0 $TANDA</code> forever.</p></section>'''
+        new_sec_3_4_sunset = '''<section id="sec-3-4-sunset"><span id="sec-3-5-sunset"></span><span id="sec-11"></span><h2>3.5 Two-Act Cryptographic Genesis Key Tombstone &amp; Sovereign Sunset</h2><p>Irreversible Two-Act sunset ratchets active Genesis publishers <code>2 &rarr; 1 &rarr; 0</code> via <code>TandaGenesisSunsetRegistry</code> (<code>isTombstoned</code> latch to <code>0x000000000000000000000000000000000000dEaD</code>). Act II atomically invokes <code>TandaRiverVaultV2</code>.<code>onAct2RomeoFinalSunset</code> and sets <code>POLVault104</code> <code>owner() == address(0)</code> after 7 clusters, 26 epochs, and 91-day soak, while <code>72h refundExpired()</code> remains permanently unhooked and all Sovereign Trinity addresses stay hard-pinned at <code>0 $TANDA</code> forever.</p></section>'''
         sec_html = sec_html.replace(sec11_match.group(0), new_sec_3_4_sunset, 1)
     
     # Remove sec-9 (V3.3 QA table) and insert Verified Zero-Leak Public Boundary paragraph before closing </section> of #part-2-tandahbs-proof-of-trust
@@ -983,7 +983,7 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
     if part2_start != -1:
         part2_section_end = sec_html.find('</section>', part2_start)
         if part2_section_end != -1:
-            verified_zero_leak_para = '<span id="sec-9"></span><p style="margin:.65rem 0;max-width:52rem"><em>Verified Zero-Leak Public Boundary</em> (<code>v3.6</code>): All canonical outputs are validated against zero-leak boundary conditions with deterministic audit trails.</p>'
+            verified_zero_leak_para = '<span id="sec-9"></span><p style="margin:.65rem 0;max-width:52rem"><em>Verified Zero-Leak Public Boundary</em> (<code>v3.6.1</code>): All canonical outputs are validated against zero-leak boundary conditions with deterministic audit trails.</p>'
             sec_html = sec_html[:part2_section_end] + '\n' + verified_zero_leak_para + sec_html[part2_section_end:]
     
     # Step 15: Renumber headings cleanly with Part I/II/III split at part-3-tanda-proof-of-contribution

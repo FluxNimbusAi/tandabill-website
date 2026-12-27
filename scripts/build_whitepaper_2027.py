@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic compiler for TANDA Whitepaper v3.6 (Unified Monograph & 2027 Edition).
+"""Deterministic compiler for TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition).
 
 Reads staged canonical sources:
   * scripts/wp_golden_vectors.json
@@ -13,7 +13,7 @@ Compiles deterministically (and verifies byte-exactness in check mode):
   * well-known/kaizen-challenges.json (mirror for Vercel rewrite)
   * whitepaper/verify_whitepaper_theorems.py (20 stdlib numerical proofs, stdin fallback)
   * whitepaper/index.html (single inline script law, Matte Obsidian #070A10)
-  * llms-full.txt (complete machine-readable v3.6 corpus)
+  * llms-full.txt (complete machine-readable v3.6.1 corpus)
 
 Usage:
   python3 scripts/build_whitepaper_2027.py          (writes outputs)
@@ -47,7 +47,7 @@ OUT_HTML = ROOT / "whitepaper" / "index.html"
 OUT_LLMS_FULL = ROOT / "llms-full.txt"
 OUT_MANIFEST = ROOT / "whitepaper" / "manifest.sha256.json"
 
-TANDA_GIT_SHA = "f58ec24a272d902c035fb827114fef58ad364183"
+TANDA_GIT_SHA = "3e2f8cae7bdab93c584c2f335e56fb0cf6518bc8"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
 GCF2_MERKLE_ROOT = re.search(r"GCF State Root:\s*`([0-9a-f]{64})`", GOLDEN_MD_PATH.read_text(encoding="utf-8")).group(1)
 HISTORICAL_CALIBRATION_GCF_ROOT = json.loads(VECTORS_SRC_PATH.read_text(encoding="utf-8"))["gcf_state_root"]
@@ -262,10 +262,10 @@ def build_i18n_js() -> str:
             "id": "Dipersembahkan oleh FluxNimbusAi · Edisi Utama 2027"
         },
         "wp_title": {
-            "en": "$TANDA Whitepaper v3.6",
-            "es": "Documento tecnico $TANDA v3.6",
-            "pt": "Documento tecnico $TANDA v3.6",
-            "id": "Dokumen teknis $TANDA v3.6"
+            "en": "$TANDA Whitepaper v3.6.1",
+            "es": "Documento tecnico $TANDA v3.6.1",
+            "pt": "Documento tecnico $TANDA v3.6.1",
+            "id": "Dokumen teknis $TANDA v3.6.1"
         },
         "wp_proof_badge": {
             "en": "17 Theorems (T1 to T17) · 50/50 Executable Stdlib Proofs",
@@ -548,7 +548,7 @@ def build_quickstart_band(policy_hash: str, golden_vectors_sha256: str) -> str:
         '<span id="quickstart-band" data-testid="wp-quickstart-band" aria-hidden="true"></span>'
         '<span class="wp27-kicker">30-Second Dual-Audience Quickstart &amp; Verifier</span>'
         '<h2 id="h-quick">4.1 Verify Pre-Payment Trust in Under 200 ms</h2>'
-        '<p class="wp27-sub">Public Canonical Specification <code>Tanda_Whitepaper_v3.6</code> (2027 Go-To-Market Cornerstone Edition). Built deterministically from <code>FluxNimbusAi/tanda@'
+        '<p class="wp27-sub">Public Canonical Specification <code>Tanda_Whitepaper_v3.6.1</code> (2027 Go-To-Market Cornerstone Edition). Built deterministically from <code>FluxNimbusAi/tanda@'
         + esc(TANDA_GIT_SHORT)
         + '</code> with zero private weights and zero runtime dependencies.</p>'
         '<div class="wp27-well">'
@@ -632,7 +632,7 @@ def build_cornerstone_section(vectors: dict) -> str:
         (
             "T7",
             "PoT x Active-PoC Symbiosis",
-            'Proves the 2x2 zero Jacobian orthogonality matrix (<code>d(PoT)/d(Balance)=0</code>, <code>d(PoT)/d(TANDA_held)=0</code>, <code>d(TANDA_mint)/d(PoT_tip)=0</code>, <code>d(TANDA_mint)/d(Band)=0</code>). Reconciles v3.6 base coalitional envelope <code>[40, 35, 25]</code> with v5.4 Active-PoC effective attribution <code>[60, 15, 25]</code> (<code>I_alive_in_main==1</code>, <code>Active_PoC_Share_t==100.0%</code>, GENIUS Act &amp; OCC Bulletin 2026-65 compliant).',
+            'Proves the 2x2 zero Jacobian orthogonality matrix (<code>d(PoT)/d(Balance)=0</code>, <code>d(PoT)/d(TANDA_held)=0</code>, <code>d(TANDA_mint)/d(PoT_tip)=0</code>, <code>d(TANDA_mint)/d(Band)=0</code>). Reconciles v3.6.1 base coalitional envelope <code>[40, 35, 25]</code> with v5.4 Active-PoC effective attribution <code>[60, 15, 25]</code> (<code>I_alive_in_main==1</code>, <code>Active_PoC_Share_t==100.0%</code>, GENIUS Act &amp; OCC Bulletin 2026-65 compliant).',
         ),
         (
             "T8",
@@ -696,8 +696,8 @@ def build_cornerstone_section(vectors: dict) -> str:
         )
     return (
         '<section id="sec-cornerstone" class="wp27-band" data-testid="wp-cornerstone-theorems" aria-labelledby="h-cornerstone">'
-        '<span class="wp27-kicker">v3.6 Cornerstone Theorems (T1 to T17)</span>'
-        '<h2 id="h-cornerstone">3.8 Cornerstone Theorems (T1 to T17) in Golden Vectors</h2>'
+        '<span class="wp27-kicker">v3.6.1 Cornerstone Theorems (T1 to T17)</span>'
+        '<h2 id="h-cornerstone">3.6 Cornerstone Theorems (T1 to T17) in Golden Vectors</h2>'
         '<p class="wp27-sub">Machine-verified against <code>scripts/wp_golden_vectors.json</code> and <code>whitepaper/verify_whitepaper_theorems.py</code> (50/50 stdlib numerical proofs). All genesis, conservation, and live Chain-480 specifications established across Parts I to III above feed into Part IV interactive verification below.</p>'
         f'<div class="wp27-grid">{"".join(rows)}</div>'
         '</section>'
@@ -847,6 +847,21 @@ def build_kaizen_challenge_section(vectors: dict, challenges_doc: dict) -> str:
             f'<p class="wp27-sub" style="margin:0"><strong>Falsification route:</strong> {route}</p>'
             f'</li>'
         )
+    for st in challenges_doc.get("constructive_starter_challenges", []):
+        sid = esc(st["id"])
+        st_title = esc(st.get("title") or st.get("claim_under_test") or sid)
+        st_deliverable = esc(st.get("deliverable") or st.get("falsification_route") or st.get("summary") or "")
+        st_status = esc(st.get("status") or "OPEN_STARTER")
+        items_html.append(
+            f'<li class="wp27-ch-item">'
+            f'<div class="wp27-val" style="font-weight:700;margin:0 0 .35rem">{st_title}</div>'
+            f'<div class="wp27-ch-head">'
+            f'<span class="wp27-pill cyan wp27-mono">{sid} &middot; T4 &middot; {st_status}</span>'
+            f'<button type="button" class="wp27-btn wp27-btn-cyan" data-prefill-challenge="{sid}" data-prefill-theorem="T4">Prefill {sid}</button>'
+            f'</div>'
+            f'<p class="wp27-sub" style="margin:0"><strong>Deliverable:</strong> {st_deliverable}</p>'
+            f'</li>'
+        )
     return (
         '<section id="kaizen-river-challenge" class="wp27-band" data-testid="wp-kaizen-challenge" aria-labelledby="h-kaizen">'
         '<span id="contribute" aria-hidden="true"></span>'
@@ -961,7 +976,7 @@ def build_lab_js(policy_hash: str, golden_vectors_sha256: str) -> str:
         "honestText:'Disjoint lineage + 24h sniper window; sockpuppet neg-EV above 25% snipe prob',"
         "attackerPts:pts(adv4),honestPts:pts(hon4),floorPts:pts(fl4),metric:Number(mdl.toFixed(2))};"
         "}"
-        "if(p==='T6'){var endog=a>0?1:0;var idlePct=b;var sybK=Math.max(2,Math.round(c));var sybRatio=Math.log1p(sybK*(100/sybK))/Math.log1p(100);var breach6=endog>0;var adv6=[];var hon6=[];var fl6=[];for(var q6=0;q6<=10;q6++){adv6.push(clamp(endog?12+q6*8:idlePct*0.3+sybRatio*20,4,96));hon6.push(15);fl6.push(40)}return{preset:'T6',ok:!breach6,verdictCode:breach6?'ERR_ENDOGENOUS_COLLATERAL_BLOCKED':'SIX_FAILURE_MODES_ELIMINATED',theoremPin:'T6 | 33M cap | 0 endogenous collateral | 4 burn sinks | 0 wei wash',attackerText:'Endogenous='+endog+' (blocked), idle reward for '+idlePct+'% inactive = 0 wei, '+sybK+' Sybils ratio = '+sybRatio.toFixed(4),honestText:'Exogenous USDC/WLD escrow, g(N)=N/(N+5000), Zone-B isolated seats (0 wei cross-bill contagion)',attackerPts:pts(adv6),honestPts:pts(hon6),floorPts:pts(fl6),metric:Number(sybRatio.toFixed(4))};}if(p==='T7'){var balM=a;var tipW=b;var band=Math.max(1,Math.min(5,Math.round(c)));var dPot=0;var dMint=0;var adv7=[];var hon7=[];var fl7=[];for(var q7=0;q7<=10;q7++){adv7.push(50);hon7.push(50);fl7.push(50)}return{preset:'T7',ok:true,verdictCode:'JACOBIAN_2X2_EXACT_ZERO',theoremPin:'T7 | v3.6 [40,35,25] | v5.4 Active-PoC [60,15,25] | GENIUS Act 2027',attackerText:'$'+(balM)+'M balance + '+tipW+' WLD tip + Band B'+band+' -> d(PoT)='+dPot+', d(Mint)='+dMint,honestText:'Active-PoC pools 60/15/25 require I_alive_in_main==1; clean eta_t=1.0 across B1..B5 (recall-only step-down)',attackerPts:pts(adv7),honestPts:pts(hon7),floorPts:pts(fl7),metric:0};}if(p==='T8'){var secretBits=a;var frontRun=b>0?1:0;var commitHash=c%256;var adv8=[];var hon8=[];var fl8=[];for(var q8=0;q8<=10;q8++){adv8.push(frontRun?60:40);hon8.push(90);fl8.push(50)}return{preset:'T8',ok:!frontRun,verdictCode:frontRun?'ERR_FRONT_RUN_BLOCKED':'COMMITMENT_BOUND_OK',theoremPin:'T8 | sha256_TANDAPOC_CLAIM_SECRET_V1 | 256-bit secret | front-run impossible',attackerText:'Secret bits='+secretBits+', front-run attempt='+(frontRun?'BLOCKED':'failed'),honestText:'Commitment hash binds pseudonymous PoC, preimage recovery infeasible',attackerPts:pts(adv8),honestPts:pts(hon8),floorPts:pts(fl8),metric:Number(secretBits)};}if(p==='T9'){var epochs=a;var driftWei=b;var conservation=(c>=1&&driftWei===0);var adv9=[];var hon9=[];var fl9=[];for(var q9=0;q9<=10;q9++){adv9.push(conservation?30:70);hon9.push(95);fl9.push(50)}return{preset:'T9',ok:conservation,verdictCode:conservation?'EQUILIBRIUM_104EP_CONSERVED':'ERR_UINT256_IMBALANCE',theoremPin:'T9 | 104 epochs | uint256 conservation | drift_wei==0',attackerText:'Epochs='+epochs+', drift='+driftWei+' wei, conservation='+(conservation?'OK':'FAILED'),honestText:'TandaRiverVault + POLVault == 33M e18 with zero drift across t=0..104',attackerPts:pts(adv9),honestPts:pts(hon9),floorPts:pts(fl9),metric:Number(epochs)}}if(p==='T10'){var ok10=(a>=256&&b===97&&c<=26);var adv10=[];var hon10=[];var fl10=[];for(var q10=0;q10<=10;q10++){adv10.push(ok10?85:35);hon10.push(95);fl10.push(50)}return{preset:'T10',ok:ok10,verdictCode:ok10?'SMT_PHASE1_TO_PHASE2_ISOMORPHIC':'ERR_SMT_DEPTH_OR_PREIMAGE',theoremPin:'T10 | depth-256 uint128 SMT | 97B preimage | 0 wei drift | 0 PII',attackerText:'SMT depth='+a+', leaf='+b+'B, H_claim='+c+' epochs',honestText:'Phase-1 to Phase-2 claim binding; ERR_ALREADY_CLAIMED blocks replays',attackerPts:pts(adv10),honestPts:pts(hon10),floorPts:pts(fl10),metric:Number(a)}}if(p==='T11'){var ok11=(a>=741&&b<=0.0036&&c<0);var adv11=[];var hon11=[];var fl11=[];for(var q11=0;q11<=10;q11++){adv11.push(ok11?20:75);hon11.push(90);fl11.push(50)}return{preset:'T11',ok:ok11,verdictCode:ok11?'A2A_COLD_START_SYBIL_EV_NEGATIVE':'ERR_BELOW_741_OR_POSITIVE_SYBIL',theoremPin:'T11 | 741 gross / 780 net-node WLD calls/day | Rail A 0 bps | EV_sybil < 0',attackerText:'Calls='+a+'/day, WLD='+b+', EV_sybil='+c+' USD',honestText:'Honest Active-PoC EV > 0; Sybil cartel EV strictly negative',attackerPts:pts(adv11),honestPts:pts(hon11),floorPts:pts(fl11),metric:Number(a)}}if(p==='T12'){var drift=a;var hbAge=b;var detG=c;var bait=(drift===1||hbAge>900||detG===0);var adv12=[];var hon12=[];var fl12=[];for(var q12=0;q12<=10;q12++){adv12.push(bait?85:30);hon12.push(95);fl12.push(50)}return{preset:'T12',ok:!bait,verdictCode:bait?'ERR_ERC8004_BAIT_AND_SWITCH_QUARANTINED':'IDENTITY_BINDING_HELD',theoremPin:'T12 | ERC-8004 identity binding | drift==0 | hbAge<=900s | det(G)==1',attackerText:'drift='+drift+', heartbeat age='+hbAge+'s, det(G)='+detG+(bait?' -> QUARANTINED':''),honestText:'Identity binding holds: zero drift, fresh heartbeat (<=900s), Gram determinant 1',attackerPts:pts(adv12),honestPts:pts(hon12),floorPts:pts(fl12),metric:Number(bait)}};if(p==='T13'){var lamMin=a,detG=b,kap2=c;var eps0=0.001;var ok13=(lamMin>=0.20&&detG>=0.104);var adv13=[];var hon13=[];var fl13=[];for(var q13=0;q13<=10;q13++){adv13.push(ok13?85:30);hon13.push(95);fl13.push(50)}return{preset:'T13',ok:ok13,verdictCode:ok13?'F3R_GRAM_GATE_PASSED':'ERR_F3R_GRAM_GATE_FAILED',theoremPin:'T13 | lambda_min>=0.20 | det(G)>=0.104 | kappa_2<=13.0 | epsilon_0='+eps0,attackerText:'lambda_min='+lamMin+', det(G)='+detG+', kappa_2='+kap2+(ok13?' -> PASS':' -> FAIL'),honestText:'F3R Gram gate: lambda_min>=0.20 and det(G)>=0.104 required for spectral validity',attackerPts:pts(adv13),honestPts:pts(hon13),floorPts:pts(fl13),metric:Number(lamMin.toFixed(4))}};if(p==='T14'){var s0=a,whaleUsd=b,soloPct=c;var kP3=10.0;var kappa=2.0;var whaleShare=(Math.log1p(whaleUsd/s0)/Math.log1p(kP3*whaleUsd/s0))*100;var soloRelease=(1-Math.pow(0.5,kappa))*100;var ok14=(whaleShare<0.60&&soloRelease<1.0);var adv14=[];var hon14=[];var fl14=[];for(var q14=0;q14<=10;q14++){adv14.push(ok14?20:75);hon14.push(90);fl14.push(50)}return{preset:'T14',ok:ok14,verdictCode:ok14?'POOL3_WHALE_BOUND_HELD':'ERR_POOL3_WHALE_EXCEEDS',theoremPin:'T14 | S0=$'+s0+' | whale<$500k share<0.60% | solo<1.0% per epoch',attackerText:'Whale $'+whaleUsd+' -> share='+whaleShare.toFixed(4)+'%, solo release='+soloRelease.toFixed(4)+'%'+(ok14?' (HELD)':' (EXCEEDED)'),honestText:'Harmonic-log whale bound: Pool 3 caps single-wallet extraction below 0.60% of $500k threshold',attackerPts:pts(adv14),honestPts:pts(hon14),floorPts:pts(fl14),metric:Number(whaleShare.toFixed(4))}};if(p==='T15'){var kb=a,sigmaBps=b,novelty=c;var w0=0.06;var stageWeight=(kb*w0)/300;var snipeLimit=3.3;var ok15=(sigmaBps>=6000&&novelty===0);var adv15=[];var hon15=[];var fl15=[];for(var q15=0;q15<=10;q15++){adv15.push(ok15?85:30);hon15.push(95);fl15.push(50)}return{preset:'T15',ok:ok15,verdictCode:ok15?'SATURATION_AST_VALID':'ERR_SATURATION_OR_AST_FAIL',theoremPin:'T15 | K_b=300*w0='+kb+' | sigma_bps>='+sigmaBps+' (min 6000) | novelty='+novelty,attackerText:'K_b='+kb+', stage weight='+stageWeight.toFixed(4)+', sigma='+sigmaBps+'bps, novelty='+novelty+(ok15?' -> VALID':' -> FAIL'),honestText:'Pool 1 bucket saturation K_b=300*w0 with AST sigma>=6000bps; wrapper novelty must be 0',attackerPts:pts(adv15),honestPts:pts(hon15),floorPts:pts(fl15),metric:Number(sigmaBps)}};if(p==='T16'){var twap24=a,spot=b,smtOk=(c>=1);var pEff=Math.max(0.01,Math.min(twap24,spot));var ctslpWindow=300;var capAV=1.0;var rfc6962_83b=true;var rfc6962_97b=true;var ok16=(pEff>=0.01&&ctslpWindow===300&&smtOk);var adv16=[];var hon16=[];var fl16=[];for(var q16=0;q16<=10;q16++){adv16.push(ok16?85:30);hon16.push(95);fl16.push(50)}return{preset:'T16',ok:ok16,verdictCode:ok16?'DUAL_WINDOW_TWAP_CTSLS_SMT_OK':'ERR_TWAP_OR_CTSLS_SMT_FAIL',theoremPin:'T16 | P_eff=max(0.01,min(twap24,spot))='+pEff.toFixed(4)+' | CTSLP 300s 1.0x Cap_AV | RFC-6962 SMT',attackerText:'TWAP24='+twap24+', spot='+spot+' -> P_eff='+pEff.toFixed(4)+', CTSLP=300s, SMT='+(smtOk?'OK':'FAIL'),honestText:'Dual-Window TWAP floor 0.01 USD; CTSLP 300s window at 1.0x Cap_AV; 83B/97B RFC-6962 SMT proofs',attackerPts:pts(adv16),honestPts:pts(hon16),floorPts:pts(fl16),metric:Number(pEff.toFixed(4))}};var maxCp=t.T5.checkpoints;"
+        "if(p==='T6'){var endog=a>0?1:0;var idlePct=b;var sybK=Math.max(2,Math.round(c));var sybRatio=Math.log1p(sybK*(100/sybK))/Math.log1p(100);var breach6=endog>0;var adv6=[];var hon6=[];var fl6=[];for(var q6=0;q6<=10;q6++){adv6.push(clamp(endog?12+q6*8:idlePct*0.3+sybRatio*20,4,96));hon6.push(15);fl6.push(40)}return{preset:'T6',ok:!breach6,verdictCode:breach6?'ERR_ENDOGENOUS_COLLATERAL_BLOCKED':'SIX_FAILURE_MODES_ELIMINATED',theoremPin:'T6 | 33M cap | 0 endogenous collateral | 4 burn sinks | 0 wei wash',attackerText:'Endogenous='+endog+' (blocked), idle reward for '+idlePct+'% inactive = 0 wei, '+sybK+' Sybils ratio = '+sybRatio.toFixed(4),honestText:'Exogenous USDC/WLD escrow, g(N)=N/(N+5000), Zone-B isolated seats (0 wei cross-bill contagion)',attackerPts:pts(adv6),honestPts:pts(hon6),floorPts:pts(fl6),metric:Number(sybRatio.toFixed(4))};}if(p==='T7'){var balM=a;var tipW=b;var band=Math.max(1,Math.min(5,Math.round(c)));var dPot=0;var dMint=0;var adv7=[];var hon7=[];var fl7=[];for(var q7=0;q7<=10;q7++){adv7.push(50);hon7.push(50);fl7.push(50)}return{preset:'T7',ok:true,verdictCode:'JACOBIAN_2X2_EXACT_ZERO',theoremPin:'T7 | v3.6.1 [40,35,25] | v5.4 Active-PoC [60,15,25] | GENIUS Act 2027',attackerText:'$'+(balM)+'M balance + '+tipW+' WLD tip + Band B'+band+' -> d(PoT)='+dPot+', d(Mint)='+dMint,honestText:'Active-PoC pools 60/15/25 require I_alive_in_main==1; clean eta_t=1.0 across B1..B5 (recall-only step-down)',attackerPts:pts(adv7),honestPts:pts(hon7),floorPts:pts(fl7),metric:0};}if(p==='T8'){var secretBits=a;var frontRun=b>0?1:0;var commitHash=c%256;var adv8=[];var hon8=[];var fl8=[];for(var q8=0;q8<=10;q8++){adv8.push(frontRun?60:40);hon8.push(90);fl8.push(50)}return{preset:'T8',ok:!frontRun,verdictCode:frontRun?'ERR_FRONT_RUN_BLOCKED':'COMMITMENT_BOUND_OK',theoremPin:'T8 | sha256_TANDAPOC_CLAIM_SECRET_V1 | 256-bit secret | front-run impossible',attackerText:'Secret bits='+secretBits+', front-run attempt='+(frontRun?'BLOCKED':'failed'),honestText:'Commitment hash binds pseudonymous PoC, preimage recovery infeasible',attackerPts:pts(adv8),honestPts:pts(hon8),floorPts:pts(fl8),metric:Number(secretBits)};}if(p==='T9'){var epochs=a;var driftWei=b;var conservation=(c>=1&&driftWei===0);var adv9=[];var hon9=[];var fl9=[];for(var q9=0;q9<=10;q9++){adv9.push(conservation?30:70);hon9.push(95);fl9.push(50)}return{preset:'T9',ok:conservation,verdictCode:conservation?'EQUILIBRIUM_104EP_CONSERVED':'ERR_UINT256_IMBALANCE',theoremPin:'T9 | 104 epochs | uint256 conservation | drift_wei==0',attackerText:'Epochs='+epochs+', drift='+driftWei+' wei, conservation='+(conservation?'OK':'FAILED'),honestText:'TandaRiverVault + POLVault == 33M e18 with zero drift across t=0..104',attackerPts:pts(adv9),honestPts:pts(hon9),floorPts:pts(fl9),metric:Number(epochs)}}if(p==='T10'){var ok10=(a>=256&&b===97&&c<=26);var adv10=[];var hon10=[];var fl10=[];for(var q10=0;q10<=10;q10++){adv10.push(ok10?85:35);hon10.push(95);fl10.push(50)}return{preset:'T10',ok:ok10,verdictCode:ok10?'SMT_PHASE1_TO_PHASE2_ISOMORPHIC':'ERR_SMT_DEPTH_OR_PREIMAGE',theoremPin:'T10 | depth-256 uint128 SMT | 97B preimage | 0 wei drift | 0 PII',attackerText:'SMT depth='+a+', leaf='+b+'B, H_claim='+c+' epochs',honestText:'Phase-1 to Phase-2 claim binding; ERR_ALREADY_CLAIMED blocks replays',attackerPts:pts(adv10),honestPts:pts(hon10),floorPts:pts(fl10),metric:Number(a)}}if(p==='T11'){var ok11=(a>=741&&b<=0.0036&&c<0);var adv11=[];var hon11=[];var fl11=[];for(var q11=0;q11<=10;q11++){adv11.push(ok11?20:75);hon11.push(90);fl11.push(50)}return{preset:'T11',ok:ok11,verdictCode:ok11?'A2A_COLD_START_SYBIL_EV_NEGATIVE':'ERR_BELOW_741_OR_POSITIVE_SYBIL',theoremPin:'T11 | 741 gross / 780 net-node WLD calls/day | Rail A 0 bps | EV_sybil < 0',attackerText:'Calls='+a+'/day, WLD='+b+', EV_sybil='+c+' USD',honestText:'Honest Active-PoC EV > 0; Sybil cartel EV strictly negative',attackerPts:pts(adv11),honestPts:pts(hon11),floorPts:pts(fl11),metric:Number(a)}}if(p==='T12'){var drift=a;var hbAge=b;var detG=c;var bait=(drift===1||hbAge>900||detG===0);var adv12=[];var hon12=[];var fl12=[];for(var q12=0;q12<=10;q12++){adv12.push(bait?85:30);hon12.push(95);fl12.push(50)}return{preset:'T12',ok:!bait,verdictCode:bait?'ERR_ERC8004_BAIT_AND_SWITCH_QUARANTINED':'IDENTITY_BINDING_HELD',theoremPin:'T12 | ERC-8004 identity binding | drift==0 | hbAge<=900s | det(G)==1',attackerText:'drift='+drift+', heartbeat age='+hbAge+'s, det(G)='+detG+(bait?' -> QUARANTINED':''),honestText:'Identity binding holds: zero drift, fresh heartbeat (<=900s), Gram determinant 1',attackerPts:pts(adv12),honestPts:pts(hon12),floorPts:pts(fl12),metric:Number(bait)}};if(p==='T13'){var lamMin=a,detG=b,kap2=c;var eps0=0.001;var ok13=(lamMin>=0.20&&detG>=0.104);var adv13=[];var hon13=[];var fl13=[];for(var q13=0;q13<=10;q13++){adv13.push(ok13?85:30);hon13.push(95);fl13.push(50)}return{preset:'T13',ok:ok13,verdictCode:ok13?'F3R_GRAM_GATE_PASSED':'ERR_F3R_GRAM_GATE_FAILED',theoremPin:'T13 | lambda_min>=0.20 | det(G)>=0.104 | kappa_2<=13.0 | epsilon_0='+eps0,attackerText:'lambda_min='+lamMin+', det(G)='+detG+', kappa_2='+kap2+(ok13?' -> PASS':' -> FAIL'),honestText:'F3R Gram gate: lambda_min>=0.20 and det(G)>=0.104 required for spectral validity',attackerPts:pts(adv13),honestPts:pts(hon13),floorPts:pts(fl13),metric:Number(lamMin.toFixed(4))}};if(p==='T14'){var s0=a,whaleUsd=b,soloPct=c;var kP3=10.0;var kappa=2.0;var whaleShare=(Math.log1p(whaleUsd/s0)/Math.log1p(kP3*whaleUsd/s0))*100;var soloRelease=(1-Math.pow(0.5,kappa))*100;var ok14=(whaleShare<0.60&&soloRelease<1.0);var adv14=[];var hon14=[];var fl14=[];for(var q14=0;q14<=10;q14++){adv14.push(ok14?20:75);hon14.push(90);fl14.push(50)}return{preset:'T14',ok:ok14,verdictCode:ok14?'POOL3_WHALE_BOUND_HELD':'ERR_POOL3_WHALE_EXCEEDS',theoremPin:'T14 | S0=$'+s0+' | whale<$500k share<0.60% | solo<1.0% per epoch',attackerText:'Whale $'+whaleUsd+' -> share='+whaleShare.toFixed(4)+'%, solo release='+soloRelease.toFixed(4)+'%'+(ok14?' (HELD)':' (EXCEEDED)'),honestText:'Harmonic-log whale bound: Pool 3 caps single-wallet extraction below 0.60% of $500k threshold',attackerPts:pts(adv14),honestPts:pts(hon14),floorPts:pts(fl14),metric:Number(whaleShare.toFixed(4))}};if(p==='T15'){var kb=a,sigmaBps=b,novelty=c;var w0=0.06;var stageWeight=(kb*w0)/300;var snipeLimit=3.3;var ok15=(sigmaBps>=6000&&novelty===0);var adv15=[];var hon15=[];var fl15=[];for(var q15=0;q15<=10;q15++){adv15.push(ok15?85:30);hon15.push(95);fl15.push(50)}return{preset:'T15',ok:ok15,verdictCode:ok15?'SATURATION_AST_VALID':'ERR_SATURATION_OR_AST_FAIL',theoremPin:'T15 | K_b=300*w0='+kb+' | sigma_bps>='+sigmaBps+' (min 6000) | novelty='+novelty,attackerText:'K_b='+kb+', stage weight='+stageWeight.toFixed(4)+', sigma='+sigmaBps+'bps, novelty='+novelty+(ok15?' -> VALID':' -> FAIL'),honestText:'Pool 1 bucket saturation K_b=300*w0 with AST sigma>=6000bps; wrapper novelty must be 0',attackerPts:pts(adv15),honestPts:pts(hon15),floorPts:pts(fl15),metric:Number(sigmaBps)}};if(p==='T16'){var twap24=a,spot=b,smtOk=(c>=1);var pEff=Math.max(0.01,Math.min(twap24,spot));var ctslpWindow=300;var capAV=1.0;var rfc6962_83b=true;var rfc6962_97b=true;var ok16=(pEff>=0.01&&ctslpWindow===300&&smtOk);var adv16=[];var hon16=[];var fl16=[];for(var q16=0;q16<=10;q16++){adv16.push(ok16?85:30);hon16.push(95);fl16.push(50)}return{preset:'T16',ok:ok16,verdictCode:ok16?'DUAL_WINDOW_TWAP_CTSLS_SMT_OK':'ERR_TWAP_OR_CTSLS_SMT_FAIL',theoremPin:'T16 | P_eff=max(0.01,min(twap24,spot))='+pEff.toFixed(4)+' | CTSLP 300s 1.0x Cap_AV | RFC-6962 SMT',attackerText:'TWAP24='+twap24+', spot='+spot+' -> P_eff='+pEff.toFixed(4)+', CTSLP=300s, SMT='+(smtOk?'OK':'FAIL'),honestText:'Dual-Window TWAP floor 0.01 USD; CTSLP 300s window at 1.0x Cap_AV; 83B/97B RFC-6962 SMT proofs',attackerPts:pts(adv16),honestPts:pts(hon16),floorPts:pts(fl16),metric:Number(pEff.toFixed(4))}};var maxCp=t.T5.checkpoints;"
         "var seats=t.T5.active_genesis_seats_by_checkpoint||[2,1,0];"
         "var cov=t.T5.origin_ideator_wld_covenant||{};"
         "var act2=t.T5.act_2_romeo_final_sunset||{};"
@@ -1071,11 +1086,11 @@ def build_v53_appendix_section(epochs_doc: dict) -> str:
         '<tr><td>Aggregate Concurrent Exposure PSTI</td><td>Section 2.3, EQ 2.3</td><td>PSTI upper bound proof, T17 theorem</td></tr>'
         '<tr><td>7 HBR Shields &amp; World ID 4.0 Recovery Dignity</td><td>Section 2.4</td><td>H_claim = 26 + pause extension + 90d recovery hold</td></tr>'
         '<tr><td>12-Tool MCP 1.1.0 &amp; 9-Step verifyTandaStanding</td><td>Section 2.5, Algorithm 2</td><td>KznEnvelopeV1, ERR_COUNTERPARTY_UNVERIFIED ping</td></tr>'
-        '<tr><td>Zone-A/B PoT vs ePoST Firewall &amp; Bitwise Quorum K(M_ready)</td><td>Two-Chamber Seam, Section 2.5.3</td><td>d(PoT)/d(Balance) == 0, K = odd_min(15, 3 + 2*floor_log2(...))</td></tr>'
+        '<tr><td>Zone-A/B PoT vs ePoST Firewall &amp; Bitwise Quorum K(M_ready)</td><td>Two-Chamber Seam, Section 2.5.2</td><td>d(PoT)/d(Balance) == 0, K = odd_min(15, 3 + 2*floor_log2(...))</td></tr>'
         '<tr><td>6-Stage Pool-1 Backpressure (tau_b = 25) &amp; K_b = 300 * w_0</td><td>Section 3.2.1, EQ 3.3</td><td>w_0 = [0.06, 0.08, 0.38, 0.14, 0.12, 0.22], gamma = 0.35</td></tr>'
-        '<tr><td>4 Conservation Burn Sinks &amp; Two-Act Genesis Sunset</td><td>Sections 3.3 to 3.4</td><td>TandaToken.burn() and TandaRiverVaultV2: 33,000,000e18 wei 6-bucket conservation</td></tr>'
+        '<tr><td>4 Conservation Burn Sinks &amp; Two-Act Genesis Sunset</td><td>Sections 3.3 and 3.5</td><td>TandaToken.burn() and TandaRiverVaultV2: 33,000,000e18 wei 6-bucket conservation</td></tr>'
         '<tr><td>6-Chain Quotient Hodge &amp; 7-Asset x402 Parity</td><td>Algorithm 1, Theorem T17</td><td>Cyclic wash loops cancel to 0.0 net flow</td></tr>'
-        '<tr><td>10-Channel Omnichannel Airlock v2 &amp; 97B RFC 6962 SMT</td><td>Section 3.5, Algorithm 3</td><td>Depth-256 path-compressed Sparse Merkle Tree, 0 PII bytes</td></tr>'
+        '<tr><td>10-Channel Omnichannel Airlock v2 &amp; 97B RFC 6962 SMT</td><td>Section 3.4, Algorithm 3</td><td>Depth-256 path-compressed Sparse Merkle Tree, 0 PII bytes</td></tr>'
         f'<tr><td>Shared Cross-Repo Vector Digest</td><td><a href="/whitepaper/pot_poc_v54_vectors.json"><code class="wp35-hash64">{vec_sha}</code></a></td><td>Proof 21 in verify_whitepaper_theorems.py</td></tr>'
         '</tbody>'
         '</table>'
@@ -1170,9 +1185,9 @@ def build_two_phase_tanda_launch_section():
         '<div class="wp27-row"><span class="wp27-pill pink" data-i18n="two_phase_p2_title">Phase-2 TRAIN-2 PAUSED_NO_GO</span><h3>5 Objective Launch Gates</h3><p class="wp27-sub" style="margin:0" data-i18n="two_phase_p2_body">G1 independent Solidity/SMT audit with 0 Critical/High findings; G2 50/50 executable proofs green across 4 weekly epochs; G3 sustained USD-anchored x402 breakeven ($4.00/day at $0.0054 mean USD-eq/call: 741 gross/day across 7 assets, 741 net/day on 6-chain native Circle USDC, or 780 net/day on Chain-480 WLD under T16 TWAP) across >= 5 independent sponsor clusters; G4 post-Jan-18-2027 legal sign-off under OCC Part 15; G5 explicit Founder HUMAN_GATE authorization.</p></div>'
         '<div class="wp27-well">'
         '<div class="wp27-label">Gate G1 External Auditor Pack & x402 Quickstart</div>'
-        '<p><strong>Gate G1 & OCC 12 C.F.R. Part 15:</strong> <a href="https://github.com/FluxNimbusAi/tanda/blob/main/docs/AUDIT_DOSSIER_V34.md">docs/AUDIT_DOSSIER_V34.md</a> and <code>scripts/run_g1_audit_suite.py</code> provide the external auditor pack for independent SMT audit with 0 Critical/High findings.</p>'
-        '<p><strong>A2A & HTTP x402 Developer Quickstart:</strong> @tandabill/trust-guard delivers sub-80ms pre-settlement checks via 12 zero-key MCP tools, KznEnvelopeV1, verifier_mcp_url https://fluxnimbusai.com/mcp, ERR_COUNTERPARTY_UNVERIFIED 2-minute ReadyHeartbeatV1 ping, dryRun:true pre-KV check, and <code>/.well-known/tanda-launch-gates.json</code>. Commercial settlement supports 6-chain 7-asset x402 V2: eip155:480 World Chain USDC 0x79A02482A880bCE3F13e09Da970dC34db4CD24d1 and WLD 0x2cFc85d8E48F8EAB294be644d9E25C3030863003, eip155:8453 Base USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, eip155:1 Ethereum USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48, eip155:137 Polygon USDC 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359, eip155:42161 Arbitrum USDC 0xaf88d065e77c8cC2239327C5EDb3A432268e5831, eip155:10 Optimism USDC 0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85 with CTSLP_300S_SESSION_LEASE (300s, d(PoT)/d(Spend)==0) and dead_mans_switch (poller_sla_threshold_sec: 900).</p>'
-        '<p><strong>Cold Install:</strong> <code>npm install https://github.com/FluxNimbusAi/tanda/releases/download/trust-guard-v3.6.0/tandabill-trust-guard-3.6.0.tgz && npx trust-guard selftest</code></p>'
+        '<p><strong>Gate G1 & OCC 12 C.F.R. Part 15:</strong> <a href="https://github.com/FluxNimbusAi/tanda/blob/main/docs/AUDIT_DOSSIER_V36.md">docs/AUDIT_DOSSIER_V36.md</a> and <code>scripts/run_g1_audit_suite.py</code> provide the external auditor pack for independent SMT audit with 0 Critical/High findings.</p>'
+        '<p><strong>A2A & HTTP x402 Developer Quickstart:</strong> @tandabill/trust-guard delivers sub-80ms pre-settlement checks via 12 zero-key MCP tools, KznEnvelopeV1, verifier_mcp_url https://fluxnimbusai.com/mcp, ERR_COUNTERPARTY_UNVERIFIED 2-minute ReadyHeartbeatV1 ping, live Dual-Driver stateful CTSLP verification (Upstash Redis primary + concurrency-safe signed JWS Vercel Blob ledger), and <code>/.well-known/tanda-launch-gates.json</code>. Commercial settlement supports 6-chain 7-asset x402 V2: eip155:480 World Chain USDC 0x79A02482A880bCE3F13e09Da970dC34db4CD24d1 and WLD 0x2cFc85d8E48F8EAB294be644d9E25C3030863003, eip155:8453 Base USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, eip155:1 Ethereum USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48, eip155:137 Polygon USDC 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359, eip155:42161 Arbitrum USDC 0xaf88d065e77c8cC2239327C5EDb3A432268e5831, eip155:10 Optimism USDC 0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85 with CTSLP_300S_SESSION_LEASE (300s, d(PoT)/d(Spend)==0) and dead_mans_switch (poller_sla_threshold_sec: 900).</p>'
+        '<p><strong>Cold Install:</strong> <code>npm install https://github.com/FluxNimbusAi/tanda/releases/download/trust-guard-v3.6.1/tandabill-trust-guard-3.6.1.tgz && npx trust-guard selftest</code></p>'
         '<p><strong>Browser SMT Verifier:</strong> 97-byte RFC-6962 path-compressed verifier live on <a href="/support/#smt-verifier">/support/#smt-verifier</a> for client-side proof validation.</p>'
         '</div>'
         '<div class="wp27-safe">'
@@ -1233,7 +1248,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
     # Cowan 4+-1 primary navigation bar (exact 4 anchors)
     primary_toc_items = [
         ("#mental-model-hero", "Mental Model"),
-        ("#sec-cornerstone", "v3.6 Theorems T1 to T17"),
+        ("#sec-cornerstone", "v3.6.1 Theorems T1 to T17"),
         ("#falsification-lab", "Falsification Lab"),
         ("#quickstart-band", "Quickstart &amp; Verifier"),
     ]
@@ -1252,7 +1267,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '<div class="wp27-hierarchy-bar">'
         '<span class="wp27-pill">17 Core Theorems (T1 to T17)</span>'
         '<span class="wp27-pill cyan">50/50 Stdlib Proofs</span>'
-        '<span class="wp27-pill pink">17 Falsification Bounties</span>'
+        '<span class="wp27-pill pink">22 Kaizen Challenges (17 Bounties + 5 Starters)</span>'
         '</div>'
         '</section>'
     )
@@ -1271,7 +1286,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         ("#sec-8", "7. Chain-480 Escrow"),
         ("#sec-9", "8. Review Matrix"),
         ("#sec-10", "9. Active PoC Intake"),
-        ("#sec-11", "10. PoT V5.1 &amp; v3.6 Stack"),
+        ("#sec-11", "10. PoT V5.1 &amp; v3.6.1 Stack"),
         ("#sec-v53-appendix", "Appendix A: Audit Traceability"),
         ("#kaizen-river-challenge", "Kaizen River &amp; Safe Harbor"),
         ("#epoch-launch-explorer", "Epoch &amp; Launch-Gate Explorer"),
@@ -1306,7 +1321,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         ("#two-phase-tanda-launch", "Two-Phase $TANDA Launch"),
         ("#sec-v53-appendix", "Appendix A: Audit Traceability"),
         ("#part-3-works-cited", "Works Cited"),
-        ("#wp35-cite-drawer", "Cite Whitepaper v3.6"),
+        ("#wp35-cite-drawer", "Cite Whitepaper v3.6.1"),
     ]
     sidebar_toc_html = "".join(f'<a href="{href}">{label}</a>' for href, label in sidebar_toc_items)
 
@@ -1318,23 +1333,23 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         "<head>\n"
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        "<title>$TANDA Whitepaper v3.6 (Unified Monograph & 2027 Edition) | tandabill.world</title>\n"
+        "<title>$TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition) | tandabill.world</title>\n"
         '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">\n'
         '<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">\n'
-        '<meta name="description" content="Canonical $TANDA Whitepaper v3.6 (Unified Monograph & 2027 Edition): $0.00 World Chain 480 bill splits in USDC and WLD, 12-tool MCP 1.1.0 pre-payment trust verification, 50/50 stdlib proofs across T1 to T17, interactive Falsification Lab, unified monograph integration, and safe-harbor Kaizen River attribution.">\n'
+        '<meta name="description" content="Canonical $TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition): $0.00 World Chain 480 bill splits in USDC and WLD, 12-tool MCP 1.1.0 pre-payment trust verification, 50/50 stdlib proofs across T1 to T17, interactive Falsification Lab, unified monograph integration, and safe-harbor Kaizen River attribution.">\n'
         '<meta property="og:type" content="article">\n'
-        '<meta property="og:title" content="$TANDA Whitepaper v3.6 (Unified Monograph & 2027 Edition) | tandabill.world">\n'
+        '<meta property="og:title" content="$TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition) | tandabill.world">\n'
         '<meta property="og:description" content="Verify 50/50 proofs locally in under 200 ms, stress-test T1 to T17 in the zero-backend Falsification Lab, inspect depth-256 Sparse Merkle epoch roots on World Chain 480, and explore unified monograph mathematical foundations.">\n'
         '<meta property="og:url" content="https://tandabill.world/whitepaper/">\n'
         '<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.6">\n'
         '<meta property="og:image:width" content="1824">\n'
         '<meta property="og:image:height" content="912">\n'
-        '<meta property="og:image:alt" content="$TANDA Whitepaper v3.6 (Unified Monograph & 2027 Edition)">\n'
+        '<meta property="og:image:alt" content="$TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition)">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
-        '<meta name="twitter:title" content="$TANDA Whitepaper v3.6 (Unified Monograph & 2027 Edition) | tandabill.world">\n'
+        '<meta name="twitter:title" content="$TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition) | tandabill.world">\n'
         '<meta name="twitter:description" content="Verify 50/50 proofs locally in under 200 ms, stress-test T1 to T17 in the zero-backend Falsification Lab, inspect depth-256 Sparse Merkle epoch roots on World Chain 480, and explore unified monograph mathematical foundations.">\n'
         '<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.6">\n'
-        '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["ScholarlyArticle","TechArticle"],"headline":"$TANDA Whitepaper v3.6 (Unified Monograph & 2027 Edition)","name":"$TANDA Whitepaper v3.6 (Unified Monograph & 2027 Edition)","version":"3.6","dateModified":"2026-12-25","url":"https://tandabill.world/whitepaper/","image":"https://app.tandabill.world/brand/og-banner-1824x912.png","description":"Canonical $TANDA Whitepaper v3.6 (Unified Monograph & 2027 Edition) covering $0.00 World Chain 480 bill splits in USDC and WLD, 12-tool MCP 1.1.0 pre-payment trust verification, 17 theorems T1 to T17 with 50/50 executable stdlib proofs, unified PoT x PoC v5.4 chain, unified monograph integration, and Phase-1 off-chain safe-harbor attribution.","author":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"},"publisher":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://tandabill.world/"},{"@type":"ListItem","position":2,"name":"Whitepaper v3.6","item":"https://tandabill.world/whitepaper/"}]},{"@type":"SoftwareSourceCode","name":"verify_whitepaper_theorems.py","description":"Standalone Python stdlib verifier for 50 executable proofs across T1 to T17","url":"https://tandabill.world/whitepaper/verify_whitepaper_theorems.py"}]}</script>\n'
+        '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["ScholarlyArticle","TechArticle"],"headline":"$TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition)","name":"$TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition)","version":"3.6.1","dateModified":"2026-12-27","url":"https://tandabill.world/whitepaper/","image":"https://app.tandabill.world/brand/og-banner-1824x912.png","description":"Canonical $TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition) covering $0.00 World Chain 480 bill splits in USDC and WLD, 12-tool MCP 1.1.0 pre-payment trust verification, 17 theorems T1 to T17 with 50/50 executable stdlib proofs, unified PoT x PoC v5.4 chain, unified monograph integration, and Phase-1 off-chain safe-harbor attribution.","author":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"},"publisher":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://tandabill.world/"},{"@type":"ListItem","position":2,"name":"Whitepaper v3.6.1","item":"https://tandabill.world/whitepaper/"}]},{"@type":"SoftwareSourceCode","name":"verify_whitepaper_theorems.py","description":"Standalone Python stdlib verifier for 50 executable proofs across T1 to T17","url":"https://tandabill.world/whitepaper/verify_whitepaper_theorems.py"}]}</script>\n'
         '<link rel="canonical" href="https://tandabill.world/whitepaper/">\n'
         '<link rel="alternate" hreflang="en" href="https://tandabill.world/whitepaper/?lang=en">\n'
         '<link rel="alternate" hreflang="es" href="https://tandabill.world/whitepaper/?lang=es">\n'
@@ -1342,7 +1357,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '<link rel="alternate" hreflang="id" href="https://tandabill.world/whitepaper/?lang=id">\n'
         '<link rel="alternate" hreflang="x-default" href="https://tandabill.world/whitepaper/">\n'
         '<link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">\n'
-        '<link rel="alternate" type="text/plain" href="/llms-full.txt" title="Tanda Whitepaper v3.6 Full Corpus">\n'
+        '<link rel="alternate" type="text/plain" href="/llms-full.txt" title="Tanda Whitepaper v3.6.1 Full Corpus">\n'
         '<link rel="icon" href="/favicon.ico" sizes="any">\n'
         f"<style>{style_css}</style>\n"
         "</head>\n"
@@ -1350,7 +1365,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '<main id="main-content" data-reader-lens="all">\n'
         '<a class="skip-link" href="#main-content">Skip to content</a>\n'
         f'{canon["header_html"]}\n'
-        '<nav class="breadcrumb" aria-label="Breadcrumbs"><ol><li><a href="/" data-carry-lang>Overview</a></li><li><span aria-current="page">Whitepaper v3.6</span></li></ol></nav>\n'
+        '<nav class="breadcrumb" aria-label="Breadcrumbs"><ol><li><a href="/" data-carry-lang>Overview</a></li><li><span aria-current="page">Whitepaper v3.6.1</span></li></ol></nav>\n'
         # Wave DM-10: Responsive two-column shell with sticky sidebar TOC + mobile bar
         '<div class="wp35-shell">\n'
         '  <!-- Desktop Sidebar TOC (hidden on mobile) -->\n'
@@ -1366,7 +1381,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '      <div class="wp35-progress-fill"></div>\n'
         '    </div>\n'
         '    <details class="wp35-mobile-toc">\n'
-        '      <summary><span>Whitepaper v3.6 Contents &middot; Tap for Chapters &#9662;</span><span id="wp35-mobile-part-badge" class="wp35-part-badge">Part I</span></summary>\n'
+        '      <summary><span>Whitepaper v3.6.1 Contents &middot; Tap for Chapters &#9662;</span><span id="wp35-mobile-part-badge" class="wp35-part-badge">Part I</span></summary>\n'
         '      <nav class="wp35-toc-list" aria-label="Mobile section navigation">\n'
         + sidebar_toc_html + '\n'
         '      </nav>\n'
@@ -1378,7 +1393,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '  <p class="wp27-sub" data-i18n="wp_locale_notice">Technical Parts I to III remain in canonical English.</p>\n'
         "<section>\n"
         '  <span class="prov-pill" data-i18n="wp_kicker">Brought to you by FluxNimbusAi &middot; 2027 Go-To-Market Cornerstone Edition</span>\n'
-        '  <h1 data-i18n="wp_title">$TANDA <span>Whitepaper v3.6</span></h1>\n'
+        '  <h1 data-i18n="wp_title">$TANDA <span>Whitepaper v3.6.1</span></h1>\n'
         '  <div class="wp27-pill" data-i18n="wp_proof_badge">17 Theorems (T1 to T17) &middot; 50/50 Executable Stdlib Proofs</div>\n'
         '  <p class="lead" data-i18n="wp_lead">2027 Go-To-Market Cornerstone Edition pairing live $0.00 World Chain 480 Dollar Checkout and 12-tool MCP 1.1.0 agent verification with 50/50 stdlib proofs across T1 to T17, an interactive Falsification Lab, and paused Phase-2 contracts (<code>TRAIN-2 PAUSED_NO_GO</code>, $0 market value today).</p>\n'
         '  <div class="phase-bar" aria-label="Protocol phase status"><span class="phase-pill" data-i18n="wp_phase1_pill" data-phase1-status>Phase-1 PoC River Ledger: ACTIVE (Off-Chain)</span><span class="phase-pill paused" data-i18n="wp_phase2_pill" data-phase2-status>Phase-2 On-Chain Vault: PAUSED_NO_GO</span></div>\n'
@@ -1432,7 +1447,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
 
 def build_llms_full(golden_md: str, raw_vectors_text: str, raw_challenges_text: str, raw_epochs_text: str) -> str:
     return (
-        "TANDA WHITEPAPER v3.6 2027 GO-TO-MARKET CORNERSTONE EDITION: FULL MACHINE-READABLE CORPUS\n"
+        "TANDA WHITEPAPER v3.6.1 2027 GO-TO-MARKET CORNERSTONE EDITION: FULL MACHINE-READABLE CORPUS\n"
         f"Pinned upstream commit: FluxNimbusAi/tanda@{TANDA_GIT_SHORT}\n"
         "Sections: [1] golden markdown, [2] golden vectors JSON, [3] kaizen challenge registry JSON, [4] tandapoc epochs SMT JSON.\n"
         "\n"

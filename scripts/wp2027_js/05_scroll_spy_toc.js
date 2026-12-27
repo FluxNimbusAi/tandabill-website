@@ -92,7 +92,13 @@ function initScrollSpyToc() {
         // Update mobile part badge based on active section ID
         var badge = document.getElementById('wp35-mobile-part-badge');
         if (badge) {
-          if (sectionId.indexOf('part-1') === 0 || sectionId.indexOf('executive-thesis') >= 0) {
+          if (sectionId === 'part-3-works-cited') {
+            badge.textContent = 'References';
+          } else if (sectionId === 'sec-v53-appendix') {
+            badge.textContent = 'Appendix A';
+          } else if (sectionId === 'wp35-cite-drawer') {
+            badge.textContent = 'Citation';
+          } else if (sectionId.indexOf('part-1') === 0 || sectionId.indexOf('executive-thesis') >= 0) {
             badge.textContent = 'Part I';
           } else if (sectionId.indexOf('part-2') === 0 || sectionId.indexOf('tandahbs-proof-of-trust') >= 0) {
             badge.textContent = 'Part II';
@@ -143,7 +149,54 @@ function initScrollSpyToc() {
     const updateProgress = () => {
       const now = Date.now();
       
-      // Throttle updates per spec (120ms)
+      // Deterministically compute active landmark for mobile badge (before throttle)
+      const landmarks = [
+        ['part-1-executive-thesis', 'Part I'],
+        ['part-2-tandahbs-proof-of-trust', 'Part II'],
+        ['part-3-tanda-proof-of-contribution', 'Part III'],
+        ['part-4-verifier-workbench', 'Part IV'],
+        ['sec-v53-appendix', 'Appendix A'],
+        ['part-3-works-cited', 'References']
+      ];
+      
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      
+      const threshold = window.innerHeight * 0.32;
+      let activeLandmark = null;
+      
+      for (const [id, label] of landmarks) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        
+        // Special checks for References and Appendix A at higher thresholds
+        if (id === 'sec-v53-appendix' && rect.top <= window.innerHeight * 0.55) {
+          activeLandmark = 'Appendix A';
+          break;
+        }
+        if (id === 'part-3-works-cited' && rect.top <= window.innerHeight * 0.65) {
+          activeLandmark = 'References';
+          break;
+        }
+        
+        if (rect.top <= threshold && rect.bottom > 0) {
+          activeLandmark = label;
+          break;
+        }
+      }
+      
+      // When within 120px of bottom, force References
+      if ((window.innerHeight + scrollTop) >= document.documentElement.scrollHeight - 120) {
+        activeLandmark = 'References';
+      }
+      
+      const badge = document.getElementById('wp35-mobile-part-badge');
+      if (badge && activeLandmark) {
+        badge.textContent = activeLandmark;
+      }
+      
+      // Throttle progress bar updates per spec (120ms)
       if (now - lastUpdateTime < PROGRESS_UPDATE_THROTTLE_MS) {
         return;
       }
@@ -152,8 +205,6 @@ function initScrollSpyToc() {
       if (!progressFillElement) return;
       
       // Calculate scroll percentage
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       
       // Update progress fill width

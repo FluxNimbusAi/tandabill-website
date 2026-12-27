@@ -94,6 +94,7 @@ footer.sig a{color:var(--v3-zima)}
 @media(forced-colors:active){.v3-card,.seg-btn,.btn-pink,.navy-pill,.pipe-cell{border:1px solid ButtonText}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .dev-subnav{border:1px solid rgba(255,255,255,.08);border-radius:12px;margin-top:8px;}
+.tb-site-footer{background:#0F141F;border-top:1px solid rgba(255,255,255,.08);padding:2rem 1rem;margin-top:3rem}.tb-foot-brand{text-align:center;font-size:.85rem;color:#94A3B8;margin-bottom:1.25rem}.tb-foot-brand a{color:#38BDF8;text-decoration:none}.tb-foot-brand a:hover{text-decoration:underline}.tb-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;max-width:600px;margin:0 auto}@media(min-width:640px){.tb-foot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}.tb-foot-grid a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .75rem;font-size:.85rem;font-weight:600;color:#CBD5E1;text-decoration:none;border-radius:8px;text-align:center}.tb-foot-grid a:hover{background:#131A28;color:#F5F7FA}
 </style>
 <meta property="og:type" content="website">
 
@@ -300,7 +301,19 @@ footer.sig a{color:var(--v3-zima)}
   </div>
 </section>
 
-<footer class="sig" data-testid="page-signature-footer">~brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi.com</a> · <a href="/">Overview</a> · <a href="/trust/">Trust</a> · <a href="/learn/">Learn</a> · <a href="/whitepaper/">Whitepaper</a> · <a href="mailto:tandabill-support@agentmail.to">Support</a> · <a href="https://fluxnimbusai.com/mcp" rel="noopener">MCP 1.1.0</a> · <a href="/.well-known/tanda-release.json" rel="noopener">WP v3.6 · HBS v5.4.1</a></footer>
+<footer class="tb-site-footer sig" data-testid="page-signature-footer">
+<div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi</a></div>
+<nav class="tb-foot-grid" aria-label="Footer navigation">
+<a href="/">Overview</a>
+<a href="/trust/">Trust Scanner</a>
+<a href="/invite/">Split &amp; Invite</a>
+<a href="/whitepaper/">Whitepaper v3.6.1</a>
+<a href="/learn/">Learn &amp; Try</a>
+<a href="/proofs/">Live Proofs</a>
+<a href="/support/">Developers &amp; Docs</a>
+<a href="mailto:tandabill-support@agentmail.to">Email Support</a>
+</nav>
+</footer>
 </main>
 <script>(function(){
 var USDC="0x79a02482a880bce3f13e09da970dc34db4cd24d1";
