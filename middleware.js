@@ -94,7 +94,7 @@ var ROUTES = {
     "- **Zero-Wallet Interactive Quest:** https://app.tandabill.world/learn?invited=1",
   ].join("\n"),
   "/whitepaper": [
-    "# $TANDA WhitePaper v3.6 (2027 Go-To-Market Cornerstone Edition)",
+    "# $TANDA WhitePaper v3.6.1 (2027 Go-To-Market Cornerstone Edition)",
     "",
     "Governance Posture: Phase-1 off-chain attribution ACTIVE (`$0.00`) | Phase-2 TRAIN-2 `PAUSED_NO_GO`.",
     "Proofs: 17 Theorems (T1 to T17), 50/50 executable Python stdlib unit proofs, 10-regime 5,000-trial Monte Carlo gauntlet (0 breaches).",
@@ -103,12 +103,12 @@ var ROUTES = {
     "- **Theorem Verification Script:** https://tandabill.world/whitepaper/verify_whitepaper_theorems.py",
   ].join("\n"),
   "/learn": [
-    "# TandaBill Learn: Reserve Vault Mechanics & TandaNomics v3.6",
+    "# TandaBill Learn: Reserve Vault Mechanics & TandaNomics v3.6.1",
     "",
     "Companion deep dive for app.tandabill.world/learn and /save.",
     "- **Reserves (`#reserves`):** https://tandabill.world/learn/#reserves (non-custodial Chain-480 Morpho Re7 USDC & Re7 WLD vaults, 0% principal fee, variable live rates, instant exit subject to liquid availability).",
-    "- **TandaNomics v3.6 (`#tandanomics`):** https://tandabill.world/learn/#tandanomics (40% Kaizen / 35% Diverse Escrow / 25% TandaSave Phase 1 off-chain recognition, 33,000,000 fixed cap, TRAIN-2 PAUSED_NO_GO).",
-    "- **WhitePaper v3.6 & PoC Kaizen Drawer:** https://tandabill.world/whitepaper/",
+    "- **TandaNomics v3.6.1 (`#tandanomics`):** https://tandabill.world/learn/#tandanomics (60% Kaizen / 15% Diverse Escrow / 25% TandaSave effective v5.4 attribution over 40/35/25 v3.3 coalitional base, 208-week half-life utilization-gated emission, 33,000,000 fixed cap, TRAIN-2 PAUSED_NO_GO).",
+    "- **WhitePaper v3.6.1 & PoC Kaizen Drawer:** https://tandabill.world/whitepaper/",
   ].join("\n"),
   "/support": [
     "# TandaBill Support: 4-Lane Fail-Closed Intake",

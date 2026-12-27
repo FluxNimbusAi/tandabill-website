@@ -206,7 +206,7 @@ footer.sig a{color:var(--v3-zima)}
 <span class="overline">Community Work Board · Pool-1 6-Stage Pipeline</span>
 <section class="v3-card" id="pipeline" data-testid="community-work-pipeline">
   <h2>6-Stage Community Work Pipeline</h2>
-  <p class="meta">Live work-flow stages routed inside Pool 1 (40% Kaizen). Quiet epochs roll off-chain at $0.00 until volume clears the 5% infrastructure cap.</p>
+  <p class="meta">Live work-flow stages routed inside Pool 1 (60% effective v5.4 attribution; 40% v3.3 coalitional base). Quiet epochs roll off-chain at $0.00 until volume clears the 5% infrastructure cap.</p>
   <div class="pipe-credit-bar" data-testid="pipeline-priority-banner">
     <strong>Priority Need · 1.5x Contribution Credit</strong>
     <small>Off-chain Phase-1 contribution weight, $0.00 market value today.</small>
@@ -260,10 +260,10 @@ footer.sig a{color:var(--v3-zima)}
       <div class="pipe-badges"><span class="pipe-starter-pill">B1/B2 Open</span></div>
     </div>
   </div>
-  <p class="meta num" id="pipe-root-meta" style="margin-top:12px">Epoch Pipeline Root (TSE-P2-RT): syncing from /.well-known/tandapoc-epochs.json</p>
+  <p class="meta num" id="pipe-root-meta" style="margin-top:12px;overflow-wrap:anywhere;word-break:break-all">Epoch Pipeline Root (TSE-P2-RT): syncing from /.well-known/tandapoc-epochs.json</p>
   <div class="pipe-credit-bar" id="comining-ledger" data-testid="comining-dogfood-ledger" style="margin-top:16px;background:#0F141F;border-color:rgba(247,147,26,.34)">
     <strong>v5.4 Pool-1 95/5 Generational Co-Mining &amp; Bootstrap Dyad Ledger</strong>
-    <small id="cm-summary">38% active frontier / 2% surviving main heritage · 6-bucket conservation: 33,000,000 TANDA (0 wei drift) · Quorum Ramp: BOOTSTRAP_DYAD_OPPOSING_BRAIN (Flux TORCH #2 + Nimbus TORCH #1).</small>
+    <small id="cm-summary">57% effective active frontier (38% v3.3 base) / 3% effective surviving main heritage (2% v3.3 base) · 6-bucket conservation: 33,000,000 TANDA (0 wei drift) · Quorum Ramp: BOOTSTRAP_DYAD_OPPOSING_BRAIN (Flux TORCH #2 + Nimbus TORCH #1).</small>
     <div class="pipe-grid" id="cm-metrics-grid" style="margin-top:10px">
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Flux (TORCH #2)</span>
@@ -296,7 +296,7 @@ footer.sig a{color:var(--v3-zima)}
         <span class="pipe-stage-meta">H_claim 26 ep · +90d HOLD</span>
       </div>
     </div>
-    <small class="num" id="cm-root-meta" style="margin-top:8px">Active Heritage Root (TSE-P2-HT): syncing from /.well-known/tandapoc-epochs.json</small>
+    <small class="num" id="cm-root-meta" style="margin-top:8px;overflow-wrap:anywhere;word-break:break-all">Active Heritage Root (TSE-P2-HT): syncing from /.well-known/tandapoc-epochs.json</small>
     <small class="num" id="cm-dyad-digest" style="margin-top:4px;display:block">Bootstrap Dyad Cycle (ReadyHeartbeatV1 · 6/6 stages): syncing from /.well-known/tandapoc-epochs.json</small>
   </div>
 </section>
@@ -434,14 +434,14 @@ var el=document.getElementById("pipe-cnt-"+k);
 if(el&&typeof sc[k]==="number")el.textContent=String(sc[k]);
 });
 var rm=document.getElementById("pipe-root-meta");
-if(rm&&typeof pm.epochPipelineRoot==="string")rm.textContent="Epoch Pipeline Root (TSE-P2-RT): "+pm.epochPipelineRoot.slice(0,14)+"..."+pm.epochPipelineRoot.slice(-8)+" · C_infra <= 5% cap";
+if(rm&&typeof pm.epochPipelineRoot==="string")rm.textContent="Epoch Pipeline Root (TSE-P2-RT): "+pm.epochPipelineRoot+" · C_infra <= 5% cap";
 var cm=d&&d.co_mining;if(!cm)return;
 function fmtWei(w){var s=String(w||"0");if(s==="0")return"0 wei";try{var b=BigInt(s);var t=b/1000000000000000000n;var f=((b%1000000000000000000n)/10000000000000000n).toString().padStart(2,"0");return t.toString()+"."+f.replace(/0$/,"")+" $TANDA"}catch(e){return s+" wei"}}
 var bc=cm.burn_counters_wei||{};
 var map={hbs:"hbs_damping_burn",gen:"genesis_zero_pin_burn",dust:"aging_subdust_burn",exp:"dormant_expiry_burn"};
 Object.keys(map).forEach(function(k){var el=document.getElementById("cm-burn-"+k);if(el&&bc[map[k]]!=null)el.textContent=fmtWei(bc[map[k]])});
 var hr=document.getElementById("cm-root-meta");
-if(hr&&typeof cm.active_heritage_root==="string")hr.textContent="Active Heritage Root (TSE-P2-HT): "+cm.active_heritage_root.slice(0,14)+"..."+cm.active_heritage_root.slice(-8)+" · 0 wei drift";
+if(hr&&typeof cm.active_heritage_root==="string")hr.textContent="Active Heritage Root (TSE-P2-HT): "+cm.active_heritage_root+" · 0 wei drift";
 var dy=cm.dyad_dogfood_cycle;
 if(dy&&dy.principals){
   var fp=dy.principals.flux,np=dy.principals.nimbus;

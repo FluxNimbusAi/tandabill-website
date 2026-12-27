@@ -18,6 +18,11 @@
       "permanent": true
     },
     {
+      "source": "/try",
+      "destination": "/try/",
+      "permanent": true
+    },
+    {
       "source": "/monograph",
       "destination": "/whitepaper/#part-2-tandahbs-proof-of-trust",
       "permanent": true
