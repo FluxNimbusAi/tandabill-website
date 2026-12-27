@@ -180,7 +180,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       <p id="claimer-signer-note" style="font-size:.82rem;color:#F7931A;margin:.4rem 0">Tip: Enter a 42-char 0x wallet address in handle above for claimerSigner binding. Non-0x handles use the zero placeholder for Stage-0 only; Phase-2 TandaRiverVaultV2 claims require a real 20-byte 0x signer.</p>
       <button type="button" class="btn sec" id="lock-claim-kit-btn">Generate &amp; Lock 83-Byte Claim Kit</button>
       <div id="locked-kit-panel" style="display:none;margin:.55rem 0;padding:.75rem;border-radius:10px;background:#0B101A;border:1px solid rgba(56,189,248,.35);overflow-wrap:anywhere">
-        <code id="locked-claim-commitment"></code>
+        <code id="locked-claim-commitment" style="display:block;margin-bottom:8px;overflow-wrap:anywhere"></code>
         <a id="locked-kit-download" class="btn sec" style="margin-top:.45rem">Download Claim Kit JSON</a>
       </div>
       <p id="start005-leaf-note" style="font-size:.82rem;color:#CBD5E1;margin:.45rem 0">KZN-START-005 note: Stage-1 seeded_leaf_hashes use SHA-256 compile_verified_community_leaf (0x00 || sha256("tanda-stage1-capability-v1") || commitment || receipt), distinct from the Chain-480 Keccak-256 97B SMT leaf.</p>
