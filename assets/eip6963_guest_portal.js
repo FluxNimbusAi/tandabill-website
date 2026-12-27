@@ -695,14 +695,14 @@ async function mountGuestJoin() {
         const fundTx = await provider.request({ method: "eth_sendTransaction", params: [baseCalls[1]] });
         await waitForTxReceipt(provider, fundTx);
         try {
-          const resetTx = await provider.request({ method: "eth_sendTransaction", params: [calls[2]] });
+          const resetTx = await provider.request({ method: "eth_sendTransaction", params: [baseCalls[2]] });
           await waitForTxReceipt(provider, resetTx);
         } catch (resetErr) {
           // Leg 3 failure after successful funding: offer manual revoke (Leg 1 reset call)
           revokeBtn.style.display = "block";
           revokeBtn.onclick = async () => {
             try {
-              const tx = await provider.request({ method: "eth_sendTransaction", params: [calls[2]] });
+              const tx = await provider.request({ method: "eth_sendTransaction", params: [baseCalls[2]] });
               await waitForTxReceipt(provider, tx);
               revokeBtn.style.display = "none";
               statusEl.textContent = "Permit2 allowance revoked";
@@ -744,7 +744,7 @@ async function mountGuestJoin() {
     } catch (e) {
       return;
     }
-    if (isHighStakesAmount(amountUnits, tokenMeta)) {
+    if (isHighStakesAmount(amountUnits, tokenMeta) && !highStakesHoldConfirmed) {
       highStakesHoldConfirmed = false;
       holdTimer = setTimeout(() => {
         holdTimer = null;
