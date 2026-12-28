@@ -698,7 +698,7 @@ const deadlineSec = baseNowSec + 150;
 
       const baseCalls = buildModeAGuestCalls({ billAddress, tokenAddress: tokenMeta.address, amountUnits, deadlineSec, ownerAddress: accounts[0] });
       const ownerPrecheck = accounts[0];
-      let needErc20Approve = false;
+      let needErc20Approve = true;
       try {
         const allowanceDataPrecheck = "0x" + ERC20_ALLOWANCE_SELECTOR.slice(2) + padAddress(ownerPrecheck) + padAddress(PERMIT2_ADDRESS);
         const allowanceResPrecheck = await provider.request({

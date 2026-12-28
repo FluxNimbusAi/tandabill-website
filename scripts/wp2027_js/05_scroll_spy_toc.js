@@ -20,7 +20,58 @@ function initScrollSpyToc() {
   /**
    * Initialize scroll spy TOC system
    */
-  function initialize() {
+  
+function setupTocLensAwareNavigation() {
+    const tocLinks = document.querySelectorAll('.wp35-sidebar .wp35-toc-list a[href^="#"], .wp35-mobile-toc .wp35-toc-list a[href^="#"]');
+    tocLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            var targetId = link.getAttribute('href').substring(1);
+            var target = document.getElementById(targetId);
+            if (!target) return;
+
+            // Check if target is hidden by active reader lens
+            var main = document.querySelector('main');
+            if (main && main.getAttribute('data-reader-lens') && main.getAttribute('data-reader-lens') !== 'all') {
+                var cur = target;
+                var isHidden = false;
+                while (cur && cur !== document.body) {
+                    if (window.getComputedStyle && window.getComputedStyle(cur).display === 'none') {
+                        isHidden = true;
+                        break;
+                    }
+                    if (target.getClientRects && target.getClientRects().length === 0) {
+                        isHidden = true;
+                        break;
+                    }
+                    cur = cur.parentElement;
+                }
+                if (isHidden) {
+                    // Switch to 'all' lens before scrolling
+                    if (typeof applyReaderLens === 'function') {
+                        applyReaderLens('all');
+                    }
+                }
+            }
+
+            openAncestorDetails(target);
+            e.preventDefault();
+
+            if (window.history && window.history.pushState) {
+                window.history.pushState(null, '', window.location.search + '#' + targetId);
+            }
+
+            var mobileTocDetails = document.querySelector('.wp35-mobile-toc details');
+            if (mobileTocDetails && mobileTocDetails.open) {
+                mobileTocDetails.removeAttribute('open');
+            }
+
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+}
+
+function initialize() {
+    setupTocLensAwareNavigation();
     // Guard against missing DOM APIs in Node VM mocks
     if (!document || !document.documentElement) {
       console.warn('ScrollSpy: document or documentElement not available');
