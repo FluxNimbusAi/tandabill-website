@@ -1,7 +1,7 @@
 {
   "schema": "tanda-whitepaper-manifest/v2027.1",
   "version": "3.6",
-  "tanda_git_sha": "3e2f8cae7bdab93c584c2f335e56fb0cf6518bc8",
+  "tanda_git_sha": "f1720bdc5ea2a536b6abc19a327404f40da0236e",
   "gcf_state_root": "9c221ca147161d08bca0d5e6f4b9318dacb258937b6ec8e7cf8bebf21c855c5b",
   "historical_calibration_gcf_root": "61e8997a9d7c8b67db50edcf4d5628fd34f7ca32a56f7643da80f64a257f0679",
   "chamber1_policy_hash": "0x1a36eef1bbff87463f9853de058ff32b586ba5e9c02a386cf9f45507d2f07992",
@@ -31,16 +31,16 @@
       "sha256": "e1fdd323c4bdb828bfbf799f5770225cd08daf8a7e940e785e749ff1e067eb2b"
     },
     "llms-full.txt": {
-      "bytes": 138588,
-      "sha256": "f70109dd4550d35cd6b7e6172e0768d14fb6a3ece0c537c0fa0d747943e1f792"
+      "bytes": 141419,
+      "sha256": "7e18db29214bb60a941b4b5dd3862b3fc0913abd48e25b7c634d526ed8574bf9"
     },
     "well-known/kaizen-challenges.json": {
       "bytes": 17888,
       "sha256": "a4f68f7b1a4c2dff1b5deb9b4f76dea28d7ee7da2356487cbcbf74d5166d4dfa"
     },
     "whitepaper/index.html": {
-      "bytes": 416843,
-      "sha256": "09d20114bb30c6bfa8f1ab3984a4eab9aab12f8aebcd761ef402e101d5b4cd16"
+      "bytes": 418931,
+      "sha256": "daf5e504c95adb9ca62b95d1a6ec0a50118c97f44797f9bccc5dff2e9b82a293"
     },
     "whitepaper/pot_poc_v54_vectors.json": {
       "bytes": 17630,
