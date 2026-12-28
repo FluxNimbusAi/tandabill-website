@@ -23,16 +23,6 @@
       "permanent": true
     },
     {
-      "source": "/privacy",
-      "destination": "https://app.tandabill.world/privacy",
-      "permanent": true
-    },
-    {
-      "source": "/privacy/",
-      "destination": "https://app.tandabill.world/privacy",
-      "permanent": true
-    },
-    {
       "source": "/monograph",
       "destination": "/whitepaper/#part-2-tandahbs-proof-of-trust",
       "permanent": true
@@ -205,6 +195,14 @@
     {
       "source": "/.well-known/tanda-launch-gates.json",
       "destination": "/well-known/tanda-launch-gates.json"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy/index.html"
     }
   ],
   "headers": [
