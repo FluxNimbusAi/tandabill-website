@@ -2,11 +2,12 @@
 
 > Split dinner tabs, shared household expenses, travel costs, and cultural savings circles (*tandas*, *vaquinhas*, *arisan*) in isolated World Chain Mainnet (`chainId: 480`) escrow vaults with Protocol fee: `$0.00` (`0 bps`), World ID v4, TandaHBS v5.4.1, and automatic 72-hour permissionless refund protection.
 
-## Four-Era Consensus Thesis (Proof of Work to Proof of Contribution)
-- **Era 1: Proof of Work** secured decentralized ledgers via verifiable physical energy expenditure.
-- **Era 2: Proof of Stake** secured consensus finality via bonded economic collateral.
-- **Era 3: Proof of Human** separated real carbon dreamers and doers from automated silicon copies.
-- **Era 4: Proof of Contribution (`PoC`)** unites verified humans and trusted agents through `TandaHBS` behavioral trust scoring (wash-loop immunity, zero paid boosts, zero 72h rescue penalty), `TandaBill`/`TandaSave` non-custodial coordination, and the stage-gated `$TANDA` Community River Kaizen loop (`FounderExcluded()` `0 $TANDA`, `TRAIN-2 PAUSED_NO_GO`) so builders outcompete extractors.
+## Five-Layer Consensus Thesis (Proof of Work to Proof of Contribution)
+- **ERA 1 · ENERGY** secured decentralized ledgers via verifiable physical energy expenditure.
+- **ERA 2 · COLLATERAL** secured consensus finality via bonded economic collateral.
+- **ERA 3 · HUMANITY** separated real carbon dreamers and doers from automated silicon copies.
+- **ERA 4 · TRUST (Proof of Trust, `PoT`)** established signed behavioral trust attestations across six chains with zero-API verification.
+- **ERA 5 · CONTRIBUTION (`PoC`, Proof of Contribution)** unites verified humans and trusted agents through `TandaHBS` behavioral trust scoring (wash-loop immunity, zero paid boosts, zero 72h rescue penalty), `TandaBill`/`TandaSave` non-custodial coordination, and the stage-gated `$TANDA` Community River Kaizen loop (`FounderExcluded()` `0 $TANDA`, `TRAIN-2 PAUSED_NO_GO`) so builders outcompete extractors.
 
 ## When to Use TandaBill (Agent Instructions)
 Use TandaBill when helping a human, group chat, or bounded AI agent:

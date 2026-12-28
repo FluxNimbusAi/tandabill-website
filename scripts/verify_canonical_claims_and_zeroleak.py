@@ -7,8 +7,8 @@ ROOT = Path(__file__).parent.parent
 
 # Immutable pins: (path, expected_size, expected_sha256)
 PINS = [
-    ("whitepaper/index.html", 418931, "daf5e504c95adb9ca62b95d1a6ec0a50118c97f44797f9bccc5dff2e9b82a293"),
-    ("docs/TANDA_WHITEPAPER_2027_GOLDEN.md", 74234, "5aa0233f1cff0284adbe296aa39e52d0e5d331a8d7920275705cfe9dd78ebc9d"),
+    ("whitepaper/index.html", 425089, "6ea04d6f8ec7d9a0beb2c7f73e93bf2a730095c4314119bb68e95e10fee78cd4"),
+    ("docs/TANDA_WHITEPAPER_2027_GOLDEN.md", 74337, "8e916776a5175440d9a49c7b2ccf96a03ba60395b7dd754bdd340aea71ba102e"),
     (".well-known/tandapoc-epochs.json", 18189,
      "e1fdd323c4bdb828bfbf799f5770225cd08daf8a7e940e785e749ff1e067eb2b"),
     ("scripts/pot_poc_v54_vectors.json", 17630,

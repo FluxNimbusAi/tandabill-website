@@ -75,7 +75,7 @@ def revb_cite_drawer_html(git_sha: str) -> str:
     sha_short = git_sha[:12] if len(git_sha) >= 12 else git_sha
     
     return f'''<details id="wp35-cite-drawer" class="wp35-cite-drawer">
-<summary>Cite Whitepaper v3.6.1 ($TANDA Unified Edition)</summary>
+<summary class="wp35-cite-summary"><span class="wp35-cite-title">Cite Whitepaper v3.6.1 ($TANDA Unified Edition)</span><button type="button" class="wp35-cite-close-x" data-close-cite="true" aria-label="Close citation drawer">Close &#10005;</button></summary>
 <div class="wp35-cite-content">
 <p class="wp35-apa-cite"><strong>APA:</strong> FluxNimbusAi Research Collective. (2026). <em><span class="wp35-dollar">$</span>TANDA Whitepaper v3.6.1: Zero-Jacobian Proof and Active-PoC Trust Engine</em> (Commit {sha_short}). <a href="https://tandabill.world/whitepaper/">https://tandabill.world/whitepaper/</a></p>
 
@@ -89,8 +89,9 @@ def revb_cite_drawer_html(git_sha: str) -> str:
   url={{https://tandabill.world/whitepaper/}}
 }}</code></pre>
 
-<button type="button" class="wp35-cite-btn" data-copy-bibtex="true">Copy BibTeX</button>
+<div class="wp35-cite-actions"><button type="button" class="wp35-cite-btn" data-copy-bibtex="true">Copy BibTeX</button>
 <button type="button" class="wp35-cite-btn" data-copy-sha="{sha_short}">Copy SHA</button>
+<button type="button" class="wp35-cite-btn wp35-cite-close-btn" data-close-cite="true">Close</button></div>
 
 <p><small>For formal verification details see <a href="/docs/SR11_7_ZERO_JACOBIAN_BRIEF.html">Federal Reserve SR 11-7 Zero-Jacobian MRM Brief</a>.</small></p>
 </div>

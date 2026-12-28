@@ -1,5 +1,5 @@
 TANDA WHITEPAPER v3.6.1 2027 GO-TO-MARKET CORNERSTONE EDITION: FULL MACHINE-READABLE CORPUS
-Pinned upstream commit: FluxNimbusAi/tanda@f1720bdc5ea2
+Pinned upstream commit: FluxNimbusAi/tanda@e8a98f386bf4
 Sections: [1] golden markdown, [2] golden vectors JSON, [3] kaizen challenge registry JSON, [4] tandapoc epochs SMT JSON.
 
 ===== SECTION 1: docs/TANDA_WHITEPAPER_2027_GOLDEN.md =====
@@ -111,7 +111,7 @@ Off-chain key deletion is cryptographically unverifiable, and transferring Nimbu
 
 
 
-* Section 0: Five-Layer Consensus Thesis (`PoW`, `PoS`, `PoH`, `PoT`, `PoC`).
+* Section 1.1: Five-Layer Consensus Thesis (`ERA 1 · ENERGY` `PoW`, `ERA 2 · COLLATERAL` `PoS`, `ERA 3 · HUMANITY` `PoH`, `ERA 4 · TRUST` `PoT`, `ERA 5 · CONTRIBUTION` `PoC`).
 * Section 1: 90-Second Fiduciary Executive Abstract & Section 1.1 Empirical Crypto Tokenomics (`15%` single / `30%` aggregate B2+ endorser encumbrance).
 * Section 2: Plain-English Fiduciary Glossary (Plain-English Clarity Standard).
 * Section 3: Constitutional Principles & Zero-Fee Separation.
