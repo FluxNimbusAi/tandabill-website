@@ -56,11 +56,16 @@ function setupTocLensAwareNavigation() {
             openAncestorDetails(target);
             e.preventDefault();
 
+            if (targetId === 'wp35-cite-drawer') {
+                openCiteDrawer();
+                return;
+            }
+
             if (window.history && window.history.pushState) {
                 window.history.pushState(null, '', window.location.search + '#' + targetId);
             }
 
-            var mobileTocDetails = document.querySelector('.wp35-mobile-toc details');
+            var mobileTocDetails = document.querySelector('details.wp35-mobile-toc');
             if (mobileTocDetails && mobileTocDetails.open) {
                 mobileTocDetails.removeAttribute('open');
             }
@@ -457,6 +462,11 @@ function initialize() {
       applyReaderLens('all');
     }
 
+    if (targetId === 'wp35-cite-drawer') {
+      openCiteDrawer();
+      return;
+    }
+
     // Open any ancestor <details> elements
     openAncestorDetails(target);
 
@@ -523,6 +533,84 @@ function initialize() {
     return Promise.reject(new Error('Clipboard API not available'));
   }
 
+
+  function openCiteDrawer() {
+    var drawer = document.getElementById('wp35-cite-drawer');
+    if (!drawer) return;
+    drawer.open = true;
+    var mobileToc = document.querySelector('details.wp35-mobile-toc');
+    if (mobileToc && mobileToc.open) {
+      mobileToc.removeAttribute('open');
+    }
+    history.replaceState(null, '', location.pathname + location.search + '#wp35-cite-drawer');
+    var closeBtn = document.querySelector('.wp35-cite-close-x');
+    if (closeBtn && typeof closeBtn.focus === 'function') {
+      setTimeout(function() { closeBtn.focus(); }, 60);
+    }
+  }
+
+  function closeCiteDrawer(opts) {
+    var drawer = document.getElementById('wp35-cite-drawer');
+    if (!drawer) return;
+    drawer.open = false;
+    drawer.removeAttribute('open');
+    if (window.location.hash === '#wp35-cite-drawer' && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    if (!(opts && opts.noFocus)) {
+      var trigger = document.querySelector('a[href="#wp35-cite-drawer"]');
+      if (trigger && typeof trigger.focus === 'function') {
+        trigger.focus();
+      }
+    }
+  }
+
+  function setupCiteDrawerHandlers() {
+    // Intercept clicks on a[href="#wp35-cite-drawer"] in TOC links
+    document.querySelectorAll('a[href="#wp35-cite-drawer"]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        openCiteDrawer();
+      });
+    });
+
+    // [data-close-cite] clicks
+    document.querySelectorAll('[data-close-cite]').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeCiteDrawer();
+      });
+    });
+
+    // drawer toggle event when closed
+    var drawer = document.getElementById('wp35-cite-drawer');
+    if (drawer) {
+      drawer.addEventListener('toggle', function() {
+        if (!drawer.open) {
+          closeCiteDrawer({ noFocus: false });
+        }
+      });
+    }
+
+    // Escape key closes drawer
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && drawer && drawer.open) {
+        e.preventDefault();
+        closeCiteDrawer();
+      }
+    });
+
+    // Click outside drawer closes it
+    document.addEventListener('click', function(e) {
+      if (!drawer || !drawer.open) return;
+      if (drawer.contains(e.target)) return;
+      if (e.target.closest && e.target.closest('a[href="#wp35-cite-drawer"]')) return;
+      if (e.target.closest && e.target.closest('[data-toggle-cite]')) return;
+      closeCiteDrawer({ noFocus: true });
+    });
+  }
+
   function setupUtilityHandlers() {
     if (!document || !document.querySelectorAll) return;
 
@@ -557,23 +645,56 @@ function initialize() {
       });
     });
 
-    // [data-copy-bibtex]: copy bibtex code block text
+    // [data-copy-bibtex]: copy bibtex code block text with fallback + feedback
     document.querySelectorAll('[data-copy-bibtex]').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var codeEl = document.getElementById('wp35-bibtex-code');
-        if (codeEl && codeEl.textContent) {
-          copyToClipboard(codeEl.textContent).catch(function() {});
-        }
+        if (!codeEl || !codeEl.textContent) return;
+        var origText = btn.textContent;
+        copyToClipboard(codeEl.textContent).catch(function() {
+          // textarea fallback
+          var ta = document.createElement('textarea');
+          ta.value = codeEl.textContent;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch(e) {}
+          document.body.removeChild(ta);
+        }).finally(function() {
+          btn.textContent = 'Copied';
+          btn.setAttribute('data-copied', 'true');
+          setTimeout(function() {
+            btn.textContent = origText;
+            btn.removeAttribute('data-copied');
+          }, 1600);
+        });
       });
     });
 
-    // [data-copy-sha]: copy attribute value
+    // [data-copy-sha]: copy attribute value with fallback + feedback
     document.querySelectorAll('[data-copy-sha]').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var sha = btn.getAttribute('data-copy-sha');
-        if (sha) {
-          copyToClipboard(sha).catch(function() {});
-        }
+        if (!sha) return;
+        var origText = btn.textContent;
+        copyToClipboard(sha).catch(function() {
+          var ta = document.createElement('textarea');
+          ta.value = sha;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch(e) {}
+          document.body.removeChild(ta);
+        }).finally(function() {
+          btn.textContent = 'Copied';
+          btn.setAttribute('data-copied', 'true');
+          setTimeout(function() {
+            btn.textContent = origText;
+            btn.removeAttribute('data-copied');
+          }, 1600);
+        });
       });
     });
   }
@@ -629,6 +750,7 @@ function initialize() {
         setupReaderLensSwitcher();
         setupDeepLinkHandling();
         setupUtilityHandlers();
+        setupCiteDrawerHandlers();
         setupPrintHooks();
       });
     } else {
@@ -637,6 +759,7 @@ function initialize() {
       setupReaderLensSwitcher();
       setupDeepLinkHandling();
       setupUtilityHandlers();
+      setupCiteDrawerHandlers();
       setupPrintHooks();
     }
   } else {

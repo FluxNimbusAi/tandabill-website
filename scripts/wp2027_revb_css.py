@@ -101,23 +101,89 @@ main[data-reader-lens="builder"] [data-lens-hide="builder"] {
   color: var(--wp35-accent-blue);
 }
 
-/* Citation drawer */
+/* Citation drawer (hash-safe, close controls) */
 .wp35-cite-drawer {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  max-height: 60vh;
+  max-height: 72vh;
   overflow-y: auto;
-  background: var(--wp35-surface);
-  border-top: 2px solid var(--wp35-accent-blue);
+  background: #0F141F;
+  border-top: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.72);
   padding: 16px;
-  transform: translateY(100%);
-  transition: transform 0.3s ease;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(105%);
+  transition: transform 0.3s ease, visibility 0.3s ease;
   z-index: 1000;
 }
 .wp35-cite-drawer[open] {
+  visibility: visible;
+  pointer-events: auto;
   transform: translateY(0);
+}
+@media (min-width: 768px) {
+  .wp35-cite-drawer { padding: 18px 24px; }
+}
+.wp35-cite-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+  cursor: pointer;
+  font-weight: 700;
+  color: #38BDF8;
+}
+.wp35-cite-content {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.wp35-cite-close-x {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #131A28;
+  padding: 0 12px;
+  color: #E2E8F0;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wp35-cite-close-x:hover {
+  border-color: #38BDF8;
+  color: #38BDF8;
+}
+.wp35-cite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.wp35-cite-btn {
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #131A28;
+  color: #E2E8F0;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font-weight: 600;
+  cursor: pointer;
+}
+.wp35-cite-btn:hover {
+  border-color: #38BDF8;
+  color: #38BDF8;
+}
+.wp35-cite-btn[data-copied="true"] {
+  border-color: #38BDF8;
+  color: #38BDF8;
 }
 
 /* Chamber grid */
@@ -243,7 +309,7 @@ code.wp35-addr42 { font-family:Consolas,"JetBrains Mono",Menlo,"Liberation Mono"
 @media screen and (max-width:767px) { code.wp35-addr42 { font-size:0.64rem !important; letter-spacing:-0.015em !important; white-space:nowrap !important; } }
 @media print { code.wp35-addr42 { font-size:7.5pt !important; letter-spacing:0 !important; white-space:nowrap !important; font-variant-numeric:tabular-nums normal !important; } }
 
-/* Top-level code block wrapping - applies to all screens and print */
+/* Top-level code block wrapping applies to all screens and print */
 pre, pre > code, pre.wp27-code-box, pre.wp27-code-box code, #wp35-bibtex-code, #wp35-bibtex-code code {
   white-space: pre-wrap !important;
   overflow-wrap: anywhere !important;
@@ -533,6 +599,8 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
     max-height: none !important;
     overflow: visible !important;
     display: block !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
     background: #f8fafc !important;
     border: 1px solid #94a3b8 !important;
     border-top: 2px solid #0f172a !important;
@@ -546,7 +614,7 @@ code.wp35-hash64, code.wp35-hex64 { white-space:pre-wrap !important; word-break:
     color: #0f172a !important;
   }
 
-  .wp35-cite-btn {
+  .wp35-cite-close-x, .wp35-cite-actions, .wp35-cite-btn {
     display: none !important;
   }
 

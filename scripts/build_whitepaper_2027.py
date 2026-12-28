@@ -47,7 +47,7 @@ OUT_HTML = ROOT / "whitepaper" / "index.html"
 OUT_LLMS_FULL = ROOT / "llms-full.txt"
 OUT_MANIFEST = ROOT / "whitepaper" / "manifest.sha256.json"
 
-TANDA_GIT_SHA = "f1720bdc5ea2a536b6abc19a327404f40da0236e"
+TANDA_GIT_SHA = "e8a98f386bf4e587b3fa82ea6fa3730223bc1d2a"
 TANDA_GIT_SHORT = TANDA_GIT_SHA[:12]
 GCF2_MERKLE_ROOT = re.search(r"GCF State Root:\s*`([0-9a-f]{64})`", GOLDEN_MD_PATH.read_text(encoding="utf-8")).group(1)
 HISTORICAL_CALIBRATION_GCF_ROOT = json.loads(VECTORS_SRC_PATH.read_text(encoding="utf-8"))["gcf_state_root"]
@@ -150,8 +150,9 @@ def wp27_extra_css() -> str:
     return (
         ".wp35-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0 auto;max-width:100%}"
         "@media(min-width:1024px){.wp35-shell{align-items:start;grid-template-columns:280px minmax(0,760px);gap:48px;max-width:1120px}}"
+        "html{scroll-padding-top:80px}"
         ".wp35-sidebar{display:none}"
-        "@media(min-width:1024px){.wp35-sidebar{position:sticky;top:72px;align-self:start;display:block;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,0.22) transparent;width:280px}.wp35-sidebar::-webkit-scrollbar{width:6px}.wp35-sidebar::-webkit-scrollbar-track{background:transparent}.wp35-sidebar::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.22);border-radius:3px}}"
+        "@media(min-width:1024px){.wp35-sidebar{padding-top:12px;box-sizing:border-box;position:sticky;top:72px;align-self:start;display:block;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,0.22) transparent;width:280px}.wp35-sidebar::-webkit-scrollbar{width:6px}.wp35-sidebar::-webkit-scrollbar-track{background:transparent}.wp35-sidebar::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.22);border-radius:3px}}"
         ".wp35-mobile-bar{position:sticky;top:0;z-index:40;background:#131A28;height:48px;display:flex;align-items:center;padding:0 .5rem;box-sizing:border-box;flex-wrap:wrap}"
         "@media(min-width:1024px){.wp35-mobile-bar{display:none}}"
         ".wp35-progress-track{position:absolute;top:0;left:0;right:0;height:3px;background:#0F141F;border-radius:2px;overflow:hidden}"
