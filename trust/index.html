@@ -210,7 +210,7 @@ footer.sig a{color:var(--v3-zima)}
   </div>
   <pre class="code-well" id="hbs-md-snippet">[![TandaHBS Standing](https://app.tandabill.world/api/badge/vitalik.eth)](https://app.tandabill.world/trust/vitalik.eth)</pre>
   <pre class="code-well" id="hbs-html-snippet">&lt;a href="https://app.tandabill.world/trust/vitalik.eth"&gt;&lt;img src="https://app.tandabill.world/api/badge/vitalik.eth" width="380" height="88" alt="TandaHBS Standing" /&gt;&lt;/a&gt;</pre>
-  <pre id="hbs-sdk-snippet"><code>const r = await fetch("https://fluxnimbusai.com/mcp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "tandahbs_check_wallet", arguments: { wallet: "vitalik.eth" } } }) });
+  <pre class="code-well" id="hbs-sdk-snippet" data-testid="companion-trust-guard-snippet"><code>const r = await fetch("https://fluxnimbusai.com/mcp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "tandahbs_check_wallet", arguments: { wallet: "vitalik.eth" } } }) });
 const { structuredContent: sc } = (await r.json()).result;
 if (sc.quarantined || !(sc.effective_cap_usdc > 0)) throw new Error("Fail-closed hold");
 console.log(sc.preview_band, sc.effective_cap_usdc);
