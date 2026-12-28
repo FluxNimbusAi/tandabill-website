@@ -98,6 +98,33 @@ export default async function handler(req) {
     });
   }
 
+  // ERC-8004 liveness badge mode
+  const parsedUrl = new URL((req && req.url) || "https://tandabill.world/api/badge", "https://tandabill.world");
+  if (parsedUrl.searchParams.get("mode") === "erc8004") {
+    const erc8004Svg = `<svg width="380" height="88" viewBox="0 0 380 88" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TandaHBS ERC-8004 liveness badge">
+      <rect width="380" height="88" rx="12" fill="#171E2C"/>
+      <text x="20" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#F7931A">TandaHBS</text>
+      <text x="20" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#F7931A">ERC-8004 Liveness</text>
+      <text x="320" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#F7931A">100</text>
+      <rect x="320" y="60" width="40" height="16" rx="4" fill="#F7931A"/>
+      <text x="340" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#171E2C" text-anchor="middle">LIVE</text>
+    </svg>`;
+    
+    return new Response(erc8004Svg, {
+      status: 200,
+      headers: makeHeaders({
+        cacheControl: "public, max-age=60",
+        floor: "50.0",
+        basis: "erc8004_liveness",
+        band: "B1",
+        role: "none",
+        degraded: "false",
+        quarantined: "false",
+        digest: await floorDigest("erc8004", "50.0", "B1", "none")
+      })
+    });
+  }
+
   const rawWallet = extractWallet(req && req.url);
   const lower = rawWallet.toLowerCase();
   const isFounder = lower === FOUNDER_EXCLUDED_ADDRESS;
