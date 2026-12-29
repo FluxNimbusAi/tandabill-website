@@ -125,10 +125,10 @@ footer.sig a{color:var(--nl-cyan)}
 <section class="nl-card">
   <h2>Host Creates, Guests Join, Funds Stay Yours</h2>
   <div class="flow-grid">
-    <div class="flow-step"><b>Step 1 · Host</b><span>The host creates the bill and a minimal-proxy lockbox clone deploys on World Chain 480 in USDC or WLD.</span></div>
-    <div class="flow-step"><b>Step 2 · Guests</b><span>Guests join through the invite link with exact single-share 5-minute Permit2 bounds. Infinite allowances are blocked.</span></div>
-    <div class="flow-step"><b>Step 3 · Settle</b><span>After a 1-hour safety hold, each seat pulls its payout with claimSettlement(). Payouts are pull-only, never pushed.</span></div>
-    <div class="flow-step"><b>Step 4 · Exit</b><span>After 72 hours, any funded participant runs refundExpired() for a 100% refund with zero reputation penalty.</span></div>
+    <div class="flow-step"><b>Step 1 · Host</b><span>The host creates the bill and funds an isolated non-custodial smart-contract lockbox (a minimal-proxy clone) on World Chain 480 in USDC or WLD. TandaBill never holds custody.</span></div>
+    <div class="flow-step"><b>Step 2 · Guests</b><span>Guests join through the invite link with an exact single-bill 5-minute Permit2 spending limit per share. Infinite approvals are blocked at the contract level.</span></div>
+    <div class="flow-step"><b>Step 3 · Settle</b><span>After a 1-hour safety hold, each seat directly pulls its own payout via claimSettlement(). Funds are pull-only, never pushed to you.</span></div>
+    <div class="flow-step"><b>Step 4 · Exit</b><span>If a bill is not settled within 72 hours, any funded participant can run refundExpired() for a 100% automatic refund at $0.00 fee, with zero standing penalty.</span></div>
   </div>
   <div class="kpi-row">
     <div><div class="kpi-val">$0.00</div><div class="meta">Protocol Fee (0 bps)</div></div>

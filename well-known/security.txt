@@ -1,0 +1,6 @@
+Contact: mailto:tandabill-support@agentmail.to
+Contact: https://tandabill.world/support/
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, es, pt, id
+Canonical: https://tandabill.world/.well-known/security.txt
+Policy: https://tandabill.world/whitepaper/#kaizen-river-challenge

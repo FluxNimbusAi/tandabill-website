@@ -35,6 +35,10 @@
   ],
   "rewrites": [
     {
+      "source": "/.well-known/security.txt",
+      "destination": "/well-known/security.txt"
+    },
+    {
       "source": "/.well-known/trust-guard-skill.md",
       "destination": "/well-known/trust-guard-skill.md"
     },
@@ -275,6 +279,19 @@
       ]
     },
     {
+      "source": "/.well-known/security.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
       "source": "/.well-known/ard.json",
       "headers": [
         {
@@ -495,7 +512,7 @@
         },
         {
           "key": "Access-Control-Expose-Headers",
-          "value": "X-TandaHBS-Verified-Floor, X-TandaHBS-Floor-Basis, X-TandaHBS-Floor-Digest, X-TandaHBS-Band, X-TandaHBS-Role, X-TandaHBS-Degraded, X-TandaHBS-Quarantined"
+          "value": "X-TandaHBS-Verified-Floor, X-TandaHBS-Floor-Basis, X-TandaHBS-Floor-Digest, X-TandaHBS-Band, X-TandaHBS-Role, X-TandaHBS-Degraded, X-TandaHBS-Quarantined, X-TandaHBS-Verify-URL, X-TandaHBS-Issued-At, X-TandaHBS-Expires-At"
         }
       ]
     },
