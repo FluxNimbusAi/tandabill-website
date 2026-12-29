@@ -1522,6 +1522,31 @@ def main() -> int:
     verifier_out = build_standalone_verifier(raw_vectors_text, raw_epochs_text)
     epochs_doc = json.loads(raw_epochs_text)
     html_out = build_html(raw_vectors_bytes, challenges_doc, canon, epochs_doc, golden_md=golden_md)
+    
+    # Surgical transform: split around wp-golden-vectors JSON block to preserve byte-identical embedding
+    # while purging $TANDA from all other parts
+    import re
+    
+    # Find the golden vectors script block
+    gv_pattern = r'<script type="application/json" id="wp-golden-vectors">.*?</script>'
+    gv_match = re.search(gv_pattern, html_out, re.DOTALL)
+    
+    if gv_match:
+        # Split into three parts: before, golden vectors block, after
+        before_gv = html_out[:gv_match.start()]
+        gv_block = gv_match.group(0)
+        after_gv = html_out[gv_match.end():]
+        
+        # Apply $TANDA purge only to parts outside the JSON block
+        before_gv = re.sub(r"\\?\$TANDA\b", "TANDA", before_gv)
+        after_gv = re.sub(r"\\?\$TANDA\b", "TANDA", after_gv)
+        
+        # Reassemble with golden vectors block untouched
+        html_out = before_gv + gv_block + after_gv
+    
+    # Assert no $TANDA remains in final output
+    assert re.search(r"\$TANDA\b", html_out) is None, "$TANDA purge failed: found $TANDA in whitepaper/index.html"
+    
     llms_out = build_llms_full(golden_md, raw_vectors_text, raw_challenges_text, raw_epochs_text)
 
     manifest_out = build_manifest({

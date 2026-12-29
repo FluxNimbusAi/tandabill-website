@@ -153,7 +153,7 @@ async def run_gate(html_path: str, out_pdf: str) -> None:
         "yr 50 fp buffer ($tanda)",
         "max conservation error",
         "Chamber A (Proprietary Oracle): FluxNimbusAi TandaHBS Engine",
-        "Chamber B (Community Protocol): 0%-Insider Active-PoC $TANDA",
+        "Chamber B (Community Protocol): 0%-Insider Active-PoC TANDA",
         "Representative T1 Falsification Vector",
         "FluxNimbusAi Research Collective. (2026).",
         "https://tandabill.world/whitepaper/",
