@@ -2,24 +2,75 @@
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)docs' ':(exclude)audits' ':(exclude)bridge' ':(exclude)references' ':(exclude)scripts' ':(exclude).github' ':(exclude)README.md' ':(exclude)SECURITY.md'",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "www.tandabill.world"
         }
       ],
-      "destination": "https://tandabill.world/:path*",
+      "destination": "https://tandabill.world/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.tandabill.world"
+        }
+      ],
+      "destination": "https://tandabill.world/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/v3-flagship",
+      "destination": "/trust/",
+      "permanent": true
+    },
+    {
+      "source": "/v3-flagship/",
+      "destination": "/trust/",
+      "permanent": true
+    },
+    {
+      "source": "/v3-flagship/:path*",
+      "destination": "/trust/",
+      "permanent": true
+    },
+    {
+      "source": "/rewards",
+      "destination": "/learn/#tandanomics",
+      "permanent": true
+    },
+    {
+      "source": "/rewards/",
+      "destination": "/learn/#tandanomics",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/learn/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/faq/",
+      "destination": "/learn/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/try",
+      "destination": "/learn/",
+      "permanent": true
+    },
+    {
+      "source": "/try/",
+      "destination": "/learn/",
       "permanent": true
     },
     {
       "source": "/whitepaper",
       "destination": "/whitepaper/",
-      "permanent": true
-    },
-    {
-      "source": "/try",
-      "destination": "/try/",
       "permanent": true
     },
     {
@@ -248,7 +299,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://app.tandabill.world; font-src 'self'; connect-src 'self' https://fluxnimbusai.com https://app.tandabill.world https://worldchain-mainnet.g.alchemy.com; form-action 'self' https://fluxnimbusai.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://app.tandabill.world; font-src 'self'; connect-src 'self' https://fluxnimbusai.com https://app.tandabill.world https://worldchain-mainnet.g.alchemy.com; form-action 'self' https://fluxnimbusai.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self' https://worldchain.drpc.org https://worldchain-mainnet.gateway.tenderly.co https://blue-api.morpho.org"
         }
       ]
     },
@@ -710,19 +761,6 @@
     },
     {
       "source": "/support(.*)",
-      "headers": [
-        {
-          "key": "Vary",
-          "value": "Accept"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=60, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/v3-flagship(.*)",
       "headers": [
         {
           "key": "Vary",
