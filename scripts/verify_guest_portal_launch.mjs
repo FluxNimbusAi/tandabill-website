@@ -168,6 +168,23 @@ for (const locFile of inviteLocales) {
 check("I1 all 4 locales call updateGuestSplitPreview in applyPreset", allInviteOk);
 
 
+// --- Wave 572.1 popover aria-expanded ToggleEvent assertions ---
+const popoverPages = ["index.html", "learn/index.html", "trust/index.html", "support/index.html", "invite/index.html", "invite/es/index.html", "invite/pt/index.html", "invite/id/index.html"];
+let popoverOk = true;
+for (const pp of popoverPages) {
+  const ppPath = path.resolve(here, "..", pp);
+  const ppSrc = readFileSync(ppPath, "utf8");
+  if (ppSrc.includes("nv.open")) {
+    popoverOk = false;
+    console.log("FAIL: " + pp + " still contains nv.open");
+  }
+  if (!ppSrc.includes("e.newState===\"open\"")) {
+    popoverOk = false;
+    console.log("FAIL: " + pp + " missing e.newState===open");
+  }
+}
+check("P1 zero nv.open across all popover pages", popoverOk);
+
 if (failures > 0) {
   console.log(`\n${failures} check(s) FAILED`);
   process.exit(1);
