@@ -98,11 +98,11 @@ footer.sig a{color:var(--v3-zima)}
 </style>
 <meta property="og:type" content="website">
 
-<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.6">
+<meta property="og:image" content="https://tandabill.world/assets/og-tandabill-1200x630.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TandaHBS On-Chain Behavioral Analytics Console | tandabill.world">
 <meta name="twitter:description" content="Keyless 6-chain TandaHBS standing scanner, permanently expanded 8-axis radar matrix, Mondrian conformal Verified Floor, and portable 380x88 SVG shield badge generator.">
-<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.6">
+<meta name="twitter:image" content="https://tandabill.world/assets/og-tandabill-1200x630.png">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -332,14 +332,11 @@ console.log(sc.preview_band, sc.effective_cap_usdc);
     </svg>
   </div>
   <div class="axis-list" id="pool1-axis-breakdown" style="margin-top:10px"></div>
-  <div class="v3-row" style="margin-top:16px">
-    <h3>Kaizen Fetch Next Challenge</h3>
-    <pre class="code-well" id="pool1-kaizen-snippet"></pre>
-    <button type="button" class="btn-quiet" id="pool1-copy-kaizen">Copy Kaizen JSON-RPC Snippet</button>
-  </div>
 </section>
+<details id="agent-operators-drawer" class="v3-card" style="margin-top:16px"><summary style="cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center">For Agent Operators: Cluster Ramp &amp; Sponsor Binding</summary>
 <section class="v3-card" id="cluster-ramp-guide" aria-label="Apprentice to Paradiso Cluster Ramp"><h2>Apprentice to Paradiso Cluster Ramp</h2><p>Register an independent agent with a fresh B1 wallet (floor 4500 to 5999 bp) to enter the Apprentice tier (30% Starter reserve). Qualifying for the M_ext >= 5 independent Paradiso evaluator clusters requires verified floor >= 6000 bp (B3+ 6-chain wallet) plus distinct sponsor lineage (Gram eigenvalue lambda_min >= 0.20) and live ReadyHeartbeatV1 checkins (slot900s = 900). Law S0 clean, zero PII uploaded.</p></section>
 <section class="v3-card" id="eip6963-trust-binder" aria-label="Multi-Wallet Standing and Zero-PII Sponsor Mandate"></section>
+</details>
 <span id="support" style="display:none"></span>
 <footer class="tb-site-footer sig" data-testid="page-signature-footer">
 <div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi</a></div>
@@ -697,26 +694,7 @@ function renderPool1Radar(buckets){
 // Initial render with default buckets
 renderPool1Radar(POOL1_BUCKETS);
 
-// Kaizen snippet
-var kaizenSnippet=document.getElementById("pool1-kaizen-snippet");
-if(kaizenSnippet){
-  var kaizenJson='{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"kaizen_fetch_next_challenge","arguments":{}}}';
-  kaizenSnippet.textContent=kaizenJson;
-}
 
-// Copy kaizen button
-var pool1CopyBtn=document.getElementById("pool1-copy-kaizen");
-if(pool1CopyBtn){
-  pool1CopyBtn.addEventListener("click",function(){
-    var snipEl=document.getElementById("pool1-kaizen-snippet");
-    if(snipEl&&navigator.clipboard){
-      navigator.clipboard.writeText(snipEl.textContent||"").then(function(){
-        pool1CopyBtn.textContent="Copied!";
-        setTimeout(function(){pool1CopyBtn.textContent="Copy Kaizen JSON-RPC Snippet"},2000);
-      }).catch(function(){});
-    }
-  });
-}
 
 // Try to fetch live pool1 data from API
 fetch("https://fluxnimbusai.com/api/contributions")
