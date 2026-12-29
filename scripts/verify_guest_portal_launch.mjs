@@ -112,6 +112,15 @@ check("6j Coinbase cb_url link", src.includes("https://go.cb-w.com/dapp?cb_url=$
 check("6k 250ms debounced announce hide", src.includes("}, 250);") &&
   /announceProvider[\s\S]*?mobile-deeplinks[\s\S]*?display = "none"/.test(src));
 
+
+// --- Invariant 7: cluster binder receipt, restore, and SMT label wrap ---
+check("7a bucket-mask-select present", src.includes('id="bucket-mask-select"'));
+check("7b max-slice-select present", src.includes('id="max-slice-select"'));
+check("7c heartbeat-receipt present", src.includes('id="heartbeat-receipt"'));
+check("7d restore-mandate-btn present", src.includes('id="restore-mandate-btn"'));
+check("7e checkedFloorBp variable declared", /let checkedFloorBp\s*=\s*null/.test(src));
+check("7f lease_persisted rendered in receipt", src.includes("lease_persisted"));
+
 // --- Law S0 hygiene on the edited file ---
 check("S0 no CRLF", !src.includes("\r"));
 check("S0 no en/em dash", !src.includes("\u2013") && !src.includes("\u2014"));
