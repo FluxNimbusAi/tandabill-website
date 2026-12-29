@@ -123,6 +123,14 @@ function initialize() {
     // Set up passive scroll listener for progress bar
     setupScrollProgressListener();
     
+    // Force first ToC link active when at top of page
+    if (window.scrollY <= 8 && sidebarTocLinks.length > 0) {
+      sidebarTocLinks.forEach(item => {
+        item.element.removeAttribute('aria-current');
+      });
+      sidebarTocLinks[0].element.setAttribute('aria-current', 'true');
+    }
+    
     // Set up mobile TOC auto-close on anchor tap
     setupMobileTocAutoClose();
   }
@@ -132,6 +140,15 @@ function initialize() {
    */
   let lastCenteredSection = null;
   function handleIntersection(entries) {
+    if (window.scrollY <= 8) {
+      sidebarTocLinks.forEach(item => {
+        item.element.removeAttribute('aria-current');
+      });
+      if (sidebarTocLinks.length > 0) {
+        sidebarTocLinks[0].element.setAttribute('aria-current', 'true');
+      }
+      return;
+    }
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const sectionId = entry.target.id;
@@ -215,6 +232,14 @@ function initialize() {
     
     const updateProgress = () => {
       const now = Date.now();
+      
+      // Force first ToC link active when at top of page
+      if (window.scrollY <= 8 && sidebarTocLinks.length > 0) {
+        sidebarTocLinks.forEach(item => {
+          item.element.removeAttribute('aria-current');
+        });
+        sidebarTocLinks[0].element.setAttribute('aria-current', 'true');
+      }
       
       // Deterministically compute active landmark for mobile badge (before throttle)
       const landmarks = [
