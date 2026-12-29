@@ -68,7 +68,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <main>
   <header>
 <nav class="nav">
-<a href="/" class="brand">TandaBill</a>
+<a href="/" class="brand" aria-current="page"><svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F7931A"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070A10" stroke="#F7931A" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/></svg>TandaBill</a>
 <a href="/">Overview</a>
 <a href="/trust/">Trust Scanner</a>
 <a href="/invite/">Split &amp; Invite</a>
@@ -92,7 +92,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     <button type="button" class="lang-btn" data-set-lang="id" aria-pressed="false">ID</button>
   </div>
 
-  <span class="pill" data-i18n="sup_kicker">Mandate II &middot; Fail-Closed 5-Stage Intake</span>
+  <span class="pill" data-i18n="sup_kicker">5-Stage Airlock &middot; Fail-Closed 5-Stage Intake</span>
   <h1 data-i18n="sup_h1">Support, 72h Self-Rescue &amp; Kaizen Intake</h1>
   <p data-i18n="sup_lead">Every submission passes through our deterministic Gate-0 airlock, receives a SHA-256 receipt ID, and routes into one of four SLA lanes. Zero unscreened payloads reach autonomous agents, and zero PII is stored on-chain or in Git.</p>
 
@@ -112,7 +112,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       <button type="button" class="lane-card" data-lane="P2" aria-pressed="true">
         <span class="lane-tag p2" data-i18n="p2_tag">P2 &middot; Active-PoC Stage 0</span>
         <strong data-i18n="p2_title">Kaizen &amp; Whitepaper Falsification</strong><br>
-        <span data-i18n="p2_desc">Generates a client-side 83-byte TANDAPOC_CLAIM_V2 claim_commitment (zero server preimage exposure) toward the Pool 1 upon merge.</span>
+        <span data-i18n="p2_desc">Generates a client-side 83-byte TANDAPOC_CLAIM_V2 claim_commitment (zero server preimage exposure) toward Pool 1 upon merge.</span>
       </button>
       <button type="button" class="lane-card" data-lane="P3" aria-pressed="false">
         <span class="lane-tag p3" data-i18n="p3_tag">P3 &middot; &lt;15m Alert / &lt;2h Co-Sig</span>
@@ -128,8 +128,10 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   <section class="card" aria-labelledby="h-form">
     <h2 id="h-form">2. Submit Airlocked Envelope</h2>
     <form id="support-form">
+      <details id="email-opt-wrap"><summary style="cursor:pointer;font-weight:700;font-size:.85rem;color:#CBD5E1;min-height:44px;display:flex;align-items:center">Optional Reply Email (required only for P1/P3 email replies)</summary>
       <label for="f-email" data-i18n="lbl_email">Reply Email (required for P1, P3, and email receipts)</label>
       <input id="f-email" name="reply_email" type="email" autocomplete="email" placeholder="you@organization.example">
+      </details>
 
       <label for="f-handle" data-i18n="lbl_handle">Optional World App handle or 0x wallet</label>
       <input id="f-handle" name="handle" type="text" placeholder="0x... or handle">
@@ -254,7 +256,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     <div class="verify-wrap">
       <label for="smt-commitment-input">Claim Commitment (0x + 64 hex)</label>
       <input type="text" id="smt-commitment-input" placeholder="0x...">
-      <button type="button" class="btn" id="smt-sample-btn">Load Sample Steward</button>
+      <button type="button" class="btn sec" id="smt-sample-btn">Load Sample Steward</button>
       <button type="button" class="btn" id="smt-verify-btn">Verify Inclusion</button>
     </div>
     <div class="stage-progression" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
@@ -295,19 +297,19 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Proofs",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Select page language",
-      sup_kicker: "Mandate II \u00b7 Fail-Closed 5-Stage Intake \u00b7 17 Theorems / 50 Proofs",
+      sup_kicker: "5-Stage Airlock \u00b7 Fail-Closed 5-Stage Intake \u00b7 17 Theorems / 50 Proofs",
       sup_h1: "Support, 72h Self-Rescue & Kaizen Intake",
       sup_lead: "Every submission passes through our deterministic Gate-0 airlock, receives a SHA-256 receipt ID, and routes into one of four SLA lanes. Zero unscreened payloads reach autonomous agents, and zero PII is stored on-chain or in Git.",
       p0_tag: "P0 \u00b7 <1h SLA",
       p0_title: "Security or Active 72h Escrow Rescue",
       p0_desc: "Use for [RESCUE-72H], stuck Chain-480 bills, or exploit reports.",
-      p1_tag: "P1 \u00b7 <24h Guard-4 SLA",
+      p1_tag: "P1 \u00b7 <24h SLA",
       p1_title: "User Support & Onboarding",
       p1_desc: "World App checkout help, verification, or language questions.",
       p2_tag: "P2 \u00b7 Active-PoC Stage 0",
       p2_title: "Kaizen & Whitepaper Falsification",
-      p2_desc: "Generates a client-side 83-byte TANDAPOC_CLAIM_V2 claim_commitment (zero server preimage exposure) toward the Pool 1 upon merge.",
-      p3_tag: "P3 \u00b7 <15m Alert / <2h Co-Sig",
+      p2_desc: "Generates a client-side 83-byte TANDAPOC_CLAIM_V2 claim_commitment (zero server preimage exposure) toward Pool 1 upon merge.",
+      p3_tag: "P3 \u00b7 <2h Partner SLA",
       p3_title: "Enterprise & Partner Advisory",
       p3_desc: "Private institutional briefings and A2A trust-guard integrations.",
       lbl_email: "Reply Email (required for P1, P3, and email receipts)",
@@ -333,19 +335,19 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Pruebas",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Seleccionar idioma de la pagina",
-      sup_kicker: "Mandato II \u00b7 Recepcion Segura de 5 Etapas \u00b7 17 Teoremas / 50 Pruebas",
+      sup_kicker: "Esclusa de 5 Etapas \u00b7 Recepcion Segura de 5 Etapas \u00b7 17 Teoremas / 50 Pruebas",
       sup_h1: "Soporte, 72h Autorescate y Envio Kaizen",
       sup_lead: "Cada envio pasa por nuestra esclusa determinista Gate-0, recibe un identificador de recibo SHA-256 y se enruta a uno de cuatro carriles SLA. Ningun texto sin filtrar llega a agentes autonomos y cero datos personales se guardan en cadena o en Git.",
       p0_tag: "P0 \u00b7 SLA <1h",
       p0_title: "Seguridad o Rescate Activo 72h",
       p0_desc: "Para [RESCUE-72H], cuentas atascadas en Chain-480 o reportes de vulnerabilidades.",
-      p1_tag: "P1 \u00b7 SLA <24h Guard-4",
+      p1_tag: "P1 \u00b7 SLA <24h",
       p1_title: "Soporte y Primeros Pasos",
       p1_desc: "Ayuda con pagos en World App, verificacion o preguntas de idioma.",
       p2_tag: "P2 \u00b7 PoC Activo Etapa 0",
       p2_title: "Kaizen y Falsacion del Documento",
       p2_desc: "Genera localmente un claim_commitment TANDAPOC_CLAIM_V2 de 83 bytes (sin exposicion de preimagen en el servidor) hacia el Pool 1 al fusionarse.",
-      p3_tag: "P3 \u00b7 Alerta <15m / Cofirma <2h",
+      p3_tag: "P3 \u00b7 SLA Socios <2h",
       p3_title: "Asesoria Empresarial y Alianzas",
       p3_desc: "Sesiones institucionales privadas e integraciones A2A trust-guard.",
       lbl_email: "Correo de respuesta (requerido para P1, P3 y recibos)",
@@ -371,19 +373,19 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Provas",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Selecionar idioma da pagina",
-      sup_kicker: "Mandato II \u00b7 Recebimento Seguro de 5 Etapas \u00b7 17 Teoremas / 50 Provas",
+      sup_kicker: "Barreira de 5 Etapas \u00b7 Recebimento Seguro de 5 Etapas \u00b7 17 Teoremas / 50 Provas",
       sup_h1: "Suporte, Autorresgate 72h e Envio Kaizen",
       sup_lead: "Cada envio passa pela nossa barreira deterministica Gate-0, recebe um recibo SHA-256 e segue para uma de quatro faixas SLA. Nenhum conteudo sem triagem chega a agentes autonomos e zero dados pessoais ficam na cadeia ou no Git.",
       p0_tag: "P0 \u00b7 SLA <1h",
       p0_title: "Seguranca ou Resgate Ativo 72h",
       p0_desc: "Para [RESCUE-72H], contas travadas na Chain-480 ou relatos de vulnerabilidades.",
-      p1_tag: "P1 \u00b7 SLA <24h Guard-4",
+      p1_tag: "P1 \u00b7 SLA <24h",
       p1_title: "Suporte e Primeiros Passos",
       p1_desc: "Ajuda com pagamentos no World App, verificacao ou duvidas de idioma.",
       p2_tag: "P2 \u00b7 PoC Ativo Estagio 0",
       p2_title: "Kaizen e Falsificacao do Documento",
       p2_desc: "Gera localmente um claim_commitment TANDAPOC_CLAIM_V2 de 83 bytes (sem exposicao de preimagem no servidor) para o Pool 1 ao fazer merge.",
-      p3_tag: "P3 \u00b7 Alerta <15m / Coassinatura <2h",
+      p3_tag: "P3 \u00b7 SLA Parceiros <2h",
       p3_title: "Consultoria Empresarial e Parcerias",
       p3_desc: "Reunioes institucionais privadas e integracoes A2A trust-guard.",
       lbl_email: "E-mail de resposta (obrigatorio para P1, P3 e recibos)",
@@ -409,19 +411,19 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Bukti",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Pilih bahasa halaman",
-      sup_kicker: "Mandat II \u00b7 Penerimaan Aman 5 Tahap \u00b7 17 Teorema / 50 Bukti",
+      sup_kicker: "Saringan 5 Tahap \u00b7 Penerimaan Aman 5 Tahap \u00b7 17 Teorema / 50 Bukti",
       sup_h1: "Bantuan, Pemulihan 72 Jam & Masukan Kaizen",
       sup_lead: "Setiap kiriman melewati saringan deterministik Gate-0, menerima tanda terima SHA-256, dan diarahkan ke salah satu dari empat jalur SLA. Tidak ada muatan tanpa saring yang menyentuh agen otonom, dan nol data pribadi disimpan on-chain atau di Git.",
       p0_tag: "P0 \u00b7 SLA <1j",
       p0_title: "Keamanan atau Pemulihan Aktif 72 Jam",
       p0_desc: "Untuk [RESCUE-72H], tagihan tertahan di Chain-480, atau laporan celah keamanan.",
-      p1_tag: "P1 \u00b7 SLA <24j Guard-4",
+      p1_tag: "P1 \u00b7 SLA <24j",
       p1_title: "Bantuan Pengguna & Panduan Awal",
       p1_desc: "Bantuan transaksi World App, verifikasi, atau pertanyaan bahasa.",
       p2_tag: "P2 \u00b7 PoC Aktif Tahap 0",
       p2_title: "Kaizen & Falsifikasi Dokumen",
       p2_desc: "Membuat claim_commitment TANDAPOC_CLAIM_V2 83-byte secara lokal (tanpa eksposur preimage di server) menuju Pool 1 setelah merge.",
-      p3_tag: "P3 \u00b7 Peringatan <15m / Co-Sig <2j",
+      p3_tag: "P3 \u00b7 SLA Mitra <2j",
       p3_title: "Konsultasi Perusahaan & Mitra",
       p3_desc: "Diskusi institusional privat dan integrasi A2A trust-guard.",
       lbl_email: "Email balasan (wajib untuk P1, P3, dan tanda terima email)",
@@ -646,6 +648,12 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     if(next === "P0") catEl.value = "onchain-proof";
     else if(next === "P1") catEl.value = "ux-feedback";
     else if(next === "P3") catEl.value = "code-security";
+    
+    // Toggle email details open for P1/P3, closed by default on P2
+    var emailWrap = document.getElementById("email-opt-wrap");
+    if(emailWrap){
+      emailWrap.open = (next === "P1" || next === "P3");
+    }
   }
   btns.forEach(function(b){ b.addEventListener("click", function(){ selectLane(b.getAttribute("data-lane") || "P2"); }); });
 
@@ -846,6 +854,23 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         payload.claim_commitment_version = "v2";
         payload.claim_commitment = commitment; // Already 0x+64 hex from deriveClaimCommitmentV2
 
+        // Auto-download claim kit BEFORE fetch so timeout never loses salt32
+        var preKitBlob = {
+          schema: "tandapoc-claim-kit/v2",
+          salt32_hex: bytesToHex(salt32),
+          claim_commitment: commitment,
+          claimer_placeholder: claimerHex,
+          epoch_id: epochId
+        };
+        var preKitUrl = URL.createObjectURL(new Blob([JSON.stringify(preKitBlob, null, 2)], {type: "application/json"}));
+        var preKitLink = document.createElement("a");
+        preKitLink.href = preKitUrl;
+        preKitLink.download = "tandapoc-claim-kit-v2.json";
+        preKitLink.style.display = "none";
+        document.body.appendChild(preKitLink);
+        preKitLink.click();
+        setTimeout(function(){ document.body.removeChild(preKitLink); URL.revokeObjectURL(preKitUrl); }, 100);
+
         var kit = {
           schema: "tandapoc-claim-kit/v2",
           claim_commitment: commitment, // Already hashed
@@ -868,7 +893,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       var data = await res.json();
       st.textContent = res.ok ? ("Accepted (" + (data.triage_lane || apiLane) + " SLA: " + (data.sla_target || "logged") + ")") : ("Rejected HTTP " + res.status + ": " + (data.error || "invalid payload"));
       pre.textContent = JSON.stringify(data, null, 2);
-      if(res.ok && data.claim_secret) sw.style.display = "block";
+      if(res.ok && (data.claim_secret || apiLane === "KZN")) sw.style.display = "block";
       if(res.ok){
         // Build claim kit with receipt_sha256 from response
         var kitData = {
@@ -896,6 +921,20 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         a.style.marginTop = ".65rem";
         pre.appendChild(document.createElement("br"));
         pre.appendChild(a);
+        
+        // Add Copy Claim Kit JSON button
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn sec";
+        copyBtn.style.marginTop = ".45rem";
+        copyBtn.textContent = "Copy Claim Kit JSON";
+        copyBtn.onclick = function(){
+          navigator.clipboard.writeText(JSON.stringify(kitData, null, 2)).then(function(){
+            copyBtn.textContent = "Copied!";
+            setTimeout(function(){ copyBtn.textContent = "Copy Claim Kit JSON"; }, 2000);
+          });
+        };
+        pre.appendChild(copyBtn);
       }
     }catch(_err){
       st.textContent = "Network error reaching intake endpoint. Email tandabill-support@agentmail.to as fallback.";
@@ -972,6 +1011,29 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 
   initLocaleRouter();
 
+  // Fetch Kaizen challenges and append titles to matching option labels
+  fetch("/.well-known/kaizen-challenges.json")
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(challenges){
+      if(!challenges || !Array.isArray(challenges)) return;
+      var selectEl = document.getElementById("f-challenge-id");
+      if(!selectEl) return;
+      
+      challenges.forEach(function(challenge){
+        if(challenge.id && challenge.title){
+          var option = selectEl.querySelector('option[value="'+challenge.id+'"]');
+          if(option){
+            // Append title to existing label text
+            var currentText = option.textContent || "";
+            if(!currentText.includes(challenge.title)){
+              option.textContent = currentText + ": " + challenge.title;
+            }
+          }
+        }
+      });
+    })
+    .catch(function(){ /* keep static fallback */ });
+
   // SMT Verifier: fetch epochs JSON, load sample steward, verify inclusion
   var smtSampleBtn = document.getElementById("smt-sample-btn");
   var smtVerifyBtn = document.getElementById("smt-verify-btn");
@@ -995,13 +1057,15 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
           var firstLeaf = sample.leaves[0];
           if(smtInput) smtInput.value = firstLeaf.claim_commitment || "";
           if(smtResult){
-            smtResult.innerHTML = '<p style="color:#38BDF8;">Loaded steward #1: ' + 
+                      smtResult.className = "receipt show";
+smtResult.innerHTML = '<p style="color:#38BDF8;">Loaded steward #1: ' + 
               (firstLeaf.claim_commitment || "").substring(0, 18) + '...</p>';
           }
         }
       }).catch(function(err){
         if(smtResult){
-          smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' + 
+                    smtResult.className = "receipt show";
+smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' + 
             err.message + '</p>';
         }
       });
@@ -1014,6 +1078,38 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       if(!commitment){
         if(smtResult) smtResult.innerHTML = '<p style="color:#f59e0b;">Enter a claim_commitment to verify.</p>';
         return;
+      }
+
+      loadSmtEpochs()
+      // Zero-pin check: ratified zero-pinned addresses get constitutional exclusion card
+      var zeroPinnedAddrs = [
+        "0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",
+        "0x3339c511143da4c1654d6a5210a1bbacfa10e1f3",
+        "0x4edc9dd38117702303fb78ab0db8118b28ccfcd1",
+        "0x9a59fd7274084429fa11ea5575c509a7682062b3",
+        "0xfbf30eb4998048d17321fb916366469bc6308acc"
+      ];
+      
+      if(/^0x[0-9a-fA-F]{40}$/.test(commitment)){
+        var lowerCommit = commitment.toLowerCase();
+        if(zeroPinnedAddrs.indexOf(lowerCommit) !== -1){
+          if(smtResult){
+            smtResult.className = "receipt show";
+            smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border:1px solid rgba(56,189,248,.35);border-radius:8px;color:#F5F7FA;">' +
+              '<span style="display:inline-block;padding:4px 12px;background:#F7931A;color:#070A10;border-radius:4px;font-weight:bold;">ZERO-PINNED (0 $TANDA)</span>' +
+              '<p style="margin-top:8px;color:#CBD5E1;">This address is constitutionally excluded from $TANDA rewards per TandaRiver Protocol v3.6 Section 4.2. No PoC mining eligibility.</p></div>';
+          }
+          return;
+        } else {
+          // Other 42-char 0x wallet: guidance card asking for 66-char claim_commitment
+          if(smtResult){
+            smtResult.className = "receipt show";
+            smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border:1px solid rgba(239,68,68,.45);border-radius:8px;color:#F5F7FA;">' +
+              '<span style="display:inline-block;padding:4px 12px;background:#F87171;color:#070A10;border-radius:4px;font-weight:bold;">INVALID INPUT</span>' +
+              '<p style="margin-top:8px;color:#CBD5E1;">Please enter a 66-character claim_commitment (0x + 64 hex), not a 42-character wallet address.</p></div>';
+          }
+          return;
+        }
       }
 
       loadSmtEpochs().then(function(data){
@@ -1051,11 +1147,34 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         }
 
         if(!matchedProof){
-          if(smtResult){
-            smtResult.innerHTML = '<div style="padding:1rem;background:#fef2f2;border-radius:8px;">' +
-              '<span style="display:inline-block;padding:4px 12px;background:#ef4444;color:white;border-radius:4px;font-weight:bold;">NOT FOUND</span>' +
-              '<p style="margin-top:8px;color:#94A3B8;">Claim commitment not found in any epoch proofs.</p></div>';
-          }
+          // Try Stage-0 pending lookup via API
+          fetch("https://fluxnimbusai.com/api/contributions?claim_commitment="+encodeURIComponent(commitment),{cache:"no-store"})
+            .then(function(r){ return r.ok ? r.json() : null; })
+            .then(function(apiData){
+              if(smtResult){
+                smtResult.className = "receipt show";
+                if(apiData && (apiData.found || apiData.stage || apiData.status || 
+                   (apiData.claim_commitment && apiData.claim_commitment.toLowerCase() === commitment.toLowerCase()))){
+                  // Stage-0/Stage-1 match found
+                  smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border:1px solid rgba(247,147,26,.35);border-radius:8px;color:#F5F7FA;">' +
+                    '<span style="display:inline-block;padding:4px 12px;background:#F7931A;color:#070A10;border-radius:4px;font-weight:bold;">PENDING STAGE-0</span>' +
+                    '<p style="margin-top:8px;color:#CBD5E1;">Your claim is queued for Stage-0 quarantine review. Check back after triage completes.</p></div>';
+                } else {
+                  // Not found anywhere
+                  smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border:1px solid rgba(239,68,68,.45);border-radius:8px;color:#F5F7FA;">' +
+                    '<span style="display:inline-block;padding:4px 12px;background:#F87171;color:#070A10;border-radius:4px;font-weight:bold;">NOT FOUND</span>' +
+                    '<p style="margin-top:8px;color:#CBD5E1;">Claim commitment not found in any epoch proofs or pending queue.</p></div>';
+                }
+              }
+            })
+            .catch(function(err){
+              if(smtResult){
+                smtResult.className = "receipt show";
+                smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border:1px solid rgba(239,68,68,.45);border-radius:8px;color:#F5F7FA;">' +
+                  '<span style="display:inline-block;padding:4px 12px;background:#F87171;color:#070A10;border-radius:4px;font-weight:bold;">NETWORK ERROR</span>' +
+                  '<p style="margin-top:8px;color:#CBD5E1;">Could not reach intake endpoint: '+err.message+'</p></div>';
+              }
+            });
           return;
         }
 
@@ -1091,7 +1210,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         var marketValue = matchedTree.market_value_usd !== undefined ? matchedTree.market_value_usd : 0;
         var piiBytes = matchedTree.pii_bytes !== undefined ? matchedTree.pii_bytes : 0;
 
-        var html = '<div style="padding:1rem;background:#f0fdf4;border-radius:8px;">';
+        var html = '<div style="padding:1rem;background:#0B101A;border:1px solid rgba(56,189,248,.35);color:#F5F7FA;border-radius:8px;">';
         html += '<span style="display:inline-block;padding:4px 12px;background:#38BDF8;color:#070A10;border-radius:4px;font-weight:bold;">PASS</span>';
         
         // Badge color based on leaf_origin
@@ -1106,21 +1225,21 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         
         html += ' <span style="display:inline-block;padding:4px 12px;' + badgeStyle + ';border-radius:4px;font-weight:bold;">' + leafOrigin + '</span>';
         html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;">';
-        html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">leaf_97b_hash</td>';
-        html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;word-break:break-all;">' + leafHash + '</td></tr>';
-        html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">epoch_root</td>';
-        html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;word-break:break-all;">' + epochRoot + '</td></tr>';
+        html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">leaf_97b_hash</td>';
+        html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + leafHash + '</td></tr>';
+        html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">epoch_root</td>';
+        html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + epochRoot + '</td></tr>';
         
         // Add genesis_zero_pin_burn row if present
         if(matchedTree.genesis_zero_pin_burn){
-          html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">genesis_zero_pin_burn</td>';
-          html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;">' + matchedTree.genesis_zero_pin_burn + '</td></tr>';
+          html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">genesis_zero_pin_burn</td>';
+          html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + matchedTree.genesis_zero_pin_burn + '</td></tr>';
         }
         
-        html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">non_empty_bitmap</td>';
-        html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;">' + JSON.stringify(bitmap) + '</td></tr>';
-        html += '<tr><td style="padding:6px;border-bottom:1px solid #e5e7eb;font-weight:bold;">market_value_usd</td>';
-        html += '<td style="padding:6px;border-bottom:1px solid #e5e7eb;">' + marketValue + '</td></tr>';
+        html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">non_empty_bitmap</td>';
+        html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + JSON.stringify(bitmap) + '</td></tr>';
+        html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">market_value_usd</td>';
+        html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + marketValue + '</td></tr>';
         html += '<tr><td style="padding:6px;font-weight:bold;">pii_bytes</td>';
         html += '<td style="padding:6px;">' + piiBytes + '</td></tr>';
         html += '</table></div>';
@@ -1128,7 +1247,8 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         if(smtResult) smtResult.innerHTML = html;
       }).catch(function(err){
         if(smtResult){
-          smtResult.innerHTML = '<p style="color:#ef4444;">Verification error: ' + err.message + '</p>';
+                    smtResult.className = "receipt show";
+smtResult.innerHTML = '<p style="color:#ef4444;">Verification error: ' + err.message + '</p>';
         }
       });
     });
@@ -1373,50 +1493,6 @@ function keccakF1600(a) {
         } catch(_e2){ /* offline: keep unresolved */ }
 
         var marketValue = (obj.market_value_usd != null) ? obj.market_value_usd : 0;
-        var piiBytes = (obj.pii_bytes != null) ? obj.pii_bytes : 0;
-
-        if(smtResult){
-          smtResult.className = "receipt show";
-          var html = '<div style="padding:1rem;background:#0B101A;border-radius:8px;">';
-          if(ok){
-            html += '<span style="display:inline-block;padding:4px 12px;background:#38BDF8;color:#070A10;border-radius:4px;font-weight:bold;">PASS</span>';
-            // Earned Steward (PoC crown) inline SVG badge preview, 220x44
-            html += '<div style="margin-top:10px"><svg width="220" height="44" viewBox="0 0 220 44" role="img" aria-label="Earned Steward PoC crown badge" style="max-width:100%">' +
-              '<rect x="0.5" y="0.5" width="219" height="43" rx="8" fill="#131A28" stroke="#F7931A" stroke-opacity="0.45"/>' +
-              '<path d="M12 26l4-9 6 5 6-8 6 8 6-5 4 9Z" fill="#F7931A"/>' +
-              '<rect x="12" y="27" width="32" height="4" rx="2" fill="#F7931A"/>' +
-              '<text x="56" y="19" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#F1F5F9">Earned Steward</text>' +
-              '<text x="56" y="34" font-family="Inter,Segoe UI,sans-serif" font-size="10" fill="#94A3B8">PoC crown &#183; RFC-6962 verified</text>' +
-              '</svg></div>';
-            html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;color:#F1F5F9;">';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">ok</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">true</td></tr>';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">computed_root</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + computedRoot + '</td></tr>';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">leaf_97b_hash</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + leafHex + '</td></tr>';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">leaf_origin</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + leafOrigin + '</td></tr>';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">market_value_usd</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + marketValue + '</td></tr>';
-            html += '<tr><td style="padding:6px;font-weight:bold;">pii_bytes</td><td style="padding:6px;">' + piiBytes + '</td></tr>';
-            html += '</table></div>';
-          } else {
-            html += '<span style="display:inline-block;padding:4px 12px;background:#ef4444;color:#F1F5F9;border-radius:4px;font-weight:bold;">FAIL</span>';
-            html += '<p style="margin-top:8px;color:#94A3B8;font-size:13px;">Computed root does not match epoch_root.</p>';
-            html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;color:#F1F5F9;">';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">ok</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">false</td></tr>';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">computed_root</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + computedRoot + '</td></tr>';
-            html += '<tr><td style="padding:6px;font-weight:bold;">epoch_root</td><td style="padding:6px;word-break:break-all;">' + expectedRoot + '</td></tr>';
-            html += '</table></div>';
-          }
-          smtResult.innerHTML = html;
-        }
-      } catch(err){
-        fail("Crypto error: " + err.message);
-      }
-    });
-  }
-})();
-</script>
-</body>
-</html>
-
         var piiBytes = (obj.pii_bytes != null) ? obj.pii_bytes : 0;
 
         if(smtResult){
