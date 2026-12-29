@@ -75,12 +75,12 @@ def revb_cite_drawer_html(git_sha: str) -> str:
     sha_short = git_sha[:12] if len(git_sha) >= 12 else git_sha
     
     return f'''<details id="wp35-cite-drawer" class="wp35-cite-drawer">
-<summary class="wp35-cite-summary"><span class="wp35-cite-title">Cite Whitepaper v3.6.1 ($TANDA Unified Edition)</span><button type="button" class="wp35-cite-close-x" data-close-cite="true" aria-label="Close citation drawer">Close &#10005;</button></summary>
+<summary class="wp35-cite-summary"><span class="wp35-cite-title">Cite Whitepaper v3.6.1 (TANDA Unified Edition)</span><button type="button" class="wp35-cite-close-x" data-close-cite="true" aria-label="Close citation drawer">Close &#10005;</button></summary>
 <div class="wp35-cite-content">
-<p class="wp35-apa-cite"><strong>APA:</strong> FluxNimbusAi Research Collective. (2026). <em><span class="wp35-dollar">$</span>TANDA Whitepaper v3.6.1: Zero-Jacobian Proof and Active-PoC Trust Engine</em> (Commit {sha_short}). <a href="https://tandabill.world/whitepaper/">https://tandabill.world/whitepaper/</a></p>
+<p class="wp35-apa-cite"><strong>APA:</strong> FluxNimbusAi Research Collective. (2026). <em>TANDA Whitepaper v3.6.1: Zero-Jacobian Proof and Active-PoC Trust Engine</em> (Commit {sha_short}). <a href="https://tandabill.world/whitepaper/">https://tandabill.world/whitepaper/</a></p>
 
 <pre id="wp35-bibtex-code"><code>@techreport{{fluxnimbusai2026whitepaper,
-  title={{\\$TANDA Whitepaper v3.6.1: Zero-Jacobian Proof and Active-PoC Trust Engine}},
+  title={{TANDA Whitepaper v3.6.1: Zero-Jacobian Proof and Active-PoC Trust Engine}},
   author={{FluxNimbusAi Research Collective}},
   year={{2026}},
   month={{dec}},
