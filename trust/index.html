@@ -459,8 +459,22 @@ metaBlock.id="hbs-verdict-meta";
 metaBlock.style.marginTop="8px";
 vh.parentElement.insertBefore(metaBlock,vh.nextSibling);
 }
-var ceilingText=st.quarantined?"Blocked ($0 Cap) \u00b7 Quarantined":"Band "+st.band+" \u00b7 Active Guest Cap: $"+st.guestCap+" USDC \u00b7 Raises to $50..$15,000 with World ID PoH";
-metaBlock.innerHTML='<div style="font-size:12px;color:var(--v3-muted)">Band '+st.band+'</div><div style="font-family:ui-monospace,monospace;font-size:12px;overflow-wrap:anywhere;color:var(--v3-muted)">'+(st.address||"")+'</div><div style="font-size:12px;color:var(--v3-muted)">'+ceilingText+'</div>';
+var safeBand=st.band||"B1";
+var safeCap=(typeof st.guestCap==="number")?st.guestCap:25;
+var ceilingText=st.quarantined?"Blocked ($0 Cap) \u00b7 Quarantined":"Band "+safeBand+" \u00b7 Active Guest Cap: $"+safeCap+" USDC \u00b7 Raises to $50..$15,000 with World ID PoH";
+metaBlock.replaceChildren();
+var addrDiv=document.createElement("div");
+addrDiv.style.fontFamily="ui-monospace,monospace";
+addrDiv.style.fontSize="12px";
+addrDiv.style.overflowWrap="anywhere";
+addrDiv.style.color="var(--v3-muted)";
+addrDiv.textContent=st.address||"";
+metaBlock.appendChild(addrDiv);
+var ceilingDiv=document.createElement("div");
+ceilingDiv.style.fontSize="12px";
+ceilingDiv.style.color="var(--v3-muted)";
+ceilingDiv.textContent=ceilingText;
+metaBlock.appendChild(ceilingDiv);
 }
 var vd=document.getElementById("hbs-verdict-dot");if(vd)vd.className="dot "+(st.quarantined?"dot-red":"dot-mint");
 var ft=document.getElementById("hbs-floor-text");if(ft)ft.textContent=st.quarantined?"Verified Floor 0.0 · Registry Veto Active":"Verified Floor "+st.floor+" · Assurance "+st.assurance;
@@ -469,7 +483,7 @@ var im=document.getElementById("hbs-badge-preview");if(im){im.src=badgeUrl;im.al
 var lk=document.getElementById("hbs-live-link");if(lk)lk.href=trustUrl;
 var mds=document.getElementById("hbs-md-snippet");if(mds)mds.textContent=md;
 var hs=document.getElementById("hbs-html-snippet");if(hs)hs.textContent=html;
-renderAxes(st.scores,st.quarantined);
+renderAxes(st.scores,st.quarantined,st.p2Uninitiated!==false);
 renderChains(st.activeChains,st.quarantined);
 var cg=document.getElementById("cadence-grid");
 if(cg){var bars=cg.querySelectorAll(".cadence-bar");bars.forEach(function(el,i){el.style.height=(st.cadence[i]||20)+"%";el.style.background=st.quarantined?"rgba(239,68,68,.55)":"rgba(247,147,26,.72)"})}
@@ -478,7 +492,7 @@ function scan(raw){
 var t=String(raw||"").trim();
 if(!t)return;
 var low=t.toLowerCase();
-var base=PRESETS[low]||{label:t.length>20?t.slice(0,8)+"..."+t.slice(-6):t,score:50,floor:"45.0",assurance:"80%",verdict:low===VETO?"Blocked ($0 Cap) · Quarantined":"Public Lookup · Floor 45.0",quarantined:low===VETO,scores:low===VETO?[0,0,0,0,0,0,0,0]:[50,50,50,50,50,50,50,50],activeChains:[480],cadence:[32,40,48,54]};
+var base=PRESETS[low]||{label:t.length>20?t.slice(0,8)+"..."+t.slice(-6):t,score:50,floor:"45.0",assurance:"80%",verdict:low===VETO?"Blocked ($0 Cap) · Quarantined":"Public Lookup · Floor 45.0",quarantined:low===VETO,scores:low===VETO?[0,0,0,0,0,0,0,0]:[50,50,50,50,50,50,50,50],activeChains:[480],cadence:[32,40,48,54],band:"B1",guestCap:25,address:t};
 applyState(t,base);
 var asof=document.getElementById("hbs-asof-text");
 if(asof)asof.textContent="Querying live app.tandabill.world/api/hbs-standing...";
