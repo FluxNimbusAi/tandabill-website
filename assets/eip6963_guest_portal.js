@@ -429,7 +429,7 @@ async function mountTrustBinder() {
       version: "SponsorMandateV2",
       sponsorAddrLc: activeMandateState.sponsorAddrLc,
       sponsorCommitment: activeMandateState.sponsorCommitment,
-      mandateNonce: activeMandateState.mandateNonce,
+      mandateNonce: Number(activeMandateState.mandateNonce),
       saltHex: activeMandateState.saltHex,
       exportedLocally: true,
       exportedAtSec: Math.floor(Date.now() / 1000)
@@ -565,7 +565,7 @@ async function mountGuestJoin() {
       <select id="guest-wallet-select" style="width: 100%;">
         <option value="">Select wallet</option>
       </select>
-    </div>
+    <a href="/trust/#eip6963-trust-binder" style="display:inline-flex;align-items:center;min-height:44px;margin-top:8px">Sponsor an Agent (EIP-6963)</a></div>
     <div id="mobile-deeplinks" style="display: none; margin: 8px 0;">
       <p>No injected wallet found. Open this invite in a mobile wallet:</p>
       <a id="deeplink-metamask" href="#" style="display: block; min-height: 48px; margin: 4px 0;">Open in MetaMask</a>
