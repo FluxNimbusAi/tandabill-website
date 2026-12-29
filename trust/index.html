@@ -12,7 +12,7 @@
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="TandaBill Agent Reference">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
-:root{color-scheme:dark;--v3-canvas:#070A10;--v3-card:#0F141F;--v3-sheet:#131A28;--v3-border:rgba(255,255,255,.08);--v3-spec:rgba(255,255,255,.07);--v3-hair:rgba(255,255,255,.06);--v3-text:#F1F5F9;--v3-muted:#94A3B8;--v3-zima:#38BDF8;--v3-pink:#EC4899;--v3-hbs:#F7931A;--v3-gold:#F7931A;--v3-mint:#38BDF8;--v3-amber:#F7931A;--v3-red:#EC4899;--v3-navy:#171E2C;--v3-cta-ink:#070A10;--fs-nano:.625rem;--fs-tiny:.6875rem;--fs-micro:.75rem;--fs-small:.875rem;--fs-base:1rem;--fs-h3:1.0625rem;--fs-lead:1rem;--fs-h2:1.35rem;--fs-h1:clamp(1.65rem,5vw,2.6rem)}
+:root{color-scheme:dark;--v3-canvas:#070A10;--v3-card:#0F141F;--v3-sheet:#131A28;--v3-border:#64748B;--v3-spec:rgba(255,255,255,.07);--v3-hair:rgba(255,255,255,.06);--v3-text:#F1F5F9;--v3-muted:#94A3B8;--v3-zima:#38BDF8;--v3-pink:#EC4899;--v3-hbs:#F7931A;--v3-gold:#F7931A;--v3-mint:#38BDF8;--v3-amber:#F7931A;--v3-red:#EC4899;--v3-navy:#171E2C;--v3-cta-ink:#070A10;--fs-nano:.625rem;--fs-tiny:.6875rem;--fs-micro:.75rem;--fs-small:.875rem;--fs-base:1rem;--fs-h3:1.0625rem;--fs-lead:1rem;--fs-h2:1.35rem;--fs-h1:clamp(1.65rem,5vw,2.6rem)}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
 html,body{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--v3-canvas);color:var(--v3-text)}
 body{font-size:var(--fs-base);line-height:1.55;overflow-x:clip}
@@ -112,7 +112,7 @@ footer.sig a{color:var(--v3-zima)}
     <svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F7931A"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070A10" stroke="#F7931A" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/></svg>
     <span>Tanda<b>Bill</b></span>
   </a>
-  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
+  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu" aria-expanded="false">Menu</button>
   <nav class="top" id="site-menu" popover aria-label="Primary"><a href="/">Overview</a>
 <a href="/trust/" aria-current="page">Trust Scanner</a>
 <a href="/invite/">Split &amp; Invite</a>
@@ -521,6 +521,8 @@ var ch=document.getElementById("hbs-copy-html");if(ch)ch.addEventListener("click
 var initQ=new URLSearchParams(location.search).get("q")||new URLSearchParams(location.search).get("wallet")||"vitalik.eth";
 if(qi)qi.value=initQ;scan(initQ);
 var mq=window.matchMedia("(min-width:960px)"),nv=document.getElementById("site-menu");
+var _mb=document.querySelector(".menu-btn");
+if(_mb&&nv){nv.addEventListener("toggle",function(){_mb.setAttribute("aria-expanded",nv.open?"true":"false");});}
 function sn(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility())nv.hidePopover()}
 if(mq.addEventListener)mq.addEventListener("change",sn);
 
@@ -665,12 +667,14 @@ var POOL1_BUCKETS=[
 ];
 var POOL1_TARGET=25;
 
+var POOL1_MAX_W0 = 0.38;
 function renderPool1Radar(buckets){
   var poly=document.getElementById("pool1-radar-polygon");
   if(poly){
     var pts=buckets.map(function(b,i){
       var ang=(-90+i*60)*Math.PI/180;
-      var r=(Math.max(0,Math.min(1,b[2]/POOL1_TARGET)))*42;
+      var norm=Math.max(0,Math.min(1,Number(b[2])/POOL1_MAX_W0));
+      var r=norm*42;
       return (58+Math.cos(ang)*r).toFixed(1)+","+(52+Math.sin(ang)*r).toFixed(1);
     }).join(" ");
     poly.setAttribute("points",pts);
@@ -680,13 +684,16 @@ function renderPool1Radar(buckets){
   if(!box)return;
   box.replaceChildren();
   buckets.forEach(function(b,i){
+    var w0=Number(b[2]);
+    var norm=Math.max(0,Math.min(1,w0/POOL1_MAX_W0));
     var row=document.createElement("div");row.className="axis-row";
     var top=document.createElement("div");top.className="axis-top";
-    var lb=document.createElement("span");lb.textContent=b[1]+" ("+b[2]+")";
-    var sc=document.createElement("span");sc.className="num";sc.style.color="#FFFFFF";sc.textContent=((b[2]/POOL1_TARGET)*100).toFixed(0)+"%";
+    var lb=document.createElement("span");
+    lb.textContent=w0<=1?b[1]+" ("+Math.round(w0*100)+"% weight, K_b="+Math.round(300*w0)+")":b[1]+" ("+b[2]+")";
+    var sc=document.createElement("span");sc.className="num";sc.style.color="#FFFFFF";sc.textContent=Math.round(norm*100)+"%";
     top.appendChild(lb);top.appendChild(sc);
     var tr=document.createElement("div");tr.className="axis-track";
-    var fl=document.createElement("div");fl.className="axis-fill";fl.style.width=((b[2]/POOL1_TARGET)*100)+"%";fl.style.background="#F7931A";
+    var fl=document.createElement("div");fl.className="axis-fill";fl.style.width=(norm*100).toFixed(1)+"%";fl.style.background="#F7931A";
     tr.appendChild(fl);row.appendChild(top);row.appendChild(tr);box.appendChild(row);
   });
 }
@@ -702,7 +709,8 @@ fetch("https://fluxnimbusai.com/api/contributions")
   .then(function(d){
     if(!d||!d.pool1_opportunity_radar)return;
     var radar=d.pool1_opportunity_radar;
-    var liveBuckets=POOL1_BUCKETS.map(function(b){
+    var rb=Array.isArray(radar.buckets)?radar.buckets:null;
+    var liveBuckets=rb?rb.map(function(b){return [b[0],b[1],b[2]];}) : POOL1_BUCKETS.map(function(b){
       return [b[0],b[1],radar[b[0]]!==undefined?radar[b[0]]:b[2]];
     });
     renderPool1Radar(liveBuckets);

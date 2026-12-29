@@ -79,7 +79,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     <svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F7931A"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070A10" stroke="#F7931A" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/></svg>
     <span>Tanda<b>Bill</b></span>
   </a>
-  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
+  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu" aria-expanded="false">Menu</button>
   <nav class="top" id="site-menu" popover aria-label="Primary"><a href="/">Overview</a>
 <a href="/trust/">Trust Scanner</a>
 <a href="/invite/">Split &amp; Invite</a>
@@ -511,7 +511,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
           a[x][y] = b[x][y] ^ ((~b[(x + 1) % 5][y] & _M64) & b[(x + 2) % 5][y]);
         }
       }
-      a[0][0] ^= _KECCAK_RC[rnd];
+      a[0][0] ^= KECCAK_RC[rnd];
     }
   }
 
@@ -1080,18 +1080,20 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
           if(smtResult){
                       smtResult.className = "receipt show";
 smtResult.innerHTML = '<p style="color:#38BDF8;">Loaded steward #1: ' + 
-              (firstLeaf.claim_commitment || "").substring(0, 18) + '...</p>';
+              _escHtml((firstLeaf.claim_commitment || "").substring(0, 18)) + '...</p>';
           }
         }
       }).catch(function(err){
         if(smtResult){
                     smtResult.className = "receipt show";
 smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' + 
-            err.message + '</p>';
+            _escHtml(err.message) + '</p>';
         }
       });
     });
   }
+
+  function _escHtml(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 
   if(smtVerifyBtn){
     smtVerifyBtn.addEventListener("click", function(){
@@ -1108,7 +1110,8 @@ smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' +
         "0x3339c511143da4c1654d6a5210a1bbacfa10e1f3",
         "0x4edc9dd38117702303fb78ab0db8118b28ccfcd1",
         "0x9a59fd7274084429fa11ea5575c509a7682062b3",
-        "0xfbf30eb4998048d17321fb916366469bc6308acc"
+        "0xfbf30eb4998048d17321fb916366469bc6308acc",
+        "0x881d8ef5174cc57393120a9b798462f96d107975"
       ];
       
       if(/^0x[0-9a-fA-F]{40}$/.test(commitment)){
@@ -1193,7 +1196,7 @@ smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' +
                 smtResult.className = "receipt show";
                 smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border:1px solid rgba(239,68,68,.45);border-radius:8px;color:#F5F7FA;">' +
                   '<span style="display:inline-block;padding:4px 12px;background:#F87171;color:#070A10;border-radius:4px;font-weight:bold;">NETWORK ERROR</span>' +
-                  '<p style="margin-top:8px;color:#CBD5E1;">Could not reach intake endpoint: '+err.message+'</p></div>';
+                  '<p style="margin-top:8px;color:#CBD5E1;">Could not reach intake endpoint: '+_escHtml(err.message)+'</p></div>';
               }
             });
           return;
@@ -1244,32 +1247,32 @@ smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' +
           badgeStyle = 'background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.45);';
         }
         
-        html += ' <span style="display:inline-block;padding:4px 12px;' + badgeStyle + ';border-radius:4px;font-weight:bold;">' + leafOrigin + '</span>';
+        html += ' <span style="display:inline-block;padding:4px 12px;' + badgeStyle + ';border-radius:4px;font-weight:bold;">' + _escHtml(leafOrigin) + '</span>';
         html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;">';
         html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">leaf_97b_hash</td>';
-        html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + leafHash + '</td></tr>';
+        html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + _escHtml(leafHash) + '</td></tr>';
         html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">epoch_root</td>';
-        html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + epochRoot + '</td></tr>';
+        html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + _escHtml(epochRoot) + '</td></tr>';
         
         // Add genesis_zero_pin_burn row if present
         if(matchedTree.genesis_zero_pin_burn){
           html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">genesis_zero_pin_burn</td>';
-          html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + matchedTree.genesis_zero_pin_burn + '</td></tr>';
+          html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + _escHtml(matchedTree.genesis_zero_pin_burn) + '</td></tr>';
         }
         
         html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">non_empty_bitmap</td>';
         html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + JSON.stringify(bitmap) + '</td></tr>';
         html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">market_value_usd</td>';
-        html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + marketValue + '</td></tr>';
+        html += '<td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + _escHtml(marketValue) + '</td></tr>';
         html += '<tr><td style="padding:6px;white-space:nowrap;word-break:normal;font-weight:bold;">pii_bytes</td>';
-        html += '<td style="padding:6px;">' + piiBytes + '</td></tr>';
+        html += '<td style="padding:6px;">' + _escHtml(piiBytes) + '</td></tr>';
         html += '</table></div>';
 
         if(smtResult) smtResult.innerHTML = html;
       }).catch(function(err){
         if(smtResult){
                     smtResult.className = "receipt show";
-smtResult.innerHTML = '<p style="color:#ef4444;">Verification error: ' + err.message + '</p>';
+smtResult.innerHTML = '<p style="color:#ef4444;">Verification error: ' + _escHtml(err.message) + '</p>';
         }
       });
     });
@@ -1423,7 +1426,7 @@ function keccakF1600(a) {
           smtResult.className = "receipt show";
           smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border-radius:8px;">' +
             '<span style="display:inline-block;padding:4px 12px;background:#ef4444;color:#F1F5F9;border-radius:4px;font-weight:bold;">FAIL</span>' +
-            '<p style="margin-top:8px;color:#94A3B8;font-size:13px;">' + msg + '</p></div>';
+            '<p style="margin-top:8px;color:#94A3B8;font-size:13px;">' + _escHtml(msg) + '</p></div>';
         }
       };
       var raw = (smtJsonInput && smtJsonInput.value.trim()) || "";
@@ -1531,19 +1534,19 @@ function keccakF1600(a) {
               '</svg></div>';
             html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;color:#F1F5F9;">';
             html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">ok</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">true</td></tr>';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">computed_root</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + computedRoot + '</td></tr>';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">leaf_97b_hash</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + leafHex + '</td></tr>';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">leaf_origin</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + leafOrigin + '</td></tr>';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">market_value_usd</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + marketValue + '</td></tr>';
-            html += '<tr><td style="padding:6px;white-space:nowrap;word-break:normal;font-weight:bold;">pii_bytes</td><td style="padding:6px;">' + piiBytes + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">computed_root</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + _escHtml(computedRoot) + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">leaf_97b_hash</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + _escHtml(leafHex) + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">leaf_origin</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + _escHtml(leafOrigin) + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">market_value_usd</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + _escHtml(marketValue) + '</td></tr>';
+            html += '<tr><td style="padding:6px;white-space:nowrap;word-break:normal;font-weight:bold;">pii_bytes</td><td style="padding:6px;">' + _escHtml(piiBytes) + '</td></tr>';
             html += '</table></div>';
           } else {
             html += '<span style="display:inline-block;padding:4px 12px;background:#ef4444;color:#F1F5F9;border-radius:4px;font-weight:bold;">FAIL</span>';
             html += '<p style="margin-top:8px;color:#94A3B8;font-size:13px;">Computed root does not match epoch_root.</p>';
             html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;color:#F1F5F9;">';
             html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">ok</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">false</td></tr>';
-            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">computed_root</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + computedRoot + '</td></tr>';
-            html += '<tr><td style="padding:6px;white-space:nowrap;word-break:normal;font-weight:bold;">epoch_root</td><td style="padding:6px;word-break:break-all;">' + expectedRoot + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;word-break:normal;font-weight:bold;">computed_root</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + _escHtml(computedRoot) + '</td></tr>';
+            html += '<tr><td style="padding:6px;white-space:nowrap;word-break:normal;font-weight:bold;">epoch_root</td><td style="padding:6px;word-break:break-all;">' + _escHtml(expectedRoot) + '</td></tr>';
             html += '</table></div>';
           }
           smtResult.innerHTML = html;
