@@ -96,6 +96,7 @@ const MORPHO_UP = "https://app.tandabill.world/api/morpho-save";
 
 function parseMorphoSave(raw) {
   if (!raw || typeof raw !== "object" || !Array.isArray(raw.vaults)) {
+    if (_lastGoodMorpho) return _lastGoodMorpho;
     return {
       ok: false,
       usdcApy: null,
@@ -128,9 +129,12 @@ function parseMorphoSave(raw) {
   if (typeof asOfUtc === "string" && asOfUtc.trim()) {
     const dt = new Date(asOfUtc);
     if (!Number.isNaN(dt.getTime())) {
+      const yyyy = dt.getUTCFullYear();
+      const mo = String(dt.getUTCMonth() + 1).padStart(2, "0");
+      const dd = String(dt.getUTCDate()).padStart(2, "0");
       const hh = String(dt.getUTCHours()).padStart(2, "0");
       const mm = String(dt.getUTCMinutes()).padStart(2, "0");
-      utcStamp = `Variable Reserve Rate · as of ${hh}:${mm} UTC`;
+      utcStamp = `Variable Reserve Rate · as of ${yyyy}-${mo}-${dd} ${hh}:${mm} UTC`;
     }
   }
   return {
@@ -206,6 +210,9 @@ export async function computeLiveStatusPayload() {
   if (!body.chain_id) body.chain_id = 480;
   if (!body.blockNumber) body.blockNumber = fallbackBlock;
   body.morpho_save = parseMorphoSave(rawMorpho);
+  if (body.morpho_save && body.morpho_save.ok) {
+    _lastGoodMorpho = body.morpho_save;
+  }
   body.feed_truth = {
     method: "chain-480 event scan (topics from mined DF-1 receipts) + inlined snapshot set-union",
     created_window: created ? created.count : null,
@@ -229,6 +236,8 @@ const MEM_TTL_MS = 20_000;
 let _payloadMem = { t: 0, v: null };
 let _mem = { t: 0, v: null };
 let _inflight = null;
+let _lastGoodMorpho = null;
+let _lastGoodPayload = null;
 
 export async function getLiveStatusPayload() {
   if (_payloadMem.v && Date.now() - _payloadMem.t < MEM_TTL_MS) {
