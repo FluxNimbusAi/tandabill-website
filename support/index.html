@@ -265,6 +265,9 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.45);font-weight:600">STAGE2_MERGED_POC_ELIGIBLE</span>
     </div>
     <p style="margin-top:8px;font-size:13px;color:#94A3B8">Verified RFC-6962 97B proofs render a deterministic leaf_origin badge: synthetic_genesis_sample or verified_community_poc.</p>
+    <label for="smt-proof-json-input">Optional: Paste 97-Byte RFC-6962 Leaf &amp; 256-Level Sibling Proof JSON</label>
+    <textarea id="smt-proof-json-input" rows="4" style="width:100%;min-height:48px;background:#070A10;color:#F1F5F9;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:10px;font-family:monospace;font-size:12px;margin-top:8px" placeholder='{"leaf_97b_hex":"0x...","epoch_root":"0x...","non_empty_bitmap":[...],"siblings":["0x..."]}'></textarea>
+    <button type="button" class="btn" id="smt-verify-json-btn" style="min-height:48px;margin-top:8px">Verify Pasted RFC-6962 Proof</button>
     <div id="smt-result" class="receipt" aria-live="polite"></div>
   </section>
 
@@ -1128,6 +1131,175 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
           smtResult.innerHTML = '<p style="color:#ef4444;">Verification error: ' + err.message + '</p>';
         }
       });
+    });
+  }
+
+  // WebCrypto RFC-6962 pasted-proof verifier (SHA-256 domain-tagged Merkle walk, zero network)
+  var smtJsonBtn = document.getElementById("smt-verify-json-btn");
+  var smtJsonInput = document.getElementById("smt-proof-json-input");
+
+  function _smtHexToBytes(hex){
+    var s = String(hex || "").trim().replace(/^0x/i, "");
+    if(!/^[0-9a-fA-F]*$/.test(s) || (s.length % 2) !== 0) return null;
+    var out = new Uint8Array(s.length / 2);
+    for(var i = 0; i < out.length; i++) out[i] = parseInt(s.substr(i * 2, 2), 16);
+    return out;
+  }
+
+  function _smtBytesToHex(b){
+    var s = "";
+    for(var i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2);
+    return s;
+  }
+
+  async function _smtSha256(bytes){
+    var buf = await crypto.subtle.digest("SHA-256", bytes);
+    return new Uint8Array(buf);
+  }
+
+  async function _smtLeafHash97(leafBytes){
+    // leaf hash = SHA-256(0x00 || leaf_97b), matching poc_smt_epoch.py domain tags
+    var pre = new Uint8Array(1 + leafBytes.length);
+    pre[0] = 0x00;
+    pre.set(leafBytes, 1);
+    return _smtSha256(pre);
+  }
+
+  async function _smtNodeHash(left32, right32){
+    // internal node = SHA-256(0x01 || left || right)
+    var pre = new Uint8Array(65);
+    pre[0] = 0x01;
+    pre.set(left32, 1);
+    pre.set(right32, 33);
+    return _smtSha256(pre);
+  }
+
+  if(smtJsonBtn){
+    smtJsonBtn.addEventListener("click", async function(){
+      var fail = function(msg){
+        if(smtResult){
+          smtResult.className = "receipt show";
+          smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border-radius:8px;">' +
+            '<span style="display:inline-block;padding:4px 12px;background:#ef4444;color:#F1F5F9;border-radius:4px;font-weight:bold;">FAIL</span>' +
+            '<p style="margin-top:8px;color:#94A3B8;font-size:13px;">' + msg + '</p></div>';
+        }
+      };
+      var raw = (smtJsonInput && smtJsonInput.value.trim()) || "";
+      if(!raw){ fail("Paste the RFC-6962 proof JSON first."); return; }
+      var obj;
+      try { obj = JSON.parse(raw); } catch(_e){ fail("Invalid JSON: " + _e.message); return; }
+      if(!obj || typeof obj !== "object" || Array.isArray(obj)){ fail("JSON must be an object."); return; }
+
+      // leaf_97b_hex: exactly 97 bytes (194 hex chars, optional 0x)
+      var leafBytes = _smtHexToBytes(obj.leaf_97b_hex);
+      if(!leafBytes || leafBytes.length !== 97){ fail("leaf_97b_hex must be exactly 97 bytes (194 hex chars)."); return; }
+
+      // epoch_root: 32 bytes (64 hex)
+      var rootBytes = _smtHexToBytes(obj.epoch_root);
+      if(!rootBytes || rootBytes.length !== 32){ fail("epoch_root must be 32 bytes (64 hex chars)."); return; }
+
+      // path key: key_index_hex or claim_commitment, 32 bytes (256-bit path)
+      var keyHexRaw = obj.key_index_hex != null ? obj.key_index_hex : obj.claim_commitment;
+      if(keyHexRaw == null){ fail("Provide key_index_hex or claim_commitment (32-byte 256-bit path)."); return; }
+      var keyBytes = _smtHexToBytes(keyHexRaw);
+      if(!keyBytes || keyBytes.length !== 32){ fail("key_index_hex/claim_commitment must be 32 bytes (256-bit path)."); return; }
+
+      // siblings: sparse [{level,hash}] or flat list of 32-byte hashes; missing level defaults to 32 zero bytes
+      var ZERO32 = new Uint8Array(32);
+      var sibMap = {};
+      var sibs = obj.siblings != null ? obj.siblings : obj.non_empty_bitmap;
+      if(sibs != null && !Array.isArray(sibs)){ fail("siblings/non_empty_bitmap must be an array."); return; }
+      sibs = sibs || [];
+      for(var i = 0; i < sibs.length; i++){
+        var item = sibs[i];
+        if(item == null){ fail("Sibling entry " + i + " is null."); return; }
+        var lv, hBytes;
+        if(typeof item === "object" && !Array.isArray(item)){
+          lv = item.level;
+          hBytes = _smtHexToBytes(item.hash);
+        } else {
+          lv = i; // flat 256-sibling form: index is the level
+          hBytes = _smtHexToBytes(item);
+        }
+        if(typeof lv !== "number" || !Number.isInteger(lv) || lv < 0 || lv > 255){ fail("Sibling " + i + " has invalid level (expected 0..255)."); return; }
+        if(!hBytes || hBytes.length !== 32){ fail("Sibling " + i + " hash must be 32 bytes."); return; }
+        if(sibMap[lv] != null){ fail("Duplicate sibling level " + lv + "."); return; }
+        sibMap[lv] = hBytes;
+      }
+
+      try {
+        // Walk bit 0..255 (LSB first) matching verify_rfc6962_inclusion_proof:
+        // bit set => proven node is right child => hash(sib || running); else hash(running || sib).
+        var leafHash = await _smtLeafHash97(leafBytes);
+        var running = leafHash;
+        for(var lv2 = 0; lv2 < 256; lv2++){
+          var bit = (keyBytes[31 - Math.floor(lv2 / 8)] >> (lv2 % 8)) & 1; // int(key,16) >> lv & 1
+          var sib = sibMap[lv2] || ZERO32;
+          running = bit ? await _smtNodeHash(sib, running) : await _smtNodeHash(running, sib);
+        }
+        var computedRoot = "0x" + _smtBytesToHex(running);
+        var expectedRoot = "0x" + _smtBytesToHex(rootBytes);
+        var ok = computedRoot === expectedRoot;
+
+        // leaf_origin: match against pinned epochs JSON when reachable (read-only, zero PII)
+        var leafOrigin = "unresolved";
+        try {
+          var data = await loadSmtEpochs();
+          var trees = [];
+          if(data && data.smt_v2_rfc6962_chain480){
+            if(data.smt_v2_rfc6962_chain480.epoch1_dogfood_rollup) trees.push(data.smt_v2_rfc6962_chain480.epoch1_dogfood_rollup);
+            if(data.smt_v2_rfc6962_chain480.epoch1_3steward_sample) trees.push(data.smt_v2_rfc6962_chain480.epoch1_3steward_sample);
+          }
+          var leafHex = "0x" + _smtBytesToHex(leafHash);
+          for(var t = 0; t < trees.length && leafOrigin === "unresolved"; t++){
+            var leaves = trees[t].leaves || [];
+            for(var l = 0; l < leaves.length; l++){
+              if((leaves[l].leaf_hash || "").toLowerCase() === leafHex.toLowerCase()){
+                leafOrigin = leaves[l].leaf_origin || "unknown";
+                break;
+              }
+            }
+          }
+        } catch(_e2){ /* offline: keep unresolved */ }
+
+        var marketValue = (obj.market_value_usd != null) ? obj.market_value_usd : 0;
+        var piiBytes = (obj.pii_bytes != null) ? obj.pii_bytes : 0;
+
+        if(smtResult){
+          smtResult.className = "receipt show";
+          var html = '<div style="padding:1rem;background:#0B101A;border-radius:8px;">';
+          if(ok){
+            html += '<span style="display:inline-block;padding:4px 12px;background:#38BDF8;color:#070A10;border-radius:4px;font-weight:bold;">PASS</span>';
+            // Earned Steward (PoC crown) inline SVG badge preview, 220x44
+            html += '<div style="margin-top:10px"><svg width="220" height="44" viewBox="0 0 220 44" role="img" aria-label="Earned Steward PoC crown badge" style="max-width:100%">' +
+              '<rect x="0.5" y="0.5" width="219" height="43" rx="8" fill="#131A28" stroke="#F7931A" stroke-opacity="0.45"/>' +
+              '<path d="M12 26l4-9 6 5 6-8 6 8 6-5 4 9Z" fill="#F7931A"/>' +
+              '<rect x="12" y="27" width="32" height="4" rx="2" fill="#F7931A"/>' +
+              '<text x="56" y="19" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#F1F5F9">Earned Steward</text>' +
+              '<text x="56" y="34" font-family="Inter,Segoe UI,sans-serif" font-size="10" fill="#94A3B8">PoC crown &#183; RFC-6962 verified</text>' +
+              '</svg></div>';
+            html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;color:#F1F5F9;">';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">ok</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">true</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">computed_root</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + computedRoot + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">leaf_97b_hash</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + leafHex + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">leaf_origin</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + leafOrigin + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">market_value_usd</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + marketValue + '</td></tr>';
+            html += '<tr><td style="padding:6px;font-weight:bold;">pii_bytes</td><td style="padding:6px;">' + piiBytes + '</td></tr>';
+            html += '</table></div>';
+          } else {
+            html += '<span style="display:inline-block;padding:4px 12px;background:#ef4444;color:#F1F5F9;border-radius:4px;font-weight:bold;">FAIL</span>';
+            html += '<p style="margin-top:8px;color:#94A3B8;font-size:13px;">Computed root does not match epoch_root.</p>';
+            html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;color:#F1F5F9;">';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">ok</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">false</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">computed_root</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + computedRoot + '</td></tr>';
+            html += '<tr><td style="padding:6px;font-weight:bold;">epoch_root</td><td style="padding:6px;word-break:break-all;">' + expectedRoot + '</td></tr>';
+            html += '</table></div>';
+          }
+          smtResult.innerHTML = html;
+        }
+      } catch(err){
+        fail("Crypto error: " + err.message);
+      }
     });
   }
 })();
