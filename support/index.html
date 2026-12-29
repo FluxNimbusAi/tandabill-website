@@ -19,9 +19,16 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:I
 a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 code,pre{max-width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
 main{max-width:960px;margin:0 auto;padding:1.1rem 1rem 3rem}
-header{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:.35rem 0 1rem;border-bottom:1px solid var(--line)}
-.brand{font-weight:800;font-size:1.05rem;color:var(--ink);letter-spacing:.01em}
-nav{display:flex;flex-wrap:wrap;gap:.85rem;font-size:.9rem} .nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 6px} .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:.45rem 0} .starter-chip{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(56,189,248,.35);background:#131A28;color:#38BDF8;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer} .starter-chip[aria-pressed="true"]{background:#38BDF8;color:#070A10}
+header.site{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;position:sticky;top:0;background:rgba(7,10,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10;padding:8px 0}
+.wordmark{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:1.0625rem;color:var(--ink);white-space:nowrap;flex:0 0 auto}
+.wordmark b{color:var(--cyan)}
+.menu-btn{display:none;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 14px;font:inherit;font-size:.875rem;min-height:44px;cursor:pointer}
+nav.top,nav.top[popover]{display:none;margin:0;border:0;padding:0;background:transparent}
+@media(max-width:959px){.menu-btn{display:inline-flex;align-items:center}nav.top[popover]:is(:popover-open,.\:popover-open){display:flex;flex-direction:column;position:fixed;inset:auto;top:64px;left:12px;right:12px;width:auto;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.78)}nav.top[popover]::backdrop{background:rgba(7,10,16,.68);backdrop-filter:blur(4px)}}
+@supports not selector(:popover-open){.menu-btn{display:none}nav.top{display:flex}}
+@media(min-width:960px){.menu-btn{display:none}nav.top,nav.top[popover]{display:flex;position:static;flex:1 1 auto;justify-content:flex-end;align-items:center;gap:2px;font-size:.75rem}}
+nav.top a{color:#CBD5E1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;white-space:nowrap;border-radius:10px;font-weight:500}
+nav.top a:hover,nav.top a[aria-current="page"]{color:var(--ink);background:rgba(255,255,255,.08);text-decoration:none} .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:.45rem 0} .starter-chip{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(56,189,248,.35);background:#131A28;color:#38BDF8;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer} .starter-chip[aria-pressed="true"]{background:#38BDF8;color:#070A10}
 h1{font-size:clamp(1.65rem,4.5vw,2.35rem);line-height:1.15;margin:1.25rem 0 .45rem}
 h2{font-size:1.2rem;margin:0 0 .5rem}
 p{color:var(--muted);margin:.35rem 0 .85rem}
@@ -59,23 +66,25 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <meta property="og:title" content="Support &amp; 4-Lane Intake | tandabill.world">
 <meta property="og:description" content="TandaBill unified 4-lane support, 72h self-rescue, Kaizen Active-PoC feedback, and executive advisory intake with deterministic SHA-256 receipts.">
 <meta property="og:url" content="https://tandabill.world/support/">
-<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.6">
+<meta property="og:image" content="https://tandabill.world/assets/og-tandabill-1200x630.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Support &amp; 4-Lane Intake | tandabill.world">
 <meta name="twitter:description" content="TandaBill unified 4-lane support, 72h self-rescue, Kaizen Active-PoC feedback, and executive advisory intake with deterministic SHA-256 receipts.">
-<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.6">
+<meta name="twitter:image" content="https://tandabill.world/assets/og-tandabill-1200x630.png">
 </head>
 <body>
 <main>
-  <header>
-<nav class="nav">
-<a href="/" class="brand" aria-current="page"><svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F7931A"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070A10" stroke="#F7931A" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/></svg>TandaBill</a>
-<a href="/">Overview</a>
+<header class="site">
+  <a class="wordmark" href="/" aria-label="TandaBill home">
+    <svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F7931A"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070A10" stroke="#F7931A" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>Tanda<b>Bill</b></span>
+  </a>
+  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
+  <nav class="top" id="site-menu" popover aria-label="Primary"><a href="/">Overview</a>
 <a href="/trust/">Trust Scanner</a>
 <a href="/invite/">Split &amp; Invite</a>
 <a href="/whitepaper/">Whitepaper</a>
-<a href="/support/" aria-current="page">Developers &amp; Support</a>
-</nav>
+<a href="/support/" aria-current="page">Developers &amp; Support</a></nav>
 </header>
 <nav class="dev-subnav" aria-label="Developers and support sections" style="min-height:44px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:6px 16px;background:#0F141F;border-bottom:1px solid rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:12px;margin-top:8px;">
 <a href="/support/" aria-current="page" style="text-decoration:none;color:#38BDF8;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid #38BDF8;">4-Lane Support</a>

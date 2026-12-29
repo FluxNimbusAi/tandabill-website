@@ -54,7 +54,6 @@ var ROUTES = {
     "- **Protected QR Circle Invite Hub (`EN / ES / PT / ID`):** https://tandabill.world/invite/",
     "- **$TANDA WhitePaper v3.6:** https://tandabill.world/whitepaper/",
     "- **TandaHBS Part 2 (Unified WhitePaper):** https://tandabill.world/whitepaper/#part-2-tandahbs-proof-of-trust",
-    "- **V3 Trust & Cap Simulator:** https://tandabill.world/v3-flagship/",
     "",
     "## Verified Contracts (World Chain Mainnet `480`)",
     "- **Router:** `0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6`",
@@ -115,14 +114,6 @@ var ROUTES = {
     "",
     "Priority-based intake (P0 / P1 / P2 / P3) with client-ZK 83B v2 claim commitment.",
     "- **Support Portal:** https://tandabill.world/support/",
-  ].join("\n"),
-  "/v3-flagship": [
-    "# TandaBill V3 Trust & Fair Cap Simulator",
-    "",
-    "Interactive 5-band TandaHBS cap calculator and cold-start fairness explorer on World Chain Mainnet (`480`).",
-    "- **Open in browser:** https://tandabill.world/v3-flagship/",
-    "- **On-Chain Behavioral Analytics Console:** https://tandabill.world/trust/",
-    "- **Escrow Proofs & Comparison:** https://tandabill.world/proofs/",
   ].join("\n"),
 };
 
