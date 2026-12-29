@@ -152,7 +152,7 @@ def wp27_extra_css() -> str:
         "@media(min-width:1024px){.wp35-shell{align-items:start;grid-template-columns:280px minmax(0,760px);gap:48px;max-width:1120px}}"
         "html{scroll-padding-top:80px}"
         ".wp35-sidebar{display:none}"
-        "@media(min-width:1024px){.wp35-sidebar{padding-top:12px;box-sizing:border-box;position:sticky;top:72px;align-self:start;display:block;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,0.22) transparent;width:280px}.wp35-sidebar::-webkit-scrollbar{width:6px}.wp35-sidebar::-webkit-scrollbar-track{background:transparent}.wp35-sidebar::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.22);border-radius:3px}}"
+        "@media(min-width:1024px){.wp35-sidebar{padding-top:12px;box-sizing:border-box;position:sticky;top:72px;align-self:start;display:block;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;width:280px}.wp35-sidebar::-webkit-scrollbar{width:6px}.wp35-sidebar::-webkit-scrollbar-track{background:transparent}.wp35-sidebar::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.22);border-radius:3px}}\n@supports not selector(::-webkit-scrollbar){.wp35-sidebar{scrollbar-width:thin;scrollbar-color:rgba(148,163,184,0.22) transparent}}"
         ".wp35-mobile-bar{position:sticky;top:0;z-index:40;background:#131A28;height:48px;display:flex;align-items:center;padding:0 .5rem;box-sizing:border-box;flex-wrap:wrap}"
         "@media(min-width:1024px){.wp35-mobile-bar{display:none}}"
         ".wp35-progress-track{position:absolute;top:0;left:0;right:0;height:3px;background:#0F141F;border-radius:2px;overflow:hidden}"
@@ -174,7 +174,6 @@ def wp27_extra_css() -> str:
         ".wp35-verify-chip{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .75rem;background:#131A28;border-radius:8px;font-size:var(--fs-tiny);font-weight:700;color:#38BDF8}"
         "@media(min-width:1024px){.wp35-verify-chip{min-height:48px}}"
         ".wp35-callout-evo{background:#0F141F;border-left:3px solid #EC4899;border-radius:8px;padding:.75rem 1rem;margin:1rem 0;font-size:var(--fs-small);color:#CBD5E1}"
-        ".lang-bar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:.5rem 0;padding:.25rem 0}"
         ".wp27-band{background:#0F141F;border:0;border-radius:16px;padding:1.15rem;margin:1.15rem 0;min-width:0;max-width:100%}"
         ".wp27-band h2{margin:0 0 .5rem;font-size:var(--fs-h2);color:#F5F7FA}"
         ".wp27-band h3{margin:.15rem 0 .28rem;font-size:var(--fs-h3);color:#F5F7FA}"
@@ -1307,13 +1306,13 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         ("#sec-1-3-live-escrow", "1.3 Chain-480 Live Escrow"),
         ("#master-notation-table", "14-Row Notation Table"),
         ("#part-2-tandahbs-proof-of-trust", "Part II: TandaHBS Proof of Trust"),
-        ("#part-2-ethical-axioms", "Ethical Axioms"),
-        ("#part-2-symbolic-engine", "Symbolic Engine"),
-        ("#part-2-psti-proofs", "PSTI Proofs"),
-        ("#part-2-hbr-recovery-dignity", "HBR Recovery Dignity"),
-        ("#part-2-attestation-v2", "Attestation V2"),
-        ("#part-2-private-calibration-boundary", "Private Calibration Boundary"),
-        ("#two-chamber-ip-seam", "Two-Chamber IP &amp; Governance Boundary"),
+        ("#part-2-ethical-axioms", "2.1 Ethical Axioms"),
+        ("#part-2-symbolic-engine", "2.2 Symbolic Engine"),
+        ("#part-2-psti-proofs", "2.3 PSTI Proofs"),
+        ("#part-2-hbr-recovery-dignity", "2.4 HBR Recovery Dignity"),
+        ("#part-2-attestation-v2", "2.5 Attestation V2"),
+        ("#part-2-private-calibration-boundary", "2.6 Private Calibration Boundary"),
+        ("#two-chamber-ip-seam", "2.7 Two-Chamber IP &amp; Governance Boundary"),
         ("#part-3-tanda-proof-of-contribution", "Part III: $TANDA Proof of Contribution"),
         ("#sec-5", "3.1 Genesis Supply &amp; Conservation"),
         ("#sec-6", "3.2 Effort-Fair 3-Pool Shapley PoC"),
@@ -1361,6 +1360,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.6">\n'
         '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["ScholarlyArticle","TechArticle"],"headline":"$TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition)","name":"$TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition)","version":"3.6.1","dateModified":"2026-12-27","url":"https://tandabill.world/whitepaper/","image":"https://app.tandabill.world/brand/og-banner-1824x912.png","description":"Canonical $TANDA Whitepaper v3.6.1 (Unified Monograph & 2027 Edition) covering $0.00 World Chain 480 bill splits in USDC and WLD, 12-tool MCP 1.1.0 pre-payment trust verification, 17 theorems T1 to T17 with 50/50 executable stdlib proofs, unified PoT x PoC v5.4 chain, unified monograph integration, and Phase-1 off-chain safe-harbor attribution.","author":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"},"publisher":{"@type":"Organization","name":"FluxNimbusAi","url":"https://fluxnimbusai.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://tandabill.world/"},{"@type":"ListItem","position":2,"name":"Whitepaper v3.6.1","item":"https://tandabill.world/whitepaper/"}]},{"@type":"SoftwareSourceCode","name":"verify_whitepaper_theorems.py","description":"Standalone Python stdlib verifier for 50 executable proofs across T1 to T17","url":"https://tandabill.world/whitepaper/verify_whitepaper_theorems.py"}]}</script>\n'
         '<link rel="canonical" href="https://tandabill.world/whitepaper/">\n'
+        '<link rel="alternate" type="text/markdown" href="/docs/TANDA_WHITEPAPER_2027_GOLDEN.md" title="Canonical Whitepaper v3.6.1 Markdown">\n'
         '<link rel="alternate" hreflang="en" href="https://tandabill.world/whitepaper/?lang=en">\n'
         '<link rel="alternate" hreflang="es" href="https://tandabill.world/whitepaper/?lang=es">\n'
         '<link rel="alternate" hreflang="pt" href="https://tandabill.world/whitepaper/?lang=pt">\n'
