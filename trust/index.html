@@ -522,7 +522,7 @@ var initQ=new URLSearchParams(location.search).get("q")||new URLSearchParams(loc
 if(qi)qi.value=initQ;scan(initQ);
 var mq=window.matchMedia("(min-width:960px)"),nv=document.getElementById("site-menu");
 var _mb=document.querySelector(".menu-btn");
-if(_mb&&nv){nv.addEventListener("toggle",function(){_mb.setAttribute("aria-expanded",nv.open?"true":"false");});}
+if(_mb&&nv){nv.addEventListener("toggle",function(e){_mb.setAttribute("aria-expanded",(e&&e.newState==="open")||(nv.matches&&nv.matches(":popover-open"))?"true":"false");});}
 function sn(){if(nv&&mq.matches&&nv.checkVisibility&&nv.checkVisibility())nv.hidePopover()}
 if(mq.addEventListener)mq.addEventListener("change",sn);
 
