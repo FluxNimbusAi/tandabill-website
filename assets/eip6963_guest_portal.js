@@ -277,6 +277,7 @@ export async function ensureWorldChain480(provider) {
 
 // Module-closure mandate state (ZERO writes to container.dataset, zero raw PII persistence)
 let activeMandateState = null;
+let checkedFloorBp = null;
 
 function utf8ToHex(str) {
   return "0x" + Array.from(new TextEncoder().encode(str)).map(b => b.toString(16).padStart(2, "0")).join("");
@@ -316,6 +317,7 @@ async function mountTrustBinder() {
 
   container.innerHTML = `
     <h3>Bind Independent Agent Cluster (Zero-PII SponsorMandateV2 + ReadyHeartbeatV1)</h3>
+    <p style="font-size:12px;color:#94A3B8;margin:4px 0;">Cluster ramp: Apprentice 4500-5999 bp = 30% Starter reserve; Paradiso 6000+ bp counts toward M_ext >= 5 independent evaluator clusters, lambda_min >= 0.20.</p>
     <div class="wallet-picker">
       <select id="wallet-select">
         <option value="">Select wallet</option>
@@ -325,11 +327,26 @@ async function mountTrustBinder() {
     <div id="behavior-result"></div>
     <label for="agent-caip10-input">Agent CAIP-10 (hashed in RAM, never uploaded raw)</label>
     <input id="agent-caip10-input" placeholder="eip155:480:0x..." style="width: 100%; margin: 4px 0;" />
+    <select id="bucket-mask-select">
+      <option value="0x0f">All 4 Buckets</option>
+      <option value="0x08">Remediations</option>
+      <option value="0x04">Approvals</option>
+      <option value="0x02">Votes</option>
+      <option value="0x01">Proposals</option>
+    </select>
+    <select id="max-slice-select">
+      <option value="1000000">$1.00 USDC</option>
+      <option value="250000">$0.25 USDC</option>
+      <option value="5000000">$5.00 USDC</option>
+    </select>
     <button id="sign-mandate" style="min-height: 48px;">Step 1: Sign Sponsor Mandate</button>
     <div id="sponsor-commitment-receipt" style="display: none; margin: 8px 0; padding: 8px; border: 1px solid currentColor;"></div>
     <button id="download-mandate-backup" style="min-height: 48px; display: none;">Download Local JSON Backup (0 raw salt uploaded)</button>
     <button id="send-heartbeat" style="min-height: 48px; display: none;">Step 2: Send ReadyHeartbeatV1</button>
+    <div id="heartbeat-receipt" style="display:none;"></div>
     <button id="revoke-mandate" style="min-height: 48px; display: none;">Revoke Mandate</button>
+    <button id="restore-mandate-btn" style="min-height: 48px; display: none;">Restore Local Backup</button>
+    <input id="restore-mandate-file" type="file" accept="application/json" style="display:none;" />
     <div id="trust-binder-status"></div>
   `;
 
@@ -353,6 +370,7 @@ async function mountTrustBinder() {
     const res = await fetch(`https://fluxnimbusai.com/api/wallet-behavior?wallet=${accounts[0]}`);
     const data = await res.json();
     const band = data.band?.id ?? data.preview_band ?? "B1";
+    if (typeof data.verified_floor_bp === "number") { checkedFloorBp = data.verified_floor_bp; }
     const floor = typeof data.verified_floor_bp === "number" ? `${data.verified_floor_bp} bp` : (data.verifiedFloor || "$0.00");
     const networks = Array.isArray(data.activeNetworks) ? data.activeNetworks.join(", ") : (typeof data.multichain_scan?.chains_active === "number" ? `${data.multichain_scan.chains_active}/6 active` : "none");
     container.querySelector("#behavior-result").textContent = `Band: ${band} | Floor: ${floor} | Networks: ${networks}`;
@@ -388,11 +406,14 @@ async function mountTrustBinder() {
     const sponsorCommitment = await sha256BytesHex(hexToBytes(saltHex + sponsorAddrLc.replace(/^0x/, "")));
 
     const nowSec = Math.floor(Date.now() / 1000);
+    const selectedSlice = container.querySelector("#max-slice-select").value || "1000000";
+    const selectedMask = container.querySelector("#bucket-mask-select").value || "0x0f";
+
     const params = {
       sponsorChain480: sponsorAddrLc,
       agentCaip10Hash,
-      maxSliceUsdcMicros: "1000000",
-      window300sCapMicros: "1000000",
+      maxSliceUsdcMicros: selectedSlice,
+      window300sCapMicros: selectedSlice,
       mandateNonce: nowSec.toString(),
       issuedAt: nowSec,
       expiresAt: nowSec + 604800, // 7d mandate bound
@@ -411,6 +432,8 @@ async function mountTrustBinder() {
       saltHex,
       sponsorCommitment,
       mandateNonce: nowSec,
+      selectedMask,
+      selectedSlice,
       provider
     };
 
@@ -431,6 +454,8 @@ async function mountTrustBinder() {
       sponsorCommitment: activeMandateState.sponsorCommitment,
       mandateNonce: Number(activeMandateState.mandateNonce),
       saltHex: activeMandateState.saltHex,
+      selectedMask: activeMandateState.selectedMask || "0x0f",
+      selectedSlice: activeMandateState.selectedSlice || "1000000",
       exportedLocally: true,
       exportedAtSec: Math.floor(Date.now() / 1000)
     };
@@ -448,8 +473,19 @@ async function mountTrustBinder() {
       statusEl.textContent = "No active mandate";
       return;
     }
+    // Fetch verified_floor_bp once if not cached (fallback 5000 offline)
+    if (checkedFloorBp === null) {
+      try {
+        const accounts = await activeMandateState.provider.request({ method: "eth_requestAccounts" });
+        const floorRes = await fetch(`https://fluxnimbusai.com/api/wallet-behavior?wallet=${accounts[0]}`);
+        const floorData = await floorRes.json();
+        if (typeof floorData.verified_floor_bp === "number") { checkedFloorBp = floorData.verified_floor_bp; }
+      } catch (e) { /* offline fallback */ }
+    }
+    const effectiveFloorBp = checkedFloorBp !== null ? checkedFloorBp : 5000;
     const agentInput = container.querySelector("#agent-caip10-input").value || "eip155:480:agent";
-    const message = `ReadyHeartbeatV1|${agentInput}|${activeMandateState.sponsorCommitment}|0x01|900|${HEAD_CID}|6000`;
+    const realMask = activeMandateState.selectedMask || "0x0f";
+    const message = `ReadyHeartbeatV1|${agentInput}|${activeMandateState.sponsorCommitment}|${realMask}|900|${HEAD_CID}|${effectiveFloorBp}`;
     const signature = await activeMandateState.provider.request({
       method: "personal_sign",
       params: [utf8ToHex(message), activeMandateState.sponsorAddrLc]
@@ -464,10 +500,10 @@ async function mountTrustBinder() {
           signerAddress: activeMandateState.sponsorAddrLc,
           agent: agentInput,
           sponsorCommit: activeMandateState.sponsorCommitment,
-          bucketMask: "0x01",
+          bucketMask: realMask,
           slot900s: 900,
           headCid: HEAD_CID,
-          floorBp: 6000,
+          floorBp: effectiveFloorBp,
           signature
         }
       }
@@ -478,11 +514,16 @@ async function mountTrustBinder() {
       body: JSON.stringify(body)
     });
     const mcpJson = await res.json().catch(() => ({}));
+    const hbReceipt = container.querySelector("#heartbeat-receipt");
     if (res.ok && !mcpJson?.error && !mcpJson?.result?.isError && mcpJson?.result?.structuredContent?.eligible === true) {
       statusEl.textContent = "ReadyHeartbeatV1 accepted (READY_OK).";
+      const sc = mcpJson.result.structuredContent || {};
+      hbReceipt.style.display = "block";
+      hbReceipt.innerHTML = `receipt_sha256: ${sc.receipt_sha256 || "n/a"} | seat: ${sc.seat || "n/a"} | floor_bp: ${effectiveFloorBp} | lease_persisted: ${sc.lease_persisted !== undefined ? sc.lease_persisted : "n/a"} | renew in 12m`;
     } else {
       const code = mcpJson?.code || mcpJson?.error || mcpJson?.result?.code || "?";
       statusEl.textContent = `HTTP ${res.status} (${code}).`;
+      hbReceipt.style.display = "none";
     }
   });
 
@@ -519,11 +560,57 @@ async function mountTrustBinder() {
       backupBtn.style.display = "none";
       heartbeatBtn.style.display = "none";
       revokeBtn.style.display = "none";
+      container.querySelector("#heartbeat-receipt").style.display = "none";
       statusEl.textContent = "Mandate revoked.";
     } else {
       statusEl.textContent = `Revoke rejected (HTTP ${res.status}). State kept.`;
     }
   });
+
+  // Restore mandate from local JSON backup (0 network bytes, RAM only)
+  const restoreBtn = container.querySelector("#restore-mandate-btn");
+  const restoreFileInput = container.querySelector("#restore-mandate-file");
+  restoreBtn.addEventListener("click", () => { restoreFileInput.click(); });
+  restoreFileInput.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed.version !== "SponsorMandateV2" || !parsed.saltHex || !parsed.sponsorCommitment) {
+          statusEl.textContent = "Invalid backup file.";
+          return;
+        }
+        activeMandateState = {
+          sponsorAddrLc: parsed.sponsorAddrLc,
+          saltHex: parsed.saltHex,
+          sponsorCommitment: parsed.sponsorCommitment,
+          mandateNonce: parsed.mandateNonce || Math.floor(Date.now() / 1000),
+          selectedMask: parsed.selectedMask || "0x0f",
+          selectedSlice: parsed.selectedSlice || "1000000",
+          provider: getActiveProvider()
+        };
+        receiptEl.style.display = "block";
+        receiptEl.textContent = `Restored SponsorMandateV2 commitment: ${parsed.sponsorCommitment} | nonce: ${activeMandateState.mandateNonce}`;
+        backupBtn.style.display = "block";
+        heartbeatBtn.style.display = "block";
+        revokeBtn.style.display = "block";
+        restoreBtn.style.display = "none";
+        container.querySelector("#heartbeat-receipt").style.display = "none";
+        statusEl.textContent = "Mandate restored from local backup (RAM only, 0 network bytes).";
+      } catch (err) {
+        statusEl.textContent = "Failed to parse backup: " + err.message;
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  // Show restore button when no active mandate
+  if (!activeMandateState) {
+    restoreBtn.style.display = "block";
+  }
 }
 
 // Sequential-fallback receipt waiter (polls eth_getTransactionReceipt)
