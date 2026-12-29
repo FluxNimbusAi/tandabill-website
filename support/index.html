@@ -1591,10 +1591,10 @@ function keccakF1600(a) {
         combined.set(appIdBuf, 0);
         combined.set(actionBytes, appIdBuf.length);
         
-        // Step 2: keccak256Bytes(combined) >> 8n
+        // Step 2: keccak256Bytes(combined) >> 8n (ByteHasher.hashToField), 32B BE padded hex
         var combinedHash = keccak256Bytes(combined);
-        var combinedHashHex = Array.from(combinedHash).map(b => b.toString(16).padStart(2, '0')).join('');
-        var computedExternalNullifierHash = "0x" + combinedHashHex;
+        var combinedHashBigInt = BigInt("0x" + Array.from(combinedHash).map(b => b.toString(16).padStart(2, '0')).join('')) >> 8n;
+        var computedExternalNullifierHash = "0x" + combinedHashBigInt.toString(16).padStart(64, '0');
         
         // Compare against pinned hash
         var pinnedHash = "0x008b43d05d36cf186ad5cc0db9c060a6f3ea72735de61828e29b5be35ac44886";
