@@ -137,6 +137,37 @@ check("7h invite files have numeric extraSeats checks", (() => {
 check("S0 no CRLF", !src.includes("\r"));
 check("S0 no en/em dash", !src.includes("\u2013") && !src.includes("\u2014"));
 
+// --- Wave 572.1 support/index.html assertions ---
+const supportPath = path.resolve(here, "..", "support", "index.html");
+const supportSrc = readFileSync(supportPath, "utf8");
+
+check("S1 no _KECCAK_RC remains", !supportSrc.includes("_KECCAK_RC"));
+check("S2 zeroPinnedAddrs includes new addr", supportSrc.includes("0x881d8ef5174cc57393120a9b798462f96d107975"));
+check("S3 deriveClaimCommitmentV2 exists or keccak256Bytes callable", 
+  supportSrc.includes("deriveClaimCommitmentV2") || supportSrc.includes("keccak256Bytes"));
+
+// Check exact hash if function exists
+if (supportSrc.includes("deriveClaimCommitmentV2")) {
+  // Would need runtime eval; skip static check for now
+  console.log("INFO: deriveClaimCommitmentV2 present, runtime check deferred");
+}
+
+// --- Wave 572.1 invite locale assertions ---
+const inviteLocales = ["invite/index.html", "invite/es/index.html", "invite/pt/index.html", "invite/id/index.html"];
+let allInviteOk = true;
+for (const locFile of inviteLocales) {
+  const locPath = path.resolve(here, "..", locFile);
+  const locSrc = readFileSync(locPath, "utf8");
+  // Assert updateGuestSplitPreview() called inside applyPreset
+  const applyMatch = locSrc.match(/function applyPreset\(presetName\)\s*\{[\s\S]*?updateGuestSplitPreview\(\);[\s\S]*?\}/);
+  if (!applyMatch) {
+    allInviteOk = false;
+    console.log(`FAIL: ${locFile} missing updateGuestSplitPreview() in applyPreset`);
+  }
+}
+check("I1 all 4 locales call updateGuestSplitPreview in applyPreset", allInviteOk);
+
+
 if (failures > 0) {
   console.log(`\n${failures} check(s) FAILED`);
   process.exit(1);

@@ -79,7 +79,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     <svg viewBox="0 0 36 40" width="24" height="27" role="img" aria-label="TandaShield Crest" fill="none"><path d="M10 9l3-5 5 3 5-3 3 5Z" fill="#F7931A"/><path d="M18 11l11 4v8c0 7-5 12-11 14c-6-2-11-7-11-14v-8Z" fill="#070A10" stroke="#F7931A" stroke-width="1.8"/><path d="M13.5 23a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16 23l1.5 1.5 3-3" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/></svg>
     <span>Tanda<b>Bill</b></span>
   </a>
-  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu">Menu</button>
+  <button class="menu-btn" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Open menu" aria-expanded="false">Menu</button>
   <nav class="top" id="site-menu" popover aria-label="Primary"><a href="/">Overview</a>
 <a href="/trust/">Trust Scanner</a>
 <a href="/invite/">Split &amp; Invite</a>
@@ -511,7 +511,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
           a[x][y] = b[x][y] ^ ((~b[(x + 1) % 5][y] & _M64) & b[(x + 2) % 5][y]);
         }
       }
-      a[0][0] ^= _KECCAK_RC[rnd];
+      a[0][0] ^= KECCAK_RC[rnd];
     }
   }
 
@@ -1093,6 +1093,8 @@ smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' +
     });
   }
 
+  function _escHtml(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+
   if(smtVerifyBtn){
     smtVerifyBtn.addEventListener("click", function(){
       var commitment = (smtInput && smtInput.value.trim()) || "";
@@ -1108,7 +1110,8 @@ smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' +
         "0x3339c511143da4c1654d6a5210a1bbacfa10e1f3",
         "0x4edc9dd38117702303fb78ab0db8118b28ccfcd1",
         "0x9a59fd7274084429fa11ea5575c509a7682062b3",
-        "0xfbf30eb4998048d17321fb916366469bc6308acc"
+        "0xfbf30eb4998048d17321fb916366469bc6308acc",
+        "0x881d8ef5174cc57393120a9b798462f96d107975"
       ];
       
       if(/^0x[0-9a-fA-F]{40}$/.test(commitment)){
@@ -1193,7 +1196,7 @@ smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' +
                 smtResult.className = "receipt show";
                 smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border:1px solid rgba(239,68,68,.45);border-radius:8px;color:#F5F7FA;">' +
                   '<span style="display:inline-block;padding:4px 12px;background:#F87171;color:#070A10;border-radius:4px;font-weight:bold;">NETWORK ERROR</span>' +
-                  '<p style="margin-top:8px;color:#CBD5E1;">Could not reach intake endpoint: '+err.message+'</p></div>';
+                  '<p style="margin-top:8px;color:#CBD5E1;">Could not reach intake endpoint: '+_escHtml(err.message)+'</p></div>';
               }
             });
           return;
@@ -1423,7 +1426,7 @@ function keccakF1600(a) {
           smtResult.className = "receipt show";
           smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border-radius:8px;">' +
             '<span style="display:inline-block;padding:4px 12px;background:#ef4444;color:#F1F5F9;border-radius:4px;font-weight:bold;">FAIL</span>' +
-            '<p style="margin-top:8px;color:#94A3B8;font-size:13px;">' + msg + '</p></div>';
+            '<p style="margin-top:8px;color:#94A3B8;font-size:13px;">' + _escHtml(msg) + '</p></div>';
         }
       };
       var raw = (smtJsonInput && smtJsonInput.value.trim()) || "";

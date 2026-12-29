@@ -131,6 +131,8 @@ export function inviteLocaleRewrite(urlString) {
 }
 
 export default function middleware(request) {
+  var reqUrl = new URL(request.url);
+  if (reqUrl.hostname.toLowerCase() === "www.tandabill.world") { reqUrl.hostname = "tandabill.world"; return Response.redirect(reqUrl.toString(), 308); }
   if (!prefersMarkdown(request.headers.get("accept"))) {
     var localized = inviteLocaleRewrite(request.url);
     if (localized) {
