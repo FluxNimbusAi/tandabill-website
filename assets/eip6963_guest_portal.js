@@ -162,12 +162,13 @@ function padUint256(value) {
   return BigInt(value).toString(16).padStart(64, "0");
 }
 
-export function buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, deadlineSec, ownerAddress }) {
+export function buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, deadlineSec, ownerAddress, nowSec }) {
   const amt = BigInt(amountUnits);
   const exp = BigInt(deadlineSec);
   if (!(amt > 0n && amt < (1n << 160n) - 1n)) throw new Error("amt out of range");
-  const nowSec = BigInt(Math.floor(Date.now() / 1000));
-  if (!(nowSec <= exp && exp <= nowSec + BigInt(MAX_PERMIT2_TTL_SEC) && exp <= (1n << 48n) - 1n)) throw new Error("exp out of range");
+  const _nowSec = typeof nowSec === "number" ? nowSec : Math.floor(Date.now() / 1000);
+  const nowSecBig = BigInt(_nowSec);
+  if (!(nowSecBig <= exp && exp <= nowSecBig + BigInt(MAX_PERMIT2_TTL_SEC) && exp <= (1n << 48n) - 1n)) throw new Error("exp out of range");
 
   const calls = [];
   const fromField = ownerAddress ? { from: String(ownerAddress) } : {};
@@ -640,7 +641,10 @@ async function mountGuestJoin() {
   if (!container) return;
 
   const urlParams = new URLSearchParams(window.location.search);
-  const billParam = urlParams.get("bill") || "";
+  const billParam = urlParams.get("bill") || (() => {
+    const m = window.location.pathname.match(/\/bills\/(0x[0-9a-fA-F]{40})/);
+    return m ? m[1] : "";
+  })();
   const totalParam = urlParams.get("total") || "";
   const seatsParam = urlParams.get("seats") || "";
   const tokenParam = urlParams.get("token") || "";
@@ -954,7 +958,8 @@ const deadlineSec = baseNowSec + 150;
         const data = await res.json();
         if (!data.result || data.result === "0x" || data.result.length < 66) return;
         const expiresAt = BigInt("0x" + data.result.slice(2).padStart(64, "0"));
-        const nowSec = BigInt(Math.floor(Date.now() / 1000));
+        const _nowSec = typeof nowSec === "number" ? nowSec : Math.floor(Date.now() / 1000);
+  const nowSecBig = BigInt(_nowSec);
         const renderCountdown = () => {
           const now = BigInt(Math.floor(Date.now() / 1000));
           if (now >= expiresAt) {

@@ -20,11 +20,11 @@
 .glass-card>.hbs-input{flex:0 0 auto}
 </style>
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.6">
+<meta property="og:image" content="https://tandabill.world/assets/og-tandabill-1200x630.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Protected Group Split &amp; QR Invite Kit | tandabill.world">
 <meta name="twitter:description" content="Generate deterministic inline QR circle invites in EN, ES, PT, and ID with zero external messaging or P2P payment brand dependencies.">
-<meta name="twitter:image" content="https://app.tandabill.world/brand/og-banner-1824x912.png?v=3.6">
+<meta name="twitter:image" content="https://tandabill.world/assets/og-tandabill-1200x630.png">
 </head>
 <body>
 <main id="main-content">
@@ -111,8 +111,8 @@
     <p><strong data-i18n="gl_per_seat_label">Per kursi</strong> <span id="gl-per-seat" class="mono">$12.50 USDC</span></p>
     <p><strong data-i18n="gl_remainder_label">Sisa diberikan ke yang pertama</strong> <span id="gl-remainder" class="mono">0</span> <span id="gl-remainder-note">(exact even split)</span></p>
     <p><strong data-i18n="gl_sum_check_label">Pemeriksaan jumlah</strong> <span id="gl-sum-check" class="mono">✓ exact</span></p>
-    <p><strong data-i18n="gl_protocol_fee_label">Biaya protokol: $0.00 (0 bps)</strong></p>
-    <p><strong data-i18n="gl_tanda_required_label">$TANDA diperlukan di checkout: Tidak</strong></p>
+    <p><strong data-i18n="gl_protocol_fee_label">Biaya protokol: $0.00 (0 bps)</strong> $0.00 (0 bps)</p>
+    <p><strong data-i18n="gl_tanda_required_label">$TANDA diperlukan di checkout: Tidak</strong> 0 $TANDA</p>
     <p><strong data-i18n="gl_refund_timer_label">Jendela pengembalian: 72 jam (auto-selamat, nol penalti reputasi)</strong> <span id="gl-countdown" class="mono">72:00:00</span></p>
   </div>
 
@@ -297,7 +297,28 @@ document.addEventListener('DOMContentLoaded', function() {
   
   if (params.has('total')) {
     const totalInput = document.getElementById('gl-total-usd');
-    if (totalInput) totalInput.value = params.get('total');
+    if (totalInput) {
+      var rawTotal = params.get('total');
+      // Format integer totals as X.00 for clean display
+      if (/^\d+$/.test(rawTotal)) {
+        totalInput.value = rawTotal + '.00';
+      } else {
+        totalInput.value = rawTotal;
+      }
+    }
+  }
+  
+  // Honor ?token=WLD or ?token=USDC in preview label/calculation
+  if (params.has('token')) {
+    var tokenVal = params.get('token').toUpperCase();
+    if (tokenVal === 'WLD' || tokenVal === 'USDC') {
+      // Update the total label to reflect selected token
+      var totalLabel = document.querySelector('[data-i18n="gl_total_label"]');
+      if (totalLabel) {
+        var baseText = tr('gl_total_label');
+        totalLabel.textContent = baseText.replace(/USDC|WLD/, tokenVal);
+      }
+    }
   }
   
   if (params.has('seats')) {

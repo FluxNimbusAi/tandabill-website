@@ -116,7 +116,7 @@ def main():
                 stale.append(str(target.relative_to(ROOT)))
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(rendered, encoding="utf-8")
+            target.write_bytes(rendered.encode("utf-8"))
             print("wrote", target.relative_to(ROOT))
     if stale:
         raise SystemExit("stale locale copies, rerun scripts/build_invite_locales.py: " + ", ".join(stale))
