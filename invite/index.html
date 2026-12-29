@@ -228,12 +228,12 @@ function updateGuestSplitPreview() {
       scSeatsEl.textContent = seats.toString();
     }
 
-    if (result.extraSeats === 0n) {
+    if (result.extraSeats === 0) {
       document.getElementById('gl-remainder').textContent = "0";
       document.getElementById('gl-remainder-note').textContent = "(exact even split)";
     } else {
       document.getElementById('gl-remainder').textContent = result.extraSeats.toString() + " micro-USDC";
-      var seatWord = result.extraSeats === 1n ? "seat)" : "seats)";
+      var seatWord = result.extraSeats === 1 ? "seat)" : "seats)";
       document.getElementById('gl-remainder-note').textContent = "(+1 micro-USDC to first " + result.extraSeats.toString() + " " + seatWord;
     }
     document.getElementById('gl-sum-check').textContent = result.sumCheck ? '✓ exact' : '✗ drift';

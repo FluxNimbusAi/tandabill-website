@@ -121,6 +121,18 @@ check("7d restore-mandate-btn present", src.includes('id="restore-mandate-btn"')
 check("7e checkedFloorBp variable declared", /let checkedFloorBp\s*=\s*null/.test(src));
 check("7f lease_persisted rendered in receipt", src.includes("lease_persisted"));
 
+check("7g hbReceipt uses textContent not innerHTML", !src.includes("hbReceipt.innerHTML") && src.includes("hbReceipt.textContent"));
+check("7h invite files have numeric extraSeats checks", (() => {
+  const inviteFiles = ["invite/index.html", "invite/es/index.html", "invite/pt/index.html", "invite/id/index.html"];
+  for (const fp of inviteFiles) {
+    const content = readFileSync(path.resolve(here, "..", fp), "utf8");
+    if (content.includes("extraSeats === 0n") || content.includes("extraSeats === 1n")) return false;
+    if (!content.includes("extraSeats === 0") || !content.includes("extraSeats === 1")) return false;
+    if (content.includes("\r")) return false;
+  }
+  return true;
+})());
+
 // --- Law S0 hygiene on the edited file ---
 check("S0 no CRLF", !src.includes("\r"));
 check("S0 no en/em dash", !src.includes("\u2013") && !src.includes("\u2014"));

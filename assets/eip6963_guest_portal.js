@@ -444,6 +444,7 @@ async function mountTrustBinder() {
     heartbeatBtn.style.display = "block";
     revokeBtn.style.display = "block";
     statusEl.textContent = "Mandate bound in RAM. Step 2 available.";
+    restoreBtn.style.display = "none";
   });
 
   backupBtn.addEventListener("click", () => {
@@ -519,7 +520,7 @@ async function mountTrustBinder() {
       statusEl.textContent = "ReadyHeartbeatV1 accepted (READY_OK).";
       const sc = mcpJson.result.structuredContent || {};
       hbReceipt.style.display = "block";
-      hbReceipt.innerHTML = `receipt_sha256: ${sc.receipt_sha256 || "n/a"} | seat: ${sc.seat || "n/a"} | floor_bp: ${effectiveFloorBp} | lease_persisted: ${sc.lease_persisted !== undefined ? sc.lease_persisted : "n/a"} | renew in 12m`;
+      hbReceipt.textContent = `receipt_sha256: ${sc.receipt_sha256 || "n/a"} | seat: ${sc.seat || "n/a"} | floor_bp: ${typeof sc.floor_bp === "number" ? sc.floor_bp : effectiveFloorBp} | lease_persisted: ${sc.lease_persisted !== undefined ? sc.lease_persisted : "n/a"} | renew in 12m`;
     } else {
       const code = mcpJson?.code || mcpJson?.error || mcpJson?.result?.code || "?";
       statusEl.textContent = `HTTP ${res.status} (${code}).`;
@@ -561,6 +562,7 @@ async function mountTrustBinder() {
       heartbeatBtn.style.display = "none";
       revokeBtn.style.display = "none";
       container.querySelector("#heartbeat-receipt").style.display = "none";
+      restoreBtn.style.display = "block";
       statusEl.textContent = "Mandate revoked.";
     } else {
       statusEl.textContent = `Revoke rejected (HTTP ${res.status}). State kept.`;
