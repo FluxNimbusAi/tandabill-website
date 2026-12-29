@@ -1146,32 +1146,131 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     return out;
   }
 
+    0x0000000000000001n, 0x0000000000008082n, 0x800000000000808An, 0x8000000080008000n,
+    0x000000000000808Bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
+    0x000000000000008An, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000An,
+    0x000000008000808Bn, 0x800000000000008Bn, 0x8000000000008089n, 0x8000000000008003n,
+    0x8000000000008002n, 0x8000000000000080n, 0x000000000000800An, 0x800000008000000An,
+    0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n
+];
+const KECCAK_ROT = [
+    [0, 36, 3, 41, 18],
+    [1, 44, 10, 45, 2],
+    [62, 6, 43, 15, 61],
+    [28, 55, 25, 21, 56],
+    [27, 20, 39, 8, 14]
+];
+const M64 = (1n << 64n) - 1n;
+
+function keccakRol(x, n) {
+    const bn = BigInt(n);
+    const rotated = bn % 64n;
+    if (rotated === 0n) return x;
+    return ((x << rotated) | (x >> (64n - rotated))) & M64;
+}
+
+function keccakF1600(a) {
+    for (let rnd = 0; rnd < 24; rnd++) {
+        // Theta
+        const c = [];
+        for (let x = 0; x < 5; x++) {
+            c[x] = a[x][0] ^ a[x][1] ^ a[x][2] ^ a[x][3] ^ a[x][4];
+        }
+        const d = [];
+        for (let x = 0; x < 5; x++) {
+            d[x] = c[(x + 4) % 5] ^ keccakRol(c[(x + 1) % 5], 1);
+        }
+        for (let x = 0; x < 5; x++) {
+            for (let y = 0; y < 5; y++) {
+                a[x][y] ^= d[x];
+            }
+        }
+        // Rho and Pi
+        const b = [[0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n]];
+        for (let x = 0; x < 5; x++) {
+            for (let y = 0; y < 5; y++) {
+                b[y][(2 * x + 3 * y) % 5] = keccakRol(a[x][y], KECCAK_ROT[x][y]);
+            }
+        }
+        // Chi and Iota
+        for (let x = 0; x < 5; x++) {
+            for (let y = 0; y < 5; y++) {
+                a[x][y] = b[x][y] ^ ((~b[(x + 1) % 5][y] & M64) & b[(x + 2) % 5][y]);
+            }
+        }
+        a[0][0] ^= KECCAK_RC[rnd];
+    }
+}
+
+  function keccak256Bytes(u8){
+    let data;
+    if (u8 instanceof Uint8Array) {
+        data = u8;
+    } else if (typeof u8 === "string") {
+        const s = u8.startsWith("0x") || u8.startsWith("0X") ? u8.slice(2) : u8;
+        if (!/^[0-9a-fA-F]*$/.test(s) || s.length % 2 !== 0) {
+            throw new Error("keccak256: invalid hex string input");
+        }
+        data = new Uint8Array(s.length / 2);
+        for (let i = 0; i < data.length; i++) {
+            data[i] = parseInt(s.substr(i * 2, 2), 16);
+        }
+    } else {
+        throw new Error("keccak256: u8 must be Uint8Array or hex string");
+    }
+
+    const rate = 136; // 1088 bits / 8
+    const st = [[0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n]];
+    const padded = new Uint8Array(data.length + 1 + ((rate - (data.length + 1) % rate) % rate));
+    padded.set(data);
+    padded[data.length] = 0x01;
+    padded[padded.length - 1] |= 0x80;
+    for (let off = 0; off < padded.length; off += rate) {
+        for (let i = 0; i < rate / 8; i++) {
+            let lane = 0n;
+            for (let j = 7; j >= 0; j--) {
+                lane = (lane << 8n) | BigInt(padded[off + i * 8 + j]);
+            }
+            st[i % 5][Math.floor(i / 5)] ^= lane;
+        }
+        keccakF1600(st);
+    }
+    let out = "";
+    for (let i = 0; i < rate / 8 && out.length < 64; i++) {
+        const lane = st[i % 5][Math.floor(i / 5)];
+        // Extract each 64: bit lane in little: endian byte order (LSB first)
+        let laneHex = "";
+        for (let j = 0; j < 8; j++) {
+            const byte = Number((lane >> BigInt(j * 8)) & 0xFFn);
+            laneHex += byte.toString(16).padStart(2, "0");
+        }
+        out += laneHex;
+    }
+    return out.slice(0, 64);
+}
+
   function _smtBytesToHex(b){
     var s = "";
     for(var i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2);
     return s;
   }
 
-  async function _smtSha256(bytes){
-    var buf = await crypto.subtle.digest("SHA-256", bytes);
-    return new Uint8Array(buf);
-  }
 
-  async function _smtLeafHash97(leafBytes){
-    // leaf hash = SHA-256(0x00 || leaf_97b), matching poc_smt_epoch.py domain tags
+  function _smtLeafHash97(leafBytes){
+    // leaf hash = Keccak-256(0x00 || leaf_97b), matching poc_smt_epoch.py domain tags
     var pre = new Uint8Array(1 + leafBytes.length);
     pre[0] = 0x00;
     pre.set(leafBytes, 1);
-    return _smtSha256(pre);
+    return keccak256Bytes(pre);
   }
 
-  async function _smtNodeHash(left32, right32){
-    // internal node = SHA-256(0x01 || left || right)
+  function _smtNodeHash(left32, right32){
+    // internal node = Keccak-256(0x01 || left || right)
     var pre = new Uint8Array(65);
     pre[0] = 0x01;
     pre.set(left32, 1);
     pre.set(right32, 33);
-    return _smtSha256(pre);
+    return keccak256Bytes(pre);
   }
 
   if(smtJsonBtn){
@@ -1230,12 +1329,12 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       try {
         // Walk bit 0..255 (LSB first) matching verify_rfc6962_inclusion_proof:
         // bit set => proven node is right child => hash(sib || running); else hash(running || sib).
-        var leafHash = await _smtLeafHash97(leafBytes);
+        var leafHash = _smtLeafHash97(leafBytes);
         var running = leafHash;
         for(var lv2 = 0; lv2 < 256; lv2++){
           var bit = (keyBytes[31 - Math.floor(lv2 / 8)] >> (lv2 % 8)) & 1; // int(key,16) >> lv & 1
-          var sib = sibMap[lv2] || ZERO32;
-          running = bit ? await _smtNodeHash(sib, running) : await _smtNodeHash(running, sib);
+          var sib = sibMap[lv2] || new Uint8Array(32);
+          running = bit ? _smtNodeHash(sib, running) : _smtNodeHash(running, sib);
         }
         var computedRoot = "0x" + _smtBytesToHex(running);
         var expectedRoot = "0x" + _smtBytesToHex(rootBytes);
@@ -1263,6 +1362,50 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         } catch(_e2){ /* offline: keep unresolved */ }
 
         var marketValue = (obj.market_value_usd != null) ? obj.market_value_usd : 0;
+        var piiBytes = (obj.pii_bytes != null) ? obj.pii_bytes : 0;
+
+        if(smtResult){
+          smtResult.className = "receipt show";
+          var html = '<div style="padding:1rem;background:#0B101A;border-radius:8px;">';
+          if(ok){
+            html += '<span style="display:inline-block;padding:4px 12px;background:#38BDF8;color:#070A10;border-radius:4px;font-weight:bold;">PASS</span>';
+            // Earned Steward (PoC crown) inline SVG badge preview, 220x44
+            html += '<div style="margin-top:10px"><svg width="220" height="44" viewBox="0 0 220 44" role="img" aria-label="Earned Steward PoC crown badge" style="max-width:100%">' +
+              '<rect x="0.5" y="0.5" width="219" height="43" rx="8" fill="#131A28" stroke="#F7931A" stroke-opacity="0.45"/>' +
+              '<path d="M12 26l4-9 6 5 6-8 6 8 6-5 4 9Z" fill="#F7931A"/>' +
+              '<rect x="12" y="27" width="32" height="4" rx="2" fill="#F7931A"/>' +
+              '<text x="56" y="19" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#F1F5F9">Earned Steward</text>' +
+              '<text x="56" y="34" font-family="Inter,Segoe UI,sans-serif" font-size="10" fill="#94A3B8">PoC crown &#183; RFC-6962 verified</text>' +
+              '</svg></div>';
+            html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;color:#F1F5F9;">';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">ok</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">true</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">computed_root</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + computedRoot + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">leaf_97b_hash</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + leafHex + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">leaf_origin</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + leafOrigin + '</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">market_value_usd</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">' + marketValue + '</td></tr>';
+            html += '<tr><td style="padding:6px;font-weight:bold;">pii_bytes</td><td style="padding:6px;">' + piiBytes + '</td></tr>';
+            html += '</table></div>';
+          } else {
+            html += '<span style="display:inline-block;padding:4px 12px;background:#ef4444;color:#F1F5F9;border-radius:4px;font-weight:bold;">FAIL</span>';
+            html += '<p style="margin-top:8px;color:#94A3B8;font-size:13px;">Computed root does not match epoch_root.</p>';
+            html += '<table style="margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;color:#F1F5F9;">';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">ok</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);">false</td></tr>';
+            html += '<tr><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:bold;">computed_root</td><td style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;">' + computedRoot + '</td></tr>';
+            html += '<tr><td style="padding:6px;font-weight:bold;">epoch_root</td><td style="padding:6px;word-break:break-all;">' + expectedRoot + '</td></tr>';
+            html += '</table></div>';
+          }
+          smtResult.innerHTML = html;
+        }
+      } catch(err){
+        fail("Crypto error: " + err.message);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
+
         var piiBytes = (obj.pii_bytes != null) ? obj.pii_bytes : 0;
 
         if(smtResult){
