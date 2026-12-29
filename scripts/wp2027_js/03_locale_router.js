@@ -6,10 +6,10 @@ var I18N={
   "id": "Dipersembahkan oleh FluxNimbusAi · Edisi Utama 2027",
 },
 "wp_title": {
-  "en": "$TANDA Whitepaper v3.6.1",
-  "es": "Documento tecnico $TANDA v3.6.1",
-  "pt": "Documento tecnico $TANDA v3.6.1",
-  "id": "Dokumen teknis $TANDA v3.6.1",
+  "en": "TANDA Whitepaper v3.6.1",
+  "es": "Documento tecnico TANDA v3.6.1",
+  "pt": "Documento tecnico TANDA v3.6.1",
+  "id": "Dokumen teknis TANDA v3.6.1",
 },
 "wp_proof_badge": {
   "en": "17 Theorems (T1 to T17) · 50/50 Executable Stdlib Proofs",
@@ -60,10 +60,10 @@ var I18N={
   "id": "Buka Laboratorium Falsifikasi",
 },
 "two_phase_heading": {
-  "en": "Two-Phase $TANDA Launch & Regulatory Boundaries",
-  "es": "Lanzamiento de $TANDA en Dos Fases y Limites Regulatorios",
-  "pt": "Lancamento de $TANDA em Duas Fases e Limites Regulatorios",
-  "id": "Peluncuran Dua Fase $TANDA dan Batas Kepatuhan",
+  "en": "Two-Phase TANDA Launch & Regulatory Boundaries",
+  "es": "Lanzamiento de TANDA en Dos Fases y Limites Regulatorios",
+  "pt": "Lancamento de TANDA em Duas Fases e Limites Regulatorios",
+  "id": "Peluncuran Dua Fase TANDA dan Batas Kepatuhan",
 },
 "two_phase_p1_title": {
   "en": "Phase 1 (LIVE TODAY): Off-Chain PoC Attribution & $0.00 Non-Custodial Splits",
@@ -72,10 +72,10 @@ var I18N={
   "id": "Fase 1 (AKTIF HARI INI): Atribusi PoC Off-Chain dan Patungan Non-Kustodial $0.00",
 },
 "two_phase_p1_body": {
-  "en": "Phase-1 Proof of Contribution entries live off-chain inside a depth-256 path-compressed Sparse Merkle Tree (TSE-P1-LF, 0 PII bytes). They are non-transferable accounting receipts carrying $0.00 market value and $0.00 extractable value today, aligned with OCC 12 C.F.R. Part 15 (Jan 18, 2027 GENIUS Act Final Rule). Everyday consumer bill splits on World Chain 480 run via non-custodial per-bill smart contracts in USDC and WLD at $0.00 (0 bps) protocol fee, with 0 $TANDA required at checkout forever.",
-  "es": "Los registros de Prueba de Contribucion de la Fase 1 operan fuera de cadena en un arbol Sparse Merkle comprimido de profundidad 256 (TSE-P1-LF, 0 bytes de datos personales). Son recibos contables intransferibles con $0.00 de valor de mercado y $0.00 de valor extraible hoy, alineados con OCC 12 C.F.R. Part 15 (Regla Final GENIUS Act del 18 de enero de 2027). Las divisiones cotidianas en World Chain 480 usan contratos inteligentes de escrow sin custodia por cuenta en USDC y WLD con tarifa de $0.00 (0 bps) y 0 $TANDA requeridos al pagar.",
-  "pt": "Os registros de Prova de Contribuicao da Fase 1 ficam fora da cadeia em uma arvore Sparse Merkle comprimida de profundidade 256 (TSE-P1-LF, 0 bytes pessoais). Sao comprovantes contabeis intransferiveis com $0.00 de valor de mercado e $0.00 de valor resgatavel hoje, alinhados com OCC 12 C.F.R. Part 15 (Regra Final GENIUS Act de 18 de janeiro de 2027). As divisoes diarias na World Chain 480 usam contratos inteligentes de escrow sem custodia por conta em USDC e WLD com taxa de $0.00 (0 bps) e 0 $TANDA exigidos no pagamento.",
-  "id": "Catatan Bukti Kontribusi Fase 1 berjalan off-chain dalam Sparse Merkle Tree terkompresi kedalaman 256 (TSE-P1-LF, 0 byte data pribadi). Catatan ini adalah bukti akuntansi tidak dapat dipindahtangankan dengan nilai pasar $0.00 dan nilai tarik $0.00 saat ini, selaras dengan OCC 12 C.F.R. Part 15 (Aturan Akhir GENIUS Act 18 Januari 2027). Patungan tagihan harian di World Chain 480 berjalan lewat kontrak pintar escrow non-kustodial per tagihan dalam USDC dan WLD dengan biaya protokol $0.00 (0 bps) dan 0 $TANDA saat pembayaran.",
+  "en": "Phase-1 Proof of Contribution entries live off-chain inside a depth-256 path-compressed Sparse Merkle Tree (TSE-P1-LF, 0 PII bytes). They are non-transferable accounting receipts carrying $0.00 market value and $0.00 extractable value today, aligned with OCC 12 C.F.R. Part 15 (Jan 18, 2027 GENIUS Act Final Rule). Everyday consumer bill splits on World Chain 480 run via non-custodial per-bill smart contracts in USDC and WLD at $0.00 (0 bps) protocol fee, with 0 TANDA required at checkout forever.",
+  "es": "Los registros de Prueba de Contribucion de la Fase 1 operan fuera de cadena en un arbol Sparse Merkle comprimido de profundidad 256 (TSE-P1-LF, 0 bytes de datos personales). Son recibos contables intransferibles con $0.00 de valor de mercado y $0.00 de valor extraible hoy, alineados con OCC 12 C.F.R. Part 15 (Regla Final GENIUS Act del 18 de enero de 2027). Las divisiones cotidianas en World Chain 480 usan contratos inteligentes de escrow sin custodia por cuenta en USDC y WLD con tarifa de $0.00 (0 bps) y 0 TANDA requeridos al pagar.",
+  "pt": "Os registros de Prova de Contribuicao da Fase 1 ficam fora da cadeia em uma arvore Sparse Merkle comprimida de profundidade 256 (TSE-P1-LF, 0 bytes pessoais). Sao comprovantes contabeis intransferiveis com $0.00 de valor de mercado e $0.00 de valor resgatavel hoje, alinhados com OCC 12 C.F.R. Part 15 (Regra Final GENIUS Act de 18 de janeiro de 2027). As divisoes diarias na World Chain 480 usam contratos inteligentes de escrow sem custodia por conta em USDC e WLD com taxa de $0.00 (0 bps) e 0 TANDA exigidos no pagamento.",
+  "id": "Catatan Bukti Kontribusi Fase 1 berjalan off-chain dalam Sparse Merkle Tree terkompresi kedalaman 256 (TSE-P1-LF, 0 byte data pribadi). Catatan ini adalah bukti akuntansi tidak dapat dipindahtangankan dengan nilai pasar $0.00 dan nilai tarik $0.00 saat ini, selaras dengan OCC 12 C.F.R. Part 15 (Aturan Akhir GENIUS Act 18 Januari 2027). Patungan tagihan harian di World Chain 480 berjalan lewat kontrak pintar escrow non-kustodial per tagihan dalam USDC dan WLD dengan biaya protokol $0.00 (0 bps) dan 0 TANDA saat pembayaran.",
 },
 "two_phase_p2_title": {
   "en": "Phase 2 (TRAIN-2 PAUSED_NO_GO): 5 Objective Launch Gates",
@@ -96,10 +96,10 @@ var I18N={
   "id": "Pool 3 (25%): Pool Kepengurusan Aktif Jaringan dan Pemulihan",
 },
 "pool3_body": {
-  "en": "Pool 3 accounts strictly for verified active network and 72h rescue stewardship (I_active_poc(w,t) > 0 required). Passive or idle balances accrue strictly 0.000000 $TANDA forever under OCC 12 C.F.R. Part 15. Non-PoH, HBA, and Sovereign Trinity wallets accrue 0.0. Using 168h Share-Unit CVaR_0.10 multiplied by sqrt(s_min / max(TWAB, eps)), both 1-minute flash spikes and 4-of-7 day step-wave rotations collapse to exact 0.0 credit.",
-  "es": "El Fondo 3 reconoce exclusivamente administracion activa verificada de la red y apoyo en rescates de 72h (requiere I_active_poc(w,t) > 0). Los saldos pasivos o inactivos acumulan estrictamente 0.000000 $TANDA para siempre bajo OCC 12 C.F.R. Part 15. Billeteras sin PoH, HBA y las de la Trinidad Soberana acumulan 0.0. Mediante CVaR_0.10 de 168h multiplicado por sqrt(s_min / max(TWAB, eps)), tanto picos relampago de 1 minuto como rotaciones de 4 de 7 dias se reducen a 0.0 credito.",
-  "pt": "O Pool 3 reconhece exclusivamente administracao ativa verificada da rede e apoio a resgates de 72h (exige I_active_poc(w,t) > 0). Saldos passivos ou inativos acumulam estritamente 0.000000 $TANDA para sempre sob OCC 12 C.F.R. Part 15. Carteiras sem PoH, HBA e da Trindade Soberana acumulam 0.0. Usando CVaR_0.10 de 168h multiplicado por sqrt(s_min / max(TWAB, eps)), picos de 1 minuto e rotacoes de 4 em 7 dias caem para exatamente 0.0 credito.",
-  "id": "Pool 3 hanya mencatat kepengurusan aktif jaringan yang terverifikasi dan dukungan pemulihan 72 jam (wajib I_active_poc(w,t) > 0). Saldo pasif atau menganggur menerima tepat 0.000000 $TANDA selamanya berdasarkan OCC 12 C.F.R. Part 15. Dompet non-PoH, HBA, dan Trinitas Berdaulat menerima 0.0. Melalui CVaR_0.10 168 jam dikali sqrt(s_min / max(TWAB, eps)), lonjakan kilat 1 menit dan rotasi 4 dari 7 hari ditekan menjadi tepat 0.0 kredit.",
+  "en": "Pool 3 accounts strictly for verified active network and 72h rescue stewardship (I_active_poc(w,t) > 0 required). Passive or idle balances accrue strictly 0.000000 TANDA forever under OCC 12 C.F.R. Part 15. Non-PoH, HBA, and Sovereign Trinity wallets accrue 0.0. Using 168h Share-Unit CVaR_0.10 multiplied by sqrt(s_min / max(TWAB, eps)), both 1-minute flash spikes and 4-of-7 day step-wave rotations collapse to exact 0.0 credit.",
+  "es": "El Fondo 3 reconoce exclusivamente administracion activa verificada de la red y apoyo en rescates de 72h (requiere I_active_poc(w,t) > 0). Los saldos pasivos o inactivos acumulan estrictamente 0.000000 TANDA para siempre bajo OCC 12 C.F.R. Part 15. Billeteras sin PoH, HBA y las de la Trinidad Soberana acumulan 0.0. Mediante CVaR_0.10 de 168h multiplicado por sqrt(s_min / max(TWAB, eps)), tanto picos relampago de 1 minuto como rotaciones de 4 de 7 dias se reducen a 0.0 credito.",
+  "pt": "O Pool 3 reconhece exclusivamente administracao ativa verificada da rede e apoio a resgates de 72h (exige I_active_poc(w,t) > 0). Saldos passivos ou inativos acumulam estritamente 0.000000 TANDA para sempre sob OCC 12 C.F.R. Part 15. Carteiras sem PoH, HBA e da Trindade Soberana acumulam 0.0. Usando CVaR_0.10 de 168h multiplicado por sqrt(s_min / max(TWAB, eps)), picos de 1 minuto e rotacoes de 4 em 7 dias caem para exatamente 0.0 credito.",
+  "id": "Pool 3 hanya mencatat kepengurusan aktif jaringan yang terverifikasi dan dukungan pemulihan 72 jam (wajib I_active_poc(w,t) > 0). Saldo pasif atau menganggur menerima tepat 0.000000 TANDA selamanya berdasarkan OCC 12 C.F.R. Part 15. Dompet non-PoH, HBA, dan Trinitas Berdaulat menerima 0.0. Melalui CVaR_0.10 168 jam dikali sqrt(s_min / max(TWAB, eps)), lonjakan kilat 1 menit dan rotasi 4 dari 7 hari ditekan menjadi tepat 0.0 kredit.",
 },
 "rescue_72h_heading": {
   "en": "72-Hour Zero-Penalty Self-Rescue (refundExpired)",

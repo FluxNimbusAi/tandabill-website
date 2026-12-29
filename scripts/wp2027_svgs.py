@@ -6,7 +6,7 @@ def revb_svg_dual_pillar():
     return '''<figure class="wp35-svg-card">
 <svg id="svg-dual-pillar-map" viewBox="0 0 680 420" width="100%" style="display:block;width:100%;height:auto;min-height:170px;" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Dual Pillar Architecture and Zero-Jacobian Gate</title>
-<desc>Rail A $0.00 non-custodial splits and 72h self-rescue paired with TandaHBS Proof of Trust, separated from 33M fixed-cap $TANDA by Theorem T7 Zero-Jacobian J=0.</desc>
+<desc>Rail A $0.00 non-custodial splits and 72h self-rescue paired with TandaHBS Proof of Trust, separated from 33M fixed-cap TANDA by Theorem T7 Zero-Jacobian J=0.</desc>
 <rect class="wp35-svg-bg" width="680" height="420" fill="#0B101B" stroke="#1E293B" stroke-width="1.5" rx="10"/>
 <rect class="wp35-svg-box" x="40" y="40" width="280" height="160" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="56" y="72" font-size="15.5" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">Rail A Consumer Splits</text>
@@ -75,8 +75,8 @@ def revb_svg_conservation():
     """SVG 3: 33M 6-Bucket Conservation, 60/15/25 Attribution, and 4-Burn + 50% FP Buffer."""
     return '''<figure class="wp35-svg-card">
 <svg id="svg-tanda-conservation" viewBox="0 0 680 440" width="100%" style="display:block;width:100%;height:auto;min-height:170px;" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>$TANDA 33,000,000 Six-Bucket Conservation and Four-Burn Architecture</title>
-<desc>33,000,000 fixed-cap $TANDA conservation across 98% TandaRiverVaultV2 and 2% POLVault104, v5.4 60/15/25 Active-PoC pool attribution, and 4 burn sinks plus 50% False-Positive Appeal Remediation Buffer.</desc>
+<title>TANDA 33,000,000 Six-Bucket Conservation and Four-Burn Architecture</title>
+<desc>33,000,000 fixed-cap TANDA conservation across 98% TandaRiverVaultV2 and 2% POLVault104, v5.4 60/15/25 Active-PoC pool attribution, and 4 burn sinks plus 50% False-Positive Appeal Remediation Buffer.</desc>
 <rect class="wp35-svg-bg" width="680" height="440" fill="#0B101B" stroke="#1E293B" stroke-width="1.5" rx="10"/>
 <rect class="wp35-svg-box" x="40" y="40" width="600" height="96" fill="#162236" stroke="#38BDF8" stroke-width="1.75" rx="8"/>
 <text class="wp35-svg-ink" x="60" y="70" font-size="15.5" font-weight="bold" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif">Immutable 33,000,000 <tspan font-family="Georgia, serif" font-weight="700">&#36;</tspan><tspan dx="1.2">TANDA</tspan> Genesis Cap (0-Atom Drift)</text>

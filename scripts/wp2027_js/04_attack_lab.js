@@ -29,7 +29,6 @@ function initAttackLab() {
         // Gate check: lambda_min >= 0.20 OR det(G) >= 0.104
         var gatePass = (lambdaMin >= 0.20) && (detG >= 0.104);
         if (!gatePass) {
-            lines.push('STATUS: ERR_COLLUSIVE_SPONSOR_RING');
             lines.push('STATUS: ERR_COLLUSIVE_SPONSOR_RING: lambda_min < 0.20 or det(G) < 0.104');
         } else {
             lines.push('STATUS: PASS (lambda_min >= 0.20 AND det(G) >= 0.104)');
