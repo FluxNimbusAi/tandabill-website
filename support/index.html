@@ -53,6 +53,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 .verify-wrap{display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem}
 .verify-pre{background:#070A10;color:#38BDF8;overflow-wrap:anywhere;white-space:pre-wrap}
 .tb-site-footer{margin-top:3rem;padding:2rem 0 2.25rem;background:transparent!important;border:0;border-top:1px solid rgba(148,163,184,.14);border-radius:0;box-shadow:none;color:#94A3B8;font-size:.85rem;width:100%;box-sizing:border-box}.tb-foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:.75rem;color:#94A3B8;font-size:.85rem;line-height:1.4;text-align:left}.tb-foot-brand a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;color:#94A3B8;font-weight:600;text-decoration:none}.tb-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:100%;max-width:none;margin:0}@media screen and (min-width:768px){.tb-foot-grid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}}.tb-foot-grid a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#94A3B8;font-size:.85rem;font-weight:500;text-decoration:none;text-align:left;line-height:1.25}.tb-foot-grid a:hover{border:0!important;background:transparent!important;color:#F8FAFC;text-decoration:underline;text-underline-offset:4px}
+#smt-result td:first-child{white-space:nowrap;padding-right:14px}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Support &amp; 4-Lane Intake | tandabill.world">
@@ -271,6 +272,17 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     <textarea id="smt-proof-json-input" rows="4" style="width:100%;min-height:48px;background:#070A10;color:#F1F5F9;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:10px;font-family:monospace;font-size:12px;margin-top:8px" placeholder='{"leaf_97b_hex":"0x...","epoch_root":"0x...","non_empty_bitmap":[...],"siblings":["0x..."]}'></textarea>
     <button type="button" class="btn" id="smt-verify-json-btn" style="min-height:48px;margin-top:8px">Verify Pasted RFC-6962 Proof</button>
     <div id="smt-result" class="receipt" aria-live="polite"></div>
+    <details id="og-nullifier-helper" style="margin-top:12px">
+      <summary style="cursor:pointer;font-weight:600;color:#38BDF8;padding:8px 0">World ID OG Covenant Nullifier Helper (Local Offline)</summary>
+      <div style="padding:12px;background:#0B101A;border-radius:8px;margin-top:8px">
+        <label for="og-nullifier-input" style="display:block;margin-bottom:6px;font-size:.9rem;color:#CBD5E1">Nullifier Value</label>
+        <input type="text" id="og-nullifier-input" placeholder="0x... uint256 hex or decimal" style="width:100%;min-height:48px;padding:.7rem .8rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#070A10;color:#F1F5F9;font:inherit;font-size:.95rem;margin-bottom:10px">
+        <button type="button" class="btn sec" id="og-nullifier-check-btn" style="min-height:48px;padding:.65rem 1.1rem;border:0;border-radius:12px;background:#131A28;color:#38BDF8;border:1px solid rgba(255,255,255,.1);font:inherit;font-weight:800;cursor:pointer">Validate Nullifier &amp; External Hash</button>
+        <div id="og-nullifier-out" class="receipt" aria-live="polite" style="display:none;margin-top:12px;background:#0B101A;border:1px solid #38BDF8;border-radius:14px;padding:.95rem;overflow-wrap:anywhere"></div>
+        <p style="margin-top:10px;font-size:.82rem;color:#94A3B8;line-height:1.4">Pinned app_e691f66620f3537878f639160a0e31f7, action tanda-og-covenant-recovery-v1. Zero network calls, zero storage.</p>
+      </div>
+    </details>
+
   </section>
 
 <footer class="tb-site-footer sig" data-testid="page-signature-footer">
@@ -1532,6 +1544,119 @@ function keccakF1600(a) {
       }
     });
   }
+
+  // OG Nullifier Helper: validate BN254 SNARK_SCALAR_FIELD and recompute externalNullifierHash
+  var ogNullifierInput = document.getElementById("og-nullifier-input");
+  var ogNullifierCheckBtn = document.getElementById("og-nullifier-check-btn");
+  var ogNullifierOut = document.getElementById("og-nullifier-out");
+  
+  if(ogNullifierCheckBtn){
+    ogNullifierCheckBtn.addEventListener("click", function(){
+      try {
+        var inputVal = ogNullifierInput ? ogNullifierInput.value.trim() : "";
+        
+        // Parse input as hex or decimal
+        var n;
+        if(inputVal.startsWith("0x") || inputVal.startsWith("0X")){
+          n = BigInt(inputVal);
+        } else {
+          n = BigInt(inputVal);
+        }
+        
+        // Validate against BN254 SNARK_SCALAR_FIELD
+        var SNARK_SCALAR_FIELD = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;
+        if(n <= 0n || n >= SNARK_SCALAR_FIELD){
+          throw new Error("Value out of range for BN254 SNARK_SCALAR_FIELD");
+        }
+        
+        // Recompute externalNullifierHash locally
+        var appId = "app_e691f66620f3537878f639160a0e31f7";
+        var action = "tanda-og-covenant-recovery-v1";
+        
+        // Step 1: keccak256Bytes(utf8(app_id)) >> 8n (32B BE) concatenated with utf8(action)
+        var appIdBytes = new TextEncoder().encode(appId);
+        var appIdHash = keccak256Bytes(appIdBytes);
+        var appIdHashBigInt = BigInt("0x" + Array.from(appIdHash).map(b => b.toString(16).padStart(2, '0')).join(''));
+        var appIdHashShifted = appIdHashBigInt >> 8n;
+        
+        // Convert to 32-byte big-endian buffer
+        var appIdBuf = new Uint8Array(32);
+        for(var i = 31; i >= 0; i--){
+          appIdBuf[i] = Number(appIdHashShifted & 0xFFn);
+          appIdHashShifted >>= 8n;
+        }
+        
+        var actionBytes = new TextEncoder().encode(action);
+        var combined = new Uint8Array(appIdBuf.length + actionBytes.length);
+        combined.set(appIdBuf, 0);
+        combined.set(actionBytes, appIdBuf.length);
+        
+        // Step 2: keccak256Bytes(combined) >> 8n
+        var combinedHash = keccak256Bytes(combined);
+        var combinedHashHex = Array.from(combinedHash).map(b => b.toString(16).padStart(2, '0')).join('');
+        var computedExternalNullifierHash = "0x" + combinedHashHex;
+        
+        // Compare against pinned hash
+        var pinnedHash = "0x008b43d05d36cf186ad5cc0db9c060a6f3ea72735de61828e29b5be35ac44886";
+        var isMatch = computedExternalNullifierHash === pinnedHash;
+        
+        // Render result via textContent (ZERO innerHTML on user input!)
+        if(ogNullifierOut){
+          ogNullifierOut.style.display = "block";
+          ogNullifierOut.textContent = "";
+          
+          var statusSpan = document.createElement("span");
+          statusSpan.style.cssText = "display:inline-block;padding:4px 12px;border-radius:4px;font-weight:bold;margin-bottom:10px;";
+          if(isMatch){
+            statusSpan.style.background = "#38BDF8";
+            statusSpan.style.color = "#070A10";
+            statusSpan.textContent = "PASS";
+          } else {
+            statusSpan.style.background = "#ef4444";
+            statusSpan.style.color = "#F1F5F9";
+            statusSpan.textContent = "FAIL";
+          }
+          ogNullifierOut.appendChild(statusSpan);
+          
+          var table = document.createElement("table");
+          table.style.cssText = "margin-top:12px;width:100%;font-size:13px;border-collapse:collapse;color:#F1F5F9;";
+          
+          var rows = [
+            ["input_value", inputVal],
+            ["parsed_decimal", n.toString()],
+            ["computed_hash", computedExternalNullifierHash],
+            ["pinned_hash", pinnedHash],
+            ["match", isMatch ? "true" : "false"]
+          ];
+          
+          rows.forEach(function(row){
+            var tr = document.createElement("tr");
+            var tdLabel = document.createElement("td");
+            tdLabel.style.cssText = "padding:6px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;font-weight:bold;";
+            tdLabel.textContent = row[0];
+            
+            var tdValue = document.createElement("td");
+            tdValue.style.cssText = "padding:6px;border-bottom:1px solid rgba(255,255,255,.1);word-break:break-all;";
+            tdValue.textContent = row[1];
+            
+            tr.appendChild(tdLabel);
+            tr.appendChild(tdValue);
+            table.appendChild(tr);
+          });
+          
+          ogNullifierOut.appendChild(table);
+        }
+        
+      } catch(err){
+        if(ogNullifierOut){
+          ogNullifierOut.style.display = "block";
+          ogNullifierOut.textContent = "Error: " + err.message;
+        }
+      }
+    });
+  }
+
+
 })();
 </script>
 </body>
