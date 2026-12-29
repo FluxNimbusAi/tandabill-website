@@ -133,6 +133,8 @@ footer.sig a{color:var(--v3-zima)}
     <button type="button" class="btn-quiet" data-sample="vitalik.eth" aria-pressed="true">vitalik.eth</button>
     <button type="button" class="btn-quiet" data-sample="@samaltman" aria-pressed="false">@samaltman</button>
     <button type="button" class="btn-quiet" data-sample="0x098B716B8Aaf21512996dC57EB0615e2383E2f96" aria-pressed="false">Score-0 Veto</button>
+    <button type="button" class="btn-quiet" data-sample="0x3339c511143da4c1654d6a5210A1BBACFa10e1f3" aria-pressed="false">Flux HBA Agent</button>
+    <a class="btn-quiet" href="#hbs-sdk-snippet">MCP &amp; SDK Snippet &darr;</a>
   </div>
   <div class="v3-row" style="margin-top:16px">
     <div class="verdict-head">
@@ -166,13 +168,13 @@ footer.sig a{color:var(--v3-zima)}
           <polygon id="radar-polygon" data-testid="companion-radar-polygon" points="58,14 84,27 95,52 75,69 58,73 43,67 36,52 43,37" fill="rgba(247,147,26,.22)" stroke="#F7931A" stroke-width="1.8"/>
           <circle cx="58" cy="52" r="2.2" fill="#94A3B8"/>
           <text x="58" y="6" text-anchor="middle" fill="#94A3B8" font-size="6">AGE</text>
-          <text x="93" y="20" text-anchor="start" fill="#94A3B8" font-size="6">CAD</text>
-          <text x="104" y="54" text-anchor="start" fill="#94A3B8" font-size="6">DIV</text>
+          <text x="93" y="20" text-anchor="start" fill="#94A3B8" font-size="6">6CH</text>
+          <text x="104" y="54" text-anchor="start" fill="#94A3B8" font-size="6">T7P</text>
           <text x="92" y="88" text-anchor="start" fill="#94A3B8" font-size="6">HYG</text>
           <text x="58" y="102" text-anchor="middle" fill="#94A3B8" font-size="6">ESC</text>
           <text x="23" y="88" text-anchor="end" fill="#94A3B8" font-size="6">PEER</text>
           <text x="12" y="54" text-anchor="end" fill="#94A3B8" font-size="6">RESC</text>
-          <text x="23" y="20" text-anchor="end" fill="#94A3B8" font-size="6">SAVE</text>
+          <text x="23" y="20" text-anchor="end" fill="#94A3B8" font-size="6">MAST</text>
         </svg>
       </div>
       <div class="meta num" id="radar-status-note" style="text-align:center">Mondrian conformal lower bound calibrated against public chain peers.</div>
@@ -364,19 +366,19 @@ var CHAINS=[
 {id:137,name:"Polygon",tag:"PoS"}
 ];
 var AXES=[
-["longevity","Age (Part I)"],
-["cadence","Cadence (Part I)"],
-["diversity","Diversity (Part I)"],
-["hygiene","Hygiene (Part I)"],
-["escrow","Escrow (Part II)"],
-["counterparties","Peers (Part II)"],
-["rescue","Rescue (Part II)"],
-["save","Save (Part II)"]
+["alltime_depth","Vintage & Depth (Part I)"],
+["chain_breadth","6-Chain Breadth (Part I)"],
+["economic_posture","Balance-Neutral T7 Prior (Part I)"],
+["hygiene_shield","Hygiene Shield (Part I)"],
+["settlement_reliability","Escrow Reliability (Part II)"],
+["circle_diversity","Peer Diversity (Part II)"],
+["escrow_stewardship","72h Rescue Stewardship (Part II)"],
+["poh_kaizen_mastery","PoH & Kaizen Mastery (Part II)"]
 ];
 var PRESETS={
-"vitalik.eth":{label:"vitalik.eth",score:64,floor:"59.7",assurance:"87%",verdict:"Public Wallet · Floor 59.7",quarantined:false,scores:[90,82,84,55,50,50,50,50],activeChains:[480,1,8453,42161,10,137],cadence:[44,68,82,96]},
-"@samaltman":{label:"@samaltman",score:62,floor:"56.5",assurance:"84%",verdict:"World Smart Account · Floor 56.5",quarantined:false,scores:[72,68,66,64,50,50,50,50],activeChains:[480,1],cadence:[38,54,70,84]},
-"samaltman":{label:"@samaltman",score:62,floor:"56.5",assurance:"84%",verdict:"World Smart Account · Floor 56.5",quarantined:false,scores:[72,68,66,64,50,50,50,50],activeChains:[480,1],cadence:[38,54,70,84]},
+"vitalik.eth":{label:"vitalik.eth",score:64,floor:"59.7",assurance:"87%",verdict:"Public Wallet · Floor 59.7",quarantined:false,scores:[99,77,50,86,50,50,50,50],address:"0xd8da6bf26964af9d7eed9e03e53415d37aa96045",band:"B1",guestCap:25,activeChains:[480,1,8453,42161,10,137],cadence:[44,68,82,96]},
+"@samaltman":{label:"@samaltman",score:61,floor:"54.0",assurance:"84%",verdict:"World Smart Account · Floor 54.0",quarantined:false,scores:[51,50,50,98,50,50,50,50],address:"0x7ea61cafc89b90b70d99380153037ce21b8fb20c",band:"B1",guestCap:50,activeChains:[480,1],cadence:[38,54,70,84]},
+"samaltman":{label:"@samaltman",score:61,floor:"54.0",assurance:"84%",verdict:"World Smart Account · Floor 54.0",quarantined:false,scores:[51,50,50,98,50,50,50,50],address:"0x7ea61cafc89b90b70d99380153037ce21b8fb20c",band:"B1",guestCap:50,activeChains:[480,1],cadence:[38,54,70,84]},
 "0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b":{label:"0x2cF6...4a1b",score:50,floor:"45.0",assurance:"78%",verdict:"Starter Standing · Floor 45.0",quarantined:false,scores:[50,50,50,50,50,50,50,50],activeChains:[480],cadence:[28,36,42,50]},
 "0x098b716b8aaf21512996dc57eb0615e2383e2f96":{label:"0x098B...2f96",score:0,floor:"0.0",assurance:"99%",verdict:"Blocked ($0 Cap) · Quarantined",quarantined:true,scores:[0,0,0,0,0,0,0,0],activeChains:[],cadence:[6,6,6,6]}
 };
@@ -385,7 +387,7 @@ var ang=(-90+idx*45)*Math.PI/180;
 var r=(Math.max(0,Math.min(100,val))/100)*42;
 return (58+Math.cos(ang)*r).toFixed(1)+","+(52+Math.sin(ang)*r).toFixed(1);
 }
-function renderAxes(scores,quarantined){
+function renderAxes(scores,quarantined,p2Uninitiated){
 var poly=document.getElementById("radar-polygon");
 if(poly){
 if(quarantined){
@@ -403,13 +405,24 @@ if(!box)return;
 box.replaceChildren();
 AXES.forEach(function(pair,i){
 var val=quarantined?0:Number(scores[i]||50);
+var isUninitiatedP2 = !quarantined && i>=4 && p2Uninitiated;
 var row=document.createElement("div");row.className="axis-row";
 var top=document.createElement("div");top.className="axis-top";
 var lb=document.createElement("span");lb.textContent=pair[1];
-var sc=document.createElement("span");sc.className="num";sc.style.color=quarantined?"#EC4899":"#FFFFFF";sc.textContent=val+"/100";
+var sc=document.createElement("span");sc.className="num";
+if(isUninitiatedP2){
+sc.style.color="#94A3B8";sc.textContent=val+"/100 (Baseline)";
+}else{
+sc.style.color=quarantined?"#EC4899":"#FFFFFF";sc.textContent=val+"/100";
+}
 top.appendChild(lb);top.appendChild(sc);
 var tr=document.createElement("div");tr.className="axis-track";
-var fl=document.createElement("div");fl.className="axis-fill";fl.style.width=val+"%";fl.style.background=quarantined?"#EC4899":"#F7931A";
+var fl=document.createElement("div");fl.className="axis-fill";fl.style.width=val+"%";
+if(isUninitiatedP2){
+fl.style.background="rgba(56,189,248,0.32)";
+}else{
+fl.style.background=quarantined?"#EC4899":"#F7931A";
+}
 tr.appendChild(fl);row.appendChild(top);row.appendChild(tr);box.appendChild(row);
 });
 }
@@ -437,6 +450,32 @@ var html="<a href=\""+trustUrl+"\"><img src=\""+badgeUrl+"\" width=\"380\" heigh
 var lb=document.getElementById("hbs-subject-label");if(lb)lb.textContent=st.label;
 var sn=document.getElementById("hbs-score-num");if(sn){sn.textContent=st.score+" / 100";sn.classList.toggle("quarantined-text",!!st.quarantined)}
 var vt=document.getElementById("hbs-verdict-text");if(vt)vt.textContent=st.verdict;
+var vh=document.querySelector(".verdict-head");
+if(vh){
+var metaBlock=document.getElementById("hbs-verdict-meta");
+if(!metaBlock){
+metaBlock=document.createElement("div");
+metaBlock.id="hbs-verdict-meta";
+metaBlock.style.marginTop="8px";
+vh.parentElement.insertBefore(metaBlock,vh.nextSibling);
+}
+var safeBand=st.band||"B1";
+var safeCap=(typeof st.guestCap==="number")?st.guestCap:25;
+var ceilingText=st.quarantined?"Blocked ($0 Cap) \u00b7 Quarantined":"Band "+safeBand+" \u00b7 Active Guest Cap: $"+safeCap+" USDC \u00b7 Raises to $50..$15,000 with World ID PoH";
+metaBlock.replaceChildren();
+var addrDiv=document.createElement("div");
+addrDiv.style.fontFamily="ui-monospace,monospace";
+addrDiv.style.fontSize="12px";
+addrDiv.style.overflowWrap="anywhere";
+addrDiv.style.color="var(--v3-muted)";
+addrDiv.textContent=st.address||"";
+metaBlock.appendChild(addrDiv);
+var ceilingDiv=document.createElement("div");
+ceilingDiv.style.fontSize="12px";
+ceilingDiv.style.color="var(--v3-muted)";
+ceilingDiv.textContent=ceilingText;
+metaBlock.appendChild(ceilingDiv);
+}
 var vd=document.getElementById("hbs-verdict-dot");if(vd)vd.className="dot "+(st.quarantined?"dot-red":"dot-mint");
 var ft=document.getElementById("hbs-floor-text");if(ft)ft.textContent=st.quarantined?"Verified Floor 0.0 · Registry Veto Active":"Verified Floor "+st.floor+" · Assurance "+st.assurance;
 var rn=document.getElementById("radar-status-note");if(rn)rn.textContent=st.quarantined?"Radar collapsed to center origin (58,52) due to explicit registry veto.":"Mondrian conformal lower bound calibrated against public chain peers.";
@@ -444,7 +483,7 @@ var im=document.getElementById("hbs-badge-preview");if(im){im.src=badgeUrl;im.al
 var lk=document.getElementById("hbs-live-link");if(lk)lk.href=trustUrl;
 var mds=document.getElementById("hbs-md-snippet");if(mds)mds.textContent=md;
 var hs=document.getElementById("hbs-html-snippet");if(hs)hs.textContent=html;
-renderAxes(st.scores,st.quarantined);
+renderAxes(st.scores,st.quarantined,st.p2Uninitiated!==false);
 renderChains(st.activeChains,st.quarantined);
 var cg=document.getElementById("cadence-grid");
 if(cg){var bars=cg.querySelectorAll(".cadence-bar");bars.forEach(function(el,i){el.style.height=(st.cadence[i]||20)+"%";el.style.background=st.quarantined?"rgba(239,68,68,.55)":"rgba(247,147,26,.72)"})}
@@ -453,7 +492,7 @@ function scan(raw){
 var t=String(raw||"").trim();
 if(!t)return;
 var low=t.toLowerCase();
-var base=PRESETS[low]||{label:t.length>20?t.slice(0,8)+"..."+t.slice(-6):t,score:50,floor:"45.0",assurance:"80%",verdict:low===VETO?"Blocked ($0 Cap) · Quarantined":"Public Lookup · Floor 45.0",quarantined:low===VETO,scores:low===VETO?[0,0,0,0,0,0,0,0]:[50,50,50,50,50,50,50,50],activeChains:[480],cadence:[32,40,48,54]};
+var base=PRESETS[low]||{label:t.length>20?t.slice(0,8)+"..."+t.slice(-6):t,score:50,floor:"45.0",assurance:"80%",verdict:low===VETO?"Blocked ($0 Cap) · Quarantined":"Public Lookup · Floor 45.0",quarantined:low===VETO,scores:low===VETO?[0,0,0,0,0,0,0,0]:[50,50,50,50,50,50,50,50],activeChains:[480],cadence:[32,40,48,54],band:"B1",guestCap:25,address:t};
 applyState(t,base);
 var asof=document.getElementById("hbs-asof-text");
 if(asof)asof.textContent="Querying live app.tandabill.world/api/hbs-standing...";
@@ -468,12 +507,11 @@ var band=(d.band&&d.band.id)||"B1";
 var label=d.worldHandle||(t.length>20?t.slice(0,8)+"..."+t.slice(-6):t);
 var p1=(d.twoPartScore&&d.twoPartScore.part1WalletUsage&&Array.isArray(d.twoPartScore.part1WalletUsage.subcategories))?d.twoPartScore.part1WalletUsage.subcategories:[];
 var p2=(d.twoPartScore&&d.twoPartScore.part2TandaBillUsage&&Array.isArray(d.twoPartScore.part2TandaBillUsage.subcategories))?d.twoPartScore.part2TandaBillUsage.subcategories:[];
-var liveScores=q?[0,0,0,0,0,0,0,0]:[
-(p1[0]&&p1[0].score100)||s,(p1[1]&&p1[1].score100)||s,(p1[2]&&p1[2].score100)||s,(p1[3]&&p1[3].score100)||s,
-(p2[0]&&p2[0].score100)||50,(p2[1]&&p2[1].score100)||50,(p2[2]&&p2[2].score100)||50,(p2[3]&&p2[3].score100)||50
-];
+var subMap={}; p1.concat(p2).forEach(function(c){if(c&&c.id&&typeof c.score100==="number")subMap[c.id]=c.score100;});
+var liveScores=q ? [0,0,0,0,0,0,0,0] : AXES.map(function(pair,i){return subMap[pair[0]]!==undefined?subMap[pair[0]]:(i<4?s:50);});
 var nets=(d.multichainScan&&Array.isArray(d.multichainScan.networks))?d.multichainScan.networks.filter(function(n){return n&&n.active}).map(function(n){return n.chainId}):base.activeChains;
-applyState(t,{label:label,score:s,floor:floor,assurance:ass,verdict:q?"Blocked ($0 Cap) · Quarantined":(low==="vitalik.eth"||low==="0xd8da6bf26964af9d7eed9e03e53415d37aa96045"?"Public Wallet · Live Standing":"Live Standing · Verified"),quarantined:q,scores:liveScores,activeChains:nets,cadence:q?[6,6,6,6]:base.cadence});
+var p2Uninitiated = !(d.twoPartScore && d.twoPartScore.part2TandaBillUsage && d.twoPartScore.part2TandaBillUsage.status !== "uninitiated");
+applyState(t,{label:label,score:s,floor:floor,assurance:ass,verdict:q?"Blocked ($0 Cap) · Quarantined":(low==="vitalik.eth"||low==="0xd8da6bf26964af9d7eed9e03e53415d37aa96045"?"Public Wallet · Live Standing":"Live Standing · Verified"),quarantined:q,scores:liveScores,activeChains:nets,cadence:q?[6,6,6,6]:base.cadence,p2Uninitiated:p2Uninitiated,address:(d.address||base.address||""),band:band,guestCap:(d.band&&typeof d.band.guestCapUsdc==="number")?d.band.guestCapUsdc:(base.guestCap||25)});
 if(asof)asof.textContent="As of "+((d.freshnessWatermark&&d.freshnessWatermark.asOfIso)||new Date().toISOString());
 }).catch(function(){if(asof)asof.textContent="Showing deterministic snapshot preview (live CORS/network unavailable)";});
 }
