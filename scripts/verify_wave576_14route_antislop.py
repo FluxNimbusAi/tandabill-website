@@ -79,11 +79,26 @@ def fetch_url(url: str, timeout: int = 30) -> Tuple[int, str, bytes]:
 def check_www_redirect() -> List[str]:
     """Check that www.tandabill.world returns 308 for / and /trust/."""
     violations = []
+    
+    # Create a custom redirect handler that doesn't follow redirects
+    class NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+    
+    opener = urllib.request.build_opener(NoRedirectHandler)
+    
     for path in ["/", "/trust/"]:
         url = f"https://www.tandabill.world{path}"
-        status, _, _ = fetch_url(url, timeout=10)
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Wave576-AntiSlop/1.0)"})
+        try:
+            with opener.open(req, timeout=10) as resp:
+                status = resp.status
+        except urllib.error.HTTPError as e:
+            status = e.code
+        
         if status != 308:
             violations.append(f"{url} returned HTTP {status}, expected 308")
+    
     return violations
 
 
