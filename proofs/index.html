@@ -124,7 +124,7 @@ footer.sig a{color:var(--v3-zima)}
 <a href="/proofs/" aria-current="page" style="text-decoration:none;color:#38BDF8;font-weight:bold;border-bottom:2px solid #38BDF8;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">Chain-480 Proofs</a>
 <a href="/learn/" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">Vaults &amp; TandaNomics</a>
 <a href="/support/#smt-verifier" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">SMT Proof Verifier</a>
-<a href="https://fluxnimbusai.com/mcp" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">12-Tool MCP</a>
+<a href="https://fluxnimbusai.com/#mcp-console" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">12-Tool MCP</a>
 </nav>
 
 
@@ -288,7 +288,7 @@ footer.sig a{color:var(--v3-zima)}
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Aging Sub-Dust Burn</span>
         <span class="pipe-stage-count" id="cm-burn-dust" style="font-size:18px">0 wei</span>
-        <span class="pipe-stage-meta">eps_dust 0.01 $TANDA · 26 ep</span>
+        <span class="pipe-stage-meta">eps_dust 0.01 TANDA · 26 ep</span>
       </div>
       <div class="pipe-cell" style="padding:10px">
         <span class="pipe-stage-num">Dormant Expiry Burn</span>
@@ -327,18 +327,18 @@ var SEED=[
 {bill_id:"0xb9004d09003b1be5ee6d0d6d5a9f2781a956283f",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"executed",token:WLD,amount_units:200000000000000000,seat_count:2,settled_at:"2026-12-04T15:44:57Z",protocol_canary:false},
 {bill_id:"0xabe5154c7dab3ef075abf656f4becabbd554208e",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"executed",token:USDC,amount_units:100000,seat_count:2,settled_at:"2026-12-04T15:44:01Z",protocol_canary:false},
 {bill_id:"0xfc584eb1e11f32bd9794ff5cac67486d6e33e7fe",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"refunded",token:USDC,amount_units:100000,seat_count:2,settled_at:null,protocol_canary:false},
-{bill_id:"0x409553ad09660a2b500be7bef563158e0d714f7f",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"refunded",token:USDC,amount_units:null,seat_count:2,settled_at:null,protocol_canary:false},
-{bill_id:"0xcdcf3689dcd5ec478967a757e48945f38ae2d733",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"refunded",token:USDC,amount_units:null,seat_count:2,settled_at:null,protocol_canary:false},
-{bill_id:"0x5dbda2c3270377fa6b2552c8d09a51dcc67112ca",creator:"0x31509269cfd3c227f5a7b2640bc03bd1da44084f",status:"open",token:USDC,amount_units:null,seat_count:2,settled_at:null,protocol_canary:false},
-{bill_id:"0xdbe352ea759e53f4ef93041799b8cec4907cc31d",creator:"0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",status:"open",token:USDC,amount_units:null,seat_count:2,settled_at:null,protocol_canary:false},
-{bill_id:"0xf38115a3747c2e5e07ecb775313e232987c7e2e1",creator:"0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",status:"open",token:USDC,amount_units:null,seat_count:3,settled_at:null,protocol_canary:false}
+{bill_id:"0x409553ad09660a2b500be7bef563158e0d714f7f",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"refunded",token:USDC,amount_units:0,seat_count:2,settled_at:null,protocol_canary:false},
+{bill_id:"0xcdcf3689dcd5ec478967a757e48945f38ae2d733",creator:"0x2cf606f6ca5a5159816ac3c55eed64c672e54a1b",status:"refunded",token:USDC,amount_units:50000,seat_count:2,settled_at:null,protocol_canary:false},
+{bill_id:"0x5dbda2c3270377fa6b2552c8d09a51dcc67112ca",creator:"0x31509269cfd3c227f5a7b2640bc03bd1da44084f",status:"open",token:USDC,amount_units:0,seat_count:2,settled_at:null,protocol_canary:false},
+{bill_id:"0xdbe352ea759e53f4ef93041799b8cec4907cc31d",creator:"0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",status:"open",token:USDC,amount_units:0,seat_count:2,settled_at:null,protocol_canary:false},
+{bill_id:"0xf38115a3747c2e5e07ecb775313e232987c7e2e1",creator:"0xb3d6c7745d84bcd845dbbc996994fe698dd171f8",status:"open",token:USDC,amount_units:0,seat_count:3,settled_at:null,protocol_canary:false}
 ];
 var rows=SEED.slice();
 var state={q:"",status:"all",canary:"all"};
 function fmtAmt(r){
 var tok=String(r.token||"").toLowerCase();
 var n=Number(r.amount_units);
-if(!isFinite(n)||n<=0)return tok===WLD?"WLD":"USDC";
+if(!isFinite(n)||n<=0)return tok===WLD?"0.00 WLD":"$0.00 USDC";
 if(tok===WLD)return (n/1e18).toFixed(2)+" WLD";
 return "$"+(n/1e6).toFixed(2)+" USDC";
 }
@@ -436,7 +436,7 @@ if(el&&typeof sc[k]==="number")el.textContent=String(sc[k]);
 var rm=document.getElementById("pipe-root-meta");
 if(rm&&typeof pm.epochPipelineRoot==="string")rm.textContent="Epoch Pipeline Root (TSE-P2-RT): "+pm.epochPipelineRoot+" · C_infra <= 5% cap";
 var cm=d&&d.co_mining;if(!cm)return;
-function fmtWei(w){var s=String(w||"0");if(s==="0")return"0 wei";try{var b=BigInt(s);var t=b/1000000000000000000n;var f=((b%1000000000000000000n)/10000000000000000n).toString().padStart(2,"0");return t.toString()+"."+f.replace(/0$/,"")+" $TANDA"}catch(e){return s+" wei"}}
+function fmtWei(w){var s=String(w||"0");if(s==="0")return"0 wei";try{var b=BigInt(s);var t=b/1000000000000000000n;var f=((b%1000000000000000000n)/10000000000000000n).toString().padStart(2,"0");return t.toString()+"."+f.replace(/0$/,"")+" TANDA"}catch(e){return s+" wei"}}
 var bc=cm.burn_counters_wei||{};
 var map={hbs:"hbs_damping_burn",gen:"genesis_zero_pin_burn",dust:"aging_subdust_burn",exp:"dormant_expiry_burn"};
 Object.keys(map).forEach(function(k){var el=document.getElementById("cm-burn-"+k);if(el&&bc[map[k]]!=null)el.textContent=fmtWei(bc[map[k]])});

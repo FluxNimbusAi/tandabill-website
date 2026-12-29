@@ -91,7 +91,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <a href="/proofs/" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">Chain-480 Proofs</a>
 <a href="/learn/" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">Vaults &amp; TandaNomics</a>
 <a href="/support/#smt-verifier" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">SMT Proof Verifier</a>
-<a href="https://fluxnimbusai.com/mcp" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">12-Tool MCP</a>
+<a href="https://fluxnimbusai.com/#mcp-console" style="text-decoration:none;color:#CBD5E1;font-size:14px;min-height:44px;display:inline-flex;align-items:center;">12-Tool MCP</a>
 </nav>
 
 
@@ -151,7 +151,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         <option value="ux-feedback">UX Feedback / Support</option>
         <option value="code-security">Security / Bug / Falsification</option>
         <option value="onchain-proof">Chain-480 Escrow / 72h Rescue</option>
-        <option value="locale-community">Localization / Community</option>
+        <option value="locale-community">Enterprise, Partner &amp; Community</option>
       </select>
 
       <div id="kzn-starter-box">
@@ -590,7 +590,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       if(stored && LANGS.indexOf(stored.toLowerCase()) !== -1) return stored.toLowerCase();
       var nav = (navigator.language || "en").slice(0,2).toLowerCase();
       if(LANGS.indexOf(nav) !== -1) return nav;
-    }catch(_e){}
+    }catch(_e){ console.warn("resolveLang failed:", _e); }
     return "en";
   }
 
@@ -622,7 +622,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       sp.set("lang", lang);
       history.replaceState(null, "", "?" + sp.toString() + location.hash);
       localStorage.setItem("tb_lang", lang);
-    }catch(_e){}
+    }catch(_e){ console.warn("syncUrlAndStorage failed:", _e); }
   }
 
   function rewriteCarryLangLinks(lang){
@@ -632,7 +632,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         if(u.origin !== location.origin) return;
         u.searchParams.set("lang", lang);
         a.setAttribute("href", u.pathname + "?" + u.searchParams.toString() + u.hash);
-      }catch(_e){}
+      }catch(_e){ console.warn("rewriteCarryLangLinks failed:", _e); }
     });
   }
 
@@ -668,7 +668,8 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     rescueNote.style.display = next === "P0" ? "block" : "none";
     if(next === "P0") catEl.value = "onchain-proof";
     else if(next === "P1") catEl.value = "ux-feedback";
-    else if(next === "P3") catEl.value = "code-security";
+    else if(next === "P2") catEl.value = "code-security";
+    else if(next === "P3") catEl.value = "locale-community";
     
     // Toggle email details open for P1/P3, closed by default on P2
     var emailWrap = document.getElementById("email-opt-wrap");
@@ -677,6 +678,27 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     }
   }
   btns.forEach(function(b){ b.addEventListener("click", function(){ selectLane(b.getAttribute("data-lane") || "P2"); }); });
+  
+  // Bidirectional: catEl change -> update lane
+  if(catEl){
+    catEl.addEventListener("change", function(){
+      var val = catEl.value;
+      var targetLane = "P2";
+      if(val === "onchain-proof") targetLane = "P0";
+      else if(val === "ux-feedback") targetLane = "P1";
+      else if(val === "code-security") targetLane = "P2";
+      else if(val === "locale-community") targetLane = "P3";
+      
+      lane = targetLane;
+      btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lane") === targetLane ? "true" : "false"); });
+      rescueNote.style.display = targetLane === "P0" ? "block" : "none";
+      
+      var emailWrap = document.getElementById("email-opt-wrap");
+      if(emailWrap){
+        emailWrap.open = (targetLane === "P1" || targetLane === "P3");
+      }
+    });
+  }
 
   var lockedKit = null;
   
@@ -736,7 +758,12 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
           downloadLink.href = URL.createObjectURL(blob);
           downloadLink.download = "tandapoc-claim-kit-v2.json";
         }
-      }catch(_err){ /* silent fail */ }
+      }catch(_err){
+        var panel = document.getElementById("locked-kit-panel");
+        var commitEl = document.getElementById("locked-claim-commitment");
+        if(commitEl) commitEl.textContent = "Error generating claim kit: " + (_err && _err.message ? _err.message : String(_err));
+        if(panel) panel.style.display = "block";
+      }
     });
   }
   
@@ -770,7 +797,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       var selectEl = document.getElementById("f-challenge-id");
       if(selectEl) selectEl.value = cid;
     }
-  } catch(_e) {}
+  } catch(_e) { console.warn("challenge URL parse failed:", _e); }
   
   // Update claimer-signer-note on f-handle input
   var handleInput = document.getElementById("f-handle");
@@ -835,7 +862,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         var _titleEl = document.getElementById("f-title");
         if (_titleEl && !_titleEl.value) _titleEl.value = _cid;
       }
-    } catch(_e) {}
+    } catch(_e) { console.warn("KZN challenge prefill failed:", _e); }
 
     // P2/KZN lane: client-side ZK claim commitment. salt32 is generated locally
     // and NEVER transmitted to the server; only the keccak256 commitment leaves.
@@ -1120,8 +1147,8 @@ smtResult.innerHTML = '<p style="color:#ef4444;">Failed to load epochs: ' +
           if(smtResult){
             smtResult.className = "receipt show";
             smtResult.innerHTML = '<div style="padding:1rem;background:#0B101A;border:1px solid rgba(56,189,248,.35);border-radius:8px;color:#F5F7FA;">' +
-              '<span style="display:inline-block;padding:4px 12px;background:#F7931A;color:#070A10;border-radius:4px;font-weight:bold;">ZERO-PINNED (0 $TANDA)</span>' +
-              '<p style="margin-top:8px;color:#CBD5E1;">This address is constitutionally excluded from $TANDA rewards per TandaRiver Protocol v3.6 Section 4.2. No PoC mining eligibility.</p></div>';
+              '<span style="display:inline-block;padding:4px 12px;background:#F7931A;color:#070A10;border-radius:4px;font-weight:bold;">ZERO-PINNED (0 TANDA)</span>' +
+              '<p style="margin-top:8px;color:#CBD5E1;">This address is constitutionally excluded from TANDA rewards per TandaRiver Protocol v3.6 Section 4.2. No PoC mining eligibility.</p></div>';
           }
           return;
         } else {

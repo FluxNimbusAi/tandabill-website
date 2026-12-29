@@ -52,7 +52,7 @@ var ROUTES = {
     "- **On-Chain Behavioral Analytics Console (`TandaHBS`):** https://tandabill.world/trust/",
     "- **Chain-480 Non-Custodial Proofs:** https://tandabill.world/proofs/",
     "- **Protected QR Circle Invite Hub (`EN / ES / PT / ID`):** https://tandabill.world/invite/",
-    "- **$TANDA WhitePaper v3.6:** https://tandabill.world/whitepaper/",
+    "- **TANDA WhitePaper v3.6:** https://tandabill.world/whitepaper/",
     "- **TandaHBS Part 2 (Unified WhitePaper):** https://tandabill.world/whitepaper/#part-2-tandahbs-proof-of-trust",
     "",
     "## Verified Contracts (World Chain Mainnet `480`)",
@@ -93,7 +93,7 @@ var ROUTES = {
     "- **Zero-Wallet Interactive Quest:** https://app.tandabill.world/learn?invited=1",
   ].join("\n"),
   "/whitepaper": [
-    "# $TANDA WhitePaper v3.6.1 (2027 Go-To-Market Cornerstone Edition)",
+    "# TANDA WhitePaper v3.6.1 (2027 Go-To-Market Cornerstone Edition)",
     "",
     "Governance Posture: Phase-1 off-chain attribution ACTIVE (`$0.00`) | Phase-2 TRAIN-2 `PAUSED_NO_GO`.",
     "Proofs: 17 Theorems (T1 to T17), 50/50 executable Python stdlib unit proofs, 10-regime 5,000-trial Monte Carlo gauntlet (0 breaches).",
