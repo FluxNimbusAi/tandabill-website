@@ -447,7 +447,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   var currentLang = "en";
 
   // Pure-JS Keccak-256 (Ethereum, 0x01 pad) via BigInt lanes. No external deps.
-  var _KECCAK_RC = [
+  const KECCAK_RC = [
     0x0000000000000001n, 0x0000000000008082n, 0x800000000000808An, 0x8000000080008000n,
     0x000000000000808Bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
     0x000000000000008An, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000An,
@@ -1146,13 +1146,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     return out;
   }
 
-    0x0000000000000001n, 0x0000000000008082n, 0x800000000000808An, 0x8000000080008000n,
-    0x000000000000808Bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
-    0x000000000000008An, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000An,
-    0x000000008000808Bn, 0x800000000000008Bn, 0x8000000000008089n, 0x8000000000008003n,
-    0x8000000000008002n, 0x8000000000000080n, 0x000000000000800An, 0x800000008000000An,
-    0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n
-];
+
 const KECCAK_ROT = [
     [0, 36, 3, 41, 18],
     [1, 44, 10, 45, 2],
@@ -1246,7 +1240,7 @@ function keccakF1600(a) {
         }
         out += laneHex;
     }
-    return out.slice(0, 64);
+    return _smtHexToBytes(out.slice(0, 64));
 }
 
   function _smtBytesToHex(b){
@@ -1257,11 +1251,11 @@ function keccakF1600(a) {
 
 
   function _smtLeafHash97(leafBytes){
-    // leaf hash = Keccak-256(0x00 || leaf_97b), matching poc_smt_epoch.py domain tags
-    var pre = new Uint8Array(1 + leafBytes.length);
-    pre[0] = 0x00;
-    pre.set(leafBytes, 1);
-    return keccak256Bytes(pre);
+    // leaf hash = Keccak-256(leaf_97b), where leaf_97b already includes 0x00 prefix
+    if(!leafBytes || leafBytes.length !== 97 || leafBytes[0] !== 0x00){
+      throw new Error('_smtLeafHash97: leaf must be exactly 97 bytes with 0x00 prefix');
+    }
+    return keccak256Bytes(leafBytes);
   }
 
   function _smtNodeHash(left32, right32){
@@ -1272,6 +1266,14 @@ function keccakF1600(a) {
     pre.set(right32, 33);
     return keccak256Bytes(pre);
   }
+  var SMT_EMPTY = null;
+  function _smtGetEmpty(){
+    if(SMT_EMPTY) return SMT_EMPTY;
+    SMT_EMPTY = [new Uint8Array(32)];
+    for(var e=0; e<256; e++) SMT_EMPTY.push(_smtNodeHash(SMT_EMPTY[e], SMT_EMPTY[e]));
+    return SMT_EMPTY;
+  }
+
 
   if(smtJsonBtn){
     smtJsonBtn.addEventListener("click", async function(){
@@ -1288,6 +1290,15 @@ function keccakF1600(a) {
       var obj;
       try { obj = JSON.parse(raw); } catch(_e){ fail("Invalid JSON: " + _e.message); return; }
       if(!obj || typeof obj !== "object" || Array.isArray(obj)){ fail("JSON must be an object."); return; }
+      
+      // Unwrap nested payload structures
+      obj = (obj.pass2_shadow_community && obj.pass2_shadow_community.browser_smt_verifier_payload) || obj.browser_smt_verifier_payload || obj;
+      
+      // Handle leaf_origin from unwrapped payload
+      var leafOrigin = "unresolved";
+      if(typeof obj.leaf_origin === "string"){
+        leafOrigin = obj.leaf_origin;
+      }
 
       // leaf_97b_hex: exactly 97 bytes (194 hex chars, optional 0x)
       var leafBytes = _smtHexToBytes(obj.leaf_97b_hex);
@@ -1333,7 +1344,8 @@ function keccakF1600(a) {
         var running = leafHash;
         for(var lv2 = 0; lv2 < 256; lv2++){
           var bit = (keyBytes[31 - Math.floor(lv2 / 8)] >> (lv2 % 8)) & 1; // int(key,16) >> lv & 1
-          var sib = sibMap[lv2] || new Uint8Array(32);
+          var empty = _smtGetEmpty();
+          var sib = sibMap[lv2] || empty[lv2];
           running = bit ? _smtNodeHash(sib, running) : _smtNodeHash(running, sib);
         }
         var computedRoot = "0x" + _smtBytesToHex(running);
@@ -1341,7 +1353,6 @@ function keccakF1600(a) {
         var ok = computedRoot === expectedRoot;
 
         // leaf_origin: match against pinned epochs JSON when reachable (read-only, zero PII)
-        var leafOrigin = "unresolved";
         try {
           var data = await loadSmtEpochs();
           var trees = [];
