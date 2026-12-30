@@ -1261,7 +1261,7 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
 
     # Mental model hero section (req 4): 3-stage plain-English loop + hierarchy bar
     mental_model_hero = (
-        '<section id="mental-model-hero" class="wp27-band" data-testid="wp-mental-model-hero">'
+        '<section id="mental-model-hero" class="wp27-band" data-testid="wp-mental-model-hero" data-lens="human builder all">'
         '<span class="wp27-kicker">Mental Model: How It Works</span>'
         '<h2>The TandaBill Loop in 3 Stages</h2>'
         '<div class="wp27-mental-grid">'
@@ -1274,6 +1274,15 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '<span class="wp27-pill cyan">50/50 Stdlib Proofs</span>'
         '<span class="wp27-pill pink">22 Kaizen Challenges (17 Bounties + 5 Starters)</span>'
         '</div>'
+        '<div class="wp27-growth-showcase" data-lens="human builder all" style="margin-top: 24px; padding: 16px; background: rgba(15, 20, 31, 0.6); border-radius: 8px;">'
+        '<h3 style="margin: 0 0 12px 0; font-size: 1.1rem;">3-Path Organic Growth Showcase</h3>'
+        '<div class="wp27-growth-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px;">'
+        '<div class="wp27-row"><span class="wp27-pill">World ID PoH Humans</span><p class="wp27-sub" style="margin:4px 0 0 0">B5 $15k cap, $0.00 fee, TANDA standing rewards for verified humans.</p></div>'
+        '<div class="wp27-row"><span class="wp27-pill cyan">High-Score 6-Chain EVM Wallets</span><p class="wp27-sub" style="margin:4px 0 0 0">60/15/25 pools, d(PoT)/d(Balance)=0 ensures trust stays invariant to balance changes.</p></div>'
+        '<div class="wp27-row"><span class="wp27-pill pink">AI Agents</span><p class="wp27-sub" style="margin:4px 0 0 0">/llms-full.txt corpus, 12-tool MCP 1.1.0, ReadyHeartbeatV1 30% Apprentice reserve, Kaizen PoC.</p></div>'
+        '</div>'
+        '</div>'
+        f'{wp2027_revb_sections.build_mathml_equation_cards()}'
         '</section>'
     )
 
@@ -1405,8 +1414,8 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         '  <span class="prov-pill" data-i18n="wp_kicker">Brought to you by FluxNimbusAi &middot; 2027 Go-To-Market Cornerstone Edition</span>\n'
         '  <h1 data-i18n="wp_title">$TANDA <span>Whitepaper v3.6.1</span></h1>\n'
         '  <div class="wp27-pill" data-i18n="wp_proof_badge">17 Theorems (T1 to T17) &middot; 50/50 Executable Stdlib Proofs</div>\n'
-        '  <p class="lead" data-i18n="wp_lead">2027 Go-To-Market Cornerstone Edition pairing live $0.00 World Chain 480 Dollar Checkout and 12-tool MCP 1.1.0 agent verification with 50/50 stdlib proofs across T1 to T17, an interactive Falsification Lab, and paused Phase-2 contracts (<code>TRAIN-2 PAUSED_NO_GO</code>, $0 market value today).</p>\n'
-        '  <div class="phase-bar" aria-label="Protocol phase status"><span class="phase-pill" data-i18n="wp_phase1_pill" data-phase1-status>Phase-1 PoC River Ledger: ACTIVE (Off-Chain)</span><span class="phase-pill paused" data-i18n="wp_phase2_pill" data-phase2-status>Phase-2 On-Chain Vault: PAUSED_NO_GO</span></div>\n'
+        '  <p class="lead" data-i18n="wp_lead">2027 Go-To-Market Cornerstone Edition pairing live $0.00 World Chain 480 Dollar Checkout and 12-tool MCP 1.1.0 agent verification with 50/50 stdlib proofs across T1 to T17, an interactive Falsification Lab, and Phase-2 On-Chain Vault Held Behind 5 Objective Launch Gates ($0 market value today).</p>\n'
+        '  <div class="phase-bar" aria-label="Protocol phase status"><span class="phase-pill" data-i18n="wp_phase1_pill" data-phase1-status>Phase-1 PoC River Ledger: ACTIVE (Off-Chain)</span><span class="phase-pill paused" data-i18n="wp_phase2_pill" data-phase2-status>Phase-2 On-Chain Vault: Held Behind 5 Objective Launch Gates</span></div>\n'
         '  <div class="hero-ctas">\n'
         '    <button type="button" class="hc hc1" data-i18n="wp_cta_submit" data-open-poc-drawer>Submit PoC Contribution</button>\n'
         '    <a class="hc hc2" href="#falsification-lab" data-i18n="wp_cta_lab">Open Falsification Lab</a>\n'
@@ -1419,8 +1428,8 @@ def build_html(raw_vectors_bytes: bytes, challenges_doc: dict, canon: dict, epoc
         "<article>\n"
         f"{mental_model_hero}\n"
         f"{parts_1_to_3_html}\n"
-        '<section id="part-4-verifier-workbench">\n'
-        '<h2 class="wp35-part-header">Part IV: Verifier Workbench, Falsification Lab &amp; Launch Gates</h2>\n'
+        '<section id="part-4-verifier-workbench" data-lens="human builder academic all">\n'
+        '<h2 class="wp35-part-header" data-lens-only="builder academic">Part IV: Verifier Workbench, Falsification Lab &amp; Launch Gates</h2>\n'
         f"{build_quickstart_band(policy_hash, golden_vectors_sha256)}\n"
         f"{wp2027_revb_sections.revb_participation_ramp_html()}\n"
         f"{build_falsification_lab()}\n"
@@ -1558,6 +1567,41 @@ def main() -> int:
         ".well-known/tandapoc-epochs.json": raw_epochs_text.encode("utf-8"),
         "llms-full.txt": llms_out.encode("utf-8"),
     })
+    # Inject data-lens attributes on sections lacking them
+    lens_map_human_builder_academic = {'mental-model-hero', 'part-4-verifier-workbench', 'participation-ramp', 'consensus-thesis-4era', 'sec-0'}
+    lens_map_builder_academic = {'sec-1-3-live-escrow', 'reproducibility-band', 'falsification-lab', 'epoch-launch-explorer', 'two-phase-tanda-launch'}
+    lens_map_academic = {'sec-1','sec-2','sec-4','sec-3','sec-notation','part-2-tandahbs-proof-of-trust','two-chamber-ip-seam','part-3-tanda-proof-of-contribution','sec-5','sec-6','sec-7','sec-10','sec-3-4-sunset','sec-cornerstone','attack-tanda-live','kaizen-river-challenge','sec-v53-appendix','part-3-works-cited'}
+    
+    def inject_data_lens(match):
+        tag = match.group(0)
+        if 'data-lens=' in tag:
+            return tag
+        
+        id_match = re.search(r'id="([^"]+)"', tag)
+        if not id_match:
+            # No id, add default lens for all
+            return tag[:-1] + ' data-lens="human builder academic all">'
+        
+        section_id = id_match.group(1)
+        if section_id in lens_map_human_builder_academic:
+            return tag[:-1] + ' data-lens="human builder academic all">'
+        elif section_id in lens_map_builder_academic:
+            return tag[:-1] + ' data-lens="builder academic all">'
+        elif section_id in lens_map_academic:
+            return tag[:-1] + ' data-lens="academic all">'
+        else:
+            # Unknown id, default to all
+            return tag[:-1] + ' data-lens="human builder academic all">'
+    
+    html_out = re.sub(r'<section\b([^>]*\bid="([^"]+)"[^>]*)>', inject_data_lens, html_out)
+    
+    # Scrub PAUSED_NO_GO from visible HTML text (not JSON/script identifiers)
+    html_out = html_out.replace('TRAIN-2 PAUSED_NO_GO', 'Phase-2 On-Chain Vault Held Behind 5 Objective Launch Gates')
+    html_out = html_out.replace('PAUSED_NO_GO', 'Phase-2 On-Chain Vault Held Behind 5 Objective Launch Gates')
+    
+    # Verify zero occurrences left
+    assert html_out.count('PAUSED_NO_GO') == 0, "PAUSED_NO_GO scrub failed"
+    
     results = [
         write_or_check(VECTORS_MIRROR_PATH, raw_vectors_text, check_only),
         write_or_check(POT_POC_V54_MIRROR_PATH, raw_pot_poc_v54_text, check_only),

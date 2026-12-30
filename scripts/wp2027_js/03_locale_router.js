@@ -248,13 +248,13 @@ var I18N={
 "nav_overview": {
   "en": "Overview",
   "es": "Resumen",
-  "pt": "Visao Geral",
+  "pt": "Visão Geral",
   "id": "Ringkasan",
 },
 "nav_trust": {
   "en": "Trust Scanner",
   "es": "Confianza y Seguridad",
-  "pt": "Confianca e Seguranca",
+  "pt": "Confiança e Segurança",
   "id": "Kepercayaan & Keamanan",
 },
 "nav_invite": {
@@ -266,7 +266,7 @@ var I18N={
 "nav_wp": {
   "en": "Whitepaper",
   "es": "Documento Tecnico",
-  "pt": "Documento Tecnico",
+  "pt": "Documento Técnico",
   "id": "Dokumen Teknis",
 },
 "nav_workbench": {
