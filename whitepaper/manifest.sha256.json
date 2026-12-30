@@ -39,8 +39,8 @@
       "sha256": "a4f68f7b1a4c2dff1b5deb9b4f76dea28d7ee7da2356487cbcbf74d5166d4dfa"
     },
     "whitepaper/index.html": {
-      "bytes": 434727,
-      "sha256": "64f881347fcaf2db79314478b9cdad93ba5a33eb99fa77f38aab2a3c4ab67665"
+      "bytes": 434633,
+      "sha256": "6d024440a741caffd633fdcf270ae0e5b4f456b59456e35ea4a74e11ae08cbbb"
     },
     "whitepaper/pot_poc_v54_vectors.json": {
       "bytes": 17630,

@@ -1586,12 +1586,14 @@ def main() -> int:
     
     html_out = re.sub(r'<section\b([^>]*\bid="([^"]+)"[^>]*)>', inject_data_lens, html_out)
     
-    # Scrub PAUSED_NO_GO from visible HTML text (not JSON/script identifiers)
-    html_out = html_out.replace('TRAIN-2 PAUSED_NO_GO', 'Phase-2 On-Chain Vault Held Behind 5 Objective Launch Gates')
-    html_out = html_out.replace('PAUSED_NO_GO', 'Phase-2 On-Chain Vault Held Behind 5 Objective Launch Gates')
-    
-    # Verify zero occurrences left
-    assert html_out.count('PAUSED_NO_GO') == 0, "PAUSED_NO_GO scrub failed"
+    # Scrub PAUSED_NO_GO ONLY outside the embedded wp-golden-vectors JSON block (preserve byte-identical parity!)
+    gv_match2 = re.search(gv_pattern, html_out, re.DOTALL)
+    assert gv_match2 is not None, "wp-golden-vectors block missing"
+    _b2 = html_out[:gv_match2.start()].replace('TRAIN-2 PAUSED_NO_GO', 'Phase-2 On-Chain Vault Held Behind 5 Objective Launch Gates').replace('PAUSED_NO_GO', 'Phase-2 On-Chain Vault Held Behind 5 Objective Launch Gates')
+    _g2 = gv_match2.group(0)
+    _a2 = html_out[gv_match2.end():].replace('TRAIN-2 PAUSED_NO_GO', 'Phase-2 On-Chain Vault Held Behind 5 Objective Launch Gates').replace('PAUSED_NO_GO', 'Phase-2 On-Chain Vault Held Behind 5 Objective Launch Gates')
+    assert _b2.count('PAUSED_NO_GO') == 0 and _a2.count('PAUSED_NO_GO') == 0, "PAUSED_NO_GO scrub failed outside embedded vectors"
+    html_out = _b2 + _g2 + _a2
 
     manifest_out = build_manifest({
         "whitepaper/index.html": html_out.encode("utf-8"),
