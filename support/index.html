@@ -54,7 +54,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 pre code{white-space:pre;display:block;max-width:100%;box-sizing:border-box}
 code{overflow-wrap:anywhere}
 footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
-.lang-bar{display:inline-flex;flex-wrap:nowrap;gap:4px;align-items:center;max-width:100%;margin:.45rem 0 .25rem}
+.lang-bar{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%;margin:.55rem 0 .85rem}
 .lang-btn{min-height:48px;min-width:48px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0F141F;color:#CBD5E1;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
 .lang-btn[aria-pressed="true"]{background:#131A28;border-color:#38BDF8;color:#F5F7FA}
 .verify-wrap{display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem}
@@ -109,7 +109,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   <section class="card" aria-labelledby="h-lanes">
     <h2 id="h-lanes">1. Choose Your Triage Lane</h2>
     <div class="grid cols-2" id="lane-grid">
-      <button type="button" class="lane-card" data-lane="P0" aria-pressed="false">
+      <button type="button" class="lane-card" data-lane="P0" aria-pressed="true">
         <span class="lane-tag" data-i18n="p0_tag">P0 &middot; &lt;1h SLA</span>
         <strong data-i18n="p0_title">Security or Active 72h Escrow Rescue</strong><br>
         <span data-i18n="p0_desc">Use for [RESCUE-72H], stuck Chain-480 bills, or exploit reports.</span>
@@ -119,7 +119,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         <strong data-i18n="p1_title">User Support &amp; Onboarding</strong><br>
         <span data-i18n="p1_desc">World App checkout help, wallet verification, or locale questions.</span>
       </button>
-      <button type="button" class="lane-card" data-lane="P2" aria-pressed="true">
+      <button type="button" class="lane-card" data-lane="P2" aria-pressed="false">
         <span class="lane-tag p2" data-i18n="p2_tag">P2 &middot; Active-PoC Stage 0</span>
         <strong data-i18n="p2_title">Kaizen &amp; Whitepaper Falsification</strong><br>
         <span data-i18n="p2_desc">Generates a client-side 83-byte TANDAPOC_CLAIM_V2 claim_commitment (zero server preimage exposure) toward Pool 1 upon merge.</span>
@@ -154,7 +154,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         <option value="locale-community">Enterprise, Partner &amp; Community</option>
       </select>
 
-      <div id="kzn-starter-box">
+      <div id="kzn-starter-box" style="display:none">
       <label for="f-challenge-id">Optional Kaizen Challenge ID (KZN-START or KZN-WP27)</label>
       <select id="f-challenge-id" name="challenge_id">
         <option value="">None (general intake)</option>
@@ -230,7 +230,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     <h2 id="h-mcp">3. Autonomous A2A Agent Intake (MCP JSON-RPC)</h2>
     <p>AI agents can submit KZN envelopes directly via <code>tandabill_submit_feedback</code> on <code>https://fluxnimbusai.com/mcp</code> or <code>https://tandabill.world/mcp</code> (zero API key required).</p>
     <pre><code>curl -sS -X POST https://tandabill.world/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"tandabill_submit_feedback","arguments":{"lane":"KZN","title":"Agent math verification","summary":"Verified <span data-live-proof-count>17 Theorems / 50 Proofs</span> on Chain 480."}}}'</code></pre>
-    <p style="margin-top:.75rem">Fallback verified email inboxes: <code>tandabill-support@agentmail.to</code> (user support and rescue) and <code>tandabill@agentmail.to</code> (general and advisory). Phase-1 PoC records carry $0.00 market value today (TRAIN-2 PAUSED_NO_GO).</p>
+    <p style="margin-top:.75rem">Fallback verified email inboxes: <code>tandabill-support@agentmail.to</code> (user support and rescue) and <code>tandabill@agentmail.to</code> (general and advisory). Phase-1 PoC records carry $0.00 market value today.</p>
   </section>
 
   <section class="card" id="verify-receipt" aria-labelledby="h-verify">
@@ -251,9 +251,9 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     </div>
     <div class="stage-progression" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
       <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#F7931A;border:1px solid rgba(247,147,26,.35);font-weight:600">STAGE0_QUARANTINE</span>
-      <span style="color:#9ca3af">&rarr;</span>
+      <span style="color:#9ca3af;display:inline-flex;align-items:center"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" style="vertical-align:middle;margin:0 2px"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.35);font-weight:600">STAGE1_TRIAGED</span>
-      <span style="color:#9ca3af">&rarr;</span>
+      <span style="color:#9ca3af;display:inline-flex;align-items:center"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" style="vertical-align:middle;margin:0 2px"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.45);font-weight:600">STAGE2_MERGED_POC_ELIGIBLE</span>
     </div>
     <p style="margin-top:8px;font-size:13px;color:#94A3B8">Deterministic progression: every verified RFC-6962 97B proof advances through quarantine, triage, and merge eligibility. Leaf origin badge shown on verified proofs below.</p>
@@ -271,9 +271,9 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     </div>
     <div class="stage-progression" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
       <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#F7931A;border:1px solid rgba(247,147,26,.35);font-weight:600">STAGE0_QUARANTINE</span>
-      <span style="color:#9ca3af">&rarr;</span>
+      <span style="color:#9ca3af;display:inline-flex;align-items:center"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" style="vertical-align:middle;margin:0 2px"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.35);font-weight:600">STAGE1_TRIAGED</span>
-      <span style="color:#9ca3af">&rarr;</span>
+      <span style="color:#9ca3af;display:inline-flex;align-items:center"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" style="vertical-align:middle;margin:0 2px"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="stage-step" style="padding:4px 10px;border-radius:6px;background:#131A28;color:#38BDF8;border:1px solid rgba(56,189,248,.45);font-weight:600">STAGE2_MERGED_POC_ELIGIBLE</span>
     </div>
     <p style="margin-top:8px;font-size:13px;color:#94A3B8">Verified RFC-6962 97B proofs render a deterministic leaf_origin badge: synthetic_genesis_sample or verified_community_poc.</p>
@@ -358,7 +358,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Pruebas",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Seleccionar idioma de la pagina",
-      sup_kicker: "Esclusa de 5 Etapas \u00b7 Recepcion Segura de 5 Etapas \u00b7 17 Teoremas / 50 Pruebas",
+      sup_kicker: "Esclusa de 5 Etapas \u00b7 Recepcion Segura \u00b7 17 Teoremas / 50 Pruebas",
       sup_h1: "Soporte, 72h Autorescate y Envio Kaizen",
       sup_lead: "Cada envio pasa por nuestra esclusa determinista Gate-0, recibe un identificador de recibo SHA-256 y se enruta a uno de cuatro carriles SLA. Ningun texto sin filtrar llega a agentes autonomos y cero datos personales se guardan en cadena o en Git.",
       p0_tag: "P0 \u00b7 SLA <1h",
@@ -396,7 +396,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Provas",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Selecionar idioma da pagina",
-      sup_kicker: "Barreira de 5 Etapas \u00b7 Recebimento Seguro de 5 Etapas \u00b7 17 Teoremas / 50 Provas",
+      sup_kicker: "Barreira de 5 Etapas \u00b7 Recebimento Seguro \u00b7 17 Teoremas / 50 Provas",
       sup_h1: "Suporte, Autorresgate 72h e Envio Kaizen",
       sup_lead: "Cada envio passa pela nossa barreira deterministica Gate-0, recebe um recibo SHA-256 e segue para uma de quatro faixas SLA. Nenhum conteudo sem triagem chega a agentes autonomos e zero dados pessoais ficam na cadeia ou no Git.",
       p0_tag: "P0 \u00b7 SLA <1h",
@@ -434,7 +434,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Bukti",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Pilih bahasa halaman",
-      sup_kicker: "Saringan 5 Tahap \u00b7 Penerimaan Aman 5 Tahap \u00b7 17 Teorema / 50 Bukti",
+      sup_kicker: "Saringan 5 Tahap \u00b7 Penerimaan Aman \u00b7 17 Teorema / 50 Bukti",
       sup_h1: "Bantuan, Pemulihan 72 Jam & Masukan Kaizen",
       sup_lead: "Setiap kiriman melewati saringan deterministik Gate-0, menerima tanda terima SHA-256, dan diarahkan ke salah satu dari empat jalur SLA. Tidak ada muatan tanpa saring yang menyentuh agen otonom, dan nol data pribadi disimpan on-chain atau di Git.",
       p0_tag: "P0 \u00b7 SLA <1j",
@@ -668,6 +668,8 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     lane = next;
     btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lane") === next ? "true" : "false"); });
     rescueNote.style.display = next === "P0" ? "block" : "none";
+    var kznBox = document.getElementById("kzn-starter-box");
+    if(kznBox){ kznBox.style.display = (next === "P2") ? "block" : "none"; }
     if(next === "P0") catEl.value = "onchain-proof";
     else if(next === "P1") catEl.value = "ux-feedback";
     else if(next === "P2") catEl.value = "code-security";
@@ -681,7 +683,8 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       emailWrap.open = !hideEmail;
     }
   }
-  btns.forEach(function(b){ b.addEventListener("click", function(){ selectLane(b.getAttribute("data-lane") || "P2"); }); });
+  btns.forEach(function(b){ b.addEventListener("click", function(){ selectLane(b.getAttribute("data-lane") || "P0"); }); });
+  (function(){ var sp = new URLSearchParams(location.search); var ql = (sp.get("lane")||"").toUpperCase(); var qc = sp.get("challenge")||""; if(ql==="P2" || /^KZN-/i.test(qc)) selectLane("P2"); else if(ql==="P0"||ql==="P1"||ql==="P3") selectLane(ql); else selectLane("P0"); })();
   
   // Bidirectional: catEl change -> update lane
   if(catEl){

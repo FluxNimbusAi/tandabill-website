@@ -67,15 +67,45 @@ def render(html, d, en, lang):
         body,
     )
 
-    def html_sub(m):
-        return m.group(1) + tr(m.group(3)) + m.group(5)
+    def replace_i18n_html(src):
+        out = []
+        pos = 0
+        open_re = re.compile(r'<([a-z0-9]+)\b[^>]*\sdata-i18n-html="([^"]+)"[^>]*>', re.I)
+        while True:
+            m = open_re.search(src, pos)
+            if not m:
+                out.append(src[pos:])
+                break
+            tag, key = m.group(1).lower(), m.group(2)
+            out.append(src[pos:m.end()])
+            tok_re = re.compile(r'<(/?)%s\b[^>]*>' % re.escape(tag), re.I)
+            depth = 1
+            scan = m.end()
+            end_inner = None
+            end_close = None
+            while depth > 0:
+                tm = tok_re.search(src, scan)
+                if not tm:
+                    break
+                if tm.group(1) == '/':
+                    depth -= 1
+                    if depth == 0:
+                        end_inner = tm.start()
+                        end_close = tm.end()
+                        break
+                elif not tm.group(0).rstrip().endswith('/>'):
+                    depth += 1
+                scan = tm.end()
+            if end_inner is None:
+                out.append(tr(key))
+                pos = m.end()
+            else:
+                out.append(tr(key))
+                out.append(src[end_inner:end_close])
+                pos = end_close
+        return ''.join(out)
 
-    body = re.sub(
-        r'(<([a-z0-9]+)\b[^>]*\sdata-i18n-html="([^"]+)"[^>]*>)(.*?)(</\2>)',
-        html_sub,
-        body,
-        flags=re.S,
-    )
+    body = replace_i18n_html(body)
 
     def attr_tag(m):
         tag = m.group(0)
@@ -99,7 +129,7 @@ def render(html, d, en, lang):
         lambda m: m.group(1) + ("true" if m.group(2) == lang else "false") + m.group(4),
         body,
     )
-    body = body.replace("learn?invited=1&amp;lang=en", "learn?invited=1&amp;lang=%s" % lang)
+    body = body.replace("create?invited=1&amp;lang=en", "create?invited=1&amp;lang=%s" % lang)
     return head + body + tail
 
 
@@ -112,7 +142,7 @@ def main():
         target = ROOT / "invite" / lang / "index.html"
         rendered = render(html, dicts[lang], dicts["en"], lang)
         if check:
-            if not target.exists() or target.read_text(encoding="utf-8") != rendered:
+            if not target.exists() or target.read_bytes().decode("utf-8").replace("\r\n", "\n") != rendered:
                 stale.append(str(target.relative_to(ROOT)))
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
