@@ -269,6 +269,14 @@
     {
       "source": "/privacy/",
       "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/.well-known/mcp/server.json",
+      "destination": "https://fluxnimbusai.com/.well-known/mcp/server.json"
+    },
+    {
+      "source": "/mcp/server.json",
+      "destination": "https://fluxnimbusai.com/.well-known/mcp/server.json"
     }
   ],
   "headers": [
@@ -780,6 +788,40 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, s-maxage=60, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/mcp/server.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/mcp/server.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
         }
       ]
     }
