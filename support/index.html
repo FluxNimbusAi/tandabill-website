@@ -102,7 +102,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     <button type="button" class="lang-btn" data-set-lang="id" aria-pressed="false">ID</button>
   </div>
 
-  <span class="pill" data-i18n="sup_kicker">5-Stage Airlock &middot; Fail-Closed 5-Stage Intake</span>
+  <span class="pill" data-i18n="sup_kicker">5-Stage Airlock &middot; Fail-Closed Intake</span>
   <h1 data-i18n="sup_h1">Support, 72h Self-Rescue &amp; Kaizen Intake</h1>
   <p data-i18n="sup_lead">Every submission passes through our deterministic Gate-0 airlock, receives a SHA-256 receipt ID, and routes into one of four SLA lanes. Zero unscreened payloads reach autonomous agents, and zero PII is stored on-chain or in Git.</p>
 
@@ -138,7 +138,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   <section class="card" aria-labelledby="h-form">
     <h2 id="h-form">2. Submit Airlocked Envelope</h2>
     <form id="support-form">
-      <details id="email-opt-wrap"><summary style="cursor:pointer;font-weight:700;font-size:.85rem;color:#CBD5E1;min-height:44px;display:flex;align-items:center">Optional Reply Email (required only for P1/P3 email replies)</summary>
+      <details id="email-opt-wrap" style="display:none"><summary style="cursor:pointer;font-weight:700;font-size:.85rem;color:#CBD5E1;min-height:44px;display:flex;align-items:center">Optional Reply Email (required only for P1/P3 email replies)</summary>
       <label for="f-email" data-i18n="lbl_email">Reply Email (required for P1, P3, and email receipts)</label>
       <input id="f-email" name="reply_email" type="email" autocomplete="email" placeholder="you@organization.example">
       </details>
@@ -305,6 +305,8 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <a href="/proofs/">Live Proofs</a>
 <a href="/support/">Developers &amp; Docs</a>
 <a href="mailto:tandabill-support@agentmail.to">Email Support</a>
+<a href="/privacy/">Privacy</a>
+<a href="https://app.tandabill.world/terms" rel="noopener">Terms</a>
 </nav>
 </footer>
 </main>
@@ -318,7 +320,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       nav_proofs: "Proofs",
       nav_mcp: "MCP 1.1.0",
       lang_group_aria: "Select page language",
-      sup_kicker: "5-Stage Airlock \u00b7 Fail-Closed 5-Stage Intake \u00b7 17 Theorems / 50 Proofs",
+      sup_kicker: "5-Stage Airlock \u00b7 Fail-Closed Intake \u00b7 17 Theorems / 50 Proofs",
       sup_h1: "Support, 72h Self-Rescue & Kaizen Intake",
       sup_lead: "Every submission passes through our deterministic Gate-0 airlock, receives a SHA-256 receipt ID, and routes into one of four SLA lanes. Zero unscreened payloads reach autonomous agents, and zero PII is stored on-chain or in Git.",
       p0_tag: "P0 \u00b7 <1h SLA",
@@ -674,7 +676,9 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
     // Toggle email details open for P1/P3, closed by default on P2
     var emailWrap = document.getElementById("email-opt-wrap");
     if(emailWrap){
-      emailWrap.open = (next === "P1" || next === "P3");
+      var hideEmail = (next === "P2");
+      emailWrap.style.display = hideEmail ? "none" : "block";
+      emailWrap.open = !hideEmail;
     }
   }
   btns.forEach(function(b){ b.addEventListener("click", function(){ selectLane(b.getAttribute("data-lane") || "P2"); }); });
@@ -695,7 +699,9 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       
       var emailWrap = document.getElementById("email-opt-wrap");
       if(emailWrap){
-        emailWrap.open = (targetLane === "P1" || targetLane === "P3");
+        var hideEmail = (targetLane === "P2");
+        emailWrap.style.display = hideEmail ? "none" : "block";
+        emailWrap.open = !hideEmail;
       }
     });
   }
