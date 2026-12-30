@@ -1558,15 +1558,6 @@ def main() -> int:
     
     llms_out = build_llms_full(golden_md, raw_vectors_text, raw_challenges_text, raw_epochs_text)
 
-    manifest_out = build_manifest({
-        "whitepaper/index.html": html_out.encode("utf-8"),
-        "whitepaper/verify_whitepaper_theorems.py": verifier_out.encode("utf-8"),
-        "whitepaper/wp_golden_vectors.json": raw_vectors_bytes,
-        "whitepaper/pot_poc_v54_vectors.json": raw_pot_poc_v54_bytes,
-        "well-known/kaizen-challenges.json": raw_challenges_text.encode("utf-8"),
-        ".well-known/tandapoc-epochs.json": raw_epochs_text.encode("utf-8"),
-        "llms-full.txt": llms_out.encode("utf-8"),
-    })
     # Inject data-lens attributes on sections lacking them
     lens_map_human_builder_academic = {'mental-model-hero', 'part-4-verifier-workbench', 'participation-ramp', 'consensus-thesis-4era', 'sec-0'}
     lens_map_builder_academic = {'sec-1-3-live-escrow', 'reproducibility-band', 'falsification-lab', 'epoch-launch-explorer', 'two-phase-tanda-launch'}
@@ -1601,6 +1592,16 @@ def main() -> int:
     
     # Verify zero occurrences left
     assert html_out.count('PAUSED_NO_GO') == 0, "PAUSED_NO_GO scrub failed"
+
+    manifest_out = build_manifest({
+        "whitepaper/index.html": html_out.encode("utf-8"),
+        "whitepaper/verify_whitepaper_theorems.py": verifier_out.encode("utf-8"),
+        "whitepaper/wp_golden_vectors.json": raw_vectors_bytes,
+        "whitepaper/pot_poc_v54_vectors.json": raw_pot_poc_v54_bytes,
+        "well-known/kaizen-challenges.json": raw_challenges_text.encode("utf-8"),
+        ".well-known/tandapoc-epochs.json": raw_epochs_text.encode("utf-8"),
+        "llms-full.txt": llms_out.encode("utf-8"),
+    })
     
     results = [
         write_or_check(VECTORS_MIRROR_PATH, raw_vectors_text, check_only),
