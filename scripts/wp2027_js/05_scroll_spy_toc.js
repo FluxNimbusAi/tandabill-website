@@ -429,7 +429,7 @@ function initialize() {
     }
 
     // Auto-open/close proof folds based on lens
-    var proofFolds = document.querySelectorAll('.wp35-proof-fold');
+    var proofFolds = document.querySelectorAll('main details:not(.wp35-mobile-toc):not(.wp35-tools-drawer):not(.wp35-cite-drawer)');
     proofFolds.forEach(function(det) {
       if (lens === 'academic') {
         det.open = true;
@@ -751,7 +751,7 @@ function initialize() {
 
     window.addEventListener('beforeprint', function() {
       savedStates = [];
-      document.querySelectorAll('details.wp35-proof-fold').forEach(function(det) {
+      document.querySelectorAll('main details:not(.wp35-mobile-toc):not(.wp35-tools-drawer):not(.wp35-cite-drawer)').forEach(function(det) {
         savedStates.push({ el: det, wasOpen: det.open });
         det.open = true;
       });

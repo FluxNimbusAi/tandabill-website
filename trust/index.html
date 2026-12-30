@@ -129,6 +129,7 @@ footer.sig a{color:var(--v3-zima)}
     <input class="scan-input" id="hbs-q" name="q" type="text" autocomplete="off" spellcheck="false" placeholder="0x... or @username or vitalik.eth" value="vitalik.eth">
     <button class="btn-hbs" type="submit">Scan TandaHBS</button>
   </form>
+  <span id="hbs-entropy-pill" class="privacy-pill" style="font-size:12px;color:#CBD5E1;background:#0B1220;border:1px solid rgba(56,189,248,0.28)" aria-live="polite">Calibration Ready</span>
   <div class="chip-row" role="group" aria-label="Sample wallets">
     <button type="button" class="btn-quiet" data-sample="vitalik.eth" aria-pressed="true">vitalik.eth</button>
     <button type="button" class="btn-quiet" data-sample="@samaltman" aria-pressed="false">@samaltman</button>
@@ -272,6 +273,7 @@ console.log(sc.preview_band, sc.effective_cap_usdc);
     <input class="scan-input" id="erc8004-input" type="text" autocomplete="off" spellcheck="false" placeholder="eip155:480/8453/1/137/42161/10:0x...[:tokenId] or 0x...">
     <button class="btn-hbs" type="submit" style="min-height:48px">Scan</button>
   </form>
+  <span id="hbs-entropy-pill" class="privacy-pill" style="font-size:12px;color:#CBD5E1;background:#0B1220;border:1px solid rgba(56,189,248,0.28)" aria-live="polite">Calibration Ready</span>
   <div class="chip-row" role="group" aria-label="Agent presets" style="margin-top:8px"><button type="button" class="btn-quiet" data-erc8004-preset="0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1">Nimbus HBA Agent</button><button type="button" class="btn-quiet" data-erc8004-preset="0x3339c511143da4c1654d6a5210A1BBACFa10e1f3">Flux HBA Agent</button></div>
   <div class="v3-row" style="margin-top:16px" id="erc8004-result-panel" hidden>
     <div class="verdict-head">
