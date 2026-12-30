@@ -90,27 +90,27 @@ jobs:
           python3 -c 'import pathlib,sys; bad=[f for f in ["index.html","trust/index.html","proofs/index.html","learn/index.html","invite/index.html","whitepaper/index.html","support/index.html"] if pathlib.Path(f).read_text(encoding="utf-8").count("<script>")!=1]; sys.exit("JS:"+",".join(bad) if bad else 0)' || { echo 'inline JS script count != 1 (ld+json is data, not JS): keep the single-inline law'; exit 1; }
           # Wave-10 P0 law: balanced script tags + no stray JS leaks in visible markup
           python3 <<'PYEOF'
-import re, pathlib, sys
-files=["index.html","trust/index.html","proofs/index.html","learn/index.html","invite/index.html","whitepaper/index.html","support/index.html"]
-for f in files:
-    txt=pathlib.Path(f).read_text(encoding="utf-8")
-    # Count balanced <script> and </script> (account for application/* data scripts)
-    open_tags=len(re.findall(r'<script[^>]*>', txt))
-    close_tags=txt.count('</script>')
-    if open_tags!=close_tags:
-        print(f"FAIL {f}: unbalanced script tags ({open_tags} open, {close_tags} close)")
-        sys.exit(1)
-    # Strip script/style/pre/code blocks and check for stray JS leaks in visible body
-    stripped=re.sub(r'<script[^>]*>.*?</script>', '', txt, flags=re.DOTALL|re.IGNORECASE)
-    stripped=re.sub(r'<style[^>]*>.*?</style>', '', stripped, flags=re.DOTALL|re.IGNORECASE)
-    stripped=re.sub(r'<pre[^>]*>.*?</pre>', '', stripped, flags=re.DOTALL|re.IGNORECASE)
-    stripped=re.sub(r'<code[^>]*>.*?</code>', '', stripped, flags=re.DOTALL|re.IGNORECASE)
-    # Fail-closed if stray })(); or document.getElementById( leaks into visible markup
-    if '})();' in stripped or "document.getElementById(" in stripped:
-        print(f"FAIL {f}: stray JS leak in visible body markup")
-        sys.exit(1)
-print("✓ All 7 HTML files pass balanced-script and no-leak gates")
-PYEOF
+          import re, pathlib, sys
+          files=["index.html","trust/index.html","proofs/index.html","learn/index.html","invite/index.html","whitepaper/index.html","support/index.html"]
+          for f in files:
+              txt=pathlib.Path(f).read_text(encoding="utf-8")
+              # Count balanced <script> and </script> (account for application/* data scripts)
+              open_tags=len(re.findall(r'<script[^>]*>', txt))
+              close_tags=txt.count('</script>')
+              if open_tags!=close_tags:
+                  print(f"FAIL {f}: unbalanced script tags ({open_tags} open, {close_tags} close)")
+                  sys.exit(1)
+              # Strip script/style/pre/code blocks and check for stray JS leaks in visible body
+              stripped=re.sub(r'<script[^>]*>.*?</script>', '', txt, flags=re.DOTALL|re.IGNORECASE)
+              stripped=re.sub(r'<style[^>]*>.*?</style>', '', stripped, flags=re.DOTALL|re.IGNORECASE)
+              stripped=re.sub(r'<pre[^>]*>.*?</pre>', '', stripped, flags=re.DOTALL|re.IGNORECASE)
+              stripped=re.sub(r'<code[^>]*>.*?</code>', '', stripped, flags=re.DOTALL|re.IGNORECASE)
+              # Fail-closed if stray })(); or document.getElementById( leaks into visible markup
+              if '})();' in stripped or "document.getElementById(" in stripped:
+                  print(f"FAIL {f}: stray JS leak in visible body markup")
+                  sys.exit(1)
+          print("✓ All 7 HTML files pass balanced-script and no-leak gates")
+          PYEOF
       - name: invite locale copies current (TBv3.2_Pass3.12d LocaleFix)
         run: |
           python3 scripts/build_invite_locales.py --check
