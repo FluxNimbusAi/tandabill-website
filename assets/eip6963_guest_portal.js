@@ -329,9 +329,11 @@ async function mountTrustBinder() {
     <label for="agent-caip10-input">Agent CAIP-10 (hashed in RAM, never uploaded raw)</label>
     <input id="agent-caip10-input" placeholder="eip155:480:0x..." style="width: 100%; margin: 4px 0;" />
     <select id="bucket-mask-select">
-      <option value="0x0f">All 4 Buckets</option>
-      <option value="0x08">Remediations</option>
-      <option value="0x04">Approvals</option>
+      <option value="0x3f">All 6 Buckets</option>
+      <option value="0x20">Remediations</option>
+      <option value="0x10">Approvals</option>
+      <option value="0x08">Actions</option>
+      <option value="0x04">Solutions</option>
       <option value="0x02">Votes</option>
       <option value="0x01">Proposals</option>
     </select>
