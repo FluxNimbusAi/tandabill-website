@@ -438,6 +438,23 @@ function initialize() {
       }
     });
 
+
+    // Hide/show TOC items based on lens (direct <a> children of .wp35-toc-list)
+    var tocLists = document.querySelectorAll('.wp35-toc-list');
+    tocLists.forEach(function(list) {
+      list.querySelectorAll('a').forEach(function(link) {
+        var href = link.getAttribute('href');
+        if (!href || href.charAt(0) !== '#') return;
+        var targetId = href.substring(1);
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        // Check if target section is hidden by current lens
+        var computed = window.getComputedStyle(target);
+        var isHidden = computed.display === 'none';
+        link.style.display = isHidden ? 'none' : '';
+      });
+    });
+
     // Sync URL without page reload
     if (typeof window !== 'undefined' && window.history && typeof window.history.replaceState === 'function') {
       try {

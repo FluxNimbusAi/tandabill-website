@@ -272,6 +272,7 @@ console.log(sc.preview_band, sc.effective_cap_usdc);
     <input class="scan-input" id="erc8004-input" type="text" autocomplete="off" spellcheck="false" placeholder="eip155:480/8453/1/137/42161/10:0x...[:tokenId] or 0x...">
     <button class="btn-hbs" type="submit" style="min-height:48px">Scan</button>
   </form>
+  <div class="chip-row" role="group" aria-label="Agent presets" style="margin-top:8px"><button type="button" class="btn-quiet" data-erc8004-preset="0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1">Nimbus HBA Agent</button><button type="button" class="btn-quiet" data-erc8004-preset="0x3339c511143da4c1654d6a5210A1BBACFa10e1f3">Flux HBA Agent</button></div>
   <div class="v3-row" style="margin-top:16px" id="erc8004-result-panel" hidden>
     <div class="verdict-head">
       <div>
@@ -516,7 +517,7 @@ var ci=(d.trustScore&&typeof d.trustScore.ci90Halfwidth==="number")?d.trustScore
 var floor=q?"0.0":Math.max(0,s-ci).toFixed(1);
 var ass=(d.trustScore&&typeof d.trustScore.assurance01==="number")?Math.round(d.trustScore.assurance01*100)+"%":base.assurance;
 var band=(d.band&&d.band.id)||"B1";
-var label=d.worldHandle||(t.length>20?t.slice(0,8)+"..."+t.slice(-6):t);
+var label=(function(h){if(!h||typeof h!=="string")return h;var l=h.toLowerCase();return l.endsWith(".eth")&&h.charAt(0)==="@"?h.slice(1):h})(d.worldHandle)||(t.length>20?t.slice(0,8)+"..."+t.slice(-6):t);
 var p1=(d.twoPartScore&&d.twoPartScore.part1WalletUsage&&Array.isArray(d.twoPartScore.part1WalletUsage.subcategories))?d.twoPartScore.part1WalletUsage.subcategories:[];
 var p2=(d.twoPartScore&&d.twoPartScore.part2TandaBillUsage&&Array.isArray(d.twoPartScore.part2TandaBillUsage.subcategories))?d.twoPartScore.part2TandaBillUsage.subcategories:[];
 var subMap={}; p1.concat(p2).forEach(function(c){if(c&&c.id&&typeof c.score100==="number")subMap[c.id]=c.score100;});
@@ -525,6 +526,19 @@ var nets=(d.multichainScan&&Array.isArray(d.multichainScan.networks))?d.multicha
 var p2Uninitiated = !(d.twoPartScore && d.twoPartScore.part2TandaBillUsage && d.twoPartScore.part2TandaBillUsage.status !== "uninitiated");
 applyState(t,{label:label,score:s,floor:floor,assurance:ass,verdict:q?"Blocked ($0 Cap) · Quarantined":(low==="vitalik.eth"||low==="0xd8da6bf26964af9d7eed9e03e53415d37aa96045"?"Public Wallet · Live Standing":"Live Standing · Verified"),quarantined:q,scores:liveScores,activeChains:nets,cadence:q?[6,6,6,6]:base.cadence,p2Uninitiated:p2Uninitiated,address:(d.address||base.address||""),band:band,guestCap:(d.band&&typeof d.band.guestCapUsdc==="number")?d.band.guestCapUsdc:(base.guestCap||25)});
 if(asof)asof.textContent="As of "+((d.freshnessWatermark&&d.freshnessWatermark.asOfIso)||new Date().toISOString());
+// Fetch entropy data for live pill
+var resolvedAddr=(d.address||base.address||"");
+if(resolvedAddr){
+fetch("https://fluxnimbusai.com/api/wallet-behavior?address="+encodeURIComponent(resolvedAddr),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(eb){
+if(!eb||typeof eb!=="object")return;
+var pill=document.getElementById("hbs-entropy-pill");
+if(pill&&typeof eb.entropyBits==="number"&&isFinite(eb.entropyBits)&&typeof eb.credibleFloor01==="number"&&isFinite(eb.credibleFloor01)){
+pill.textContent="Uncertainty Reduced: "+eb.entropyBits.toFixed(2)+" bits | 95% Credible Floor: "+eb.credibleFloor01.toFixed(4);
+pill.style.display="inline-flex";
+}
+}).catch(function(){});
+}
+
 }).catch(function(){if(asof)asof.textContent="Showing deterministic snapshot preview (live CORS/network unavailable)";});
 }
 var fm=document.getElementById("hbs-scan-form"),qi=document.getElementById("hbs-q");
@@ -672,6 +686,14 @@ if(erc8004Form&&erc8004Input){
     scanERC8004(erc8004Input.value);
   });
 }
+
+document.querySelectorAll('[data-erc8004-preset]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var addr=this.getAttribute('data-erc8004-preset');
+    erc8004Input.value='eip155:480:'+addr;
+    scanERC8004(erc8004Input.value);
+  });
+});
 scanERC8004((erc8004Input&&erc8004Input.value)||"eip155:480:0x4edC9dd38117702303fB78Ab0Db8118b28cCfcD1");
 
 // Copy recovery command button

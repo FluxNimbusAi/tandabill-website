@@ -65,12 +65,14 @@ html, body {
 }
 
 /* Reader lens visibility toggles */
+@media screen {
 main[data-reader-lens="human"] [data-lens-only="builder"],
 main[data-reader-lens="human"] [data-lens-only="academic"] {
   display: none;
 }
 main[data-reader-lens="builder"] [data-lens-hide="builder"] {
   display: none;
+}
 }
 
 /* Utility strip / pills */
@@ -801,4 +803,46 @@ main ul:not(.wp27-ch-list) { padding-left: 1.75rem !important; box-sizing: borde
   #two-phase-tanda-launch .wp27-well, #two-phase-tanda-launch .wp27-safe { grid-column: 1 / -1 !important; break-inside: avoid !important; page-break-inside: avoid !important; }
   .wp27-grid code.wp35-addr42, .wp27-row code.wp35-addr42, .ramp-card code.wp35-addr42, .chamber-panel code.wp35-addr42 { white-space: normal !important; overflow-wrap: anywhere !important; word-break: break-all !important; }
 }
+
+/* 4-Lens section visibility */
+@media screen {
+main[data-reader-lens="human"] [data-lens]:not([data-lens~="human"]),
+main[data-reader-lens="builder"] [data-lens]:not([data-lens~="builder"]),
+main[data-reader-lens="academic"] [data-lens]:not([data-lens~="academic"]) {
+  display: none !important;
+}
+main[data-reader-lens="human"] [data-lens-only="builder"],
+main[data-reader-lens="human"] [data-lens-only="academic"],
+main[data-reader-lens="builder"] [data-lens-only="academic"],
+main[data-reader-lens="academic"] [data-lens-only="human"],
+main[data-reader-lens="academic"] [data-lens-only="builder"] {
+  display: none !important;
+}
+}
+
+/* Agent toolbar pills >=44px */
+.wp35-agent-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.wp35-agent-toolbar .wp35-util-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 0.9rem;
+}
+
+/* Hex overflow fix for code blocks */
+@media screen {
+  .wp35-card code, .wp27-row code, .wp27-row code.wp35-addr42, .ramp-card code.wp35-addr42 {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+  }
+}
+
+
 """.replace("__GIT_SHORT__", git_short)

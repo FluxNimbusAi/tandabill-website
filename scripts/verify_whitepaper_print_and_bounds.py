@@ -150,7 +150,7 @@ async def run_gate(html_path: str, out_pdf: str) -> None:
     full_lower = re.sub(r"\s+", " ", full).lower()
     
     must_have_ci = [
-        "yr 50 fp buffer ($tanda)",
+        "yr 50 fp buffer (tanda)",
         "max conservation error",
         "Chamber A (Proprietary Oracle): FluxNimbusAi TandaHBS Engine",
         "Chamber B (Community Protocol): 0%-Insider Active-PoC TANDA",

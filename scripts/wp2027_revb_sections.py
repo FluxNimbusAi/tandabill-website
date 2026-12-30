@@ -51,10 +51,15 @@ Whitepaper v3.6.1 Canon | {sha_short} | {policy_hash}
 </div>
 
 <div id="wp35-lens-bar" class="wp35-lens-bar" role="toolbar" aria-label="Lens controls">
-<button type="button" class="wp35-lens-btn" data-set-lens="all" aria-pressed="true">All Layers</button>
-<button type="button" class="wp35-lens-btn" data-set-lens="human" aria-pressed="false">Human Reader</button>
-<button type="button" class="wp35-lens-btn" data-set-lens="builder" aria-pressed="false">Builder</button>
-<button type="button" class="wp35-lens-btn" data-set-lens="academic" aria-pressed="false">Academic</button>
+<button type="button" class="wp35-lens-btn" data-set-lens="all" aria-pressed="true">All Canon</button>
+<button type="button" class="wp35-lens-btn" data-set-lens="human" aria-pressed="false">Curious Human · 4m</button>
+<button type="button" class="wp35-lens-btn" data-set-lens="builder" aria-pressed="false">Builder &amp; Agent</button>
+<button type="button" class="wp35-lens-btn" data-set-lens="academic" aria-pressed="false">Academic &amp; Auditor</button>
+</div>
+<div id="wp35-agent-toolbar" class="wp35-agent-toolbar" role="toolbar" aria-label="Agent and Researcher Tools">
+<a href="/llms-full.txt" class="wp35-util-pill" download>Machine Corpus (llms-full.txt)</a>
+<a href="/whitepaper/manifest.sha256.json" class="wp35-util-pill" download>SHA Manifest</a>
+<a href="#falsification-lab" class="wp35-util-pill">Jump to Live Attack &amp; Falsification Labs</a>
 </div>
 <span id="wp35-lens-status" class="wp35-lens-note">Showing complete canonical v3.6.1 specification (Parts I to IV, 17 theorems, 50/50 proofs).</span>
 
@@ -68,6 +73,46 @@ Whitepaper v3.6.1 Canon | {sha_short} | {policy_hash}
 </div></details>
 
 </div>'''
+
+
+
+
+def build_mathml_equation_cards():
+    """Generate 4 compact MathML equation cards for key theorems."""
+    return """<div class="wp35-mathml-cards" data-lens="human builder academic all" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 24px 0;">
+<div class="wp35-card" style="padding: 16px; background: rgba(15, 20, 31, 0.6); border-radius: 8px;">
+<h4 style="margin: 0 0 8px 0; font-size: 1rem;">Entropy Decay (E_t)</h4>
+<math display="block">
+<mrow><msub><mi>E</mi><mi>t</mi></msub><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>&#x2212;</mo><mi>&#x3BB;</mi><mi>t</mi></mrow></msup></mrow>
+</math>
+<p class="wp27-sub" style="margin: 8px 0 0 0; font-size: 0.9rem;">Inactive behavioral evidence decays exponentially toward zero at rate lambda, never below zero.</p>
+<a href="#falsification-lab" class="wp35-util-pill" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px;">Test in Falsification Lab</a>
+</div>
+<div class="wp35-card" style="padding: 16px; background: rgba(15, 20, 31, 0.6); border-radius: 8px;">
+<h4 style="margin: 0 0 8px 0; font-size: 1rem;">HBS Trust Score (S_HBS)</h4>
+<math display="block">
+<mrow><msub><mi>S</mi><mi>HBS</mi></msub><mo>=</mo><munderover><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>w</mi><mi>i</mi></msub><mo>&#x22C5;</mo><msub><mi>x</mi><mi>i</mi></msub></mrow>
+</math>
+<p class="wp27-sub" style="margin: 8px 0 0 0; font-size: 0.9rem;">Weighted sum of behavioral signals across n dimensions.</p>
+<a href="#falsification-lab" class="wp35-util-pill" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px;">Test in Falsification Lab</a>
+</div>
+<div class="wp35-card" style="padding: 16px; background: rgba(15, 20, 31, 0.6); border-radius: 8px;">
+<h4 style="margin: 0 0 8px 0; font-size: 1rem;">Zero Jacobian (J=0)</h4>
+<math display="block">
+<mrow><msub><mi>J</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><mo>&#x2202;</mo><msub><mi>S</mi><mi>HBS</mi></msub></mrow><mrow><mo>&#x2202;</mo><mi>B</mi></mrow></mfrac><mo>=</mo><mn>0</mn></mrow>
+</math>
+<p class="wp27-sub" style="margin: 8px 0 0 0; font-size: 0.9rem;">Trust score is invariant to wallet balance and held TANDA (d(PoT)/d(Balance)=0).</p>
+<a href="#falsification-lab" class="wp35-util-pill" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px;">Test in Falsification Lab</a>
+</div>
+<div class="wp35-card" style="padding: 16px; background: rgba(15, 20, 31, 0.6); border-radius: 8px;">
+<h4 style="margin: 0 0 8px 0; font-size: 1rem;">Pool 3 CVaR_0.10</h4>
+<math display="block">
+<mrow><msub><mi>CVaR</mi><mn>0.10</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>0.10</mn></mfrac><msubsup><mo>&#x222B;</mo><mn>0</mn><mn>0.10</mn></msubsup><mi>VaR</mi><mo>(</mo><mi>&#x3B1;</mi><mo>)</mo><mi>d</mi><mi>&#x3B1;</mi></mrow>
+</math>
+<p class="wp27-sub" style="margin: 8px 0 0 0; font-size: 0.9rem;">Conditional Value-at-Risk for the worst 10% of outcomes in Pool 3.</p>
+<a href="#falsification-lab" class="wp35-util-pill" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px;">Test in Falsification Lab</a>
+</div>
+</div>"""
 
 
 def revb_cite_drawer_html(git_sha: str) -> str:
@@ -817,7 +862,7 @@ def build_revc_parts(raw_sec_html: str, svgs_mod, golden_md: str, cornerstone_ht
     <div class="wp35-alg-cap"><span>Algorithm 3</span> <code>verifyStewardPocNInfo</code> &amp; 97-Byte RFC 6962 Bitmap Claim (<code>T8</code>, <code>T10</code>, <code>T16</code>)</div>
     <div class="wp35-alg-io"><strong>Input:</strong> <code>epochId</code>, <code>leafIndex</code>, <code>(pool1Wei, pool2Wei, pool3Wei, flags)</code>, <code>claimSecret</code> or EIP-712 <code>claimerSig</code>, 256-level sibling witness. <strong>Output:</strong> Off-chain <code>n_info</code> verification or Phase-2 <code>claimWithCommitmentV2</code> transfer.</div>
     <ol>
-      <li><strong>Zero-Pin &amp; Sunset Gate:</strong> Revert with <code>FounderExcluded()</code> if <code>recipient</code> or signer is in the 6-address zero-pin set; enforce <code>TRAIN-2 PAUSED_NO_GO</code> until Gates <code>G1..G5</code> clear.</li>
+      <li><strong>Zero-Pin &amp; Sunset Gate:</strong> Revert with <code>FounderExcluded()</code> if <code>recipient</code> or signer is in the 6-address zero-pin set; enforce Phase-2 On-Chain Vault Held Behind 5 Objective Launch Gates until Gates <code>G1..G5</code> clear.</li>
       <li><strong>Bitmap Replay Check:</strong> Compute <code>word = leafIndex &gt;&gt; 8</code> and <code>mask = 1 &lt;&lt; (leafIndex &amp; 255)</code>; revert with <code>ERR_ALREADY_CLAIMED</code> if <code>(claimedBitmap[epochId][word] &amp; mask) != 0</code>.</li>
       <li><strong>83-Byte Client-ZK Commitment:</strong> Compute <code>claimCommitment = keccak256("TANDAPOC_CLAIM_V2" || uint64(480) || address(vault) || uint64(epochId) || bytes32(claimSecret))</code> (83 bytes, 0 PII bytes).</li>
       <li><strong>Mempool Front-Run Immunity:</strong> Verify lower-half <code>secp256k1</code> EIP-712 <code>PocClaimV2</code> signature over <code>(epochId, leafIndex, recipient, totalWei, deadline)</code> so mempool observers cannot redirect payout.</li>
