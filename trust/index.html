@@ -816,7 +816,7 @@ function renderGenesisStewards(){
   });
 }
 
-function scrubTicker(v){return String(v==null?'':v).replace(new RegExp('\x24TANDA\b','g'),'TANDA');}
+function scrubTicker(v){return String(v==null?'':v).replace(new RegExp('\\x24TANDA\\b','g'),'TANDA');}
 
 function renderKaizenBoard(filter){
   var board=document.getElementById("kaizen-board");
@@ -913,7 +913,7 @@ Promise.all([
           id:c.id||("KZN-START-"+String(i+1).padStart(3,"0")),
           title:scrubTicker(c.title)||"Starter Challenge "+(i+1),
           bucket:scrubTicker(c.bucket)||"Proposals",
-          target:scrubTicker(c.target)||c.claim_under_test||c.theorem||"5 seconds",
+          target:scrubTicker(c.target)||scrubTicker(c.claim_under_test)||scrubTicker(c.theorem)||"5 seconds",
           snippet:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"kaizen_fetch_next_challenge",arguments:{challenge_id:c.id}}})
         });
       });
@@ -925,7 +925,7 @@ Promise.all([
           id:c.id||("KZN-WP27-"+String(i+1).padStart(3,"0")),
           title:scrubTicker(c.title)||"Theorem Proof "+(i+1),
           bucket:scrubTicker(c.bucket)||"Solutions",
-          target:scrubTicker(c.target)||c.claim_under_test||c.theorem||"Complete proof",
+          target:scrubTicker(c.target)||scrubTicker(c.claim_under_test)||scrubTicker(c.theorem)||"Complete proof",
           snippet:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"kaizen_fetch_next_challenge",arguments:{challenge_id:c.id}}})
         });
       });
