@@ -30,7 +30,7 @@ var I18N={
   "id": "Buku Besar Fase 1 Off-Chain: AKTIF (nilai pasar $0.00)",
 },
 "wp_phase2_pill": {
-  "en": "Phase-2 On-Chain Vault: TRAIN-2 PAUSED_NO_GO",
+  "en": "TRAIN-2 PAUSED_NO_GO",
   "es": "Boveda Fase 2 en Cadena: TRAIN-2 PAUSED_NO_GO",
   "pt": "Cofre Fase 2 na Cadeia: TRAIN-2 PAUSED_NO_GO",
   "id": "Brankas Fase 2 On-Chain: TRAIN-2 PAUSED_NO_GO",

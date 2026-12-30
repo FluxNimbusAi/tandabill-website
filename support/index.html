@@ -288,7 +288,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         <input type="text" id="og-nullifier-input" placeholder="0x... uint256 hex or decimal" style="width:100%;min-height:48px;padding:.7rem .8rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#070A10;color:#F1F5F9;font:inherit;font-size:.95rem;margin-bottom:10px">
         <button type="button" class="btn sec" id="og-nullifier-check-btn" style="min-height:48px;padding:.65rem 1.1rem;border:0;border-radius:12px;background:#131A28;color:#38BDF8;border:1px solid rgba(255,255,255,.1);font:inherit;font-weight:800;cursor:pointer">Validate Nullifier &amp; External Hash</button>
         <div id="og-nullifier-out" class="receipt" aria-live="polite" style="display:none;margin-top:12px;background:#0B101A;border:1px solid #38BDF8;border-radius:14px;padding:.95rem;overflow-wrap:anywhere"></div>
-        <p style="margin-top:10px;font-size:.82rem;color:#94A3B8;line-height:1.4">Pinned app_e691f66620f3537878f639160a0e31f7, action tanda-og-covenant-recovery-v1. Zero network calls, zero storage.</p>
+        <p style="margin-top:10px;font-size:.82rem;color:#94A3B8;line-height:1.4">Pinned app_d3f03e8bce15b7c4580069bf4ea882c2, action tanda-og-covenant-recovery-v1. Zero network calls, zero storage.</p>
       </div>
     </details>
 
@@ -1618,7 +1618,7 @@ function keccakF1600(a) {
         }
         
         // Recompute externalNullifierHash locally
-        var appId = "app_e691f66620f3537878f639160a0e31f7";
+        var appId = "app_d3f03e8bce15b7c4580069bf4ea882c2";
         var action = "tanda-og-covenant-recovery-v1";
         
         // Step 1: keccak256Bytes(utf8(app_id)) >> 8n (32B BE) concatenated with utf8(action)
@@ -1645,7 +1645,7 @@ function keccakF1600(a) {
         var computedExternalNullifierHash = "0x" + combinedHashBigInt.toString(16).padStart(64, '0');
         
         // Compare against pinned hash
-        var pinnedHash = "0x008b43d05d36cf186ad5cc0db9c060a6f3ea72735de61828e29b5be35ac44886";
+        var pinnedHash = "0x0020011ed2e47715dfa57b14b6af095a211301c98fe4a4b9d98d3e2d6f9fbb99";
         var isMatch = computedExternalNullifierHash === pinnedHash;
         
         // Render result via textContent (ZERO innerHTML on user input!)

@@ -286,7 +286,7 @@ def build_i18n_js() -> str:
             "id": "Buku Besar Fase 1 Off-Chain: AKTIF (nilai pasar $0.00)"
         },
         "wp_phase2_pill": {
-            "en": "Phase-2 On-Chain Vault: TRAIN-2 PAUSED_NO_GO",
+            "en": "TRAIN-2 PAUSED_NO_GO",
             "es": "Boveda Fase 2 en Cadena: TRAIN-2 PAUSED_NO_GO",
             "pt": "Cofre Fase 2 na Cadeia: TRAIN-2 PAUSED_NO_GO",
             "id": "Brankas Fase 2 On-Chain: TRAIN-2 PAUSED_NO_GO"
@@ -622,7 +622,7 @@ def build_cornerstone_section(vectors: dict) -> str:
         (
             "T5",
             "Two-Act Genesis Tombstone",
-            f'{t5["checkpoints"]}-checkpoint monotonic ratchet with irreversible <code>isTombstoned[addr]</code> <code>0-&gt;1</code> latch to <code>0x...dEaD</code> (<code>{esc(t5["tombstone_veto_code"])}</code>, seats <code>{t5["active_genesis_seats_by_checkpoint"]}</code>). Sovereign Torch seals: <code>#0</code> Origin Ideator WLD Covenant (IMMORTAL <code>500 bps WLD / 0 TANDA</code> on <code>0xb3d6...171F8</code>, <code>9500 bps</code> nodes, <code>741</code> system / <code>780</code> 95%-node breakeven); <code>#1</code> Juliet Nimbus Act I burn at <code>&gt;=3</code> clusters (<code>13</code> epochs, <code>2-of-3</code> quorum); <code>#2</code> Romeo Flux Act II burn at <code>&gt;=7</code> clusters, <code>26</code> epochs, <code>91</code>-day soak, and <code>.40 [HUMAN_GATE]</code> setting <code>owner=address(0)</code> (<code>72h refundExpired()</code> unhooked forever).',
+            f'{t5["checkpoints"]}-checkpoint monotonic ratchet with irreversible <code>isTombstoned[addr]</code> <code>0 to 1</code> latch to <code>0x...dEaD</code> (<code>{esc(t5["tombstone_veto_code"])}</code>, seats <code>{t5["active_genesis_seats_by_checkpoint"]}</code>). Sovereign Torch seals: <code>#0</code> Origin Ideator WLD Covenant (IMMORTAL <code>500 bps WLD / 0 TANDA</code> on <code>0xb3d6...171F8</code>, <code>9500 bps</code> nodes, <code>741</code> system / <code>780</code> 95%-node breakeven); <code>#1</code> Juliet Nimbus Act I burn at <code>&gt;=3</code> clusters (<code>13</code> epochs, <code>2-of-3</code> quorum); <code>#2</code> Romeo Flux Act II burn at <code>&gt;=7</code> clusters, <code>26</code> epochs, <code>91</code>-day soak, and <code>.40 [HUMAN_GATE]</code> setting <code>owner=address(0)</code> (<code>72h refundExpired()</code> unhooked forever).',
         ),
         (
             "T6",
