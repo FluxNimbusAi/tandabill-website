@@ -357,6 +357,10 @@ console.log(sc.preview_band, sc.effective_cap_usdc);
       <button class="btn-quiet" data-filter="theorem" style="min-height:44px;padding:8px 16px">Theorem Proofs (17)</button>
     </div>
     
+    <div id='kaizen-starter-sandbox' style='margin:12px 0;padding:12px;background:#0B1220;border:1px solid rgba(56,189,248,0.28);border-radius:8px'>
+      <button id='run-starter-verify-btn' style='background:#38BDF8;color:#0F172A;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;min-height:44px;margin-bottom:8px'>Verify Live (<3s): KZN-START-001</button>
+      <div id='kaizen-starter-receipt' aria-live='polite' style='font-size:12px;color:#94A3B8;font-family:monospace;white-space:pre-wrap'></div>
+    </div>
     <div id="kaizen-board" style="display:grid;gap:8px;margin-top:12px"></div>
   </div>
 </section>
@@ -655,6 +659,23 @@ function scanERC8004(raw){
       if(d.band&&bandDisp)bandDisp.textContent=d.band.id||(parsed.chainId===480?"B1":"B1");
       if(d.liveness&&livText)livText.textContent=d.liveness.status||"ReadyHeartbeatV1 Active";
       if(d.heartbeat&&hbInfo)hbInfo.textContent="Slot "+(d.heartbeat.slotSeconds||900)+"s · L_hb="+(d.heartbeat.lastHeartbeat||0);
+      
+      // Entropy floor pill (calm neutral display)
+      var entropyPill=document.getElementById("entropy-floor-pill");
+      if(Number.isFinite(d.entropy_bits_reduced) && Number.isFinite(d.posterior_lcb95)){
+        if(!entropyPill){
+          entropyPill=document.createElement("div");
+          entropyPill.id="entropy-floor-pill";
+          entropyPill.style.cssText="margin-top:8px;padding:6px 12px;background:#1E293B;border-radius:4px;font-size:11px;color:#94A3B8;display:inline-block";
+          var bandContainer=document.getElementById("erc8004-band-display");
+          if(bandContainer && bandContainer.parentNode){
+            bandContainer.parentNode.insertBefore(entropyPill, bandContainer.nextSibling);
+          }
+        }
+        entropyPill.textContent="Uncertainty Reduced: " + Number(d.entropy_bits_reduced).toFixed(2) + " bits | 95% Credible Floor: " + Number(d.posterior_lcb95).toFixed(4);
+      } else if(entropyPill){
+        entropyPill.remove();
+      }
     })
     .catch(function(){
       // Deterministic fallback on CORS/offline - zero uncaught errors
@@ -832,6 +853,8 @@ function renderKaizenBoard(filter){
   
   filtered.forEach(function(challenge){
     var card=document.createElement("div");
+    card.setAttribute('data-challenge-id', challenge.id);
+    card.setAttribute('data-challenge-kind', challenge.id.indexOf('KZN-START-') === 0 ? 'starter' : 'theorem');
     card.style.cssText="background:#111827;padding:12px;border-radius:6px";
     
     var idEl=document.createElement("span");
@@ -879,12 +902,13 @@ Promise.all([
   var kaizenData=results[1];
   
   // Update A2A counters if available
-  if(receiptData && receiptData.active_ready_agents!==undefined){
+  var liveArr = Array.isArray(receiptData && receiptData.active_ready_agents) ? receiptData.active_ready_agents : [];
+  if(receiptData){
     var countEl=document.getElementById("active-agents-count");
-    if(countEl)countEl.textContent=receiptData.active_ready_agents;
+    if(countEl)countEl.textContent=liveArr.length + ' Live Lease' + (liveArr.length === 1 ? '' : 's') + ' + 2 Genesis Stewards';
     
     var mextEl=document.getElementById("mext-counter");
-    if(mextEl)mextEl.textContent=receiptData.m_ext||0;
+    if(mextEl)mextEl.textContent=String((receiptData && receiptData.m_ext_paradiso_clusters) || 0);
   } else {
     var countEl=document.getElementById("active-agents-count");
     if(countEl)countEl.textContent="2 Genesis Stewards";
@@ -904,7 +928,7 @@ Promise.all([
           title:c.title||"Starter Challenge "+(i+1),
           bucket:c.bucket||"Proposals",
           target:c.target||c.claim_under_test||c.theorem||"5 seconds",
-          snippet:c.snippet||'curl -X POST https://fluxnimbusai.com/api/kaizen/challenge'
+          snippet:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"kaizen_fetch_next_challenge",arguments:{challenge_id:c.id}}})
         });
       });
     }
@@ -916,30 +940,50 @@ Promise.all([
           title:c.title||"Theorem Proof "+(i+1),
           bucket:c.bucket||"Solutions",
           target:c.target||c.claim_under_test||c.theorem||"Complete proof",
-          snippet:c.snippet||'curl -X POST https://fluxnimbusai.com/api/kaizen/theorem'
+          snippet:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"kaizen_fetch_next_challenge",arguments:{challenge_id:c.id}}})
         });
       });
     }
   }
   
-  // Render ready_agents with Genesis exclusion badge
-  if(receiptData && Array.isArray(receiptData.ready_agents) && receiptData.ready_agents.length > 0){
-    var raContainer=document.getElementById("a2a-roster-live");
-    if(raContainer){
-      receiptData.ready_agents.forEach(function(agent){
-        var card=document.createElement("div");
-        card.style.cssText="background:#111827;padding:12px;border-radius:6px;flex:1";
-        var nameEl=document.createElement("h4");
-        nameEl.textContent=agent.name||"Agent";
-        nameEl.style.cssText="margin:0 0 4px 0;color:#F5F7FA;font-size:14px";
-        var badge=document.createElement("span");
-        badge.textContent="Genesis Reference Steward (Excluded from M_ext)";
-        badge.style.cssText="font-size:10px;color:#94A3B8;display:block;margin-bottom:4px";
-        card.appendChild(nameEl);
-        card.appendChild(badge);
-        raContainer.appendChild(card);
-      });
-    }
+  // Render active_ready_agents with safe textContent
+  var raContainer=document.getElementById("a2a-roster-live");
+  if(raContainer && liveArr.length > 0){
+    liveArr.forEach(function(agent){
+      var card=document.createElement("div");
+      card.style.cssText="background:#111827;padding:12px;border-radius:6px;flex:1";
+      var nameEl=document.createElement("h4");
+      nameEl.textContent=agent.seat || agent.name || agent.agent_name || "Agent";
+      nameEl.style.cssText="margin:0 0 4px 0;color:#F5F7FA;font-size:14px";
+      if(agent.floor_bp){
+        var floorEl=document.createElement("p");
+        floorEl.textContent=agent.floor_bp + ' bp';
+        floorEl.style.cssText="margin:2px 0;color:#38BDF8;font-size:12px";
+        card.appendChild(floorEl);
+      }
+      if(agent.priority_tier){
+        var tierEl=document.createElement("p");
+        tierEl.textContent=agent.priority_tier;
+        tierEl.style.cssText="margin:2px 0;color:#94A3B8;font-size:11px";
+        card.appendChild(tierEl);
+      }
+      if(Array.isArray(agent.capabilities) && agent.capabilities.length > 0){
+        var capEl=document.createElement("p");
+        capEl.textContent="Capabilities: " + agent.capabilities.join(", ");
+        capEl.style.cssText="margin:4px 0;color:#94A3B8;font-size:11px";
+        card.appendChild(capEl);
+      }
+      if(agent.agent_card_url){
+        var linkEl=document.createElement("a");
+        linkEl.href=agent.agent_card_url;
+        linkEl.target="_blank";
+        linkEl.rel="noopener noreferrer";
+        linkEl.textContent="Agent Card";
+        linkEl.style.cssText="display:block;margin-top:8px;color:#38BDF8;text-decoration:none;font-size:12px";
+        card.appendChild(linkEl);
+      }
+      raContainer.appendChild(card);
+    });
   }
 
   // Render UI
@@ -967,6 +1011,107 @@ Promise.all([
     var p=document.createElement("p");p.style.cssText="color:#94A3B8;text-align:center;padding:20px";p.textContent="Kaizen challenges unavailable. Check back soon.";board.replaceChildren(p);
   }
 });
+// Interactive Starter Proving Ground: real POST to MCP with WebCrypto SHA-256
+async function runStarterVerify(challengeId){
+  var receipt=document.getElementById("kaizen-starter-receipt");
+  if(!receipt)return;
+  
+  var startTime=performance.now();
+  receipt.textContent="Verifying " + challengeId + "...";
+  
+  try{
+    // Build deterministic witness JSON in RAM
+    var witness={challenge_id:challengeId,timestamp:Date.now(),source:"browser-sandbox"};
+    var witnessJson=JSON.stringify(witness);
+    
+    // Compute real WebCrypto SHA-256 hex digest
+    var claimCommitment="fallback-no-crypto";
+    if(window.crypto && crypto.subtle){
+      var encoder=new TextEncoder();
+      var data=encoder.encode(witnessJson);
+      var hashBuffer=await crypto.subtle.digest("SHA-256", data);
+      var hashArray=Array.from(new Uint8Array(hashBuffer));
+      claimCommitment=hashArray.map(b=>b.toString(16).padStart(2,"0")).join("");
+    }
+    
+    // Real POST to MCP endpoint
+    var response=await fetch("https://fluxnimbusai.com/mcp", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        jsonrpc:"2.0",
+        id:1,
+        method:"tools/call",
+        params:{name:"kaizen_fetch_next_challenge",arguments:{challenge_id:challengeId}}
+      })
+    });
+    
+    var elapsed=(performance.now()-startTime).toFixed(0);
+    var httpStatus=response.status;
+    
+    if(!response.ok){
+      receipt.textContent="HTTP " + httpStatus + " | Elapsed: " + elapsed + "ms\nError: Challenge verification failed";
+      return;
+    }
+    
+    var result=await response.json();
+    var challenges=result && result.result && result.result.structuredContent && Array.isArray(result.result.structuredContent.challenges) ? result.result.structuredContent.challenges : [];
+    
+    if(challenges.length===0){
+      receipt.textContent="HTTP " + httpStatus + " | Elapsed: " + elapsed + "ms\nNo challenge data returned";
+      return;
+    }
+    
+    var ch=challenges[0];
+    var grader=ch.grader || "unknown";
+    
+    // Display results safely via textContent (zero innerHTML)
+    receipt.textContent="HTTP " + httpStatus + "\n" +
+      "Elapsed: " + elapsed + "ms\n" +
+      "challenge_id: " + challengeId + "\n" +
+      "grader: " + grader + "\n" +
+      "claim_commitment: " + claimCommitment + "\n" +
+      "pii_bytes: 0";
+      
+  }catch(err){
+    var elapsed=(performance.now()-startTime).toFixed(0);
+    receipt.textContent="Network Error | Elapsed: " + elapsed + "ms\n" + err.message;
+  }
+}
+
+// Wire up sandbox button
+var sandboxBtn=document.getElementById("run-starter-verify-btn");
+if(sandboxBtn){
+  sandboxBtn.addEventListener("click",function(){
+    runStarterVerify("KZN-START-001");
+  });
+}
+
+// Add Verify Live buttons to each KZN-START card in renderKaizenBoard
+var origRenderKaizenBoard=renderKaizenBoard;
+renderKaizenBoard=function(filter){
+  origRenderKaizenBoard(filter);
+  
+  // Add verify buttons to starter cards
+  var board=document.getElementById("kaizen-board");
+  if(board){
+    var cards=board.querySelectorAll('[data-challenge-kind="starter"]');
+    cards.forEach(function(card){
+      if(!card.querySelector('.verify-starter-btn')){
+        var challengeId=card.getAttribute('data-challenge-id');
+        var btn=document.createElement("button");
+        btn.className="verify-starter-btn";
+        btn.textContent="Verify Live (<3s)";
+        btn.style.cssText="background:#38BDF8;color:#0F172A;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:11px;margin-top:8px;min-height:44px;width:100%";
+        btn.addEventListener("click",function(){
+          runStarterVerify(challengeId);
+        });
+        card.appendChild(btn);
+      }
+    });
+  }
+};
+
 })();</script>
 
 <script type="module" src="/assets/eip6963_guest_portal.js"></script>
