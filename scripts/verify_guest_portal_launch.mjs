@@ -208,6 +208,7 @@ if (typeof gasCheckFn === "function") {
 // 8d: #zero-gas-warning gate before Permit2 (exists and has role="alert")
 check("8d zero-gas-warning element present", src.includes('id="zero-gas-warning"') &&
   src.includes('role="alert"'));
+check("8e zero bash $0 expansion leak", !src.includes("/usr/bin/bash"));
 
 
 if (failures > 0) {
