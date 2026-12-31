@@ -707,6 +707,7 @@ async function mountGuestJoin() {
   const revokeBtn = container.querySelector("#mode-a-revoke-permit2");
   const countdownEl = container.querySelector("#guest-bill-countdown");
       const zeroGasEl = container.querySelector("#zero-gas-warning");
+      const curLang = (urlParams.get("lang") || (typeof document !== "undefined" && document.documentElement && document.documentElement.lang) || "en").slice(0, 2).toLowerCase();
       const deeplinkEl = container.querySelector("#deeplink-worldapp");
       if (deeplinkEl) {
         let _pth = "/create?invited=1&lang=" + curLang;
@@ -714,17 +715,34 @@ async function mountGuestJoin() {
           _pth = "/bills/" + billParam + "?total=" + encodeURIComponent(totalParam) + "&seats=" + encodeURIComponent(seatsParam) + "&token=" + encodeURIComponent(tokenParam) + "&invited=1&lang=" + curLang;
         }
         deeplinkEl.href = "https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2&path=" + encodeURIComponent(_pth);
+        const _dlText = {
+          es: "Abrir en World App (Cero Gas, Comisión \/usr/bin/bash.00)",
+          pt: "Abrir no World App (Zero Gas, Taxa \/usr/bin/bash.00)",
+          id: "Buka di World App (Tanpa Gas, Biaya \/usr/bin/bash.00)",
+        };
+        deeplinkEl.textContent = _dlText[curLang] || "Open in World App (Zero Gas, \/usr/bin/bash.00 Fee)";
       }
       const invitedSummaryEl = container.querySelector("#invited-friend-summary");
       if (invitedSummaryEl && (totalParam || seatsParam || billParam)) {
         invitedSummaryEl.hidden = false;
-        let _summaryText = "Your friend invited you to split ";
-        if (billParam) {
-          _summaryText += "a bill";
-        } else if (totalParam && seatsParam) {
-          _summaryText += totalParam + " across " + seatsParam + " people";
+        const _shareVal = (amountInput && amountInput.value) ? amountInput.value : "";
+        const _tok = (tokenParam || "USDC").toUpperCase();
+        let _summaryText;
+        if (_shareVal && totalParam && seatsParam) {
+          const _st = {
+            es: "Tu parte: \$" + _shareVal + " (\$" + totalParam + " entre " + seatsParam + ", " + _tok + ") · Comisión \/usr/bin/bash.00 (0 bps) · Reembolso automático en 72h.",
+            pt: "Sua parte: \$" + _shareVal + " (\$" + totalParam + " entre " + seatsParam + ", " + _tok + ") · Taxa \/usr/bin/bash.00 (0 bps) · Reembolso automático em 72h.",
+            id: "Bagian Anda: \$" + _shareVal + " (\$" + totalParam + " dibagi " + seatsParam + ", " + _tok + ") · Biaya \/usr/bin/bash.00 (0 bps) · Pengembalian otomatis 72j.",
+          };
+          _summaryText = _st[curLang] || "Your share: \$" + _shareVal + " (\$" + totalParam + " across " + seatsParam + " seats, " + _tok + ") · \/usr/bin/bash.00 fee (0 bps) · 72h auto-refund guarantee.";
+        } else {
+          const _st = {
+            es: "Invitación a dividir cuenta · Comisión \/usr/bin/bash.00 (0 bps) · Reembolso automático en 72h.",
+            pt: "Convite para dividir conta · Taxa \/usr/bin/bash.00 (0 bps) · Reembolso automático em 72h.",
+            id: "Undangan patungan · Biaya \/usr/bin/bash.00 (0 bps) · Pengembalian otomatis 72j.",
+          };
+          _summaryText = _st[curLang] || "Your friend invited you to split a bill · \/usr/bin/bash.00 fee (0 bps) · 72h auto-refund guarantee.";
         }
-        _summaryText += ". TandaBill charges $0.00 fee (0 bps). 72h auto-refund guarantee."
         invitedSummaryEl.textContent = _summaryText;
       }
 
