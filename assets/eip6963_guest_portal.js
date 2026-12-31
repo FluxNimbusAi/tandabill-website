@@ -246,6 +246,8 @@ export function getActiveProvider() {
 }
 
 // Chain Switch Helper
+export async function checkChain480NativeGasBalance(provider, account, rpcUrl = WORLDCHAIN_480_RPC) { try { let hex = null; try { hex = await provider.request({ method: "eth_getBalance", params: [account, "latest"] }); } catch (_) { const r = await fetch(rpcUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getBalance", params: [account, "latest"] }) }); const d = await r.json(); hex = d && d.result ? d.result : null; } if (!hex || typeof hex !== "string" || !hex.startsWith("0x")) return { ok: false, wei: null, isZero: false }; const wei = BigInt(hex === "0x" ? "0x0" : hex); return { ok: true, wei, isZero: wei === 0n }; } catch (_) { return { ok: false, wei: null, isZero: false }; } }
+
 export async function ensureWorldChain480(provider) {
   try {
     await provider.request({
@@ -656,7 +658,9 @@ async function mountGuestJoin() {
       .tb-guest-widget { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; }
       #mode-a-rescue { min-height: 48px; margin-top: 8px; }
     </style>
-    <div class="wallet-picker tb-guest-widget">
+    <div class="wallet-picker tb-guest-widget"><div id="invited-friend-summary" hidden style="padding:10px 12px;margin-bottom:8px;border-radius:12px;background:#131A28;border:1px solid rgba(56,189,248,.35);color:#F8FAFC;font-size:.9rem;line-height:1.4"></div>
+      <a id="deeplink-worldapp" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2" rel="noopener" style="min-height:48px;display:flex;align-items:center;justify-content:center;padding:10px 16px;margin-bottom:8px;border-radius:12px;background:#EC4899;color:#070A10;font-weight:700;text-decoration:none;text-align:center">Open in World App (Zero Gas, $0.00 Fee)</a>
+      <div id="zero-gas-warning" role="alert" hidden style="padding:10px 12px;margin-bottom:8px;border-radius:12px;background:#131A28;border:1px solid #F7931A;color:#F8FAFC;font-size:.88rem;line-height:1.4"></div>
       <select id="guest-wallet-select" style="width: 100%;">
         <option value="">Select wallet</option>
       </select>
@@ -702,6 +706,27 @@ async function mountGuestJoin() {
   const rescueBtn = container.querySelector("#mode-a-rescue");
   const revokeBtn = container.querySelector("#mode-a-revoke-permit2");
   const countdownEl = container.querySelector("#guest-bill-countdown");
+      const zeroGasEl = container.querySelector("#zero-gas-warning");
+      const deeplinkEl = container.querySelector("#deeplink-worldapp");
+      if (deeplinkEl) {
+        let _pth = "/create?invited=1&lang=" + curLang;
+        if (billParam && totalParam && seatsParam && tokenParam) {
+          _pth = "/bills/" + billParam + "?total=" + encodeURIComponent(totalParam) + "&seats=" + encodeURIComponent(seatsParam) + "&token=" + encodeURIComponent(tokenParam) + "&invited=1&lang=" + curLang;
+        }
+        deeplinkEl.href = "https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2&path=" + encodeURIComponent(_pth);
+      }
+      const invitedSummaryEl = container.querySelector("#invited-friend-summary");
+      if (invitedSummaryEl && (totalParam || seatsParam || billParam)) {
+        invitedSummaryEl.hidden = false;
+        let _summaryText = "Your friend invited you to split ";
+        if (billParam) {
+          _summaryText += "a bill";
+        } else if (totalParam && seatsParam) {
+          _summaryText += totalParam + " across " + seatsParam + " people";
+        }
+        _summaryText += ". TandaBill charges $0.00 fee (0 bps). 72h auto-refund guarantee."
+        invitedSummaryEl.textContent = _summaryText;
+      }
 
   // Mobile deep-link anchors when no injected provider exists
   const inviteUrl = `https://tandabill.world/invite/${window.location.search}`;
@@ -727,6 +752,15 @@ async function mountGuestJoin() {
     if (result.status !== "ok") {
       statusEl.textContent = "Wrong network";
       return;
+    }
+    if (!(typeof window !== "undefined" && window.MiniKit && typeof window.MiniKit.isInstalled === "function" && window.MiniKit.isInstalled())) {
+      const gasCheck = await checkChain480NativeGasBalance(provider, accounts[0]);
+      if (gasCheck.ok && gasCheck.isZero) {
+        zeroGasEl.hidden = false;
+        zeroGasEl.textContent = "0 ETH on World Chain (480) for network gas. TandaBill charges $0.00 fee, so tap Open in World App above for zero-gas sponsored settlement, or add about 0.0001 ETH on World Chain before signing Permit2.";
+        statusEl.textContent = "0 ETH for World Chain gas: tap Open in World App (Zero Gas) above or add about 0.0001 ETH";
+        return;
+      }
     }
 
     try {

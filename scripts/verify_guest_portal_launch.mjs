@@ -185,6 +185,31 @@ for (const pp of popoverPages) {
 }
 check("P1 zero nv.open across all popover pages", popoverOk);
 
+
+// --- R25 zero-gas default checks 8a-8d ---
+const inviteSrc = readFileSync(path.resolve(here, "..", "invite", "index.html"), "utf8");
+
+// 8a: #deeplink-worldapp exists in guest portal JS
+check("8a deeplink-worldapp element present", src.includes('id="deeplink-worldapp"'));
+
+// 8b: #invited-friend-summary exists and is populated with textContent
+check("8b invited-friend-summary element present", src.includes('id="invited-friend-summary"') &&
+  src.includes('invitedSummaryEl.textContent = _summaryText'));
+
+// 8c: checkChain480NativeGasBalance returns { ok: true, wei: 0n, isZero: true } on mock "0x0"
+const gasCheckFn = mod.checkChain480NativeGasBalance;
+check("8c checkChain480NativeGasBalance exported", typeof gasCheckFn === "function");
+if (typeof gasCheckFn === "function") {
+  const mockProvider = { request: async () => "0x0" };
+  const result = await gasCheckFn(mockProvider, "0x1234567890123456789012345678901234567890");
+  check("8c zero-gas detection on 0x0", result.ok === true && result.wei === 0n && result.isZero === true);
+}
+
+// 8d: #zero-gas-warning gate before Permit2 (exists and has role="alert")
+check("8d zero-gas-warning element present", src.includes('id="zero-gas-warning"') &&
+  src.includes('role="alert"'));
+
+
 if (failures > 0) {
   console.log(`\n${failures} check(s) FAILED`);
   process.exit(1);
