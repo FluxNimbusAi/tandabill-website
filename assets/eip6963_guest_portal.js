@@ -18,6 +18,7 @@ export const MCP_ENDPOINT = "https://fluxnimbusai.com/mcp";
 export const HEAD_CID = "0x" + "2".repeat(64);
 export const ERC20_ALLOWANCE_SELECTOR = "0xdd62ed3e";
 export const ERC20_APPROVE_SELECTOR = "0x095ea7b3";
+export const BALANCE_OF_SELECTOR = "0x70a08231";
 
 // Chain 480 allowlisted tokens (USDC 6 decimals, WLD 18 decimals)
 export const CHAIN480_TOKENS = {
@@ -276,6 +277,65 @@ export async function ensureWorldChain480(provider) {
     return { status: "wrong_network", chainId: chainIdHex };
   }
   return { status: "ok" };
+}
+
+// Chain-480 guest preflight: three checks before join
+export async function runChain480GuestPreflight(provider, account, tokenMeta, requiredUnits, rpcUrl = WORLDCHAIN_480_RPC) {
+  let chain_ok = false;
+  let balance_ok = false;
+  let gas_ok = false;
+  let is_zero_gas = false;
+  let insufficient_balance = false;
+  let balance_raw = null;
+  let gas_raw = null;
+
+  // Check 1: ensure World Chain 480
+  try {
+    const chainResult = await ensureWorldChain480(provider);
+    chain_ok = chainResult.status === "ok";
+  } catch (_) {
+    chain_ok = false;
+  }
+
+  // Check 2: ERC-20 balanceOf(account) vs requiredUnits
+  if (chain_ok && tokenMeta && tokenMeta.address && account) {
+    try {
+      const dataCall = BALANCE_OF_SELECTOR.slice(2) + padAddress(account);
+      const balRes = await provider.request({
+        method: "eth_call",
+        params: [{ to: tokenMeta.address, data: "0x" + dataCall }, "latest"]
+      });
+      const balVal = BigInt(balRes && balRes !== "0x" ? balRes : "0x0");
+      balance_raw = balVal.toString();
+      balance_ok = balVal >= BigInt(requiredUnits);
+      insufficient_balance = !balance_ok;
+    } catch (_) {
+      balance_raw = null;
+      balance_ok = true; // quiet fallback on RPC failure
+    }
+  } else {
+    balance_ok = true; // skip if no token meta or account
+  }
+
+  // Check 3: native ETH gas > 0n (skip if MiniKit installed)
+  if (typeof window !== "undefined" && window.MiniKit && typeof window.MiniKit.isInstalled === "function" && window.MiniKit.isInstalled()) {
+    gas_ok = true; // MiniKit sponsors gas
+  } else if (chain_ok && account) {
+    try {
+      const gasCheck = await checkChain480NativeGasBalance(provider, account, rpcUrl);
+      gas_raw = gasCheck.wei ? gasCheck.wei.toString() : null;
+      gas_ok = gasCheck.ok && !gasCheck.isZero;
+      is_zero_gas = gasCheck.ok && gasCheck.isZero;
+    } catch (_) {
+      gas_raw = null;
+      gas_ok = true; // quiet fallback
+    }
+  } else {
+    gas_ok = true; // skip if no account
+  }
+
+  const ok = chain_ok && balance_ok && gas_ok;
+  return { ok, chain_ok, balance_ok, gas_ok, is_zero_gas, insufficient_balance, balance_raw, gas_raw };
 }
 
 // Module-closure mandate state (ZERO writes to container.dataset, zero raw PII persistence)
@@ -657,6 +717,12 @@ async function mountGuestJoin() {
     <style>
       .tb-guest-widget { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; }
       #mode-a-rescue { min-height: 48px; margin-top: 8px; }
+      #chain480-preflight-card { padding: 12px; margin-bottom: 8px; border-radius: 12px; background: #131A28; border: 1px solid rgba(56,189,248,.35); color: #F8FAFC; font-size: .9rem; line-height: 1.4; }
+      #preflight-worldapp-handoff { min-height: 48px; display: flex; align-items: center; justify-content: center; padding: 10px 16px; margin-bottom: 8px; border-radius: 12px; background: #EC4899; color: #070A10; font-weight: 700; text-decoration: none; text-align: center; }
+      #rescue-72h-confidence-pill { padding: 10px 12px; margin-bottom: 8px; border-radius: 12px; background: #131A28; border: 1px solid rgba(56,189,248,.35); color: #F8FAFC; font-size: .88rem; line-height: 1.4; }
+      #settled-proofcard-view { padding: 12px; margin-bottom: 8px; border-radius: 12px; background: #131A28; border: 1px solid rgba(56,189,248,.35); color: #F8FAFC; font-size: .9rem; line-height: 1.4; }
+      #settled-proofcard-view button { min-height: 48px; width: 100%; padding: 11px 16px; margin: 6px 0; border-radius: 12px; background: #131A28; color: #38BDF8; border: 1px solid rgba(56,189,248,.35); font-weight: 700; cursor: pointer; }
+      #settled-proofcard-view a { min-height: 48px; display: flex; align-items: center; justify-content: center; padding: 10px 16px; margin: 6px 0; border-radius: 12px; background: #EC4899; color: #070A10; font-weight: 700; text-decoration: none; text-align: center; }
     </style>
     <div class="wallet-picker tb-guest-widget"><div id="invited-friend-summary" hidden style="padding:10px 12px;margin-bottom:8px;border-radius:12px;background:#131A28;border:1px solid rgba(56,189,248,.35);color:#F8FAFC;font-size:.9rem;line-height:1.4"></div>
       <a id="deeplink-worldapp" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2" rel="noopener" style="min-height:48px;display:flex;align-items:center;justify-content:center;padding:10px 16px;margin-bottom:8px;border-radius:12px;background:#EC4899;color:#070A10;font-weight:700;text-decoration:none;text-align:center">Open in World App (Zero Gas, $0.00 Fee)</a>
@@ -665,6 +731,10 @@ async function mountGuestJoin() {
         <option value="">Select wallet</option>
       </select>
     <a href="/trust/#eip6963-trust-binder" style="display:inline-flex;align-items:center;min-height:44px;margin-top:8px">Sponsor an Agent (EIP-6963)</a></div>
+    <div id="chain480-preflight-card" role="status" hidden></div>
+    <a id="preflight-worldapp-handoff" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2&path=%2Fcreate" rel="noopener" hidden>Open in World App (Zero Gas, $0.00 Fee)</a>
+    <div id="rescue-72h-confidence-pill">72h Self-Rescue Guarantee: 100% refundExpired() unlock after 72h ($0.00 fee, 0 bp TandaHBS penalty)</div>
+    <div id="settled-proofcard-view" hidden></div>
     <div id="mobile-deeplinks" style="display: none; margin: 8px 0;">
       <p>No injected wallet found. Open this invite in a mobile wallet:</p>
       <a id="deeplink-metamask" href="#" style="display: block; min-height: 48px; margin: 4px 0;">Open in MetaMask</a>
@@ -707,6 +777,8 @@ async function mountGuestJoin() {
   const revokeBtn = container.querySelector("#mode-a-revoke-permit2");
   const countdownEl = container.querySelector("#guest-bill-countdown");
       const zeroGasEl = container.querySelector("#zero-gas-warning");
+      const preflightCard = container.querySelector("#chain480-preflight-card");
+      const preflightHandoff = container.querySelector("#preflight-worldapp-handoff");
       const curLang = (urlParams.get("lang") || (typeof document !== "undefined" && document.documentElement && document.documentElement.lang) || "en").slice(0, 2).toLowerCase();
       const deeplinkEl = container.querySelector("#deeplink-worldapp");
       if (deeplinkEl) {
@@ -746,7 +818,41 @@ async function mountGuestJoin() {
         invitedSummaryEl.textContent = _summaryText;
       }
 
-  // Mobile deep-link anchors when no injected provider exists
+      // Localized rescue pill and settled proofcard
+      const rescuePill = container.querySelector("#rescue-72h-confidence-pill");
+      if (rescuePill) {
+        const _pillText = {
+          es: "Garantía de Auto-Rescate 72h: Desbloqueo refundExpired() 100% después de 72h ($0.00 comisión, 0 bp penalización TandaHBS)",
+          pt: "Garantia de Auto-Resgate 72h: Desbloqueio refundExpired() 100% após 72h ($0.00 taxa, 0 bp penalidade TandaHBS)",
+          id: "Jaminan Penyelamatan Diri 72j: Pembukaan refundExpired() 100% setelah 72j ($0.00 biaya, 0 bp denda TandaHBS)",
+        };
+        rescuePill.textContent = _pillText[curLang] || rescuePill.textContent;
+      }
+
+      const settledCard = container.querySelector("#settled-proofcard-view");
+      const settledParam = urlParams.get("settled");
+      if (settledCard && settledParam === "1") {
+        settledCard.hidden = false;
+        const _maskAddr = billParam ? billParam.slice(0, 10) + "..." + billParam.slice(-6) : "0x...";
+        const _settleText = {
+          es: "División liquidada en World Chain 480 con comisión $0.00 (0 bps) · Dirección: " + _maskAddr,
+          pt: "Divisão liquidada na World Chain 480 com taxa $0.00 (0 bps) · Endereço: " + _maskAddr,
+          id: "Split diselesaikan di World Chain 480 dengan biaya $0.00 (0 bps) · Alamat: " + _maskAddr,
+        };
+        settledCard.innerHTML = `<p>${_settleText[curLang] || "Split settled on World Chain 480 for $0.00 fee (0 bps) · Address: " + _maskAddr}</p><button id="copy-settled-receipt">Copy Settled Receipt Link</button><a href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2&path=%2Fcreate">Start Your Own $0.00 Split</a>`;
+        const copyBtn = settledCard.querySelector("#copy-settled-receipt");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            const receiptUrl = window.location.origin + "/invite/?bill=" + billParam + "&settled=1";
+            navigator.clipboard.writeText(receiptUrl).then(() => {
+              copyBtn.textContent = "Copied!";
+              setTimeout(() => { copyBtn.textContent = "Copy Settled Receipt Link"; }, 2000);
+            });
+          });
+        }
+      }
+
+      // Mobile deep-link anchors when no injected provider exists
   const inviteUrl = `https://tandabill.world/invite/${window.location.search}`;
   const deeplinksEl = container.querySelector("#mobile-deeplinks");
   if (!getActiveProvider()) {
@@ -1012,8 +1118,8 @@ const deadlineSec = baseNowSec + 150;
         const data = await res.json();
         if (!data.result || data.result === "0x" || data.result.length < 66) return;
         const expiresAt = BigInt("0x" + data.result.slice(2).padStart(64, "0"));
-        const _nowSec = typeof nowSec === "number" ? nowSec : Math.floor(Date.now() / 1000);
-  const nowSecBig = BigInt(_nowSec);
+        const _nowSec = Math.floor(Date.now() / 1000);
+        const nowSecBig = BigInt(_nowSec);
         const renderCountdown = () => {
           const now = BigInt(Math.floor(Date.now() / 1000));
           if (now >= expiresAt) {

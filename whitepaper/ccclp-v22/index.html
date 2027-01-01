@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part II.B: CCCLP v2.2 Temporal Credit Bureau, Three-Regime Variance & AgentBook Conductance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #070A10;
+            color: #F8FAFC;
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #F8FAFC;
+        }
+        h2 {
+            font-size: 1.25rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #F8FAFC;
+        }
+        .card {
+            background-color: #131A28;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+        }
+        .gate-notice {
+            background-color: #1a2332;
+            border-left: 4px solid #4ade80;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+        code {
+            background-color: #0f1419;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #0f1419;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #2a3441;
+        }
+        th {
+            background-color: #1a2332;
+            font-weight: 600;
+        }
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.5rem 1rem;
+            background-color: #1a2332;
+            border-radius: 6px;
+        }
+        @media (max-width: 360px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            h1 {
+                font-size: 1.25rem;
+            }
+            .card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Part II.B: CCCLP v2.2 Temporal Credit Bureau, Three-Regime Variance & AgentBook Conductance</h1>
+        
+        <div class="gate-notice">
+            <strong>Gate G2 Slot 2 (2027-01-04) Freeze Notice:</strong> Five pins stay at v3.6.1. The whitepaper index.html remains untouched during this release cycle.
+        </div>
+
+        <div class="card">
+            <h2>ITEM_26: Capability Attestation Framework</h2>
+            <p><strong>Threshold:</strong> <code>phi(S) >= 0.20</code></p>
+            <p><strong>Structure:</strong> 3-community triads for distributed trust validation.</p>
+            <p><strong>AgentBook Address:</strong> <code>0x451a02f4</code></p>
+            <p><strong>Standard:</strong> CapabilityAttestationV1 protocol for verifiable agent credentials.</p>
+        </div>
+
+        <div class="card">
+            <h2>ITEM_28: Three-Regime Variance Detection</h2>
+            
+            <h3>Regime A: Bernoulli Noise CUSUM</h3>
+            <p>Detection threshold: <code>h=3</code>. Monitors sequential deviations from expected behavior patterns using cumulative sum control charts.</p>
+            
+            <h3>Regime B: Wald SPRT (Sequential Probability Ratio Test)</h3>
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>Log-Likelihood Ratio</td>
+                    <td><code>probe_llr 2.5</code></td>
+                    <td>Watch status triggered</td>
+                </tr>
+                <tr>
+                    <td>Slash Threshold</td>
+                    <td><code>5.25</code></td>
+                    <td>Punitive action enforced</td>
+                </tr>
+            </table>
+            
+            <h3>Regime C: Orthogonal Commit-Wash vs Passive Decay</h3>
+            <p><strong>Commit-wash baseline:</strong> <code>0.00</code> variance tolerance</p>
+            <p><strong>Passive decay window:</strong> <code>7d</code> observation period</p>
+            <p><strong>F3 Coefficient:</strong> <code>+1.90</code> adjustment factor</p>
+        </div>
+
+        <div class="card">
+            <h2>ITEM_29: Credit Scoring Laws</h2>
+            
+            <h3>Law A: Exponential Decay Function</h3>
+            <p><code>150*(1-0.20^W)</code> where W represents weeks of active participation.</p>
+            
+            <h3>Law B: Post-Grace Decay Calculation</h3>
+            <p><code>decay_weeks_post_grace = max(0, idle_weeks_total - 2)</code></p>
+            <table>
+                <tr>
+                    <th>Total Idle Weeks</th>
+                    <th>Post-Grace Weeks</th>
+                    <th>Resulting Basis Points</th>
+                </tr>
+                <tr>
+                    <td>54w total</td>
+                    <td>52w post-grace</td>
+                    <td>250 bp</td>
+                </tr>
+                <tr>
+                    <td>52w total</td>
+                    <td>50w post-grace</td>
+                    <td>278 bp</td>
+                </tr>
+            </table>
+            
+            <h3>Law C: Epoch Limits and Historical Scars</h3>
+            <p><strong>Maximum per epoch:</strong> <code>&lt;=3.0</code></p>
+            <p><strong>Ratio to historical record:</strong> <code>33:1</code> mapping to REDEEMED_HISTORICAL_SCAR</p>
+            <p><strong>Active bonus on slash:</strong> <code>active_bonus_bp=0</code> (zero credit recovery after penalty)</p>
+            <p><strong>External paradigm clusters:</strong> <code>m_ext_active_paradiso_clusters</code> tracked for cross-chain reputation portability.</p>
+        </div>
+
+        <div class="card">
+            <h2>60-Second x402 Payment Firewall Quickstart</h2>
+            <pre># Copy-paste ready implementation
+const firewall = new PaymentFirewall({
+  cap: '$25',           // vitalik.eth spending limit
+  slashed: '$0',        // blocked transaction outcome
+  stewardBP: '>=6000',  // active Steward tier basis points
+  stewardCap: '$750'    // maximum Steward allocation
+});
+
+// Three outcomes demonstrated:
+// 1. vitalik.eth $25 cap enforcement
+// 2. Slashed transactions return $0 balance
+// 3. Active Stewards (>=6000 bp) unlock up to $750</pre>
+        </div>
+
+        <div class="card">
+            <h2>v3.6.4 Package Integrity Verification</h2>
+            <p><strong>SHA-256 Digests for Trust Guard Plugins:</strong></p>
+            <table>
+                <tr>
+                    <th>Package</th>
+                    <th>SHA-256 Hash</th>
+                </tr>
+                <tr>
+                    <td>plugin-tandahbs-trust-guard</td>
+                    <td><code>8a481c7713909736007259d6dcd07b770454fb671eccb3770e0a1436b016934d</code></td>
+                </tr>
+                <tr>
+                    <td>langgraph-tandahbs-trust-guard</td>
+                    <td><code>7bfa4603801d12aed9339a3118db54e07b3f944d3612754fddad40fa2cb9d0c4</code></td>
+                </tr>
+            </table>
+        </div>
+
+        <a href="/whitepaper/" class="back-link">← Back to Whitepaper Index</a>
+    </div>
+</body>
+</html>
