@@ -201,6 +201,77 @@ export function buildModeAGuestCalls({ billAddress, tokenAddress, amountUnits, d
   return calls;
 }
 
+export const QUALIFYING_SPLIT_MIN_USDC = 10;
+
+export function classifySplitStandingTier(totalUsdcNumber) {
+  const total = Number(totalUsdcNumber);
+  return {
+    tier: total >= 10 ? "qualifying_cooperative_split" : "practice_micro_split",
+    qualifying: total >= 10,
+    fee_bps: 0,
+    standing_credit: total >= 10 ? 1 : 0,
+    min_qualifying_usdc: 10,
+    label: total >= 10 ? "Qualifying Cooperative Split" : "Practice / Micro-Split"
+  };
+}
+
+export function buildPermit2WitnessPreview({ billAddress, tokenMeta, amountHuman, deadlineSec, baseNowSec }) {
+  return {
+    spender: CANONICAL_CHAIN480_ROUTER,
+    permit2: PERMIT2_ADDRESS,
+    bill: billAddress,
+    exactShare: String(amountHuman) + " " + tokenMeta.symbol,
+    ttlSec: Math.max(0, Math.min(MAX_PERMIT2_TTL_SEC, Number(deadlineSec) - Number(baseNowSec))),
+    residualAllowance: "0"
+  };
+}
+
+export async function negotiatePaymasterCapabilities(provider, ownerAddress) {
+  try {
+    const caps = await provider.request({
+      method: "wallet_getCapabilities",
+      params: ownerAddress ? [ownerAddress, ["0x1e0"]] : []
+    });
+    if (caps["0x1e0"] && caps["0x1e0"].supported === true) {
+      return { paymasterService: caps["0x1e0"].paymasterService };
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
+
+export function buildCircleUsdcEip3009TypedData({ from, billAddress, valueAtomic, validAfter = 0, validBefore, nonceHex, nowSec }) {
+  if (!/^0x[a-fA-F0-9]{40}$/.test(billAddress)) throw new Error("Invalid billAddress");
+  const now = typeof nowSec === "number" ? nowSec : Math.floor(Date.now() / 1000);
+  if (Number(validBefore) - now > MAX_PERMIT2_TTL_SEC || Number(validBefore) < now) {
+    throw new Error("Deadline exceeds max TTL or is in the past");
+  }
+  return {
+    domain: { name: "USD Coin", version: "2", chainId: 480, verifyingContract: CHAIN480_TOKENS.USDC.address },
+    types: {
+      EIP712Domain: [{ name: "name", type: "string" }, { name: "version", type: "string" }, { name: "chainId", type: "uint256" }, { name: "verifyingContract", type: "address" }],
+      TransferWithAuthorization: [
+        { name: "from", type: "address" },
+        { name: "to", type: "address" },
+        { name: "value", type: "uint256" },
+        { name: "validAfter", type: "uint256" },
+        { name: "validBefore", type: "uint256" },
+        { name: "nonce", type: "bytes32" }
+      ]
+    },
+    primaryType: "TransferWithAuthorization",
+    message: {
+      from,
+      to: billAddress,
+      value: valueAtomic,
+      validAfter,
+      validBefore,
+      nonce: nonceHex
+    }
+  };
+}
+
 // EIP-6963 Provider Discovery
 const providers = new Map();
 let pinnedRdns = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("tb_eip6963_rdns") : null;
@@ -734,7 +805,7 @@ async function mountGuestJoin() {
     <a href="/trust/#eip6963-trust-binder" style="display:inline-flex;align-items:center;min-height:44px;margin-top:8px">Sponsor an Agent (EIP-6963)</a></div>
     <div id="chain480-preflight-card" role="status" hidden></div>
     <a id="preflight-worldapp-handoff" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2&path=%2Fcreate" rel="noopener" hidden>Open in World App (Zero Gas, $0.00 Fee)</a>
-    <div id="rescue-72h-confidence-pill">72h Auto-Refund Guarantee: 100% money-back unlock after 72h ($0.00 fee, 0 standing penalty)</div>
+    <div id="rescue-72h-confidence-pill">72h Auto-Refund Guarantee: 100% money-back self-rescue after 72h ($0.00 fee, 0 standing penalty)</div>
     <details class="guest-verify-drawer" style="margin:6px 0"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:#38BDF8;font-size:.86rem;font-weight:700">Verify Smart Contract Proof</summary><div style="padding:8px 10px;font-size:.82rem;color:#CBD5E1;overflow-wrap:anywhere">Permit2 (300s exact-share witness), pull-claim claimSettlement(), permissionless 72h refundExpired(). Router 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6 · Factory 0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691.</div></details>
     <details class="guest-verify-drawer" style="margin:6px 0"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:#38BDF8;font-size:.86rem;font-weight:700">Verify Smart Contract Proof</summary><div style="padding:8px 10px;font-size:.82rem;color:#CBD5E1;overflow-wrap:anywhere">Permit2 (300s exact-share witness), pull-claim claimSettlement(), permissionless 72h refundExpired(). Router 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6 · Factory 0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691.</div></details>\n    <details class="guest-verify-drawer" style="margin:6px 0"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:#38BDF8;font-size:.86rem;font-weight:700">Verify Smart Contract Proof</summary><div style="padding:8px 10px;font-size:.82rem;color:#CBD5E1;overflow-wrap:anywhere">Permit2 (300s exact-share witness), pull-claim claimSettlement(), permissionless 72h refundExpired(). Router 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6 · Factory 0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691.</div></details>
     <div id="settled-proofcard-view" hidden></div>
@@ -750,7 +821,8 @@ async function mountGuestJoin() {
       <input id="bill-address-input" placeholder="Bill address" style="width: 100%; margin: 4px 0;" />
       <input id="token-address-input" placeholder="Token address" style="width: 100%; margin: 4px 0;" />
     </details>
-    <button id="mode-a-join" style="min-height: 48px; width: 100%;">Mode A: Direct Join</button>
+    <div id="permit2-witness-preview" style="padding:8px 10px;margin:6px 0;border-radius:10px;border:1px solid rgba(56,189,248,.35);background:#131A28;color:#CBD5E1;font-size:.82rem;overflow-wrap:anywhere"></div>
+<button id="mode-a-join" style="min-height: 48px; width: 100%;">Mode A: Direct Join</button>
     <button id="mode-b-bridge" style="min-height: 48px; width: 100%;">Mode B: Bridge from Other Chain</button>
     <button id="mode-a-rescue" style="display: none; min-height: 48px; width: 100%;">72h Self-Rescue Refund ($0.00 fee)</button>
     <div id="guest-bill-countdown"></div>
@@ -782,6 +854,19 @@ async function mountGuestJoin() {
       const zeroGasEl = container.querySelector("#zero-gas-warning");
       const preflightCard = container.querySelector("#chain480-preflight-card");
       const preflightHandoff = container.querySelector("#preflight-worldapp-handoff");
+
+    function renderWitnessPreview() {
+      const el = document.getElementById('permit2-witness-preview');
+      if (!el) return;
+      const amt = document.getElementById('amountInput')?.value || '';
+      const tok = document.getElementById('tokenInput')?.value || '';
+      const bill = document.getElementById('billInput')?.value || '';
+      el.textContent = `Split Contract: ${bill}\nRouter Spender: 0x720f...a0b6\nExact Share: ${amt} ${tok}\nApproval Window: <= 300s, 0 residual allowance`;
+    }
+    renderWitnessPreview();
+    ['amountInput', 'tokenInput', 'billInput'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', renderWitnessPreview);
+    });
       const curLang = (urlParams.get("lang") || (typeof document !== "undefined" && document.documentElement && document.documentElement.lang) || "en").slice(0, 2).toLowerCase();
       const deeplinkEl = container.querySelector("#deeplink-worldapp");
       if (deeplinkEl) {
@@ -929,13 +1014,15 @@ async function mountGuestJoin() {
             ? (_pfGas[curLang] || "0 ETH on World Chain (480) for gas: tap Open in World App below for zero-gas sponsored settlement.")
             : (_pfBal[curLang] || "Insufficient World Chain (480) token balance: use Mode B Bridge or World App.")));
     }
+    let paymasterCaps = null;
     if (!pf.ok) {
       if (preflightHandoff) preflightHandoff.hidden = false;
       if (!pf.chain_ok) {
         statusEl.textContent = "Wrong network";
         return;
       }
-      if (pf.is_zero_gas) {
+      if (pf.is_zero_gas)
+      paymasterCaps = await negotiatePaymasterCapabilities(provider, accounts[0]); {
         if (zeroGasEl) {
           zeroGasEl.hidden = false;
           zeroGasEl.textContent = "0 ETH on World Chain (480) for network gas. TandaBill charges $0.00 fee, so tap Open in World App above for zero-gas sponsored settlement, or add about 0.0001 ETH on World Chain before signing Permit2.";
@@ -1035,7 +1122,7 @@ const deadlineSec = baseNowSec + 150;
       try {
         await provider.request({
           method: "wallet_sendCalls",
-          params: [{ version: "1.0", chainId: "0x1e0", from: accounts[0], atomicRequired: true, calls }]
+          params: [{ version: "1.0", chainId: "0x1e0", from: accounts[0], atomicRequired: true, calls, ...(paymasterCaps ? { capabilities: paymasterCaps } : {}) }]
         });
       } catch (batchErr) {
         if (!isUnsupportedBatchError(batchErr)) throw batchErr; // 4001/4100 abort: NO fallback

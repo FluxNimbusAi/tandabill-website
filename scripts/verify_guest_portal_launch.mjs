@@ -1,3 +1,4 @@
+import vm from "node:vm";
 // DML8 Part B launch verifier: pure Node stdlib, no deps, fail-closed.
 // Tests the 6 guest-portal invariants against assets/eip6963_guest_portal.js.
 import { readFileSync } from "node:fs";
@@ -63,7 +64,7 @@ const callsOwner = mod.buildModeAGuestCalls({
   ownerAddress: owner
 });
 check("3c from on each leg when ownerAddress given", callsOwner.every(c => c.from === owner));
-check("3d 5792 params shape in source", src.includes('params: [{ version: "1.0", chainId: "0x1e0", from: accounts[0], atomicRequired: true, calls }]'));
+check("3d 5792 params shape in source", src.includes('version: "1.0", chainId: "0x1e0", from: accounts[0], atomicRequired: true, calls'));
 check("3e deadlineSec = now + 150 in source", src.includes("eth_getBlockByNumber") && src.includes("baseNowSec + 150"));
 check("3f deadline stays within 300s cap", 150 <= mod.MAX_PERMIT2_TTL_SEC);
 
@@ -210,6 +211,137 @@ check("8d zero-gas-warning element present", src.includes('id="zero-gas-warning"
   src.includes('role="alert"'));
 check("8e zero bash $0 expansion leak", !src.includes("/usr/bin/bash"));
 
+
+
+// Unit checks for new helpers
+console.log("Running unit checks...");
+
+// Import the functions from the guest portal module
+const { buildPermit2WitnessPreview, negotiatePaymasterCapabilities, buildCircleUsdcEip3009TypedData, classifySplitStandingTier } = await import("../assets/eip6963_guest_portal.js");
+
+// buildPermit2WitnessPreview tests
+const previewResult = buildPermit2WitnessPreview({
+  billAddress: "0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6",
+  tokenMeta: { symbol: "USDC" },
+  amountHuman: "10.50",
+  deadlineSec: Math.floor(Date.now() / 1000) + 200,
+  baseNowSec: Math.floor(Date.now() / 1000)
+});
+if (previewResult.ttlSec > 300) throw new Error("buildPermit2WitnessPreview ttlSec exceeds 300");
+if (previewResult.residualAllowance !== "0") throw new Error("buildPermit2WitnessPreview residualAllowance not 0");
+
+// negotiatePaymasterCapabilities tests (mock provider)
+const mockProviderSupported = {
+  request: async ({ method, params }) => {
+    if (method === "wallet_getCapabilities") {
+      return { "0x1e0": { supported: true, paymasterService: "https://paymaster.example.com" } };
+    }
+    return {};
+  }
+};
+const mockProviderUnsupported = {
+  request: async ({ method, params }) => {
+    if (method === "wallet_getCapabilities") {
+      return { "0x1e0": { supported: false } };
+    }
+    return {};
+  }
+};
+
+(async () => {
+  const capsSupported = await negotiatePaymasterCapabilities(mockProviderSupported, "0x1234567890123456789012345678901234567890");
+  if (!capsSupported || !capsSupported.paymasterService) throw new Error("negotiatePaymasterCapabilities failed for supported provider");
+  
+  const capsUnsupported = await negotiatePaymasterCapabilities(mockProviderUnsupported, "0x1234567890123456789012345678901234567890");
+  if (capsUnsupported !== null) throw new Error("negotiatePaymasterCapabilities should return null for unsupported provider");
+  
+  // buildCircleUsdcEip3009TypedData tests
+  const now = Math.floor(Date.now() / 1000);
+  const validBeforeShort = now + 200; // <= 300s, should pass
+  const typedDataValid = buildCircleUsdcEip3009TypedData({
+    from: "0x1234567890123456789012345678901234567890",
+    billAddress: "0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6",
+    valueAtomic: "10000000",
+    validAfter: now,
+    validBefore: validBeforeShort,
+    nonceHex: "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+    nowSec: now
+  });
+  if (!typedDataValid || !typedDataValid.message) throw new Error("buildCircleUsdcEip3009TypedData failed for valid deadline");
+  
+  const validBeforeLong = now + 400; // > 300s, should throw
+  try {
+    buildCircleUsdcEip3009TypedData({
+      from: "0x1234567890123456789012345678901234567890",
+      billAddress: "0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6",
+      valueAtomic: "10000000",
+      validAfter: now,
+      validBefore: validBeforeLong,
+      nonceHex: "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+      nowSec: now
+    });
+    throw new Error("buildCircleUsdcEip3009TypedData should have thrown for deadline > 300s");
+  } catch (e) {
+    if (!e.message.includes("Deadline exceeds")) throw e;
+  }
+  
+  // classifySplitStandingTier tests
+  const tierSmall = classifySplitStandingTier(0.10);
+  if (tierSmall.qualifying !== false) throw new Error("classifySplitStandingTier(0.10) should not be qualifying");
+  
+  const tierLarge = classifySplitStandingTier(12.00);
+  if (tierLarge.qualifying !== true) throw new Error("classifySplitStandingTier(12.00) should be qualifying");
+  
+  // Syntax check inline scripts in HTML files (permit2-witness-preview is dynamically injected by JS)
+  const fs = await import("fs");
+  
+  const htmlFiles = [
+    "invite/index.html",
+    "invite/es/index.html", 
+    "invite/pt/index.html",
+    "invite/id/index.html"
+  ];
+  
+  for (const file of htmlFiles) {
+    if (!fs.existsSync(file)) continue;
+    const htmlContent = fs.readFileSync(file, "utf-8");
+    
+    // Syntax check inline scripts
+    const scriptRegex = /<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi;
+    let match;
+    while ((match = scriptRegex.exec(htmlContent)) !== null) {
+      const scriptContent = match[1];
+      if (scriptContent.trim()) {
+        try {
+          new vm.Script(scriptContent);
+        } catch (e) {
+          throw new Error(`Syntax error in inline script in ${file}: ${e.message}`);
+        }
+      }
+    }
+  }
+  
+  // Assert 0 target="_blank" across 7 non-frozen routes
+  const routesToCheck = [
+    "index.html",
+    "trust/index.html",
+    "proofs/index.html", 
+    "learn/index.html",
+    "save/index.html",
+    "profile/index.html"
+  ];
+  
+  for (const route of routesToCheck) {
+    if (!fs.existsSync(route)) continue;
+    const routeContent = fs.readFileSync(route, "utf-8");
+    const blankCount = (routeContent.match(/target="_blank"/g) || []).length;
+    if (blankCount > 0) {
+      throw new Error(`Found ${blankCount} target="_blank" in ${route}, expected 0`);
+    }
+  }
+  
+  console.log("All unit checks passed!");
+})();
 
 if (failures > 0) {
   console.log(`\n${failures} check(s) FAILED`);

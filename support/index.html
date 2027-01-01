@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Support &amp; 4-Lane Intake | tandabill.world</title>
 <meta name="description" content="TandaBill unified 4-lane support, 72h self-rescue, Kaizen Active-PoC feedback, and executive advisory intake with deterministic SHA-256 receipts.">
 <link rel="canonical" href="https://tandabill.world/support/">
@@ -59,7 +59,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 .lang-btn[aria-pressed="true"]{background:#131A28;border-color:#38BDF8;color:#F5F7FA}
 .verify-wrap{display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem}
 .verify-pre{background:#070A10;color:#38BDF8;overflow-wrap:anywhere;white-space:pre-wrap}
-.tb-site-footer{margin-top:3rem;padding:2rem 0 2.25rem;background:transparent!important;border:0;border-top:1px solid rgba(148,163,184,.14);border-radius:0;box-shadow:none;color:#94A3B8;font-size:.85rem;width:100%;box-sizing:border-box}.tb-foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:.75rem;color:#94A3B8;font-size:.85rem;line-height:1.4;text-align:left}.tb-foot-brand a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;color:#94A3B8;font-weight:600;text-decoration:none}.tb-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:100%;max-width:none;margin:0}@media screen and (min-width:768px){.tb-foot-grid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}}.tb-foot-grid a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#94A3B8;font-size:.85rem;font-weight:500;text-decoration:none;text-align:left;line-height:1.25}.tb-foot-grid a:hover{border:0!important;background:transparent!important;color:#F8FAFC;text-decoration:underline;text-underline-offset:4px}
+.tb-site-footer{margin-top:3rem;padding:2rem 0 2.25rem; padding-bottom:calc(2.25rem + env(safe-area-inset-bottom, 0px));background:transparent!important;border:0;border-top:1px solid rgba(148,163,184,.14);border-radius:0;box-shadow:none;color:#94A3B8;font-size:.85rem;width:100%;box-sizing:border-box}.tb-foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:.75rem;color:#94A3B8;font-size:.85rem;line-height:1.4;text-align:left}.tb-foot-brand a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;color:#94A3B8;font-weight:600;text-decoration:none}.tb-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:100%;max-width:none;margin:0}@media screen and (min-width:768px){.tb-foot-grid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}}.tb-foot-grid a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#94A3B8;font-size:.85rem;font-weight:500;text-decoration:none;text-align:left;line-height:1.25}.tb-foot-grid a:hover{border:0!important;background:transparent!important;color:#F8FAFC;text-decoration:underline;text-underline-offset:4px}
 #smt-result td:first-child{white-space:nowrap;padding-right:14px}
 </style>
 <meta property="og:type" content="website">
@@ -295,7 +295,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   </section>
 
 <footer class="tb-site-footer sig" data-testid="page-signature-footer">
-<div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi</a></div>
+<div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" rel="noopener noreferrer">FluxNimbusAi</a></div>
 <nav class="tb-foot-grid" aria-label="Footer navigation">
 <a href="/">Overview</a>
 <a href="/trust/">Trust Scanner</a>
@@ -1708,5 +1708,6 @@ function keccakF1600(a) {
 var _mb=document.querySelector(".menu-btn");if(_mb){var nv=document.getElementById("site-menu");if(nv){nv.addEventListener("toggle",function(e){_mb.setAttribute("aria-expanded",(e&&e.newState==="open")||(nv.matches&&nv.matches(":popover-open"))?"true":"false");});}}
 })();
 </script>
+<script defer src="/assets/tanda_webmcp_bridge.js"></script>
 </body>
 </html>

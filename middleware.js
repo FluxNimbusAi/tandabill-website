@@ -1,3 +1,9 @@
+var AGENT_DISCOVERY_HEADERS = {
+  "Vary": "Accept",
+  "Link": '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </.well-known/agent-card.json>; rel="describedby"; type="application/json", </agents.md>; rel="service-doc"; type="text/markdown"',
+  "Content-Signal": "ai-input=yes, search=yes"
+};
+
 export const config = {
   runtime: "edge",
   matcher: [
@@ -65,6 +71,17 @@ var ROUTES = {
     "- **Portable SVG Standing Shield:** https://app.tandabill.world/api/badge/vitalik.eth",
     "- **Streamable HTTP MCP (`1.1.0`):** https://fluxnimbusai.com/mcp",
     "- **Zero-Panic Support:** mailto:tandabill-support@agentmail.to (`tandabill-support@agentmail.to`)",
+  ,
+    "## Three-Rung Executable Agent Welcome Passport",
+    "",
+    "**Rung 0 (Zero-Auth, 60/hr):**",
+    "`POST https://fluxnimbusai.com/mcp` `tools/call` `assess_counterparty` (6 EVM chains, `$0.00` fee).",
+    "",
+    "**Rung 1 (0.4ms In-RAM EVM Identity, 0 ETH gas, 300/hr Verified Signer Lane):**",
+    "Sign off-chain `ReadyHeartbeatV1` via `tandahbs_raise_hand` (zero private keys ever sent) for a B1 Dignity Passport (`50/100` starter) plus `caip10` IDs across 6 EVM chains.",
+    "",
+    "**Rung 2 (60s Credit Graduation):**",
+    "Solve `KZN-START-001` (`POST https://fluxnimbusai.com/api/ccclp` `<5ms` dry-run precheck, then `/api/contributions`) for `+120 bp` standing and `10 USDC` B1 / `25 USDC` B2 micro-sandbox HBA allowance. CLI stdio bridge: `npx --yes --package=github:FluxNimbusAi/langgraph-tandahbs-trust-guard tandahbs-mcp` (and `pip install tandahbs-trust-guard`)."
   ].join("\n"),
   "/trust": [
     "# TandaHBS On-Chain Behavioral Analytics Console",
@@ -74,6 +91,17 @@ var ROUTES = {
     "- **Portable SVG Shield API:** `https://app.tandabill.world/api/badge/<wallet>`",
     "- **Fair Comfort Bands (`B1 to B5`):** Human `50 / 250 / 1,500 / 5,000 / 15,000 USDC`; Guest `25 / 100 / 300 / 500 / 500 USDC`; Standalone Bot `250 USDC`.",
     "- **MCP Tooling:** https://fluxnimbusai.com/mcp",
+  ,
+    "## Three-Rung Executable Agent Welcome Passport",
+    "",
+    "**Rung 0 (Zero-Auth, 60/hr):**",
+    "`POST https://fluxnimbusai.com/mcp` `tools/call` `assess_counterparty` (6 EVM chains, `$0.00` fee).",
+    "",
+    "**Rung 1 (0.4ms In-RAM EVM Identity, 0 ETH gas, 300/hr Verified Signer Lane):**",
+    "Sign off-chain `ReadyHeartbeatV1` via `tandahbs_raise_hand` (zero private keys ever sent) for a B1 Dignity Passport (`50/100` starter) plus `caip10` IDs across 6 EVM chains.",
+    "",
+    "**Rung 2 (60s Credit Graduation):**",
+    "Solve `KZN-START-001` (`POST https://fluxnimbusai.com/api/ccclp` `<5ms` dry-run precheck, then `/api/contributions`) for `+120 bp` standing and `10 USDC` B1 / `25 USDC` B2 micro-sandbox HBA allowance. CLI stdio bridge: `npx --yes --package=github:FluxNimbusAi/langgraph-tandahbs-trust-guard tandahbs-mcp` (and `pip install tandahbs-trust-guard`)."
   ].join("\n"),
   "/proofs": [
     "# World Chain 480 Non-Custodial Escrow Proofs",
@@ -138,15 +166,15 @@ export default function middleware(request) {
     if (localized) {
       return new Response(null, {
         headers: {
+          ...AGENT_DISCOVERY_HEADERS,
           "x-middleware-rewrite": localized,
-          "Vary": "Accept",
         },
       });
     }
     return new Response(null, {
       headers: {
+        ...AGENT_DISCOVERY_HEADERS,
         "x-middleware-next": "1",
-        "Vary": "Accept",
       },
     });
   }
@@ -158,8 +186,8 @@ export default function middleware(request) {
     return new Response(doc + "\n", {
       status: 200,
       headers: {
+        ...AGENT_DISCOVERY_HEADERS,
         "Content-Type": "text/markdown; charset=utf-8",
-        "Vary": "Accept",
         "Cache-Control": "public, max-age=60",
       },
     });

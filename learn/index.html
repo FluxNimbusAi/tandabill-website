@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.6.1 | tandabill.world</title>
 <meta name="description" content="Deep-dive companion guide to TandaSave x Morpho ERC-4626 reserve vault mechanics, Merkl incentives, TandaNomics v3.6.1 (60/15/25 Active-PoC), and FAQ archive.">
 <meta property="og:title" content="TandaBill Learn: Reserve Vault Mechanics &amp; TandaNomics v3.6.1">
@@ -70,7 +70,7 @@ details p{padding-bottom:10px;font-size:var(--fs-small);color:var(--v3-muted)}
 footer.sig{margin-top:40px;padding-top:20px;border-top:1px solid var(--v3-hair);font-size:var(--fs-micro);color:var(--v3-muted);text-align:center}
 footer.sig a{color:var(--v3-zima)}
 @media(forced-colors:active){.v3-card,.btn-pink,.navy-pill{border:1px solid ButtonText}}
-.tb-site-footer{margin-top:3rem;padding:2rem 0 2.25rem;background:transparent!important;border:0;border-top:1px solid rgba(148,163,184,.14);border-radius:0;box-shadow:none;color:#94A3B8;font-size:.85rem;width:100%;box-sizing:border-box}.tb-foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:.75rem;color:#94A3B8;font-size:.85rem;line-height:1.4;text-align:left}.tb-foot-brand a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;color:#94A3B8;font-weight:600;text-decoration:none}.tb-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:100%;max-width:none;margin:0}@media screen and (min-width:768px){.tb-foot-grid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}}.tb-foot-grid a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#94A3B8;font-size:.85rem;font-weight:500;text-decoration:none;text-align:left;line-height:1.25}.tb-foot-grid a:hover{border:0!important;background:transparent!important;color:#F8FAFC;text-decoration:underline;text-underline-offset:4px}
+.tb-site-footer{margin-top:3rem;padding:2rem 0 2.25rem; padding-bottom:calc(2.25rem + env(safe-area-inset-bottom, 0px));background:transparent!important;border:0;border-top:1px solid rgba(148,163,184,.14);border-radius:0;box-shadow:none;color:#94A3B8;font-size:.85rem;width:100%;box-sizing:border-box}.tb-foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:.75rem;color:#94A3B8;font-size:.85rem;line-height:1.4;text-align:left}.tb-foot-brand a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;color:#94A3B8;font-weight:600;text-decoration:none}.tb-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:100%;max-width:none;margin:0}@media screen and (min-width:768px){.tb-foot-grid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}}.tb-foot-grid a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#94A3B8;font-size:.85rem;font-weight:500;text-decoration:none;text-align:left;line-height:1.25}.tb-foot-grid a:hover{border:0!important;background:transparent!important;color:#F8FAFC;text-decoration:underline;text-underline-offset:4px}
 </style>
 
 </head>
@@ -151,8 +151,17 @@ footer.sig a{color:var(--v3-zima)}
   <details class="v3-row"><summary>Are TandaSave deposits currently enabled on the web?</summary><p>TandaSave displays live read-only Variable Reserve Rate telemetry and projections in Preview Mode while NEXT_PUBLIC_SAVE_WRITES_LIVE remains off.</p></details>
 </section>
 
+
+<section id="genius-act-boundary" class="v3-card" style="overflow-wrap:anywhere;word-break:break-word">
+<span class="v3-overline">GENIUS Act Asset-Class Boundary</span>
+<h2>Effective January 18, 2027 (GENIUS Act, 12 C.F.R. Part 15)</h2>
+<p>TandaBill peer splits settle 1:1 in native Circle USDC (<code>0x79A02482A880bCE3F13e09Da970dC34db4CD24d1</code>) at $0.00 fee and 0% yield with bridged variants rejected.</p>
+<p>TandaSave deposits route into third-party non-custodial Morpho Re7 vaults issuing ERC-4626 DeFi vault shares carrying smart-contract and liquidity risk.</p>
+<p>Pool 3 TANDA measures 168h LowerCVaR_0.10 active stewardship (I_active_poc &gt; 0), never stablecoin interest or guaranteed APY.</p>
+</section>
+
 <footer class="tb-site-footer sig" data-testid="page-signature-footer">
-<div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi</a></div>
+<div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" rel="noopener noreferrer">FluxNimbusAi</a></div>
 <nav class="tb-foot-grid" aria-label="Footer navigation">
 <a href="/">Overview</a>
 <a href="/trust/">Trust Scanner</a>
