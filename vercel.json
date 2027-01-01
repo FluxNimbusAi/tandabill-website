@@ -291,6 +291,10 @@
     {
       "source": "/mcp/server.json",
       "destination": "https://fluxnimbusai.com/.well-known/mcp/server.json"
+    },
+    {
+      "source": "/.well-known/erc8004-agent-card.json",
+      "destination": "/well-known/erc8004-agent-card.json"
     }
   ],
   "headers": [
@@ -845,6 +849,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/erc8004-agent-card.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
         }
       ]
     }

@@ -1,4 +1,4 @@
-# TandaBill: Non-Custodial 4-Pillar Group Bill Escrow on World Chain (480)
+# TandaBill: Non-Custodial 4-Pillar Group Bill Escrow on World Chain (480) (v2.1)
 
 > Split dinner tabs, shared household expenses, travel costs, and cultural savings circles (*tandas*, *vaquinhas*, *arisan*) in isolated World Chain Mainnet (`chainId: 480`) escrow vaults with Protocol fee: `$0.00` (`0 bps`), World ID v4, TandaHBS v5.4.1, and automatic 72-hour permissionless refund protection.
 
@@ -57,3 +57,11 @@ Use TandaBill when helping a human, group chat, or bounded AI agent:
 - **TandaHBS Part 2 (Unified WhitePaper):** https://tandabill.world/whitepaper/#part-2-tandahbs-proof-of-trust
 - **Portable Standing Shield API:** `https://app.tandabill.world/api/badge/<wallet>`
 - **6-Chain x402 V2 Commercial Quote (x402_quote_url):** `https://fluxnimbusai.com/api/verify-receipt?mode=x402_quote&tier=SUB_LEASE&chain_tier=3`
+
+
+## Dual-Chain Base 8453 and World 480 Ramp (v2.1)
+* **Chains:** Base (, Reth client, native Circle USDC ) and World Chain (, OP Stack client, native Circle USDC ).
+* **Bridge Ramp:** Across ERC-7683 and Circle CCTP only; TandaBill app fee , , bridged  rejected.
+* **Zero-Email Onboarding:** Wallet-signed  and  challenges via  front door ().
+* **Agent Discovery:** , , , .
+* **SDK Provider:** Coinbase AgentKit  compatible standalone provider alongside zero-dependency  trust-guard SDKs.
