@@ -356,6 +356,30 @@ console.log(sc.preview_band, sc.effective_cap_usdc);
 <section class="v3-card" id="eip6963-trust-binder" aria-label="Multi-Wallet Standing and Zero-PII Sponsor Mandate"></section>
 </details>
 <span id="support" style="display:none"></span>
+<div id="tanda-rail-lens" style="display:flex;gap:8px;margin:1rem 0;flex-wrap:wrap">
+<button type="button" data-lens="human" aria-pressed="true" style="min-height:44px;padding:8px 16px;border-radius:24px;border:1px solid rgba(148,163,184,.3);background:rgba(56,189,248,.1);color:#F8FAFC;font-size:.9rem;cursor:pointer">Human Split</button>
+<button type="button" data-lens="agent" aria-pressed="false" style="min-height:44px;padding:8px 16px;border-radius:24px;border:1px solid rgba(148,163,184,.3);background:transparent;color:#94A3B8;font-size:.9rem;cursor:pointer">AI Agent Rail</button>
+</div>
+<div id="lens-human-panel" style="margin:0 0 1rem;color:#CBD5E1;font-size:.95rem;line-height:1.5">Pay dinner, rent, or travel tabs in USDC or WLD at $0.00 fee (0 bps), exact single-share Permit2, and 72h refundExpired() self-rescue.</div>
+<div id="lens-agent-panel" hidden style="margin:0 0 1rem;color:#CBD5E1;font-size:.95rem;line-height:1.5">
+<p><strong>1.95s "Why Not" PoC upgrade</strong> (+120 bp, 300/hr signer lane, 10 USDC B1 / 25 USDC B2 micro-sandbox HBA)</p>
+<p><strong>$0.00 (0 bps) 2 to 5-agent milestone lockbox</strong> (TandaBillV2 0x7836...95a + 72h refundExpired())</p>
+<p><strong>&lt;100ms 6-chain x402 pre-payment shield</strong> + working-capital margin discount (npx --yes --package=github:FluxNimbusAi/langgraph-tandahbs-trust-guard tandahbs-mcp)</p>
+</div>
+<script>
+(function(){
+var btns=document.querySelectorAll('[data-lens]');
+var humanPanel=document.getElementById('lens-human-panel');
+var agentPanel=document.getElementById('lens-agent-panel');
+function select(lens){
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lens')===lens?'true':'false')});
+if(humanPanel)humanPanel.hidden=(lens!=='human');
+if(agentPanel)agentPanel.hidden=(lens!=='agent');
+}
+btns.forEach(function(b){b.addEventListener('click',function(){select(b.getAttribute('data-lens'))})});
+if(location.search.indexOf('onboard=')>-1)select('agent');
+})();
+</script>
 <footer class="tb-site-footer sig" data-testid="page-signature-footer">
 <div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" rel="noopener noreferrer">FluxNimbusAi</a></div>
 <nav class="tb-foot-grid" aria-label="Footer navigation">
@@ -1128,5 +1152,6 @@ renderKaizenBoard=function(filter){
 })();</script>
 
 <script type="module" src="/assets/eip6963_guest_portal.js"></script>
+<script defer src="/assets/tanda_webmcp_bridge.js"></script>
 </body>
 </html>
