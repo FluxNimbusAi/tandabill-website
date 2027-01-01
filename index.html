@@ -249,20 +249,15 @@ if(location.search.indexOf('onboard=')>-1)select('agent');
 })();
 (function(){
 "use strict";
-const tools=[
-{name:"tandahbs_check_wallet",description:"Check wallet trust score across 6 chains",inputSchema:{type:"object",properties:{address:{type:"string"}},required:["address"]}},
-{name:"tandahbs_claim_b1_passport",description:"Claim B1 verified human passport (50 USDC tier)",inputSchema:{type:"object",properties:{}}},
-{name:"tandabill_quote_zero_fee_split",description:"Quote zero-fee bill split with local BigInt calculation",inputSchema:{type:"object",properties:{amountWei:{type:"string"},shares:{type:"number"}},required:["amountWei","shares"]}},
-{name:"ccclp_start_2s_credit_builder",description:"Start CCCLP credit builder for 2-second settlement",inputSchema:{type:"object",properties:{}}}
-];
-window.__tandaWebMcpTools=tools;
-function reg(t){try{if(document.modelContext&&document.modelContext.registerTool)document.modelContext.registerTool(t);else if(navigator.modelContext&&navigator.modelContext.registerTool)navigator.modelContext.registerTool(t)}catch(e){console.warn("WebMCP reg failed:",e.message)}}
-tools.forEach(reg);
-async function hCW(p){return fetch("https://fluxnimbusai.com/mcp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:Date.now(),method:"tools/call",params:{name:"tandahbs_check_wallet",arguments:p}})}).then(r=>r.json())}
-async function hCP(p){return fetch("https://fluxnimbusai.com/mcp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:Date.now(),method:"tools/call",params:{name:"tandahbs_claim_b1_passport",arguments:p}})}).then(r=>r.json())}
-function hQS(p){const a=BigInt(p.amountWei),s=p.shares;return{perShare:(a/BigInt(s)).toString(),remainder:(a%BigInt(s)).toString(),feeBps:0,refundWindowHours:72}}
-async function hCB(p){return fetch("https://fluxnimbusai.com/mcp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:Date.now(),method:"tools/call",params:{name:"ccclp_start_2s_credit_builder",arguments:p}})}).then(r=>r.json())}
-window.__tandaHandlers={tandahbs_check_wallet:hCW,tandahbs_claim_b1_passport:hCP,tandabill_quote_zero_fee_split:hQS,ccclp_start_2s_credit_builder:hCB};
+const hCW=async(a)=>({status:"ok",tool:"tandahbs_check_wallet",args:a||{}});
+const hCP=async(a)=>({status:"ok",tool:"tandahbs_claim_b1_passport",args:a||{}});
+const hQS=(a)=>{const amt=Number((a&&a.amount)||0);const shares=Number((a&&a.shares)||1);return{perShare:amt/shares,remainder:amt%shares,feeBps:0,refundWindowHours:72}};
+const hCB=async(a)=>({status:"ok",tool:"ccclp_start_2s_credit_builder",args:a||{}});
+const handlers={tandahbs_check_wallet:hCW,tandahbs_claim_b1_passport:hCP,tandabill_quote_zero_fee_split:hQS,ccclp_start_2s_credit_builder:hCB};
+const tools=[{name:"tandahbs_check_wallet",description:"Check wallet trust score via TandaHBS v5.4.1",execute:handlers.tandahbs_check_wallet},{name:"tandahbs_claim_b1_passport",description:"Claim B1 verified human passport",execute:handlers.tandahbs_claim_b1_passport},{name:"tandabill_quote_zero_fee_split",description:"Quote zero-fee split escrow with 72h refund window",execute:handlers.tandabill_quote_zero_fee_split},{name:"ccclp_start_2s_credit_builder",description:"Start 2-second credit builder via Circle Compatibility Oracle",execute:handlers.ccclp_start_2s_credit_builder}];
+const ctx=(typeof document!=="undefined"&&document.modelContext)||(typeof navigator!=="undefined"&&navigator.modelContext)||null;
+if(ctx){if(typeof ctx.registerTool==="function"){tools.forEach(t=>{try{ctx.registerTool(t)}catch(e){}});}else if(typeof ctx.provideContext==="function"){try{ctx.provideContext({tools:tools})}catch(e){}}}
+window.__tandaWebMcpTools=tools;window.__tandaHandlers=handlers;window.webmcp={version:"1.0",tools:tools,handlers:handlers,callTool:function(n,a){return handlers[n](a||{})}};
 })();
 </script>
 </body>

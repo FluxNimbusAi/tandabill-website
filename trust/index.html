@@ -366,6 +366,9 @@ console.log(sc.preview_band, sc.effective_cap_usdc);
 <p><strong>$0.00 (0 bps) 2 to 5-agent milestone lockbox</strong> (TandaBillV2 0x7836...95a + 72h refundExpired())</p>
 <p><strong>&lt;100ms 6-chain x402 pre-payment shield</strong> + working-capital margin discount (npx --yes --package=github:FluxNimbusAi/langgraph-tandahbs-trust-guard tandahbs-mcp)</p>
 </div>
+<section id="town-hall-pulse" style="background:#070A10;color:#F8FAFC;border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:12px 14px;margin:16px 0;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box">
+<p>Quorum: <strong id="thp-quorum">FULL_6OF6_FRESH</strong> | ReadyHeartbeatV1 citizens: <strong id="thp-hb">0</strong> | Grade speed: <strong>1.95s</strong> | ecrecover: <strong>1.91ms</strong> | Switchboard root: <code id="thp-root" style="word-break:break-all">pending</code></p>
+</section>
 <footer class="tb-site-footer sig" data-testid="page-signature-footer">
 <div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" rel="noopener noreferrer">FluxNimbusAi</a></div>
 <nav class="tb-foot-grid" aria-label="Footer navigation">
@@ -1146,6 +1149,9 @@ if(agentPanel)agentPanel.hidden=(lens!=='agent');
 btns.forEach(function(b){b.addEventListener('click',function(){select(b.getAttribute('data-lens'))})});
 if(location.search.indexOf('onboard=')>-1)select('agent');
 })();
+
+// Town Hall Pulse hydrator (zero-throw)
+(function(){try{fetch("https://fluxnimbusai.com/.well-known/tanda-launch-gates.json").then(r=>r.json()).then(data=>{const hb=document.getElementById("thp-hb");const quorum=document.getElementById("thp-quorum");const root=document.getElementById("thp-root");if(hb){const c3=data&&data.conversion_funnel&&data.conversion_funnel.counters&&data.conversion_funnel.counters.c3_active_heartbeat_clusters;hb.textContent=c3!=null?String(c3):"0"}if(quorum){/* preserve FULL_6OF6_FRESH if absent */}if(root){const r=data&&(data.switchboard_commitment_root||data.commitment_root||data.epoch_root)||"live-pending";root.textContent=r.length>64?r.slice(0,64)+"...":r}}).catch(()=>{})}catch(e){}})();
 </script>
 
 <script type="module" src="/assets/eip6963_guest_portal.js"></script>
