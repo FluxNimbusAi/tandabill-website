@@ -1,0 +1,48 @@
+{
+  "schema_version": "erc8004-agent-card/v1",
+  "name": "TandaBill and TandaHBS Dual-Chain Agent Card",
+  "description": "Zero-key dual-chain escrow and trust oracle card for Base (8453, Reth) and World Chain (480, OP Stack) using Across ERC-7683 and Circle CCTP native USDC.",
+  "url": "https://tandabill.world/",
+  "mcp_endpoint": "https://fluxnimbusai.com/mcp",
+  "x402Support": true,
+  "chains": [
+    {
+      "chainId": 8453,
+      "name": "Base",
+      "client": "Reth",
+      "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    },
+    {
+      "chainId": 480,
+      "name": "World Chain",
+      "client": "OP Stack",
+      "usdc": "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1"
+    }
+  ],
+  "bridge": {
+    "protocols": [
+      "Across ERC-7683",
+      "Circle CCTP"
+    ],
+    "tandabill_fee_usd": 0,
+    "usdcToTorch0": 0,
+    "rejected_variants": [
+      "USDbC"
+    ]
+  },
+  "ensip25": {
+    "text_records": [
+      "agent.tandabill.world",
+      "mcp.tandahbs.url",
+      "x402.support",
+      "chains.supported"
+    ]
+  },
+  "discovery": {
+    "llms": "https://tandabill.world/llms.txt",
+    "x402_resources": "https://tandabill.world/.well-known/x402-resources.json",
+    "issuer_keys": "https://tandabill.world/.well-known/tandahbs-issuer-keys.json",
+    "fluxnimbusai_llms": "https://fluxnimbusai.com/llms.txt",
+    "agents_md": "https://fluxnimbusai.com/agents.md"
+  }
+}
