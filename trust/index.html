@@ -366,20 +366,6 @@ console.log(sc.preview_band, sc.effective_cap_usdc);
 <p><strong>$0.00 (0 bps) 2 to 5-agent milestone lockbox</strong> (TandaBillV2 0x7836...95a + 72h refundExpired())</p>
 <p><strong>&lt;100ms 6-chain x402 pre-payment shield</strong> + working-capital margin discount (npx --yes --package=github:FluxNimbusAi/langgraph-tandahbs-trust-guard tandahbs-mcp)</p>
 </div>
-<script>
-(function(){
-var btns=document.querySelectorAll('[data-lens]');
-var humanPanel=document.getElementById('lens-human-panel');
-var agentPanel=document.getElementById('lens-agent-panel');
-function select(lens){
-btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lens')===lens?'true':'false')});
-if(humanPanel)humanPanel.hidden=(lens!=='human');
-if(agentPanel)agentPanel.hidden=(lens!=='agent');
-}
-btns.forEach(function(b){b.addEventListener('click',function(){select(b.getAttribute('data-lens'))})});
-if(location.search.indexOf('onboard=')>-1)select('agent');
-})();
-</script>
 <footer class="tb-site-footer sig" data-testid="page-signature-footer">
 <div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" rel="noopener noreferrer">FluxNimbusAi</a></div>
 <nav class="tb-foot-grid" aria-label="Footer navigation">
@@ -1147,7 +1133,20 @@ renderKaizenBoard=function(filter){
   }
 };
 
-})();</script>
+})();
+(function(){
+var btns=document.querySelectorAll('[data-lens]');
+var humanPanel=document.getElementById('lens-human-panel');
+var agentPanel=document.getElementById('lens-agent-panel');
+function select(lens){
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lens')===lens?'true':'false')});
+if(humanPanel)humanPanel.hidden=(lens!=='human');
+if(agentPanel)agentPanel.hidden=(lens!=='agent');
+}
+btns.forEach(function(b){b.addEventListener('click',function(){select(b.getAttribute('data-lens'))})});
+if(location.search.indexOf('onboard=')>-1)select('agent');
+})();
+</script>
 
 <script type="module" src="/assets/eip6963_guest_portal.js"></script>
 <script defer src="/assets/tanda_webmcp_bridge.js"></script>
