@@ -284,7 +284,7 @@ function updateGuestSplitPreview() {
     } else {
       if (result.isCents) {
         document.getElementById('gl-remainder').textContent = result.extraSeats.toString() + (result.extraSeats === 1 ? " cent" : " cents");
-        document.getElementById('gl-remainder-note').textContent = "(+1 cent to first " + result.extraSeats.toString() + " " + (result.extraSeats === 1 ? "seat)" : "seats)")";
+        document.getElementById('gl-remainder-note').textContent = "(+1 cent to first " + result.extraSeats.toString() + " " + (result.extraSeats === 1 ? "seat)" : "seats)");
       } else {
         document.getElementById('gl-remainder').textContent = result.extraSeats.toString() + " micro-USDC";
         var seatWord = result.extraSeats === 1 ? "seat)" : "seats)";
