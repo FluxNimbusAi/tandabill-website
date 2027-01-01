@@ -337,6 +337,7 @@ export async function runChain480GuestPreflight(provider, account, tokenMeta, re
   const ok = chain_ok && balance_ok && gas_ok;
   return { ok, chain_ok, balance_ok, gas_ok, is_zero_gas, insufficient_balance, balance_raw, gas_raw };
 }
+if (typeof window !== "undefined") window.runChain480GuestPreflight = runChain480GuestPreflight;
 
 // Module-closure mandate state (ZERO writes to container.dataset, zero raw PII persistence)
 let activeMandateState = null;
@@ -794,6 +795,15 @@ async function mountGuestJoin() {
         };
         deeplinkEl.textContent = _dlText[curLang] || "Open in World App (Zero Gas, $0.00 Fee)";
       }
+      if (preflightHandoff) {
+        if (deeplinkEl && deeplinkEl.href) preflightHandoff.href = deeplinkEl.href;
+        const _pfDlText = {
+          es: "Abrir en World App (Cero Gas, Comisión $0.00)",
+          pt: "Abrir no World App (Zero Gas, Taxa $0.00)",
+          id: "Buka di World App (Tanpa Gas, Biaya $0.00)",
+        };
+        preflightHandoff.textContent = _pfDlText[curLang] || "Open in World App (Zero Gas, $0.00 Fee)";
+      }
       const invitedSummaryEl = container.querySelector("#invited-friend-summary");
       if (invitedSummaryEl && (totalParam || seatsParam || billParam)) {
         invitedSummaryEl.hidden = false;
@@ -839,14 +849,19 @@ async function mountGuestJoin() {
           pt: "Divisão liquidada na World Chain 480 com taxa $0.00 (0 bps) · Endereço: " + _maskAddr,
           id: "Split diselesaikan di World Chain 480 dengan biaya $0.00 (0 bps) · Alamat: " + _maskAddr,
         };
-        settledCard.innerHTML = `<p>${_settleText[curLang] || "Split settled on World Chain 480 for $0.00 fee (0 bps) · Address: " + _maskAddr}</p><button id="copy-settled-receipt">Copy Settled Receipt Link</button><a href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2&path=%2Fcreate">Start Your Own $0.00 Split</a>`;
+        const _copyLabels = { es: "Copiar enlace del recibo", pt: "Copiar link do recibo", id: "Salin tautan tanda terima" };
+        const _copyLabel = _copyLabels[curLang] || "Copy Settled Receipt Link";
+        const _ctaLabels = { es: "Inicia Tu Propia División $0.00", pt: "Inicie Sua Própria Divisão $0.00", id: "Mulai Split $0.00 Anda Sendiri" };
+        const _ctaLabel = _ctaLabels[curLang] || "Start Your Own $0.00 Split";
+        const _ctaStyle = "min-height:48px;display:flex;align-items:center;justify-content:center;padding:10px 16px;margin-top:8px;border-radius:12px;background:#EC4899;color:#070A10;font-weight:700;text-decoration:none;text-align:center";
+        settledCard.innerHTML = `<p>${_settleText[curLang] || "Split settled on World Chain 480 for $0.00 fee (0 bps) · Address: " + _maskAddr}</p><button id="copy-settled-receipt">${_copyLabel}</button><a id="settled-start-own-cta" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2&path=%2Fcreate" style="${_ctaStyle}">${_ctaLabel}</a>`;
         const copyBtn = settledCard.querySelector("#copy-settled-receipt");
         if (copyBtn) {
           copyBtn.addEventListener("click", () => {
             const receiptUrl = window.location.origin + "/invite/?bill=" + billParam + "&settled=1";
             navigator.clipboard.writeText(receiptUrl).then(() => {
               copyBtn.textContent = "Copied!";
-              setTimeout(() => { copyBtn.textContent = "Copy Settled Receipt Link"; }, 2000);
+              setTimeout(() => { copyBtn.textContent = _copyLabel; }, 2000);
             });
           });
         }
@@ -872,19 +887,48 @@ async function mountGuestJoin() {
     }
 
     const accounts = await provider.request({ method: "eth_requestAccounts" });
-    const result = await ensureWorldChain480(provider);
-    if (result.status !== "ok") {
-      statusEl.textContent = "Wrong network";
-      return;
+    let pfTokenMeta = null;
+    let pfReqUnits = 0n;
+    try {
+      pfTokenMeta = resolveAllowedChain480Token(tokenInput.value || "USDC");
+      pfReqUnits = parseDecimalToAtomicBigInt(amountInput.value || "0", pfTokenMeta.decimals);
+      if (pfReqUnits < 0n) pfReqUnits = 0n;
+    } catch (_) {}
+    const pf = await runChain480GuestPreflight(provider, accounts && accounts[0], pfTokenMeta, pfReqUnits);
+    if (preflightCard) {
+      preflightCard.hidden = false;
+      const _pfReady = { es: "Preflight Chain 480 listo: red activa, saldo verificado y gas disponible.", pt: "Preflight Chain 480 pronto: rede ativa, saldo verificado e gas disponível.", id: "Preflight Chain 480 siap: jaringan aktif, saldo terverifikasi, dan gas tersedia." };
+      const _pfChain = { es: "World Chain (480) requerida: cambia de red o abre en World App para liquidación sin gas.", pt: "World Chain (480) necessária: troque de rede ou abra no World App sem gas.", id: "World Chain (480) diperlukan: ganti jaringan atau buka di World App tanpa gas." };
+      const _pfGas = { es: "0 ETH en World Chain (480) para gas: toca Abrir en World App abajo para liquidación sin gas.", pt: "0 ETH na World Chain (480) para gas: toque em Abrir no World App abaixo sem gas.", id: "0 ETH di World Chain (480) untuk gas: ketuk Buka di World App di bawah tanpa gas." };
+      const _pfBal = { es: "Saldo insuficiente en World Chain (480): usa Modo B Bridge o abre en World App.", pt: "Saldo insuficiente na World Chain (480): use Modo B Bridge ou abra no World App.", id: "Saldo World Chain (480) kurang: gunakan Mode B Bridge atau buka di World App." };
+      preflightCard.textContent = pf.ok
+        ? (_pfReady[curLang] || "Chain 480 preflight ready: World Chain 480 active, share balance verified, gas ready.")
+        : (!pf.chain_ok
+          ? (_pfChain[curLang] || "World Chain (480) required: switch network or open in World App for zero-gas settlement.")
+          : (pf.is_zero_gas
+            ? (_pfGas[curLang] || "0 ETH on World Chain (480) for gas: tap Open in World App below for zero-gas sponsored settlement.")
+            : (_pfBal[curLang] || "Insufficient World Chain (480) token balance: use Mode B Bridge or World App.")));
     }
-    if (!(typeof window !== "undefined" && window.MiniKit && typeof window.MiniKit.isInstalled === "function" && window.MiniKit.isInstalled())) {
-      const gasCheck = await checkChain480NativeGasBalance(provider, accounts[0]);
-      if (gasCheck.ok && gasCheck.isZero) {
-        zeroGasEl.hidden = false;
-        zeroGasEl.textContent = "0 ETH on World Chain (480) for network gas. TandaBill charges $0.00 fee, so tap Open in World App above for zero-gas sponsored settlement, or add about 0.0001 ETH on World Chain before signing Permit2.";
+    if (!pf.ok) {
+      if (preflightHandoff) preflightHandoff.hidden = false;
+      if (!pf.chain_ok) {
+        statusEl.textContent = "Wrong network";
+        return;
+      }
+      if (pf.is_zero_gas) {
+        if (zeroGasEl) {
+          zeroGasEl.hidden = false;
+          zeroGasEl.textContent = "0 ETH on World Chain (480) for network gas. TandaBill charges $0.00 fee, so tap Open in World App above for zero-gas sponsored settlement, or add about 0.0001 ETH on World Chain before signing Permit2.";
+        }
         statusEl.textContent = "0 ETH for World Chain gas: tap Open in World App (Zero Gas) above or add about 0.0001 ETH";
         return;
       }
+      if (pf.insufficient_balance) {
+        statusEl.textContent = "Insufficient Chain 480 balance: use Mode B Bridge or Open in World App";
+        return;
+      }
+    } else if (preflightHandoff) {
+      preflightHandoff.hidden = true;
     }
 
     try {
