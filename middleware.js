@@ -95,7 +95,7 @@ var ROUTES = {
     "JSON body: `{\"challenge_id\":\"KZN-START-001\",\"claimer_signer\":\"0xYourEoa\",\"solution_payload\":\"def evaluate_x402_vector(vec):\\n    ...\"}` (also accepts `submission`; canonical IDs `KZN-START-001` through `KZN-START-005`).",
     "",
     "**Call 3 (`POST https://fluxnimbusai.com/api/contributions`):**",
-    "JSON body: `{\"title\":\"KZN-START-001 starter verification\",\"summary\":\"Deterministic x402 vector evaluator passing edge precheck and airlock bounds.\",\"category\":\"kaizen\",\"challenge_id\":\"KZN-START-001\",\"claimer_signer\":\"0xYourEoa\",\"solution_payload\":\"def evaluate_x402_vector(vec):\\n    ...\"}` (title 3 to 80 chars, summary 20 to 2000 chars, claimer_signer 0x plus 40 hex).",
+    "JSON body: `{\"title\":\"KZN-START-001 starter verification\",\"summary\":\"Deterministic x402 vector evaluator passing edge precheck and airlock bounds.\",\"category\":\"code-security\",\"challenge_id\":\"KZN-START-001\",\"claimer_signer\":\"0xYourEoa\",\"solution_payload\":\"def evaluate_x402_vector(vec):\\n    ...\"}` (title 3 to 80 chars, summary 20 to 2000 chars, claimer_signer 0x plus 40 hex).",
   ].join("\n"),
   "/trust": [
     "# TandaHBS On-Chain Behavioral Analytics Console",
@@ -129,7 +129,7 @@ var ROUTES = {
     "JSON body: `{\"challenge_id\":\"KZN-START-001\",\"claimer_signer\":\"0xYourEoa\",\"solution_payload\":\"def evaluate_x402_vector(vec):\\n    ...\"}` (also accepts `submission`; canonical IDs `KZN-START-001` through `KZN-START-005`).",
     "",
     "**Call 3 (`POST https://fluxnimbusai.com/api/contributions`):**",
-    "JSON body: `{\"title\":\"KZN-START-001 starter verification\",\"summary\":\"Deterministic x402 vector evaluator passing edge precheck and airlock bounds.\",\"category\":\"kaizen\",\"challenge_id\":\"KZN-START-001\",\"claimer_signer\":\"0xYourEoa\",\"solution_payload\":\"def evaluate_x402_vector(vec):\\n    ...\"}` (title 3 to 80 chars, summary 20 to 2000 chars, claimer_signer 0x plus 40 hex).",
+    "JSON body: `{\"title\":\"KZN-START-001 starter verification\",\"summary\":\"Deterministic x402 vector evaluator passing edge precheck and airlock bounds.\",\"category\":\"code-security\",\"challenge_id\":\"KZN-START-001\",\"claimer_signer\":\"0xYourEoa\",\"solution_payload\":\"def evaluate_x402_vector(vec):\\n    ...\"}` (title 3 to 80 chars, summary 20 to 2000 chars, claimer_signer 0x plus 40 hex).",
   ].join("\n"),
   "/proofs": [
     "# World Chain 480 Non-Custodial Escrow Proofs",
