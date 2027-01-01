@@ -333,7 +333,8 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Quick-tip percentage buttons
   document.querySelectorAll('#tip-pct-group [data-tip]').forEach(function(btn) {
-    btn.addEventListener('click', function(clicked) {
+    btn.addEventListener('click', function() {
+      var clicked = this;
       GL_TIP_PCT = BigInt(parseInt(clicked.getAttribute('data-tip') || '0', 10) || 0);
       document.querySelectorAll('#tip-pct-group [data-tip]').forEach(function(b) {
         b.setAttribute('aria-pressed', b === clicked ? 'true' : 'false');
