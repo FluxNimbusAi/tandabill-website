@@ -100,12 +100,13 @@ footer.sig a{color:var(--v3-zima)}
 
 <span class="overline">TandaBill Companion Library · Deep-Dive Specifications</span>
 <section class="v3-card">
+<div style="padding:12px;margin:12px 0;border-radius:12px;background:#131A28;border:1px solid rgba(56,189,248,.35);color:#F8FAFC;font-size:.9rem;line-height:1.5">$0.00 split fee. Everyone approves only their exact share. Auto-refunds in 72h if anyone misses. 1-tap host payout deposit.</div>
   <h1>Reserve Mechanics &amp; <span>TandaNomics v3.6.1</span></h1>
   <p class="lead">Everything relocated off the compact mobile app tabs lives here in full clarity: Morpho ERC-4626 reserve architecture, Merkl distribution, TandaNomics v3.6.1 recognition rules, and the complete FAQ archive.</p>
   <a class="btn-pink" href="https://app.tandabill.world/learn" rel="noopener">Open TandaBill Practice</a>
 </section>
 
-<span class="overline" id="reserves">TandaSave x Morpho · Non-Custodial Reserve Architecture</span>
+<details class="verify-safety-drawer" id="verify-contract-drawer" style="margin:12px 0"><summary style="min-height:48px;display:flex;align-items:center;cursor:pointer;color:#38BDF8;font-weight:700">Verify Smart Contract Proof</summary><span class="overline" id="reserves">TandaSave x Morpho · Non-Custodial Reserve Architecture</span>
 <section class="v3-card" data-testid="companion-reserves-guide">
   <h2>Chain-480 Reserve Vault Mechanics</h2>
   <p class="meta">TandaSave routes idle USDC and WLD directly into pinned Re7 ERC-4626 vaults on World Chain (480) under your own keys, kept strictly isolated from $0.00 bill split escrow.</p>
@@ -123,9 +124,9 @@ footer.sig a{color:var(--v3-zima)}
     <h3>Liquidity, Utilization &amp; Smart-Contract Risk</h3>
     <p class="meta">Immediate withdrawals depend on unborrowed vault liquidity. Utilized capital queues until borrowers repay. Always review vault utilization, curator parameters, and Chain-480 smart-contract risk before signing. Live deposits remain gated behind Preview Mode until formal release approval.</p>
   </div>
-</section>
+</section></details>
 
-<span class="overline" id="tandanomics">TandaNomics v3.6.1 · Glass-Box Recognition Constitution</span>
+<details class="verify-safety-drawer" id="verify-contract-drawer" style="margin:12px 0"><summary style="min-height:48px;display:flex;align-items:center;cursor:pointer;color:#38BDF8;font-weight:700">Verify Smart Contract Proof</summary><span class="overline" id="tandanomics">TandaNomics v3.6.1 · Glass-Box Recognition Constitution</span>
 <section class="v3-card" data-testid="companion-tandanomics-guide">
   <h2>60% / 15% / 25% Effort-Fair PoC Recognition</h2>
   <p class="meta">Whitepaper v3.6.1 (v5.4 Generational Co-Mining) resolves effective active attribution to 60% Kaizen / 15% Diverse Escrow / 25% TandaSave over the v3.3 40% / 35% / 25% coalitional base ($0.00 bill checkout in USDC and WLD, zero TANDA at checkout).</p>
@@ -139,7 +140,7 @@ footer.sig a{color:var(--v3-zima)}
     <p class="meta">Fixed 33,000,000 TANDA lifetime cap (98% Community River, 2% Protocol-Owned Liquidity, 0% VC allocation, and <code>FounderExcluded()</code>). Phase 2 token and vault contracts remain <strong>PAUSED_NO_GO</strong> with $0 extractable market value today. Emission schedule utilizes a 208-week half-life (tau = 208 weeks, K_half = 5000, 20% R7 clearing sink, H_claim = 26 epochs).</p>
   </div>
   <a class="navy-pill" href="/whitepaper/">Read Whitepaper v3.6.1 &amp; Section 9 PoC Kaizen Drawer</a>
-</section>
+</section></details>
 
 <span class="overline">FAQ Archive · Security &amp; Recovery</span>
 <section class="v3-card" id="faq">
