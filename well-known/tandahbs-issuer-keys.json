@@ -1,6 +1,6 @@
 {
   "schema": "tandahbs-issuer-keys/v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "chainId": 480,
   "domain": {
     "name": "TrustAttestationV2",
@@ -21,7 +21,9 @@
       "status": "ACTIVE",
       "role": "bureau_attester_primary",
       "chainId": 480,
-      "scheme": "EIP-712 TrustAttestationV2"
+      "scheme": "EIP-712 TrustAttestationV2",
+      "validFrom": "2026-12-01T00:00:00Z",
+      "validUntil": "2027-07-01T00:00:00Z"
     },
     {
       "kid": "bureau-attester-standby",
@@ -30,7 +32,9 @@
       "status": "STANDBY",
       "role": "bureau_attester_standby",
       "chainId": 480,
-      "scheme": "EIP-712 TrustAttestationV2"
+      "scheme": "EIP-712 TrustAttestationV2",
+      "validFrom": "2026-12-01T00:00:00Z",
+      "validUntil": "2027-07-01T00:00:00Z"
     },
     {
       "kid": "chain480-epoch1-9a59fd72",
@@ -39,7 +43,9 @@
       "status": "ACTIVE",
       "role": "production_attester_epoch1",
       "chainId": 480,
-      "scheme": "EIP-712 TrustAttestationV1Hard"
+      "scheme": "EIP-712 TrustAttestationV2",
+      "validFrom": "2026-12-01T00:00:00Z",
+      "validUntil": "2027-07-01T00:00:00Z"
     }
   ],
   "issuers": {
@@ -68,5 +74,15 @@
     "recoveryActionId": "tanda-og-covenant-recovery-v1",
     "externalNullifierHash": "0x0020011ed2e47715dfa57b14b6af095a211301c98fe4a4b9d98d3e2d6f9fbb99",
     "remainingDeployInput": "originPohNullifierHash_"
-  }
+  },
+  "activeKid": "chain480-epoch1-9a59fd72",
+  "standbyKids": [
+    "bureau-attester-primary",
+    "bureau-attester-standby"
+  ],
+  "rotationOverlapHours": 168,
+  "supportedSchemes": [
+    "EIP-712 TrustAttestationV2",
+    "EIP-712 TrustAttestationV1Hard"
+  ]
 }

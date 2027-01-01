@@ -1,0 +1,53 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://tandabill.world/",
+      "item": [
+        {
+          "href": "https://fluxnimbusai.com/mcp",
+          "type": "application/json",
+          "title": "TandaHBS Streamable HTTP MCP 1.1.0 (12 zero-key tools)"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://tandabill.world/agents.md",
+          "type": "text/markdown"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://tandabill.world/.well-known/agent-card.json",
+          "type": "application/json"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://fluxnimbusai.com/api/verify-receipt?mode=launch_gates",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://fluxnimbusai.com/mcp",
+      "service-meta": [
+        {
+          "href": "https://tandabill.world/.well-known/tandahbs-issuer-keys.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://fluxnimbusai.com/api/ccclp",
+          "type": "application/json"
+        },
+        {
+          "href": "https://fluxnimbusai.com/api/wallet-behavior",
+          "type": "application/json"
+        },
+        {
+          "href": "https://fluxnimbusai.com/api/contributions",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}
