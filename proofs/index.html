@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chain-480 Escrow Proofs &amp; Live Explorer | tandabill.world</title>
 <meta name="description" content="Full searchable World Chain 480 Live Explorer ledger with Protocol Canary toggles, non-custodial contract stack, and Worldscan links.">
 <meta property="og:title" content="Chain-480 Escrow Proofs &amp; Live Explorer | tandabill.world">
@@ -94,7 +94,7 @@ footer.sig a{color:var(--v3-zima)}
 @media(forced-colors:active){.v3-card,.seg-btn,.btn-pink,.navy-pill,.pipe-cell{border:1px solid ButtonText}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .dev-subnav{border:1px solid rgba(255,255,255,.08);border-radius:12px;margin-top:8px;}
-.tb-site-footer{margin-top:3rem;padding:2rem 0 2.25rem;background:transparent!important;border:0;border-top:1px solid rgba(148,163,184,.14);border-radius:0;box-shadow:none;color:#94A3B8;font-size:.85rem;width:100%;box-sizing:border-box}.tb-foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:.75rem;color:#94A3B8;font-size:.85rem;line-height:1.4;text-align:left}.tb-foot-brand a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;color:#94A3B8;font-weight:600;text-decoration:none}.tb-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:100%;max-width:none;margin:0}@media screen and (min-width:768px){.tb-foot-grid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}}.tb-foot-grid a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#94A3B8;font-size:.85rem;font-weight:500;text-decoration:none;text-align:left;line-height:1.25}.tb-foot-grid a:hover{border:0!important;background:transparent!important;color:#F8FAFC;text-decoration:underline;text-underline-offset:4px}
+.tb-site-footer{margin-top:3rem;padding:2rem 0 2.25rem; padding-bottom:calc(2.25rem + env(safe-area-inset-bottom, 0px));background:transparent!important;border:0;border-top:1px solid rgba(148,163,184,.14);border-radius:0;box-shadow:none;color:#94A3B8;font-size:.85rem;width:100%;box-sizing:border-box}.tb-foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:.75rem;color:#94A3B8;font-size:.85rem;line-height:1.4;text-align:left}.tb-foot-brand a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;color:#94A3B8;font-weight:600;text-decoration:none}.tb-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;width:100%;max-width:none;margin:0}@media screen and (min-width:768px){.tb-foot-grid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}}.tb-foot-grid a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#94A3B8;font-size:.85rem;font-weight:500;text-decoration:none;text-align:left;line-height:1.25}.tb-foot-grid a:hover{border:0!important;background:transparent!important;color:#F8FAFC;text-decoration:underline;text-underline-offset:4px}
 </style>
 <meta property="og:type" content="website">
 
@@ -301,8 +301,17 @@ footer.sig a{color:var(--v3-zima)}
   </div>
 </section>
 
+
+<section id="genius-act-boundary" class="v3-card">
+<span class="v3-overline">GENIUS Act Asset-Class Boundary</span>
+<h2>Effective January 18, 2027 (GENIUS Act, 12 C.F.R. Part 15)</h2>
+<p>TandaBill peer splits settle 1:1 in native Circle USDC (<code>0x79A02482A880bCE3F13e09Da970dC34db4CD24d1</code>) at $0.00 fee and 0% yield with bridged variants rejected.</p>
+<p>TandaSave deposits route into third-party non-custodial Morpho Re7 vaults issuing ERC-4626 DeFi vault shares carrying smart-contract and liquidity risk.</p>
+<p>Pool 3 TANDA measures 168h LowerCVaR_0.10 active stewardship (I_active_poc &gt; 0), never stablecoin interest or guaranteed APY.</p>
+</section>
+
 <footer class="tb-site-footer sig" data-testid="page-signature-footer">
-<div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" target="_blank" rel="noopener noreferrer">FluxNimbusAi</a></div>
+<div class="tb-foot-brand">Brought to you by <a href="https://fluxnimbusai.com" rel="noopener noreferrer">FluxNimbusAi</a></div>
 <nav class="tb-foot-grid" aria-label="Footer navigation">
 <a href="/">Overview</a>
 <a href="/trust/">Trust Scanner</a>
