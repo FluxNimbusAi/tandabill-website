@@ -734,7 +734,9 @@ async function mountGuestJoin() {
     <a href="/trust/#eip6963-trust-binder" style="display:inline-flex;align-items:center;min-height:44px;margin-top:8px">Sponsor an Agent (EIP-6963)</a></div>
     <div id="chain480-preflight-card" role="status" hidden></div>
     <a id="preflight-worldapp-handoff" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2&path=%2Fcreate" rel="noopener" hidden>Open in World App (Zero Gas, $0.00 Fee)</a>
-    <div id="rescue-72h-confidence-pill">72h Self-Rescue Guarantee: 100% refundExpired() unlock after 72h ($0.00 fee, 0 bp TandaHBS penalty)</div>
+    <div id="rescue-72h-confidence-pill">72h Auto-Refund Guarantee: 100% money-back unlock after 72h ($0.00 fee, 0 standing penalty)</div>
+    <details class="guest-verify-drawer" style="margin:6px 0"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:#38BDF8;font-size:.86rem;font-weight:700">Verify Smart Contract Proof</summary><div style="padding:8px 10px;font-size:.82rem;color:#CBD5E1;overflow-wrap:anywhere">Permit2 (300s exact-share witness), pull-claim claimSettlement(), permissionless 72h refundExpired(). Router 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6 · Factory 0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691.</div></details>
+    <details class="guest-verify-drawer" style="margin:6px 0"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:#38BDF8;font-size:.86rem;font-weight:700">Verify Smart Contract Proof</summary><div style="padding:8px 10px;font-size:.82rem;color:#CBD5E1;overflow-wrap:anywhere">Permit2 (300s exact-share witness), pull-claim claimSettlement(), permissionless 72h refundExpired(). Router 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6 · Factory 0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691.</div></details>\n    <details class="guest-verify-drawer" style="margin:6px 0"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:#38BDF8;font-size:.86rem;font-weight:700">Verify Smart Contract Proof</summary><div style="padding:8px 10px;font-size:.82rem;color:#CBD5E1;overflow-wrap:anywhere">Permit2 (300s exact-share witness), pull-claim claimSettlement(), permissionless 72h refundExpired(). Router 0x720febe8D0856AC74f2c191e4a3Ee6130fAea0b6 · Factory 0x0eb13774aFc2583bb75126a8F7EdbD53B9EB3691.</div></details>
     <div id="settled-proofcard-view" hidden></div>
     <div id="mobile-deeplinks" style="display: none; margin: 8px 0;">
       <p>No injected wallet found. Open this invite in a mobile wallet:</p>
@@ -854,7 +856,24 @@ async function mountGuestJoin() {
         const _ctaLabels = { es: "Inicia Tu Propia División $0.00", pt: "Inicie Sua Própria Divisão $0.00", id: "Mulai Split $0.00 Anda Sendiri" };
         const _ctaLabel = _ctaLabels[curLang] || "Start Your Own $0.00 Split";
         const _ctaStyle = "min-height:48px;display:flex;align-items:center;justify-content:center;padding:10px 16px;margin-top:8px;border-radius:12px;background:#EC4899;color:#070A10;font-weight:700;text-decoration:none;text-align:center";
+
+
+        const _cashoutBanner = document.createElement('div');
+        _cashoutBanner.id = 'host-cashout-banner';
+        _cashoutBanner.style.cssText = 'padding:10px 12px;margin-bottom:8px;border-radius:10px;background:#0F141F;color:#38BDF8;font-weight:700';
+        const _bannerText = {
+          es: 'Todos pagaron! Toca una vez en World App para depositar tu pago ($0.00 comisión)',
+          pt: 'Todos pagaram! Toque uma vez no World App para depositar seu pagamento ($0.00 taxa)',
+          id: 'Semua sudah bayar! Ketuk sekali di World App untuk mencairkan dana ($0.00 biaya)'
+        };
+        _cashoutBanner.textContent = _bannerText[curLang] || 'All seats paid! Tap once in World App to deposit your payout ($0.00 fee)';
+        settledCard.appendChild(_cashoutBanner);
+
+
         settledCard.innerHTML = `<p>${_settleText[curLang] || "Split settled on World Chain 480 for $0.00 fee (0 bps) · Address: " + _maskAddr}</p><button id="copy-settled-receipt">${_copyLabel}</button><a id="settled-start-own-cta" href="https://world.org/mini-app?app_id=app_d3f03e8bce15b7c4580069bf4ea882c2&path=%2Fcreate" style="${_ctaStyle}">${_ctaLabel}</a>`;
+
+
+
         const copyBtn = settledCard.querySelector("#copy-settled-receipt");
         if (copyBtn) {
           copyBtn.addEventListener("click", () => {
@@ -887,6 +906,7 @@ async function mountGuestJoin() {
     }
 
     const accounts = await provider.request({ method: "eth_requestAccounts" });
+    try { fetch("https://fluxnimbusai.com/api/verify-receipt?mode=funnel_step", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ step: "wallet_ready" }) }).catch(() => {}); } catch (_) {}
     let pfTokenMeta = null;
     let pfReqUnits = 0n;
     try {
