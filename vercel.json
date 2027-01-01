@@ -101,6 +101,10 @@
       "destination": "/well-known/security.txt"
     },
     {
+      "source": "/.well-known/api-catalog",
+      "destination": "/well-known/api-catalog.json"
+    },
+    {
       "source": "/.well-known/trust-guard-skill.md",
       "destination": "/well-known/trust-guard-skill.md"
     },
@@ -358,6 +362,15 @@
         {
           "key": "Access-Control-Allow-Origin",
           "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/api-catalog",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/linkset+json; charset=utf-8"
         }
       ]
     },
