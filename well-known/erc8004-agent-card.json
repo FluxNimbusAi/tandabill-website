@@ -1,10 +1,44 @@
 {
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "schema_version": "erc8004-agent-card/v1",
   "name": "TandaBill and TandaHBS Dual-Chain Agent Card",
-  "description": "Zero-key dual-chain escrow and trust oracle card for Base (8453, Reth) and World Chain (480, OP Stack) using Across ERC-7683 and Circle CCTP native USDC.",
+  "description": "Zero-key dual-chain escrow and trust oracle card for Base (8453, Reth) and World Chain (480, OP Stack) using Across ERC-7683 and Circle CCTP native USDC with USD 0.00 (0 bps) peer splits, 72h zero-penalty refundExpired(), usdcToTorch0 == 0, and bridged USDbC rejected.",
+  "image": "https://tandabill.world/.well-known/agent-icon-512.png",
   "url": "https://tandabill.world/",
   "mcp_endpoint": "https://fluxnimbusai.com/mcp",
+  "active": true,
   "x402Support": true,
+  "supportedTrust": [
+    "reputation"
+  ],
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://tandabill.world/"
+    },
+    {
+      "name": "MCP",
+      "endpoint": "https://fluxnimbusai.com/mcp",
+      "version": "2025-06-18",
+      "capabilities": [
+        "tools"
+      ]
+    },
+    {
+      "name": "agentWallet",
+      "endpoint": "eip155:8453:0x9a59fD7274084429fA11EA5575C509a7682062B3"
+    },
+    {
+      "name": "agentWallet",
+      "endpoint": "eip155:480:0x9a59fD7274084429fA11EA5575C509a7682062B3"
+    }
+  ],
+  "registrations": [
+    {
+      "agentId": 1245037,
+      "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ],
   "chains": [
     {
       "chainId": 8453,
@@ -36,13 +70,15 @@
       "mcp.tandahbs.url",
       "x402.support",
       "chains.supported"
-    ]
+    ],
+    "agent_registration": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432:1245037"
   },
   "discovery": {
     "llms": "https://tandabill.world/llms.txt",
     "x402_resources": "https://tandabill.world/.well-known/x402-resources.json",
     "issuer_keys": "https://tandabill.world/.well-known/tandahbs-issuer-keys.json",
     "fluxnimbusai_llms": "https://fluxnimbusai.com/llms.txt",
-    "agents_md": "https://fluxnimbusai.com/agents.md"
+    "agents_md": "https://fluxnimbusai.com/agents.md",
+    "agent_registration": "https://tandabill.world/.well-known/agent-registration.json"
   }
 }

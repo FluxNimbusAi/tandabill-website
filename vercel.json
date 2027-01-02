@@ -295,6 +295,14 @@
     {
       "source": "/.well-known/erc8004-agent-card.json",
       "destination": "/well-known/erc8004-agent-card.json"
+    },
+    {
+      "source": "/.well-known/agent-registration.json",
+      "destination": "/well-known/erc8004-agent-card.json"
+    },
+    {
+      "source": "/.well-known/agent-icon-512.png",
+      "destination": "/well-known/agent-icon-512.png"
     }
   ],
   "headers": [
@@ -862,6 +870,36 @@
         {
           "key": "Access-Control-Allow-Origin",
           "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/agent-registration.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/agent-icon-512.png",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
         }
       ]
     }
